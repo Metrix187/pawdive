@@ -1,0 +1,6 @@
+fetching runtime/dl/cudart-llama-bin-win-cuda-12.4-x64.zip (391 MB, MIT (llama.cpp); NVIDIA CUDA runtime EULA (cudart))
+ok       runtime/dl/cudart-llama-bin-win-cuda-12.4-x64.zip
+fetching runtime/dl/llama-b13269-bin-win-cuda-12.4-x64.zip (410 MB, MIT (llama.cpp); NVIDIA CUDA runtime EULA (cudart))
+ok       runtime/dl/llama-b13269-bin-win-cuda-12.4-x64.zip
+fetching runtime/dl/llama.cpp-b13269-src.tar.gz (size unknown, MIT)
+ok       runtime/dl/llama.cpp-b13269-src.tar.gz

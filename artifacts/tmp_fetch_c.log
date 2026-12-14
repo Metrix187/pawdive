@@ -1,0 +1,24 @@
+fetching models/hf/Tongyi-MAI__MAI-UI-2B/added_tokens.json (0 MB, apache-2.0)
+ok       models/hf/Tongyi-MAI__MAI-UI-2B/added_tokens.json
+fetching models/hf/Tongyi-MAI__MAI-UI-2B/chat_template.jinja (0 MB, apache-2.0)
+ok       models/hf/Tongyi-MAI__MAI-UI-2B/chat_template.jinja
+fetching models/hf/Tongyi-MAI__MAI-UI-2B/config.json (0 MB, apache-2.0)
+ok       models/hf/Tongyi-MAI__MAI-UI-2B/config.json
+fetching models/hf/Tongyi-MAI__MAI-UI-2B/generation_config.json (0 MB, apache-2.0)
+ok       models/hf/Tongyi-MAI__MAI-UI-2B/generation_config.json
+fetching models/hf/Tongyi-MAI__MAI-UI-2B/merges.txt (2 MB, apache-2.0)
+ok       models/hf/Tongyi-MAI__MAI-UI-2B/merges.txt
+fetching models/hf/Tongyi-MAI__MAI-UI-2B/model.safetensors (4255 MB, apache-2.0)
+    model.safetensors: 106 MB (2%)
+    model.safetensors: 138 MB (3%)
+    model.safetensors: 170 MB (4%)
+    model.safetensors: 200 MB (5%)
+    model.safetensors: 232 MB (5%)
+    model.safetensors: 264 MB (6%)
+    model.safetensors: 296 MB (7%)
+    model.safetensors: 326 MB (8%)
+    model.safetensors: 358 MB (8%)
+    model.safetensors: 390 MB (9%)
+    model.safetensors: 425 MB (10%)
+    model.safetensors: 460 MB (11%)
+    model.safetensors: 492 MB (12%)

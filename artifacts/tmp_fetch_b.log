@@ -1,0 +1,29 @@
+fetching models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/chat_template.json (0 MB, mit)
+ok       models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/chat_template.json
+fetching models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/config.json (0 MB, mit)
+ok       models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/config.json
+fetching models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/generation_config.json (0 MB, mit)
+ok       models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/generation_config.json
+fetching models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/merges.txt (2 MB, mit)
+ok       models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/merges.txt
+fetching models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/model.safetensors (4255 MB, mit)
+    model.safetensors: 229 MB (5%)
+    model.safetensors: 263 MB (6%)
+    model.safetensors: 302 MB (7%)
+    model.safetensors: 341 MB (8%)
+    model.safetensors: 424 MB (10%)
+    model.safetensors: 1188 MB (28%)
+    model.safetensors: 2024 MB (48%)
+    model.safetensors: 3026 MB (71%)
+    model.safetensors: 3907 MB (92%)
+ok       models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/model.safetensors
+fetching models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/preprocessor_config.json (0 MB, mit)
+ok       models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/preprocessor_config.json
+fetching models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/tokenizer.json (7 MB, mit)
+ok       models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/tokenizer.json
+fetching models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/tokenizer_config.json (0 MB, mit)
+ok       models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/tokenizer_config.json
+fetching models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/video_preprocessor_config.json (0 MB, mit)
+ok       models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/video_preprocessor_config.json
+fetching models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/vocab.json (3 MB, mit)
+ok       models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct/vocab.json

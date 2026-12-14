@@ -1,0 +1,15 @@
+.venv/
+.venv-tools/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# big or machine-local stuff. weights ship separately, see README
+models/
+runtime/
+dist/
+*.part
+
+# raw captures and anything that could hold private pixels/audio stay out of git
+artifacts/private/
+artifacts/tmp/
