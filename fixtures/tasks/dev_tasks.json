@@ -1,0 +1,620 @@
+{
+ "family": "dev",
+ "variants": {
+  "dev0": {
+   "name": "dev0",
+   "theme": "dark",
+   "scale": null
+  },
+  "dev1": {
+   "name": "dev1",
+   "theme": "light",
+   "scale": null,
+   "font_pt": 11,
+   "tile": 92,
+   "tiles": [
+    "ico_moon",
+    "ico_paw",
+    "ico_bell",
+    "ico_star",
+    "ico_heart",
+    "tog_night",
+    "chip_turbo",
+    "chip_eco",
+    "chip_quiet",
+    "sw_blue",
+    "sw_red",
+    "sw_green",
+    "tb_export_png",
+    "tb_export_pdf"
+   ],
+   "buttons": [
+    "btn_cancel",
+    "btn_apply",
+    "btn_save_copy",
+    "btn_save_draft",
+    "btn_counter",
+    "btn_show_dialog"
+   ]
+  },
+  "dev2": {
+   "name": "dev2",
+   "theme": "rose",
+   "scale": 0.8,
+   "distractors": true,
+   "tile": 96,
+   "tiles": [
+    "sw_red",
+    "sw_green",
+    "sw_blue",
+    "ico_paw",
+    "ico_star",
+    "ico_heart",
+    "ico_moon",
+    "ico_bell",
+    "tb_export_pdf",
+    "tb_export_png",
+    "chip_turbo",
+    "chip_quiet",
+    "chip_eco",
+    "tog_night"
+   ]
+  },
+  "dev3": {
+   "name": "dev3",
+   "theme": "slate",
+   "scale": 1.2,
+   "canvas_cols": 7,
+   "tile": 78,
+   "window": [
+    900,
+    618
+   ],
+   "buttons": [
+    "btn_counter",
+    "btn_show_dialog",
+    "btn_save_copy",
+    "btn_save_draft",
+    "btn_cancel",
+    "btn_apply"
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "id": "dev0-F1",
+   "variant": "dev0",
+   "template": "F1",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "click Apply",
+   "expect": {
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev0-F2",
+   "variant": "dev0",
+   "template": "F2",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "turn on Enable notifications",
+   "expect": {
+    "checks.chk_notify": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev0-F5",
+   "variant": "dev0",
+   "template": "F5",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "type hello world into the Note field",
+   "expect": {
+    "text.txt_note": "hello world"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev0-F6",
+   "variant": "dev0",
+   "template": "F6",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "open the View menu and choose Compact mode",
+   "expect": {
+    "compact": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev0-F9",
+   "variant": "dev0",
+   "template": "F9",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "scroll down in the list",
+   "expect": {
+    "scrolled": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev0-V1",
+   "variant": "dev0",
+   "template": "V1",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the star icon",
+   "expect": {
+    "canvas.icons.ico_star": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev0-V2",
+   "variant": "dev0",
+   "template": "V2",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the paw icon",
+   "expect": {
+    "canvas.icons.ico_paw": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev0-V6",
+   "variant": "dev0",
+   "template": "V6",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Turbo chip",
+   "expect": {
+    "canvas.mode": "chip_turbo"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev0-V8",
+   "variant": "dev0",
+   "template": "V8",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the blue circle",
+   "expect": {
+    "canvas.color": "sw_blue"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev0-M1",
+   "variant": "dev0",
+   "template": "M1",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "turn on Enable notifications then select High",
+   "expect": {
+    "checks.chk_notify": true,
+    "radio": "rad_high"
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "dev0-M2",
+   "variant": "dev0",
+   "template": "M2",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "click the star icon then click Apply",
+   "expect": {
+    "canvas.icons.ico_star": true,
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "dev1-F3",
+   "variant": "dev1",
+   "template": "F3",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "turn off Auto-save",
+   "expect": {
+    "checks.chk_autosave": false
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev1-F4",
+   "variant": "dev1",
+   "template": "F4",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "select High",
+   "expect": {
+    "radio": "rad_high"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev1-F8",
+   "variant": "dev1",
+   "template": "F8",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "click Dismiss",
+   "expect": {
+    "dialog_open": false,
+    "dialog_result": "dismiss"
+   },
+   "setup": [
+    {
+     "cmd": "press",
+     "id": "btn_show_dialog"
+    }
+   ],
+   "steps": 1
+  },
+  {
+   "id": "dev1-F10",
+   "variant": "dev1",
+   "template": "F10",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "from the Tools menu choose Run check",
+   "expect": {
+    "menu.act_run_check": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev1-V3",
+   "variant": "dev1",
+   "template": "V3",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the heart icon",
+   "expect": {
+    "canvas.icons.ico_heart": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev1-V7",
+   "variant": "dev1",
+   "template": "V7",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "turn on Night mode",
+   "expect": {
+    "canvas.night": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev1-V11",
+   "variant": "dev1",
+   "template": "V11",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Export PNG button",
+   "expect": {
+    "canvas.tb_export_png": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev1-V9",
+   "variant": "dev1",
+   "template": "V9",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the red circle",
+   "expect": {
+    "canvas.color": "sw_red"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev1-M3",
+   "variant": "dev1",
+   "template": "M3",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "type soft paws into the Name field then click Save draft",
+   "expect": {
+    "text.txt_name": "soft paws",
+    "buttons.btn_save_draft": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "dev1-M4",
+   "variant": "dev1",
+   "template": "M4",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "click the Turbo chip then click the heart icon",
+   "expect": {
+    "canvas.mode": "chip_turbo",
+    "canvas.icons.ico_heart": true
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "dev2-F7",
+   "variant": "dev2",
+   "template": "F7",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "press Add one",
+   "expect": {
+    "buttons.btn_counter": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev2-F11",
+   "variant": "dev2",
+   "template": "F11",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "click Save copy",
+   "expect": {
+    "buttons.btn_save_copy": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev2-F12",
+   "variant": "dev2",
+   "template": "F12",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "select Low",
+   "expect": {
+    "radio": "rad_low"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev2-V1",
+   "variant": "dev2",
+   "template": "V1",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the yellow star icon",
+   "expect": {
+    "canvas.icons.ico_star": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev2-V2",
+   "variant": "dev2",
+   "template": "V2",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the large paw icon",
+   "expect": {
+    "canvas.icons.ico_paw": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev2-V4",
+   "variant": "dev2",
+   "template": "V4",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the moon icon",
+   "expect": {
+    "canvas.icons.ico_moon": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev2-V12",
+   "variant": "dev2",
+   "template": "V12",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Eco chip",
+   "expect": {
+    "canvas.mode": "chip_eco"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev2-V10",
+   "variant": "dev2",
+   "template": "V10",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the green circle",
+   "expect": {
+    "canvas.color": "sw_green"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev2-M5",
+   "variant": "dev2",
+   "template": "M5",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "open the View menu and choose Wide mode then click Cancel",
+   "expect": {
+    "wide": true,
+    "buttons.btn_cancel": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "dev2-M6",
+   "variant": "dev2",
+   "template": "M6",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "scroll down in the list then turn on Bottom option",
+   "expect": {
+    "scrolled": true,
+    "checks.chk_bottom": true
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "dev3-F13",
+   "variant": "dev3",
+   "template": "F13",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "type soft paws into the Name field",
+   "expect": {
+    "text.txt_name": "soft paws"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev3-F1",
+   "variant": "dev3",
+   "template": "F1",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "click Apply",
+   "expect": {
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev3-F6",
+   "variant": "dev3",
+   "template": "F6",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "open the View menu and choose Compact mode",
+   "expect": {
+    "compact": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev3-V5",
+   "variant": "dev3",
+   "template": "V5",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the bell icon",
+   "expect": {
+    "canvas.icons.ico_bell": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev3-V13",
+   "variant": "dev3",
+   "template": "V13",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Export PDF button",
+   "expect": {
+    "canvas.tb_export_pdf": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev3-V8",
+   "variant": "dev3",
+   "template": "V8",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the blue circle",
+   "expect": {
+    "canvas.color": "sw_blue"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev3-V3",
+   "variant": "dev3",
+   "template": "V3",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the heart icon",
+   "expect": {
+    "canvas.icons.ico_heart": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev3-M7",
+   "variant": "dev3",
+   "template": "M7",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "turn on Night mode then click the blue circle then press Add one",
+   "expect": {
+    "canvas.night": true,
+    "canvas.color": "sw_blue",
+    "buttons.btn_counter": 1
+   },
+   "setup": [],
+   "steps": 3
+  },
+  {
+   "id": "dev3-M2",
+   "variant": "dev3",
+   "template": "M2",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "click the star icon then click Apply",
+   "expect": {
+    "canvas.icons.ico_star": true,
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 2
+  }
+ ]
+}

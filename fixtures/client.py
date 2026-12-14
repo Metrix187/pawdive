@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class FixtureProc:
     def __init__(self, variant: dict | None = None, log_path: str | Path | None = None, scale: float | None = None,
-                 pos: tuple[int, int] = (60, 40)):
+                 pos: tuple[int, int] = (40, 8)):
         self.pipe_name = f"pawdive-fixture-{uuid.uuid4().hex[:10]}"
         self.log_path = Path(log_path) if log_path else None
         env = dict(os.environ)
@@ -32,7 +32,10 @@ class FixtureProc:
         if self.log_path:
             self.log_path.parent.mkdir(parents=True, exist_ok=True)
             args += ["--log", str(self.log_path)]
-        self.proc = subprocess.Popen(args, cwd=str(ROOT), env=env)
+        errlog = ROOT / "artifacts" / "tmp" / "fixture_stderr.log"
+        errlog.parent.mkdir(parents=True, exist_ok=True)
+        self._err = errlog.open("ab")
+        self.proc = subprocess.Popen(args, cwd=str(ROOT), env=env, stdout=self._err, stderr=self._err)
         self._pipe = None
         self.info = self._connect()
 
@@ -108,6 +111,10 @@ class FixtureProc:
             self.proc.wait(3)
         except Exception:
             self.proc.kill()
+        try:
+            self._err.close()
+        except Exception:
+            pass
 
     def __enter__(self):
         return self

@@ -1,0 +1,83 @@
+# local model registry. every entry is a language-model GGUF plus the vision
+# projector that was exported from the *same* checkpoint. mixing projectors
+# across checkpoints is how you get confident clicks in the wrong place.
+#
+# hashes and sizes get written to artifacts/models.provenance.json by
+# `python -m pawdive models --hash` once the files exist.
+
+[runtime]
+name = "llama.cpp"
+build = "b13269"
+exe = "runtime/llama.cpp-b13269/llama-server.exe"
+quantize_exe = "runtime/llama.cpp-b13269/llama-quantize.exe"
+convert_script = "runtime/llama.cpp-b13269-src/convert_hf_to_gguf.py"
+
+[models.qwen3vl-2b-q4]
+family = "qwen3vl"
+role = "official general-purpose baseline"
+gguf = "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q4_K_M.gguf"
+mmproj = "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf"
+source_repo = "Qwen/Qwen3-VL-2B-Instruct-GGUF"
+revision = "52d6c8ffea26cc873ac5ad116f8631268d7eb503"
+quant = "Q4_K_M"
+license = "apache-2.0"
+converted_locally = false
+
+[models.qwen3vl-2b-q8]
+family = "qwen3vl"
+role = "official general-purpose baseline, higher precision"
+gguf = "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q8_0.gguf"
+mmproj = "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf"
+source_repo = "Qwen/Qwen3-VL-2B-Instruct-GGUF"
+revision = "52d6c8ffea26cc873ac5ad116f8631268d7eb503"
+quant = "Q8_0"
+license = "apache-2.0"
+converted_locally = false
+
+[models."gui-owl-1.5-2b-q4"]
+family = "gui_owl"
+role = "specialised GUI candidate"
+gguf = "models/gguf/gui-owl-1.5-2b/GUI-Owl-1.5-2B-Instruct-Q4_K_M.gguf"
+mmproj = "models/gguf/gui-owl-1.5-2b/mmproj-GUI-Owl-1.5-2B-Instruct-F16.gguf"
+source_repo = "mPLUG/GUI-Owl-1.5-2B-Instruct"
+source_dir = "models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct"
+revision = "528ceaec795bbfbe6103bd79e03db849feadfb24"
+quant = "Q4_K_M"
+license = "mit"
+converted_locally = true
+
+[models."gui-owl-1.5-2b-q8"]
+family = "gui_owl"
+role = "specialised GUI candidate, higher precision"
+gguf = "models/gguf/gui-owl-1.5-2b/GUI-Owl-1.5-2B-Instruct-Q8_0.gguf"
+mmproj = "models/gguf/gui-owl-1.5-2b/mmproj-GUI-Owl-1.5-2B-Instruct-F16.gguf"
+source_repo = "mPLUG/GUI-Owl-1.5-2B-Instruct"
+source_dir = "models/hf/mPLUG__GUI-Owl-1.5-2B-Instruct"
+revision = "528ceaec795bbfbe6103bd79e03db849feadfb24"
+quant = "Q8_0"
+license = "mit"
+converted_locally = true
+
+[models.mai-ui-2b-q4]
+family = "mai_ui"
+role = "specialised GUI challenger"
+gguf = "models/gguf/mai-ui-2b/MAI-UI-2B-Q4_K_M.gguf"
+mmproj = "models/gguf/mai-ui-2b/mmproj-MAI-UI-2B-F16.gguf"
+source_repo = "Tongyi-MAI/MAI-UI-2B"
+source_dir = "models/hf/Tongyi-MAI__MAI-UI-2B"
+revision = "503050934809558c8dfd2ddedaf9621fa74ac2de"
+quant = "Q4_K_M"
+license = "apache-2.0"
+converted_locally = true
+
+[models.mai-ui-2b-q8]
+family = "mai_ui"
+role = "specialised GUI challenger, higher precision"
+gguf = "models/gguf/mai-ui-2b/MAI-UI-2B-Q8_0.gguf"
+mmproj = "models/gguf/mai-ui-2b/mmproj-MAI-UI-2B-F16.gguf"
+source_repo = "Tongyi-MAI/MAI-UI-2B"
+source_dir = "models/hf/Tongyi-MAI__MAI-UI-2B"
+revision = "503050934809558c8dfd2ddedaf9621fa74ac2de"
+quant = "Q8_0"
+license = "apache-2.0"
+converted_locally = true

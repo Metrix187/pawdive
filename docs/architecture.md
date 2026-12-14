@@ -1,0 +1,166 @@
+# Architecture
+
+PawDive is one Python process plus two child processes it owns: the `llama-server` that hosts the
+vision model, and (in fixture mode) the fixture window. Everything talks over in-process calls or
+loopback HTTP.
+
+## The shape of it
+
+```
+                    ┌──────────────── overlay (Qt, main thread) ───────────────┐
+                    │ state · pinned window · command box · mic · confirm · STOP│
+                    └───────┬───────────────────────────────▲──────────────────┘
+        typed text / button │                               │ events (state, action, confirm, stopped)
+                            ▼                               │
+  mic ─► audio queue ─► streaming ASR ─► final transcript ─►┤
+                                                            │
+                                         ┌──────────────────┴─────────────────┐
+                                         │            Controller              │
+                                         │  state machine · task loop (async) │
+                                         └───┬───────────┬───────────┬────────┘
+                                 observe     │           │ plan      │ act
+                 ┌───────────────────────────▼──┐   ┌────▼─────┐  ┌──▼────────────────────────┐
+                 │ Perception                   │   │ Router   │  │ Gate ─► Executor ─► Verify │
+                 │ capture loop · change detect │   │ fast │VLM│  │  ▲          │              │
+                 │ UI Automation snapshots      │   └──────┴───┘  │  │       SendInput / UIA   │
+                 └──────────────────────────────┘        │        └──┼────────────────────────┘
+                                                         ▼           │
+                                              llama-server (CUDA) ───┘ proposals only
+                                              127.0.0.1, offline
+
+            Stop controller (epoch + inhibit flag) is read by Gate, Executor and every SendInput.
+            Global hotkey thread ──► Stop controller, independent of everything above.
+```
+
+## Pieces
+
+### State machine (`core/state.py`)
+
+Ten states: `DISARMED`, `READY`, `LISTENING`, `OBSERVING`, `PLANNING`, `AWAITING_CONFIRMATION`,
+`EXECUTING`, `VERIFYING`, `PAUSED`, `ERROR`. The transition table is explicit and small. Three
+transitions (`DISARMED→READY`, `PAUSED→READY`, `ERROR→READY`) are marked user-only and raise if
+anything but a user action asks for them. Capture is allowed only in armed states, the microphone
+only in `LISTENING`. Every armed state can go to `PAUSED`, `ERROR` or `DISARMED`; the halted states
+have no path back into work.
+
+### Stop (`policy/stop.py`, `platform/windows.py`)
+
+An integer epoch and an inhibit flag. Arming increments the epoch and clears the flag. Stop sets
+the flag and increments the epoch under one lock, then takes the input lock (to wait out a
+`SendInput` that already passed its guard), releases held keys and buttons, and calls listeners
+that cancel inference and halt the state machine. Guards are closures over the epoch they were
+created in, so nothing created before a stop can ever pass again, even after a rearm.
+
+The hotkey lives on its own thread with its own Win32 message loop (`RegisterHotKey`). It
+timestamps the message when it takes it off the queue; that is the "app receipt" time the stop
+latency numbers are measured from.
+
+### Perception (`perception/`, `core/world.py`)
+
+- **Capture**: `mss` grabs the pinned window's client rectangle at 15 fps on a background thread
+  into a latest-only slot. Consumers never queue behind old frames. Only runs while armed. The
+  last frame is dropped on stop.
+- **Change detection**: frames are stride-sampled to a 192x108 grid and diffed. Cost is well under
+  a millisecond. The overlay's rectangle is masked (and the overlay is excluded from capture at the
+  OS level), so PawDive's own UI can't look like a screen change. The detector's generation counter
+  is what verification waits on, instead of sleeping.
+- **UI Automation**: a dedicated COM thread walks the pinned window and its popups into an
+  immutable snapshot (role, name, rectangle, state, patterns) with a bounded element count and a
+  timeout. Snapshots have ids; an element reference is only valid against the snapshot it came from.
+
+`Observer.observe()` bundles a frame, a UIA snapshot, the window's identity and the foreground
+window into a `WorldState` with an observation id and a timestamp.
+
+### Intent parser and router (`core/intents.py`, `core/router.py`)
+
+The parser turns text into steps with a small set of regular rules (click, toggle, select, type,
+scroll, menu, key, focus) and splits chains on "then" / "and". Anything it can't parse with
+confidence becomes a single `free` step for the model, whole. It is deliberately not clever.
+
+The router maps a step plus a world state to one of: `fast` (a concrete action built from UIA
+data), `visual` (needs the model), `ask` (ambiguous, ask the user), `noop` (already true) or
+`fail`. Exact name matches win; otherwise all words must match; ties ask instead of guessing.
+For spoken commands only, a near-miss on a name is accepted when it is clearly the closest
+(similarity ≥ 0.78 with a margin over the runner-up), because recognisers mishear names.
+Typing never goes to the model: text goes only into an edit field UIA can vouch for.
+
+### Vision path (`models/`)
+
+`LlamaServer` starts `llama-server` with the selected GGUF and its matching vision projector,
+all layers on the GPU, one slot, temperature 0, host prompt cache disabled (so latency numbers
+aren't flattered by cached screens). `LlamaVisionProvider` sends one request at a time over
+loopback HTTP with streaming, and can cancel by closing the socket.
+
+`templates.py` holds the per-family prompt formats (the Qwen3-VL / GUI-Owl `computer_use` tool
+call on a 0..1000 grid, and MAI-UI's `<answer>` coordinate format) and the parser that turns
+model text into a neutral `ModelReply` with coordinates normalised to 0..1. The user's words are
+the only instruction text in the prompt. The reply is then mapped to window pixels and to a typed
+action; nothing else from the model's text survives.
+
+Two modes: `ground` (point at one thing, used for visual steps of parsed commands) and `agent`
+(pick the next action for a free-form request, with a short history of PawDive's own earlier
+actions).
+
+Before a visual proposal is used, the controller checks the screen area it points at hasn't
+changed since the screenshot the model saw. If it has, the proposal is discarded and it looks again.
+
+### Gate, executor, verifier (`policy/gate.py`, `core/executor.py`, `core/verify.py`)
+
+Described in detail in [SECURITY.md](../SECURITY.md). The gate returns allow, deny or confirm. The
+executor serialises dispatches, re-checks stop and foreground before each input event, and logs
+every native event with the proposal id and epoch that caused it. The verifier checks an
+expectation attached by the router (toggle state, selection, field value, focus, popup opened or
+closed, or "this area changed") against fresh observations, waking on change-detector generations
+with a deadline. Results are `verified`, `failed` or `unknown`; only `verified` counts as success.
+
+### Controller (`core/controller.py`)
+
+Owns the pieces and runs the task loop on an asyncio thread, with blocking work (UIA, inference,
+input) on small thread pools so a stop is never waiting behind them. One task at a time; a new
+command supersedes the running one. Each task has a wall-clock budget, a step budget, per-state
+deadlines and a no-progress detector for the free-form loop. It emits UI events to subscribers
+and structured events to the log.
+
+### Voice (`voice/`)
+
+Audio sources (microphone via `sounddevice`, or a WAV replayed at real-time pace for tests) push
+100 ms chunks into a bounded queue that drops the oldest chunk under pressure. `StreamingAsr`
+wraps a sherpa-onnx streaming Zipformer transducer on the CPU with endpoint detection. Partials go
+to the overlay for display. Only a final transcript (endpoint, or push-to-talk release) is
+submitted, as source `voice`. The pipeline closes the audio source whenever the state machine
+leaves `LISTENING`.
+
+### Overlay (`ui/overlay.py`)
+
+A frameless always-on-top Qt tool window. Controller and voice events arrive through a queued
+signal so all widget work stays on the UI thread. It holds the single approval token. It and the
+click highlight ring are excluded from capture (`SetWindowDisplayAffinity`), with the mask
+rectangle as a fallback. Keyboard: Enter sends, Esc stops, Alt+A arms, Alt+M toggles the mic.
+
+### Event log (`core/log.py`)
+
+Append-only JSON lines with monotonic timestamps and sequence numbers. Sanitising happens inside
+the logger, not at call sites: content-bearing keys are reduced to length and hash, bytes to a
+count. Tests and benches read this log to prove what was, and wasn't, dispatched.
+
+## Threads
+
+| thread | job |
+|---|---|
+| main | Qt event loop (overlay) |
+| `pawdive-loop` | asyncio task loop |
+| executor pool (1) | input dispatch, serialised |
+| io pool | UIA snapshots, gate evaluation, verification |
+| inference pool (1) | the blocking HTTP call to the model server |
+| capture | frame grabbing and change detection |
+| UIA | COM apartment for UI Automation |
+| hotkey | `RegisterHotKey` message loop |
+| voice, audio | recogniser loop, audio callback |
+| llama log reader | drains the model server's output |
+
+## Why these choices
+
+Recorded with their trade-offs in [DECISIONS.md](../DECISIONS.md): llama.cpp over a Python
+inference stack, a 2B-class model, the candidate bake-off and its selection rule, accessibility
+first and vision second, epoch-based stop, the closed action schema, push-to-talk, and what was
+left out.

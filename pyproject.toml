@@ -1,0 +1,46 @@
+[project]
+name = "pawdive"
+version = "0.1.0"
+description = "A local-first desktop assistant for Windows: sees a window you pick, acts through a policy gate, stops when you say stop."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "sky (@Metrix187)" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: Microsoft :: Windows :: Windows 11",
+    "Programming Language :: Python :: 3.12",
+]
+# exact pins on purpose. requirements.lock has the full resolved set with hashes
+dependencies = [
+    "comtypes==1.5.0",
+    "mss==10.2.0",
+    "numpy==2.5.5",
+    "nvidia-ml-py==13.620.70",
+    "pillow==13.0.0",
+    "psutil==7.2.2",
+    "pydantic==2.14.4",
+    "pyside6-essentials==6.12.1",
+    "sherpa-onnx==2.0.4",
+    "sounddevice==0.5.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+pawdive = "pawdive.__main__:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["pawdive*", "fixtures*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -p no:cacheprovider --junitxml=artifacts/tests/junit.xml"
+junit_family = "xunit2"
+# a test that needs the gpu or the desktop and can't have it must fail, not skip. see tests/conftest.py

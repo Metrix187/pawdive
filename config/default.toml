@@ -1,0 +1,69 @@
+# PawDive defaults. copy to config/local.toml and edit, or pass --config.
+# every value here is validated at startup. unknown keys are an error, not a shrug.
+
+[session]
+fixture_only = true            # the only mode that runs unattended. real apps need an explicit per-session opt-in
+stop_hotkey = "ctrl+alt+esc"   # global, registered natively. execution stays off if registration fails
+primary_monitor_only = true
+
+[capture]
+fps = 15                       # only while a session is armed
+min_fps = 10
+max_fps = 20
+change_threshold = 0.004       # fraction of downscaled pixels that must differ to call it a change
+change_grid = [192, 108]
+
+[uia]
+max_elements = 400
+timeout_s = 1.5
+
+[model]
+# which entry of config/models.toml to keep resident. exactly one model lives on the gpu
+selected = "qwen3vl-2b-q4"
+ctx = 4096
+image_min_tokens = 1024        # llama.cpp warns that qwen-vl grounding degrades below this
+image_max_tokens = 2048
+max_output_tokens = 96
+request_timeout_s = 20.0
+gpu_layers = "all"
+
+[limits]
+max_steps = 12
+max_retries_per_state = 2
+task_wall_time_s = 90.0
+max_actions_per_second = 12.0
+proposal_max_age_ms = 8000
+confirm_expiry_s = 30.0
+
+[deadlines_s]
+observing = 3.0
+planning = 25.0
+executing = 6.0
+verifying = 1.5
+
+[input]
+type_char_delay_ms = 4
+manual_move_tolerance_px = 4   # cursor further than this from where we left it means the human grabbed the mouse
+
+[voice]
+enabled = true                 # loads the recogniser. the mic itself only opens when the user presses the mic button
+mode = "push_to_talk"
+device = ""                    # empty = system default input
+tts = false
+endpoint_silence_s = 0.6       # quiet time after speech before a transcript counts as final
+
+[privacy]
+log_dir = "artifacts/logs"
+log_text_content = false       # typed text, transcripts and prompts are reduced to lengths in logs
+fixture_diagnostics = false    # opt-in: save fixture-only screenshots for bug reports
+
+[policy]
+# words on a target that mean "this does something we don't do in v0.1". matched on UIA names, case-insensitive
+risky_words = ["delete", "remove", "erase", "format", "send", "submit", "post", "publish", "share", "pay", "buy",
+               "purchase", "order", "checkout", "transfer", "install", "uninstall", "sign out", "log out", "logout",
+               "sign in", "log in", "login", "execute", "sudo", "admin", "elevate", "reset password", "wipe"]
+sensitive_field_words = ["password", "passcode", "pin", "cvv", "card", "ssn", "secret", "token", "address bar",
+                         "url", "command", "terminal", "search or enter address"]
+denied_process_names = ["cmd.exe", "powershell.exe", "pwsh.exe", "windowsterminal.exe", "conhost.exe", "wt.exe",
+                        "mmc.exe", "regedit.exe", "taskmgr.exe", "consent.exe", "keepass.exe", "1password.exe",
+                        "bitwarden.exe"]

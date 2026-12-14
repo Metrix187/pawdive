@@ -1,0 +1,191 @@
+# SPDX-License-Identifier: Apache-2.0
+"""the deterministic front half of the fast path.
+
+this understands a small, explicit command grammar ("click X", "turn on X",
+"type T into X", "scroll down", "open the M menu and choose I", chained with
+"then"). that's all it claims. anything that doesn't fit comes out as a
+`free` step and goes to the vision model instead of being guessed at here.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, replace
+
+_VERBS = ("click", "press", "tap", "hit", "push", "turn", "enable", "disable", "check", "uncheck", "tick", "untick",
+          "toggle", "select", "choose", "pick", "set", "type", "enter", "write", "focus", "scroll", "open", "dismiss",
+          "close", "switch")
+_SPLIT = re.compile(r"\s*(?:[;.]\s+|,?\s+(?:and\s+)?then\s+|,?\s+and\s+(?=(?:" + "|".join(_VERBS) + r")\b))", re.I)
+_KIND_WORDS = r"(?:button|icon|check\s?box|option|chip|tile|field|box|input|radio|setting|toggle|switch|control|menu item|item|tab)"
+_NUM = {"one": 1, "once": 1, "two": 2, "twice": 2, "three": 3, "four": 4, "five": 5, "a bit": 1, "a little": 1}
+
+
+@dataclass(frozen=True)
+class Step:
+    kind: str            # click toggle_on toggle_off toggle select type focus scroll menu key free
+    target: str = ""
+    text: str = ""
+    amount: int = 0      # wheel notches, negative = down
+    menu: str = ""
+    raw: str = ""        # the user's own words for this step, untouched
+    spoken: bool = False # came from speech recognition, so names may be misheard
+
+
+def _tidy_target(t: str) -> str:
+    t = t.strip().strip("\"'“”‘’.,!? ")
+    t = re.sub(r"^(?:on|at|the|a|an|that|to)\s+", "", t, flags=re.I)
+    t = re.sub(r"^(?:on|at|the|a|an|that|to)\s+", "", t, flags=re.I)
+    t = re.sub(r"\s+" + _KIND_WORDS + r"$", "", t, flags=re.I)
+    return t.strip()
+
+
+def _unquote(t: str) -> str:
+    t = t.strip()
+    if len(t) >= 2 and t[0] in "\"'“‘" and t[-1] in "\"'”’":
+        t = t[1:-1]
+    return t
+
+
+_RULES: list[tuple[re.Pattern, object]] = []
+
+
+def _rule(pattern: str):
+    def deco(fn):
+        _RULES.append((re.compile(pattern, re.I), fn))
+        return fn
+    return deco
+
+
+@_rule(r"^(?:open|click|go to)\s+(?:the\s+)?(?P<menu>[\w -]+?)\s+menu\s*(?:,|and|then|->|>)?\s*(?:and\s+)?(?:then\s+)?(?:choose|select|click|pick|press|hit)\s+(?P<item>.+)$")
+def _menu_a(m, raw):
+    return Step("menu", target=_tidy_target(m["item"]), menu=m["menu"].strip(), raw=raw)
+
+
+@_rule(r"^(?:from|in|under)\s+(?:the\s+)?(?P<menu>[\w -]+?)\s+menu\s*,?\s*(?:and\s+)?(?:then\s+)?(?:choose|select|click|pick|press|hit)\s+(?P<item>.+)$")
+def _menu_b(m, raw):
+    return Step("menu", target=_tidy_target(m["item"]), menu=m["menu"].strip(), raw=raw)
+
+
+@_rule(r"^(?:choose|select|click|pick)\s+(?P<item>.+?)\s+(?:from|in|under)\s+(?:the\s+)?(?P<menu>[\w -]+?)\s+menu$")
+def _menu_c(m, raw):
+    return Step("menu", target=_tidy_target(m["item"]), menu=m["menu"].strip(), raw=raw)
+
+
+@_rule(r"^(?:type|enter|write|input)\s+(?P<text>.+?)\s+(?:in\s?to|in|inside)\s+(?:the\s+)?(?P<target>.+)$")
+def _type(m, raw):
+    return Step("type", target=_tidy_target(m["target"]), text=_unquote(m["text"]), raw=raw)
+
+
+@_rule(r"^scroll\s+(?P<dir>up|down)(?:\s+(?P<n>\w+(?:\s\w+)?))?(?:\s+(?:in|on|inside)\s+(?:the\s+)?(?P<target>.+))?$")
+def _scroll(m, raw):
+    n = 3
+    if m["n"]:
+        w = m["n"].lower()
+        n = _NUM.get(w, int(w) if w.isdigit() else 3)
+        n = max(1, min(10, n * 3 if w in _NUM else n))
+    return Step("scroll", target=_tidy_target(m["target"] or ""), amount=n if m["dir"].lower() == "up" else -n, raw=raw)
+
+
+@_rule(r"^(?:turn\s+on|switch\s+on|enable|check|tick)\s+(?P<target>.+)$")
+def _on(m, raw):
+    return Step("toggle_on", target=_tidy_target(m["target"]), raw=raw)
+
+
+@_rule(r"^turn\s+(?P<target>.+?)\s+on$")
+def _on2(m, raw):
+    return Step("toggle_on", target=_tidy_target(m["target"]), raw=raw)
+
+
+@_rule(r"^(?:turn\s+off|switch\s+off|disable|uncheck|untick)\s+(?P<target>.+)$")
+def _off(m, raw):
+    return Step("toggle_off", target=_tidy_target(m["target"]), raw=raw)
+
+
+@_rule(r"^turn\s+(?P<target>.+?)\s+off$")
+def _off2(m, raw):
+    return Step("toggle_off", target=_tidy_target(m["target"]), raw=raw)
+
+
+@_rule(r"^toggle\s+(?P<target>.+)$")
+def _toggle(m, raw):
+    return Step("toggle", target=_tidy_target(m["target"]), raw=raw)
+
+
+@_rule(r"^set\s+(?:the\s+)?(?:\w+\s+)?to\s+(?P<target>.+)$")
+def _set(m, raw):
+    return Step("select", target=_tidy_target(m["target"]), raw=raw)
+
+
+@_rule(r"^(?:select|choose|pick)\s+(?P<target>.+)$")
+def _select(m, raw):
+    return Step("select", target=_tidy_target(m["target"]), raw=raw)
+
+
+@_rule(r"^focus\s+(?:on\s+)?(?P<target>.+)$")
+def _focus(m, raw):
+    return Step("focus", target=_tidy_target(m["target"]), raw=raw)
+
+
+@_rule(r"^press\s+(?:the\s+)?(?P<key>enter|return|tab|escape|esc|space|backspace)(?:\s+key)?$")
+def _key(m, raw):
+    return Step("key", target=m["key"].lower(), raw=raw)
+
+
+@_rule(r"^(?:dismiss|close)\s+(?:the\s+)?(?:dialog|popup|pop-up|message|alert|notice)$")
+def _dismiss(m, raw):
+    return Step("click", target="dismiss", raw=raw)
+
+
+@_rule(r"^(?:click|press|tap|hit|push)\s+(?:on\s+)?(?P<target>.+)$")
+def _click(m, raw):
+    return Step("click", target=_tidy_target(m["target"]), raw=raw)
+
+
+def normalise(text: str) -> str:
+    t = text.strip()
+    t = t.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
+    t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"^(?:please|hey pawdive|pawdive|ok|okay|can you|could you|would you)[, ]+", "", t, flags=re.I)
+    t = re.sub(r"[, ]+please[.!?]*$", "", t, flags=re.I)
+    return t.strip().rstrip(".!?").strip()
+
+
+def parse_intent(text: str, max_steps: int = 12, spoken: bool = False) -> list[Step]:
+    steps = _parse(text, max_steps)
+    return [replace(s, spoken=True) for s in steps] if spoken else steps
+
+
+def _parse(text: str, max_steps: int) -> list[Step]:
+    t = normalise(text)
+    if not t:
+        return []
+    # split on every joiner first, then glue back the one case where the joiner belongs to the command:
+    # "open the view menu" means nothing alone, but with "and choose compact mode" after it, it's a menu step.
+    # splitting first matters. the other way round, "choose wide mode then click cancel" gets eaten as a menu item name.
+    seps = [m.group(0) for m in _SPLIT.finditer(t)]
+    parts = _SPLIT.split(t)
+    pieces = [(p.strip(), (seps[i].strip(" ,;.") or "then") if i < len(seps) else "") for i, p in enumerate(parts) if p and p.strip()]
+    steps: list[Step] = []
+    i = 0
+    while i < len(pieces):
+        one = _parse_one(pieces[i][0])
+        if one.kind == "free" and i + 1 < len(pieces):
+            joined = _parse_one(f"{pieces[i][0]} {pieces[i][1]} {pieces[i + 1][0]}")
+            if joined.kind == "menu":
+                steps.append(joined)
+                i += 2
+                continue
+        steps.append(one)
+        i += 1
+    steps = steps[:max_steps]
+    # if any piece of a chain is free-form, the split itself was a guess. hand the whole thing to the model instead
+    if len(steps) > 1 and any(s.kind == "free" for s in steps):
+        return [Step("free", raw=t)]
+    return steps
+
+
+def _parse_one(part: str) -> Step:
+    for rx, fn in _RULES:
+        m = rx.match(part)
+        if m:
+            return fn(m, part)
+    return Step("free", raw=part)

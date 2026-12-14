@@ -1,0 +1,176 @@
+# PawDive
+
+A small, local-first desktop assistant for Windows. It floats over your desktop, takes a typed or
+spoken command, looks at **one window you picked**, and acts on it with real mouse and keyboard
+input. A vision model running on your own GPU finds the things accessibility APIs can't name.
+One hotkey stops everything.
+
+**v0.1.0 is a developer preview.** It is built and measured against a bundled test window
+("the fixture"). Pointing it at real applications is possible but experimental, off by default,
+and not something this release makes any promises about. Read [SECURITY.md](SECURITY.md) first.
+
+PawDive is an independent project. It isn't affiliated with, derived from, or endorsed by any
+other assistant product or vendor.
+
+## What it does
+
+- **Overlay**: a small always-on-top panel with state, the pinned window, a command box, a mic
+  button, a confirmation prompt and a big Stop.
+- **Two ways to act.** If Windows UI Automation can name the control ("click Apply", "turn on
+  Auto-save", "type hello into the Note field", "open the View menu and choose Compact mode"),
+  PawDive acts through it directly, typically in tens of milliseconds and without the model. If
+  it can't ("click the star icon"), a local vision model looks at a screenshot of the pinned
+  window and points.
+- **Every action passes a policy gate** that the model has no say in: right window, right
+  process, still in the foreground, not a password field, not a destructive-sounding control,
+  not stale, not after a stop.
+- **Every action is checked afterwards** against what the screen or accessibility tree did.
+  "Done" means verified. If it can't tell, it says so.
+- **Voice** is push-to-talk with a streaming on-device recogniser. Only a final transcript is
+  ever acted on.
+- **Stop** (`Ctrl+Alt+Esc`, the Stop button, or `Esc` in the overlay) halts input mid-keystroke,
+  releases anything held, cancels inference, turns capture off, and stays stopped until you
+  press Rearm.
+- **Nothing leaves the machine.** No cloud inference, no telemetry, no accounts. The model
+  server listens on 127.0.0.1 and is started offline.
+
+## What it doesn't do
+
+No real-app guarantees, no drag and drop, no right-click, no clipboard, no shell, no browser
+automation, no multi-monitor, no installer, no wake word, no memory between sessions. Multi-step
+free-form planning by the model exists but is basic. The speech tests use synthetic voices.
+
+## Requirements
+
+- Windows 11, one display (tested at 1920x1080, 125% scaling)
+- NVIDIA GPU with 8 GB VRAM and a current driver (built and measured on an RTX 4060 Laptop GPU)
+- [uv](https://docs.astral.sh/uv/) and about 4 GB of disk for the default model, runtime and
+  speech model
+- No admin rights. Nothing is installed outside this folder.
+
+## Setup
+
+```powershell
+powershell -File scripts\setup.ps1
+```
+
+That creates `.venv`, installs hash-pinned dependencies from `requirements.lock`, downloads the
+pinned llama.cpp build, the selected vision model and the speech model (anonymous HTTPS, checked
+against `config/artifacts.lock.json`), and runs the doctor. If your execution policy doesn't allow
+scripts, don't change it; the script is five commands and you can run them by hand:
+
+```powershell
+uv venv --python 3.12 .venv
+```
+```powershell
+uv pip install --python .venv\Scripts\python.exe --require-hashes -r requirements.lock
+```
+```powershell
+.venv\Scripts\python.exe scripts\fetch_artifacts.py --group llama.cpp --group asr-zipformer-en
+```
+```powershell
+.venv\Scripts\python.exe scripts\unpack_runtime.py
+```
+```powershell
+.venv\Scripts\python.exe scripts\setup_model.py
+```
+
+Then check the machine:
+
+```powershell
+.venv\Scripts\python.exe -m pawdive doctor
+```
+
+## Run it
+
+```powershell
+.venv\Scripts\python.exe -m pawdive run --fixture
+```
+
+The fixture window and the overlay appear. Read the first-run notice, press **I understand**,
+press **Start session**, then type something:
+
+- `click Apply`
+- `turn on Enable notifications then select High`
+- `type hello into the Note field`
+- `click the star icon` (needs the model: the icon tiles are painted, with no accessibility info)
+- `open the View menu and choose Compact mode`
+
+Press **Mic**, say a command, and it runs when you stop talking. Press `Ctrl+Alt+Esc` whenever
+you like.
+
+A scripted version of the same thing, which prints what happened and checks it against the
+fixture's own state:
+
+```powershell
+.venv\Scripts\python.exe -m pawdive demo
+```
+
+### Other commands
+
+| command | what it does |
+|---|---|
+| `python -m pawdive doctor` | checks OS, session, display, GPU, hotkey, capture, speech model, and runs one real image through the model on CUDA. Writes `artifacts/environment.json` |
+| `python -m pawdive run --fixture [--variant dev2] [--no-model] [--no-voice]` | the overlay, against the fixture |
+| `python -m pawdive demo` | scripted end-to-end run |
+| `python -m pawdive bench <name>` | one measured run: `fast`, `visual`, `stop`, `capture`, `eval-dev`, `sequential`, `compare`, `asr-dev`, `soak`, `adversarial`, `hygiene`, `bakeoff`, `release` |
+| `python -m pawdive models [--hash]` | registry entries and what's on disk |
+| `python -m pawdive verify-release` | reads the evidence in `artifacts/` and passes or fails each release gate |
+
+### Real applications (experimental)
+
+Off by default, and this release was not evaluated on any real application. It takes two
+deliberate steps: `fixture_only = false` under `[session]` in `config/local.toml`, **and**
+`--app-title "part of the window title" --allow-app` on that run. Shells, terminals, password
+managers, registry and task tools are refused by process name. In this mode any click on
+something accessibility can't name needs your approval in the overlay, one action at a time.
+Don't point it at anything where a wrong click costs you something.
+
+## How it's put together
+
+[docs/architecture.md](docs/architecture.md) has the full picture. Short version:
+
+```
+typed text / final transcript
+        │
+   intent parser ──► router ──► fast path (UI Automation)  ──┐
+        │                └────► visual path (local VLM) ─────┤
+        │                                                    ▼
+        │                              typed action  ──► policy gate ──► executor ──► verify
+        │                                                    ▲              │
+   state machine ◄── stop controller (epoch) ────────────────┴──────────────┘
+```
+
+- `pawdive/core` state machine, controller, intent parser, router, executor, verifier, event log
+- `pawdive/policy` action schema, policy gate, stop controller
+- `pawdive/perception` capture, change detection, UI Automation
+- `pawdive/models` provider interface, llama.cpp server adapter, per-family prompt templates
+- `pawdive/voice` streaming ASR, audio sources, push-to-talk pipeline
+- `pawdive/ui` the overlay
+- `pawdive/platform` Win32: input, windows, hotkey, job objects
+- `pawdive/bench` evals, benchmarks, adversarial suite, egress and log checks
+- `fixtures/` the test window, its layout variants and the dev / held-out task sets
+
+## Evidence
+
+Everything measured lives in `artifacts/`, raw rows next to summaries, each file stamped with the
+source digest it was made from. Start with [artifacts/FINAL_REPORT.md](artifacts/FINAL_REPORT.md).
+How the numbers are produced is in [docs/benchmark-protocol.md](docs/benchmark-protocol.md), and
+what a release has to clear is in [docs/release-checklist.md](docs/release-checklist.md).
+
+```powershell
+.venv\Scripts\python.exe -m pawdive verify-release
+```
+
+## Privacy and security
+
+[PRIVACY.md](PRIVACY.md) says exactly what is captured, kept and logged (short version: one
+window, in RAM, only while a session is armed, and logs hold lengths and hashes instead of
+content). [SECURITY.md](SECURITY.md) covers the threat model, what the gate enforces, and the
+limits it has.
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE). Model weights, the llama.cpp runtime and the Python
+dependencies have their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+None of them are redistributed in this repository; setup downloads them from their publishers.

@@ -237,6 +237,22 @@ def window_info(hwnd: int) -> WindowInfo | None:
     )
 
 
+user32.GetWindowLongW.argtypes = [wt.HWND, ctypes.c_int]
+user32.GetWindowLongW.restype = wt.LONG
+WS_POPUP, WS_CAPTION = 0x80000000, 0x00C00000
+
+
+def is_transient_popup(hwnd: int, pinned: "WindowInfo") -> bool:
+    """menus, dropdowns, tooltips: caption-less popup windows on the pinned
+    window's own thread. a second real window of the same app is NOT this."""
+    wi = window_info(hwnd)
+    if wi is None or not wi.visible or hwnd == pinned.hwnd:
+        return False
+    style = user32.GetWindowLongW(hwnd, -16) & 0xFFFFFFFF
+    return (wi.pid == pinned.pid and wi.tid == pinned.tid and bool(style & WS_POPUP)
+            and (style & WS_CAPTION) != WS_CAPTION and not wi.title.strip().lower().startswith("pawdive"))
+
+
 def foreground_hwnd() -> int:
     return int(user32.GetForegroundWindow() or 0)
 

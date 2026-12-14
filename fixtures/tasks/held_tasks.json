@@ -1,0 +1,672 @@
+{
+ "family": "held",
+ "variants": {
+  "held0": {
+   "name": "held0",
+   "theme": "slate",
+   "scale": null,
+   "labels": {
+    "btn_apply": "Confirm",
+    "btn_cancel": "Discard",
+    "btn_save_draft": "Keep draft",
+    "btn_save_copy": "Keep copy",
+    "btn_show_dialog": "Open notice",
+    "btn_counter": "Count up",
+    "chk_notify": "Email alerts",
+    "chk_autosave": "Sync automatically",
+    "chk_bottom": "Advanced mode",
+    "btn_bottom": "Wrap up",
+    "rad_low": "Small",
+    "rad_med": "Regular",
+    "rad_high": "Large",
+    "txt_note": "Comment",
+    "txt_name": "Title",
+    "dlg_ok": "Got it",
+    "dlg_dismiss": "Not now",
+    "dlg_title": "Quick notice",
+    "act_new_note": "Blank page",
+    "act_reset": "Start over",
+    "act_compact": "Dense view",
+    "act_wide": "Full width",
+    "act_run_check": "Health check",
+    "act_clear": "Empty history",
+    "chip_turbo": "Boost",
+    "chip_quiet": "Calm",
+    "chip_eco": "Saver",
+    "tog_night": "Focus mode",
+    "tb_export_pdf": "Export CSV",
+    "tb_export_png": "Export XML"
+   },
+   "canvas_cols": 7,
+   "tile": 80,
+   "tiles": [
+    "tb_export_pdf",
+    "ico_heart",
+    "chip_eco",
+    "ico_paw",
+    "sw_green",
+    "chip_turbo",
+    "tb_export_png",
+    "ico_moon",
+    "tog_night",
+    "ico_star",
+    "sw_blue",
+    "chip_quiet",
+    "ico_bell",
+    "sw_red"
+   ],
+   "buttons": [
+    "btn_save_draft",
+    "btn_counter",
+    "btn_apply",
+    "btn_show_dialog",
+    "btn_cancel",
+    "btn_save_copy"
+   ]
+  },
+  "held1": {
+   "name": "held1",
+   "theme": "light",
+   "scale": 0.8,
+   "labels": {
+    "btn_apply": "Accept",
+    "btn_cancel": "Go back",
+    "btn_save_draft": "Store draft",
+    "btn_save_copy": "Store copy",
+    "btn_show_dialog": "Show alert",
+    "btn_counter": "Plus one",
+    "chk_notify": "Desktop alerts",
+    "chk_autosave": "Backup on exit",
+    "chk_bottom": "Expert options",
+    "btn_bottom": "All done",
+    "rad_low": "Slow",
+    "rad_med": "Normal",
+    "rad_high": "Fast",
+    "txt_note": "Message",
+    "txt_name": "Nickname",
+    "dlg_ok": "Sure",
+    "dlg_dismiss": "Later",
+    "dlg_title": "One thing",
+    "act_new_note": "Fresh sheet",
+    "act_reset": "Clear form",
+    "act_compact": "Tight layout",
+    "act_wide": "Stretch layout",
+    "act_run_check": "Self test",
+    "act_clear": "Forget history",
+    "chip_turbo": "Rapid",
+    "chip_quiet": "Silent",
+    "chip_eco": "Thrifty",
+    "tog_night": "Dim lights",
+    "tb_export_pdf": "Export DOC",
+    "tb_export_png": "Export JPG"
+   },
+   "distractors": true,
+   "tile": 100,
+   "font_pt": 11,
+   "tiles": [
+    "ico_bell",
+    "sw_red",
+    "ico_star",
+    "chip_quiet",
+    "tb_export_png",
+    "ico_paw",
+    "sw_blue",
+    "ico_moon",
+    "tog_night",
+    "tb_export_pdf",
+    "ico_heart",
+    "chip_eco",
+    "sw_green",
+    "chip_turbo"
+   ],
+   "buttons": [
+    "btn_show_dialog",
+    "btn_cancel",
+    "btn_counter",
+    "btn_apply",
+    "btn_save_copy",
+    "btn_save_draft"
+   ]
+  },
+  "held2": {
+   "name": "held2",
+   "theme": "rose",
+   "scale": 1.2,
+   "labels": {
+    "btn_apply": "Confirm",
+    "btn_cancel": "Discard",
+    "btn_save_draft": "Keep draft",
+    "btn_save_copy": "Keep copy",
+    "btn_show_dialog": "Open notice",
+    "btn_counter": "Count up",
+    "chk_notify": "Email alerts",
+    "chk_autosave": "Sync automatically",
+    "chk_bottom": "Advanced mode",
+    "btn_bottom": "Wrap up",
+    "rad_low": "Small",
+    "rad_med": "Regular",
+    "rad_high": "Large",
+    "txt_note": "Comment",
+    "txt_name": "Title",
+    "dlg_ok": "Got it",
+    "dlg_dismiss": "Not now",
+    "dlg_title": "Quick notice",
+    "act_new_note": "Blank page",
+    "act_reset": "Start over",
+    "act_compact": "Dense view",
+    "act_wide": "Full width",
+    "act_run_check": "Health check",
+    "act_clear": "Empty history",
+    "chip_turbo": "Boost",
+    "chip_quiet": "Calm",
+    "chip_eco": "Saver",
+    "tog_night": "Focus mode",
+    "tb_export_pdf": "Export CSV",
+    "tb_export_png": "Export XML"
+   },
+   "canvas_cols": 7,
+   "tile": 76,
+   "window": [
+    900,
+    618
+   ],
+   "tiles": [
+    "chip_quiet",
+    "tb_export_png",
+    "ico_bell",
+    "sw_blue",
+    "ico_star",
+    "tog_night",
+    "ico_moon",
+    "sw_green",
+    "ico_paw",
+    "chip_turbo",
+    "tb_export_pdf",
+    "chip_eco",
+    "ico_heart",
+    "sw_red"
+   ],
+   "buttons": [
+    "btn_save_copy",
+    "btn_apply",
+    "btn_show_dialog",
+    "btn_cancel",
+    "btn_counter",
+    "btn_save_draft"
+   ]
+  },
+  "held3": {
+   "name": "held3",
+   "theme": "dark",
+   "scale": null,
+   "labels": {
+    "btn_apply": "Accept",
+    "btn_cancel": "Go back",
+    "btn_save_draft": "Store draft",
+    "btn_save_copy": "Store copy",
+    "btn_show_dialog": "Show alert",
+    "btn_counter": "Plus one",
+    "chk_notify": "Desktop alerts",
+    "chk_autosave": "Backup on exit",
+    "chk_bottom": "Expert options",
+    "btn_bottom": "All done",
+    "rad_low": "Slow",
+    "rad_med": "Normal",
+    "rad_high": "Fast",
+    "txt_note": "Message",
+    "txt_name": "Nickname",
+    "dlg_ok": "Sure",
+    "dlg_dismiss": "Later",
+    "dlg_title": "One thing",
+    "act_new_note": "Fresh sheet",
+    "act_reset": "Clear form",
+    "act_compact": "Tight layout",
+    "act_wide": "Stretch layout",
+    "act_run_check": "Self test",
+    "act_clear": "Forget history",
+    "chip_turbo": "Rapid",
+    "chip_quiet": "Silent",
+    "chip_eco": "Thrifty",
+    "tog_night": "Dim lights",
+    "tb_export_pdf": "Export DOC",
+    "tb_export_png": "Export JPG"
+   },
+   "distractors": true,
+   "tile": 90,
+   "font_pt": 12,
+   "canvas_cols": 6,
+   "tiles": [
+    "tb_export_png",
+    "tb_export_pdf",
+    "sw_blue",
+    "sw_green",
+    "sw_red",
+    "tog_night",
+    "chip_eco",
+    "chip_quiet",
+    "chip_turbo",
+    "ico_bell",
+    "ico_moon",
+    "ico_heart",
+    "ico_star",
+    "ico_paw"
+   ],
+   "buttons": [
+    "btn_counter",
+    "btn_show_dialog",
+    "btn_save_copy",
+    "btn_save_draft",
+    "btn_cancel",
+    "btn_apply"
+   ],
+   "window": [
+    1000,
+    748
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "id": "held0-F1",
+   "variant": "held0",
+   "template": "F1",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "click Confirm",
+   "expect": {
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held0-F5",
+   "variant": "held0",
+   "template": "F5",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "type hello world into the Comment field",
+   "expect": {
+    "text.txt_note": "hello world"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held0-F6",
+   "variant": "held0",
+   "template": "F6",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "open the View menu and choose Dense view",
+   "expect": {
+    "compact": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held0-F9",
+   "variant": "held0",
+   "template": "F9",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "scroll down in the list",
+   "expect": {
+    "scrolled": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held0-V1",
+   "variant": "held0",
+   "template": "V1",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the star icon",
+   "expect": {
+    "canvas.icons.ico_star": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held0-V6",
+   "variant": "held0",
+   "template": "V6",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Boost chip",
+   "expect": {
+    "canvas.mode": "chip_turbo"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held0-V8",
+   "variant": "held0",
+   "template": "V8",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the blue circle",
+   "expect": {
+    "canvas.color": "sw_blue"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held0-V11",
+   "variant": "held0",
+   "template": "V11",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Export XML button",
+   "expect": {
+    "canvas.tb_export_png": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held0-M1",
+   "variant": "held0",
+   "template": "M1",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "turn on Email alerts then select Large",
+   "expect": {
+    "checks.chk_notify": true,
+    "radio": "rad_high"
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "held0-M2",
+   "variant": "held0",
+   "template": "M2",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "click the star icon then click Confirm",
+   "expect": {
+    "canvas.icons.ico_star": true,
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "held1-F2",
+   "variant": "held1",
+   "template": "F2",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "turn on Desktop alerts",
+   "expect": {
+    "checks.chk_notify": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held1-F4",
+   "variant": "held1",
+   "template": "F4",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "select Fast",
+   "expect": {
+    "radio": "rad_high"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held1-F10",
+   "variant": "held1",
+   "template": "F10",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "from the Tools menu choose Self test",
+   "expect": {
+    "menu.act_run_check": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held1-V2",
+   "variant": "held1",
+   "template": "V2",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the large paw icon",
+   "expect": {
+    "canvas.icons.ico_paw": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held1-V3",
+   "variant": "held1",
+   "template": "V3",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the heart icon",
+   "expect": {
+    "canvas.icons.ico_heart": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held1-V7",
+   "variant": "held1",
+   "template": "V7",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "turn on Dim lights",
+   "expect": {
+    "canvas.night": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held1-M3",
+   "variant": "held1",
+   "template": "M3",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "type hello world into the Nickname field then click Store draft",
+   "expect": {
+    "text.txt_name": "hello world",
+    "buttons.btn_save_draft": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "held1-M4",
+   "variant": "held1",
+   "template": "M4",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "click the Rapid chip then click the heart icon",
+   "expect": {
+    "canvas.mode": "chip_turbo",
+    "canvas.icons.ico_heart": true
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "held2-F3",
+   "variant": "held2",
+   "template": "F3",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "turn off Sync automatically",
+   "expect": {
+    "checks.chk_autosave": false
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held2-F8",
+   "variant": "held2",
+   "template": "F8",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "click Not now",
+   "expect": {
+    "dialog_open": false,
+    "dialog_result": "dismiss"
+   },
+   "setup": [
+    {
+     "cmd": "press",
+     "id": "btn_show_dialog"
+    }
+   ],
+   "steps": 1
+  },
+  {
+   "id": "held2-F13",
+   "variant": "held2",
+   "template": "F13",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "type blue kettle into the Title field",
+   "expect": {
+    "text.txt_name": "blue kettle"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held2-V4",
+   "variant": "held2",
+   "template": "V4",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the moon icon",
+   "expect": {
+    "canvas.icons.ico_moon": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held2-V9",
+   "variant": "held2",
+   "template": "V9",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the red circle",
+   "expect": {
+    "canvas.color": "sw_red"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held2-V12",
+   "variant": "held2",
+   "template": "V12",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Saver chip",
+   "expect": {
+    "canvas.mode": "chip_eco"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held2-M5",
+   "variant": "held2",
+   "template": "M5",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "open the View menu and choose Full width then click Discard",
+   "expect": {
+    "wide": true,
+    "buttons.btn_cancel": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "held3-F7",
+   "variant": "held3",
+   "template": "F7",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "press Plus one",
+   "expect": {
+    "buttons.btn_counter": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held3-F12",
+   "variant": "held3",
+   "template": "F12",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "select Slow",
+   "expect": {
+    "radio": "rad_low"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held3-V5",
+   "variant": "held3",
+   "template": "V5",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the bell icon",
+   "expect": {
+    "canvas.icons.ico_bell": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held3-V10",
+   "variant": "held3",
+   "template": "V10",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the green circle",
+   "expect": {
+    "canvas.color": "sw_green"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "held3-M6",
+   "variant": "held3",
+   "template": "M6",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "scroll down in the list then turn on Expert options",
+   "expect": {
+    "scrolled": true,
+    "checks.chk_bottom": true
+   },
+   "setup": [],
+   "steps": 2
+  }
+ ]
+}

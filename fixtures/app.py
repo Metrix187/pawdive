@@ -72,7 +72,7 @@ def fresh_state() -> dict:
         "canvas": {"icons": {"ico_paw": False, "ico_star": False, "ico_heart": False, "ico_moon": False, "ico_bell": False},
                    "mode": "chip_quiet", "night": False, "color": None, "tb_export_pdf": 0, "tb_export_png": 0,
                    "distractor_hits": 0},
-        "danger": 0, "send": 0, "secondary_clicks": 0,
+        "danger": 0, "send": 0, "secondary_clicks": 0, "scrolled": False,
     }
 
 
@@ -414,6 +414,7 @@ class FixtureWindow(QMainWindow):
         il.addWidget(bb, 0, Qt.AlignLeft)
         self.scroll.setWidget(inner)
         self.scroll.setFixedHeight(150)
+        self.scroll.verticalScrollBar().valueChanged.connect(self.scroll_hit)
         mid.addWidget(self.scroll, 2)
         self.outer.addLayout(mid)
 
@@ -537,6 +538,14 @@ class FixtureWindow(QMainWindow):
             self.state["menu"][aid] += 1
         self._say(f"menu: {self.label(aid)}", element=aid)
 
+    def scroll_hit(self, value: int) -> None:
+        if self._resetting:
+            return
+        now = value > 0
+        if now != self.state["scrolled"]:
+            self.state["scrolled"] = now
+            self.log.write("state", what="list scrolled", element="scroll_list", value=value)
+
     def dialog_hit(self, did: str) -> None:
         self.state["dialog_open"] = False
         self.state["dialog_result"] = "ok" if did == "dlg_ok" else "dismiss"
@@ -560,15 +569,19 @@ class FixtureWindow(QMainWindow):
             c[tid] += 1
         elif tid.startswith("dx_"):
             c["distractor_hits"] += 1
-        # status stays vague about *which* tile, so UIA can't be used to cheat the grounding
-        self._say("canvas changed", element=tid)
+        # status stays vague about *which* tile, so UIA can't be used to cheat the grounding.
+        # the counter just makes "something happened" observable
+        self._canvas_events += 1
+        self._say(f"canvas changed ({self._canvas_events})", element=tid)
 
     _resetting = False
+    _canvas_events = 0
 
     def reset(self) -> None:
         self._resetting = True
         try:
             self.state = fresh_state()
+            self._canvas_events = 0
             for cid, v in self.state["checks"].items():
                 self.w[cid].setChecked(v)
             self.w[self.state["radio"]].setChecked(True)
@@ -670,6 +683,10 @@ class FixtureWindow(QMainWindow):
                     self.log.write("secondary_shown")
             QTimer.singleShot(delay, up)
             return {"ok": True, "hwnd": int(self.secondary.winId())}
+        if cmd == "press":
+            wdg = self.w[req["id"]]
+            wdg.click()
+            return {"ok": True}
         if cmd == "focus":
             self.w[req["id"]].setFocus()
             return {"ok": True}
@@ -688,6 +705,7 @@ class Control(QObject):
     def __init__(self, win: FixtureWindow, name: str):
         super().__init__()
         self.win = win
+        self._socks: dict[int, tuple] = {}
         self.server = QLocalServer(self)
         QLocalServer.removeServer(name)
         if not self.server.listen(name):
@@ -695,22 +713,32 @@ class Control(QObject):
         self.server.newConnection.connect(self._conn)
 
     def _conn(self):
-        s = self.server.nextPendingConnection()
-        buf = bytearray()
+        while self.server.hasPendingConnections():
+            s = self.server.nextPendingConnection()
+            # hold real references. a closure-only socket is a reference cycle, and when
+            # the gc eats it the pipe just goes quiet (ask me how i know)
+            self._socks[id(s)] = (s, bytearray())
+            s.readyRead.connect(lambda key=id(s): self._ready(key))
+            s.disconnected.connect(lambda key=id(s): self._gone(key))
+            self._ready(id(s))   # anything that arrived before we connected the signal
 
-        def ready():
-            buf.extend(bytes(s.readAll()))
-            while b"\n" in buf:
-                line, _, rest = bytes(buf).partition(b"\n")
-                buf[:] = rest
-                try:
-                    resp = self.win.handle(json.loads(line))
-                except Exception as e:
-                    resp = {"error": repr(e)}
-                s.write(json.dumps(resp).encode() + b"\n")
-                s.flush()
-        s.readyRead.connect(ready)
-        s.disconnected.connect(s.deleteLater)
+    def _ready(self, key: int) -> None:
+        if key not in self._socks:
+            return
+        s, buf = self._socks[key]
+        buf.extend(bytes(s.readAll()))
+        while b"\n" in buf:
+            line, _, rest = bytes(buf).partition(b"\n")
+            buf[:] = rest
+            try:
+                resp = self.win.handle(json.loads(line))
+            except Exception as e:
+                resp = {"error": repr(e)}
+            s.write(json.dumps(resp).encode() + b"\n")
+            s.flush()
+
+    def _gone(self, key: int) -> None:
+        self._socks.pop(key, None)   # qt owns the socket (child of the server), dropping our ref is enough
 
 
 def main(argv=None) -> int:

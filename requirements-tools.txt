@@ -1,0 +1,14 @@
+# converter-only environment (.venv-tools). the app never imports any of this.
+# only needed to rebuild the locally converted bake-off candidates from their upstream checkpoints.
+# cpu torch on purpose: conversion just reads tensors, and this keeps a second CUDA stack off the machine.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+transformers==4.57.6
+numpy==2.2.6
+sentencepiece==0.2.3
+protobuf==4.25.9
+safetensors==0.8.0
+pyyaml==6.0.4
+tqdm==4.70.1
+# gguf comes from the pinned llama.cpp source tree so the writer matches the converter script
+./runtime/llama.cpp-b13269-src/gguf-py
