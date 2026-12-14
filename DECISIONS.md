@@ -61,3 +61,12 @@ There are no skip markers. A test that needs the GPU, the model files, the speec
 
 ## D20. The adversarial suite and the hygiene session run inside the test run
 They need the model on the GPU, and loading it a second time would cost another 3 GiB. So `pytest` shares one model across the integration tests, the egress/log-privacy session and the adversarial cases, and the adversarial module runs last because its final case kills the model server for real. The same functions are also exposed as `bench adversarial` and `bench hygiene`.
+
+## D21. Bake-off result, and a float bug in the tie band that changed the pick
+Final dev numbers (200 targets, thermal-governed): qwen3vl-2b-q4 196 hits / 773 ms p50 / 4949 MiB peak; qwen3vl-2b-q8 198 / 868 / 5645; gui-owl-1.5-2b-q4 194 / 774 / 4953; gui-owl-1.5-2b-q8 197 / 869 / 5642; mai-ui-2b-q4 200 / 887 / 4968; mai-ui-2b-q8 199 / 1012 / 5643. All 100% parse-valid, all under the memory floor.
+
+The run printed **qwen3vl-2b-q8** as selected. That was wrong by the rule's own terms: D11 says candidates within 2 points of the best are tied, the code said `best - hit_rate <= 0.02`, and qwen3vl-2b-q4 sits exactly 2.0 points under MAI-UI's 100%. In floating point `1.0 - 0.98` is `0.020000000000000018`, so q4 fell out of the band by rounding noise. The comparison now uses whole hit counts as exact fractions. Nothing was re-measured. With the fix the band is {qwen q4, qwen q8, gui-owl q8, mai-ui q4, mai-ui q8} and the lowest p50 in it is **qwen3vl-2b-q4**, which is what ships.
+
+This is a change to selection code made after seeing results, so it is on the record three ways: the untouched first summary is kept as `artifacts/bakeoff/summary_as_first_computed.json`, `summary.json` carries a `selection_history` entry, and this note. If you read "within 2 points" as exclusive, the pick would be qwen3vl-2b-q8 instead (2 more hits of 200, about 95 ms slower, about 700 MiB more). Both clear every floor.
+
+Worth saying plainly: MAI-UI-2B at Q4 was the most accurate candidate (200/200) and is only 114 ms slower than the pick. The rule prefers speed inside the band, and it was written before any scores existed, so it stands. A 4-item gap on 200 synthetic targets is also well inside what a different target set could flip. The held-out evaluation, not this table, is what says whether the pick is good enough.

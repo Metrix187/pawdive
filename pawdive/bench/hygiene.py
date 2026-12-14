@@ -41,7 +41,12 @@ _NET_EVENTS = ("socket.connect", "socket.getaddrinfo", "socket.gethostbyname", "
 def _hook(event: str, args) -> None:
     if _rec["on"] and event in _NET_EVENTS:
         try:
-            target = args[1] if event in ("socket.connect", "socket.sendto", "socket.sendmsg", "socket.bind") else args[0]
+            if event in ("socket.connect", "socket.sendto", "socket.sendmsg", "socket.bind"):
+                target = args[1]
+            elif event == "http.client.connect":
+                target = (args[1], args[2])     # (connection object, host, port). the object itself tells us nothing
+            else:
+                target = args[0]
         except Exception:
             target = None
         _rec["events"].append((event, repr(target)[:120], target))

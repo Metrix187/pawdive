@@ -168,3 +168,26 @@ def test_misheard_names_only_match_for_speech():
     assert route(Step("toggle_on", "an able notifications", spoken=True), w).kind == "fast"
     # nothing remotely like it: speech doesn't get to guess either
     assert route(Step("click", "purple elephant", spoken=True), w).kind == "visual"
+
+
+# speech only: a bent command verb gets straightened, typed text is left exactly as written
+@pytest.mark.parametrize("heard, kind", [
+    ("opened the view menu and choose compact mode", "menu"),
+    ("clicked apply", "click"),
+    ("selects high", "select"),
+    ("typed hello into the note field", "type"),
+    ("turning on auto-save", "toggle_on"),
+])
+def test_spoken_verb_forms(heard, kind):
+    assert parse_intent(heard, spoken=True)[0].kind == kind
+
+
+def test_typed_text_is_never_reinterpreted():
+    assert parse_intent("opened the view menu and choose compact mode")[0].kind == "free"
+    assert parse_intent("clicked apply")[0].kind == "free"
+
+
+def test_spoken_fix_leaves_other_words_alone():
+    steps = parse_intent("click the closed button", spoken=True)
+    assert steps[0].kind == "click" and steps[0].target.startswith("closed")
+    assert parse_intent("this is fine", spoken=True)[0].kind == "free"

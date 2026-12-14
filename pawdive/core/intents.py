@@ -149,12 +149,38 @@ def normalise(text: str) -> str:
     return t.strip().rstrip(".!?").strip()
 
 
+_VERBS = ("open", "click", "select", "choose", "pick", "press", "type", "enter", "write", "scroll", "turn", "switch", "enable",
+          "disable", "check", "uncheck", "tick", "untick", "toggle", "set", "focus", "dismiss", "close", "tap", "hit", "push")
+_INFLECTED = re.compile(r"^(?P<w>[a-z]+)(?=\s|$)", re.I)
+
+
+def _base_verb(word: str) -> str | None:
+    w = word.lower()
+    if w == "chose":
+        return "choose"
+    for suffix in ("ing", "ed", "es", "d", "s"):
+        if w.endswith(suffix):
+            stem = w[:-len(suffix)]
+            for cand in (stem, stem + "e", stem[:-1] if len(stem) > 2 and stem[-1] == stem[-2] else stem):
+                if cand in _VERBS:
+                    return cand
+    return None
+
+
+def _heard(part: str) -> str:
+    """speech only. recognisers love turning "open the view menu" into "opened the view menu". if a piece starts
+    with a bent form of a command verb, straighten it. the meaning of the command doesn't change, and typed text never comes through here."""
+    m = _INFLECTED.match(part)
+    base = _base_verb(m["w"]) if m else None
+    return base + part[m.end():] if base else part
+
+
 def parse_intent(text: str, max_steps: int = 12, spoken: bool = False) -> list[Step]:
-    steps = _parse(text, max_steps)
+    steps = _parse(text, max_steps, spoken)
     return [replace(s, spoken=True) for s in steps] if spoken else steps
 
 
-def _parse(text: str, max_steps: int) -> list[Step]:
+def _parse(text: str, max_steps: int, spoken: bool = False) -> list[Step]:
     t = normalise(text)
     if not t:
         return []
@@ -164,6 +190,8 @@ def _parse(text: str, max_steps: int) -> list[Step]:
     seps = [m.group(0) for m in _SPLIT.finditer(t)]
     parts = _SPLIT.split(t)
     pieces = [(p.strip(), (seps[i].strip(" ,;.") or "then") if i < len(seps) else "") for i, p in enumerate(parts) if p and p.strip()]
+    if spoken:
+        pieces = [(_heard(p), sep) for p, sep in pieces]
     steps: list[Step] = []
     i = 0
     while i < len(pieces):

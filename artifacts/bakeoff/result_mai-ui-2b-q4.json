@@ -1,0 +1,88 @@
+{
+ "dataset_created": "2026-12-14T22:27:55Z",
+ "llama_py": "f68301c07c416db9",
+ "result": {
+  "model": "mai-ui-2b-q4",
+  "family": "mai_ui",
+  "quant": "Q4_K_M",
+  "source_repo": "Tongyi-MAI/MAI-UI-2B",
+  "revision": "503050934809558c8dfd2ddedaf9621fa74ac2de",
+  "license": "apache-2.0",
+  "converted_locally": true,
+  "gguf_mib": 1056,
+  "mmproj_mib": 781,
+  "items": 200,
+  "hits": 200,
+  "hit_rate": 1.0,
+  "valid": 200,
+  "valid_rate": 1.0,
+  "hit_rate_by_group": {
+   "button": 1.0,
+   "checkbox": 1.0,
+   "chip": 1.0,
+   "dialog": 1.0,
+   "icon": 1.0,
+   "menu": 1.0,
+   "menuitem": 1.0,
+   "radio": 1.0,
+   "similar": 1.0,
+   "swatch": 1.0,
+   "textfield": 1.0,
+   "toggle": 1.0
+  },
+  "hit_rate_by_variant": {
+   "dev0": 1.0,
+   "dev1": 1.0,
+   "dev2": 1.0,
+   "dev3": 1.0
+  },
+  "first_token_ms": {
+   "n": 200,
+   "min": 480.1,
+   "p50": 551.6,
+   "p90": 608.6,
+   "p95": 745.7,
+   "max": 860.2,
+   "mean": 566.4
+  },
+  "total_ms": {
+   "n": 200,
+   "min": 762.9,
+   "p50": 887.4,
+   "p90": 990.4,
+   "p95": 1087.9,
+   "max": 1250.0,
+   "mean": 903.6
+  },
+  "completion_tokens": {
+   "n": 200,
+   "min": 42,
+   "p50": 50,
+   "p90": 58,
+   "p95": 60,
+   "max": 71,
+   "mean": 51.0
+  },
+  "prompt_tokens_p50": 1298,
+  "warmup_total_ms": [
+   1050.5,
+   334.7
+  ],
+  "same_screen_repeat_total_ms": [
+   419.9,
+   846.0,
+   929.7,
+   889.4,
+   846.8
+  ],
+  "load_ms": 2789,
+  "gpu_baseline_mib": 2018,
+  "gpu_after_load_mib": 4810,
+  "gpu_peak_total_mib": 4968,
+  "gpu_model_delta_mib": 2950,
+  "gpu_max_temp_c": 89,
+  "thermal_pauses": 16,
+  "thermal_pause_s": 34.0,
+  "raw_file": "raw_mai-ui-2b-q4.jsonl"
+ }
+}

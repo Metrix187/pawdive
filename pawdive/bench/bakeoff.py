@@ -15,6 +15,7 @@ from __future__ import annotations
 import io
 import json
 import time
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +23,7 @@ from PIL import Image
 
 from fixtures.client import FixtureProc
 from fixtures.variants import VARIANTS, fixture_variant_arg, label, scale_of
-from pawdive.bench.common import ART, Jsonl, kill_stray_fixtures, md_table, stamp, summarize, write_json
+from pawdive.bench.common import ART, Jsonl, kill_stray_fixtures, md_table, now_utc, stamp, summarize, write_json
 from pawdive.config import Config, resolve
 from pawdive.models.base import ModelRequest
 from pawdive.perception.capture import grab_region
@@ -281,10 +282,29 @@ def select(results: list[dict]) -> dict:
         for r in results if r not in ok}}
     if not ok:
         return {**out, "selected": None}
-    best = max(r["hit_rate"] for r in ok)
-    band = [r for r in ok if best - r["hit_rate"] <= RULE["tie_band"]]
+    # whole hits, exact fractions. the first version subtracted floats here and 1.0 - 0.98 came out as
+    # 0.020000000000000018, which quietly threw a candidate sitting exactly on the band edge out of the tie
+    rate = lambda r: Fraction(r["hits"], r["items"])  # noqa: E731
+    best = max(rate(r) for r in ok)
+    band = [r for r in ok if best - rate(r) <= Fraction(str(RULE["tie_band"]))]
     band.sort(key=lambda r: (r["total_ms"]["p50"], r["gpu_peak_total_mib"]))
     return {**out, "selected": band[0]["model"], "tie_band_members": [r["model"] for r in band]}
+
+
+def reselect(cfg: Config) -> dict:
+    """apply select() again to the measurements already on disk and rewrite the summary. measures nothing.
+    whatever the summary said before is kept inside it, so a changed pick can't happen silently."""
+    path = OUT / "summary.json"
+    s = json.loads(path.read_text(encoding="utf-8"))
+    before = s["selection"]
+    after = select(s["results"])
+    if after.get("selected") != before.get("selected") or after.get("tie_band_members") != before.get("tie_band_members"):
+        s.setdefault("selection_history", []).append({"replaced_utc": now_utc(), "selected": before.get("selected"),
+                                                      "tie_band_members": before.get("tie_band_members")})
+    s["selection"] = after
+    write_json(path, s)
+    (OUT / "summary.md").write_text(render_md(s), encoding="utf-8")
+    return s
 
 
 def _llama_digest() -> str:
@@ -375,6 +395,10 @@ def render_md(s: dict) -> str:
         f"Rule (fixed before scoring): {sel['rule']['order']}. Floors: parse validity >= {sel['rule']['min_valid_rate']:.0%}, "
         f"peak total GPU memory <= {sel['rule']['max_gpu_peak_total_mib']} MiB, tie band {sel['rule']['tie_band']:.0%}.", "",
         f"Eligible: {', '.join(sel['eligible']) or 'none'}. " + (f"Rejected: {sel['rejected']}. " if sel["rejected"] else "") +
+        f"Within the tie band of the best hit rate: {', '.join(sel.get('tie_band_members', []))}. "
         f"**Selected: {sel['selected']}**.", "",
+        *([f"Selection history: the summary first said **{h['selected']}** (tie band: {', '.join(h['tie_band_members'] or [])}), "
+           f"replaced {h['replaced_utc']} without re-measuring anything. Why is in DECISIONS.md (D21)." for h in s.get("selection_history", [])]),
+        *([""] if s.get("selection_history") else []),
         "GPU peak total includes the desktop compositor and whatever else was on the GPU (baseline is in summary.json). "
         "Raw per-item rows, including each model's reply text, are in `raw_<model>.jsonl` next to this file.", ""])

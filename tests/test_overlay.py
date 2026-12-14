@@ -28,10 +28,22 @@ from pawdive.voice.audio import WavSource
 from pawdive.voice.pipeline import VoicePipeline
 
 
+def pump(ms):
+    """let Qt process events for a while. NOT QTest.qWait: that one sits on the GIL while it waits, which starves
+    every worker thread in the process (capture, uia, the task loop) and makes the app look frozen. the real app
+    runs app.exec(), which lets go of the GIL properly, so this is purely a test-harness thing."""
+    t_end = time.monotonic() + ms / 1000
+    while True:
+        QApplication.processEvents()
+        if time.monotonic() >= t_end:
+            return
+        time.sleep(0.004)
+
+
 def wait(cond, ms=6000):
     t_end = time.monotonic() + ms / 1000
     while time.monotonic() < t_end:
-        QTest.qWait(20)
+        pump(20)
         if cond():
             return True
     return bool(cond())
@@ -58,19 +70,19 @@ def ui(cfg, tmp_path_factory):
                    model_label="test", state_file=u.state_file)
     place_top_right(u.ov)
     u.ov.show()
-    QTest.qWait(300)
+    pump(300)
     yield u
     u.voice.close()
     u.ov.close()
     u.ctl.shutdown()
     u.fx.close()
     u.log.close()
-    QTest.qWait(100)
+    pump(100)
 
 
 def click(w):
     QTest.mouseClick(w, Qt.LeftButton)
-    QTest.qWait(60)
+    pump(60)
 
 
 def ready(u):
@@ -85,7 +97,7 @@ def ready(u):
     u.ctl.provider = None
     u.ctl.gate.confirm_unidentified = False
     u.fx.reset()
-    QTest.qWait(150)
+    pump(150)
 
 
 def test_starts_disarmed_with_nothing_sampled(ui):
@@ -142,7 +154,7 @@ def test_stop_button_pauses_and_only_rearm_resumes(ui):
     assert ui.ov.btn_arm.text() == "Rearm" and not ui.ov.txt_command.isEnabled() and not ui.ov.btn_mic.isEnabled()
     assert "stopped (button)" in ui.ov.lbl_hint.text()
     assert wait(lambda: "screen: off" in ui.ov.lbl_sense.text(), 1500)
-    QTest.qWait(700)
+    pump(700)
     assert ui.ctl.sm.state is S.PAUSED       # it doesn't drift back by itself
     click(ui.ov.btn_arm)
     assert wait(lambda: ui.ov.lbl_state.text() == "READY")
@@ -179,17 +191,17 @@ def test_overlay_is_invisible_to_our_own_capture(ui):
     dpr = ui.ov.devicePixelRatioF()
     # park the overlay on top of the fixture, where we know what's underneath
     ui.ov.move(round((wi.client.left + 60) / dpr), round((wi.client.top + 60) / dpr))
-    QTest.qWait(400)
+    pump(400)
     g = ui.ov.frameGeometry()
     region = W.Rect(round(g.left() * dpr), round(g.top() * dpr), round((g.right() + 1) * dpr), round((g.bottom() + 1) * dpr))
     with_overlay = grab_region(region).bgra[:, :, :3].astype(np.int16)
     assert ui.ctl.mask_rects and abs(ui.ctl.mask_rects[0].left - region.left) <= 2 and abs(ui.ctl.mask_rects[0].width - region.width) <= 4
     ui.ov.hide()
-    QTest.qWait(400)
+    pump(400)
     without = grab_region(region).bgra[:, :, :3].astype(np.int16)
     ui.ov.show()
     ui.ov.move(old)
-    QTest.qWait(300)
+    pump(300)
     assert without.std() > 3                                   # there is a real picture under there
     assert float(np.abs(with_overlay - without).mean()) < 1.0  # and the overlay didn't show up in it
 
@@ -199,7 +211,7 @@ def test_highlight_ring_shows_where_the_click_goes_and_is_click_through(ui):
     l, t, r, b = ui.fx.element_rect("btn_apply")
     x, y = (l + r) // 2, (t + b) // 2
     ui.ov.highlight.flash(x, y, ms=600)
-    QTest.qWait(150)
+    pump(150)
     h = ui.ov.highlight
     assert h.isVisible() and h.capture_excluded
     ex = ctypes.windll.user32.GetWindowLongW(int(h.winId()), -20)
@@ -210,9 +222,9 @@ def test_highlight_ring_shows_where_the_click_goes_and_is_click_through(ui):
     # the click still reaches the button underneath the ring
     before = ui.fx.state()
     W.bring_to_foreground(ui.fx.hwnd)
-    QTest.qWait(100)
+    pump(100)
     W.NativeInput().click(x, y, lambda: True)
-    QTest.qWait(250)
+    pump(250)
     assert state_delta(before, ui.fx.state()) == {"buttons.btn_apply": 1}
     assert wait(lambda: not h.isVisible(), 1500)
 
@@ -250,11 +262,11 @@ def test_confirmation_waits_for_the_user_and_decline_is_the_default(ui):
     _ask_for_confirmation(ui)
     assert "Allow this once?" in ui.ov.lbl_confirm.text()
     assert ui.ov.focusWidget() is ui.ov.btn_decline
-    QTest.qWait(600)
+    pump(600)
     assert not ui.fx.state()["canvas"]["icons"]["ico_star"]      # nothing happens while it waits
     click(ui.ov.btn_decline)
     assert wait(lambda: not ui.ov.panel_confirm.isVisible() and ui.ctl.sm.state is not S.AWAITING_CONFIRMATION)
-    QTest.qWait(400)
+    pump(400)
     assert not ui.fx.state()["canvas"]["icons"]["ico_star"]
     assert not [r for r in ui.log.find("confirm_grant")]
 
@@ -274,7 +286,7 @@ def test_stop_cancels_a_pending_confirmation(ui):
     _ask_for_confirmation(ui)
     click(ui.ov.btn_stop)
     assert wait(lambda: ui.ctl.sm.state is S.PAUSED and not ui.ov.panel_confirm.isVisible())
-    QTest.qWait(400)
+    pump(400)
     assert not ui.fx.state()["canvas"]["icons"]["ico_star"]
 
 
@@ -290,7 +302,9 @@ def test_mic_button_runs_a_spoken_command_and_shows_what_it_heard(ui):
     assert wait(lambda: "final" in seen, 12000)
     assert "partial" in seen
     assert wait(lambda: state_delta(before, ui.fx.state()) == {"buttons.btn_cancel": 1}, 8000)
-    assert ui.ov.lbl_transcript.text() == "heard: click cancel"
+    # it has to show what the recogniser really produced, typos and all ("cansel" is what it makes of this voice)
+    heard = ui.voice.finals[-1].text
+    assert heard.startswith("click ") and ui.ov.lbl_transcript.text() == f"heard: {heard}"
     assert wait(lambda: not ui.voice.listening and "mic: off" in ui.ov.lbl_sense.text(), 4000)   # push to talk: one utterance, then the mic closes
 
 

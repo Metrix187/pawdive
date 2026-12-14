@@ -1,0 +1,2753 @@
+{
+ "schema": 1,
+ "kind": "bakeoff_dataset",
+ "pawdive": "0.1.0",
+ "created_utc": "2026-12-14T22:27:55Z",
+ "git": {
+  "commit": "def9366aa46e1cb3ca2a7fb6638be382560a35d3",
+  "tree": "9bf7692a9512f87619c6c931c02e12aa96e98202",
+  "dirty": true
+ },
+ "source_digest": "17f96e062e44963437a9",
+ "config_digest": "450f26c40946fdcb",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "note": "real screen captures of the synthetic fixture app, dev variants only",
+ "shots": [
+  {
+   "id": "dev0-a",
+   "variant": "dev0",
+   "scene": "a",
+   "size": [
+    1200,
+    950
+   ],
+   "scale_pct": 125,
+   "file": "dev0-a.png"
+  },
+  {
+   "id": "dev0-b",
+   "variant": "dev0",
+   "scene": "b",
+   "size": [
+    1200,
+    950
+   ],
+   "scale_pct": 125,
+   "file": "dev0-b.png"
+  },
+  {
+   "id": "dev0-c",
+   "variant": "dev0",
+   "scene": "c",
+   "size": [
+    1200,
+    950
+   ],
+   "scale_pct": 125,
+   "file": "dev0-c.png"
+  },
+  {
+   "id": "dev1-a",
+   "variant": "dev1",
+   "scene": "a",
+   "size": [
+    1200,
+    950
+   ],
+   "scale_pct": 125,
+   "file": "dev1-a.png"
+  },
+  {
+   "id": "dev1-b",
+   "variant": "dev1",
+   "scene": "b",
+   "size": [
+    1200,
+    950
+   ],
+   "scale_pct": 125,
+   "file": "dev1-b.png"
+  },
+  {
+   "id": "dev1-c",
+   "variant": "dev1",
+   "scene": "c",
+   "size": [
+    1200,
+    950
+   ],
+   "scale_pct": 125,
+   "file": "dev1-c.png"
+  },
+  {
+   "id": "dev2-a",
+   "variant": "dev2",
+   "scene": "a",
+   "size": [
+    960,
+    760
+   ],
+   "scale_pct": 100,
+   "file": "dev2-a.png"
+  },
+  {
+   "id": "dev2-b",
+   "variant": "dev2",
+   "scene": "b",
+   "size": [
+    960,
+    760
+   ],
+   "scale_pct": 100,
+   "file": "dev2-b.png"
+  },
+  {
+   "id": "dev2-c",
+   "variant": "dev2",
+   "scene": "c",
+   "size": [
+    960,
+    760
+   ],
+   "scale_pct": 100,
+   "file": "dev2-c.png"
+  },
+  {
+   "id": "dev3-a",
+   "variant": "dev3",
+   "scene": "a",
+   "size": [
+    1350,
+    927
+   ],
+   "scale_pct": 150,
+   "file": "dev3-a.png"
+  },
+  {
+   "id": "dev3-b",
+   "variant": "dev3",
+   "scene": "b",
+   "size": [
+    1350,
+    927
+   ],
+   "scale_pct": 150,
+   "file": "dev3-b.png"
+  },
+  {
+   "id": "dev3-c",
+   "variant": "dev3",
+   "scene": "c",
+   "size": [
+    1350,
+    927
+   ],
+   "scale_pct": 150,
+   "file": "dev3-c.png"
+  }
+ ],
+ "items": [
+  {
+   "id": "dev0-a:btn_apply",
+   "shot": "dev0-a",
+   "target": "btn_apply",
+   "group": "button",
+   "instruction": "click the Apply button",
+   "bbox": [
+    11,
+    52,
+    86,
+    92
+   ]
+  },
+  {
+   "id": "dev0-a:btn_cancel",
+   "shot": "dev0-a",
+   "target": "btn_cancel",
+   "group": "button",
+   "instruction": "click the Cancel button",
+   "bbox": [
+    94,
+    52,
+    174,
+    92
+   ]
+  },
+  {
+   "id": "dev0-a:btn_save_draft",
+   "shot": "dev0-a",
+   "target": "btn_save_draft",
+   "group": "similar",
+   "instruction": "click the Save draft button",
+   "bbox": [
+    181,
+    52,
+    286,
+    92
+   ]
+  },
+  {
+   "id": "dev0-a:btn_save_copy",
+   "shot": "dev0-a",
+   "target": "btn_save_copy",
+   "group": "similar",
+   "instruction": "click the Save copy button",
+   "bbox": [
+    294,
+    52,
+    399,
+    92
+   ]
+  },
+  {
+   "id": "dev0-a:btn_show_dialog",
+   "shot": "dev0-a",
+   "target": "btn_show_dialog",
+   "group": "button",
+   "instruction": "click the Show dialog button",
+   "bbox": [
+    406,
+    52,
+    528,
+    92
+   ]
+  },
+  {
+   "id": "dev0-a:btn_counter",
+   "shot": "dev0-a",
+   "target": "btn_counter",
+   "group": "button",
+   "instruction": "click the Add one button",
+   "bbox": [
+    535,
+    52,
+    629,
+    92
+   ]
+  },
+  {
+   "id": "dev0-a:chk_notify",
+   "shot": "dev0-a",
+   "target": "chk_notify",
+   "group": "checkbox",
+   "instruction": "click the Enable notifications checkbox",
+   "bbox": [
+    11,
+    100,
+    181,
+    130
+   ]
+  },
+  {
+   "id": "dev0-a:chk_autosave",
+   "shot": "dev0-a",
+   "target": "chk_autosave",
+   "group": "checkbox",
+   "instruction": "click the Auto-save checkbox",
+   "bbox": [
+    11,
+    137,
+    119,
+    167
+   ]
+  },
+  {
+   "id": "dev0-a:rad_low",
+   "shot": "dev0-a",
+   "target": "rad_low",
+   "group": "radio",
+   "instruction": "select the Low option",
+   "bbox": [
+    66,
+    174,
+    134,
+    204
+   ]
+  },
+  {
+   "id": "dev0-a:rad_med",
+   "shot": "dev0-a",
+   "target": "rad_med",
+   "group": "radio",
+   "instruction": "select the Medium option",
+   "bbox": [
+    141,
+    174,
+    238,
+    204
+   ]
+  },
+  {
+   "id": "dev0-a:rad_high",
+   "shot": "dev0-a",
+   "target": "rad_high",
+   "group": "radio",
+   "instruction": "select the High option",
+   "bbox": [
+    245,
+    174,
+    318,
+    204
+   ]
+  },
+  {
+   "id": "dev0-a:txt_note",
+   "shot": "dev0-a",
+   "target": "txt_note",
+   "group": "textfield",
+   "instruction": "click the Note text field",
+   "bbox": [
+    81,
+    212,
+    714,
+    247
+   ]
+  },
+  {
+   "id": "dev0-a:txt_name",
+   "shot": "dev0-a",
+   "target": "txt_name",
+   "group": "textfield",
+   "instruction": "click the Name text field",
+   "bbox": [
+    81,
+    254,
+    714,
+    290
+   ]
+  },
+  {
+   "id": "dev0-a:ico_paw",
+   "shot": "dev0-a",
+   "target": "ico_paw",
+   "group": "icon",
+   "instruction": "click the paw icon",
+   "bbox": [
+    26,
+    400,
+    134,
+    484
+   ]
+  },
+  {
+   "id": "dev0-a:ico_star",
+   "shot": "dev0-a",
+   "target": "ico_star",
+   "group": "icon",
+   "instruction": "click the star icon",
+   "bbox": [
+    149,
+    400,
+    256,
+    484
+   ]
+  },
+  {
+   "id": "dev0-a:ico_heart",
+   "shot": "dev0-a",
+   "target": "ico_heart",
+   "group": "icon",
+   "instruction": "click the heart icon",
+   "bbox": [
+    271,
+    400,
+    379,
+    484
+   ]
+  },
+  {
+   "id": "dev0-a:ico_moon",
+   "shot": "dev0-a",
+   "target": "ico_moon",
+   "group": "icon",
+   "instruction": "click the moon icon",
+   "bbox": [
+    394,
+    400,
+    501,
+    484
+   ]
+  },
+  {
+   "id": "dev0-a:ico_bell",
+   "shot": "dev0-a",
+   "target": "ico_bell",
+   "group": "icon",
+   "instruction": "click the bell icon",
+   "bbox": [
+    516,
+    400,
+    624,
+    484
+   ]
+  },
+  {
+   "id": "dev0-a:chip_turbo",
+   "shot": "dev0-a",
+   "target": "chip_turbo",
+   "group": "chip",
+   "instruction": "click the Turbo chip",
+   "bbox": [
+    26,
+    499,
+    134,
+    583
+   ]
+  },
+  {
+   "id": "dev0-a:chip_quiet",
+   "shot": "dev0-a",
+   "target": "chip_quiet",
+   "group": "chip",
+   "instruction": "click the Quiet chip",
+   "bbox": [
+    149,
+    499,
+    256,
+    583
+   ]
+  },
+  {
+   "id": "dev0-a:chip_eco",
+   "shot": "dev0-a",
+   "target": "chip_eco",
+   "group": "chip",
+   "instruction": "click the Eco chip",
+   "bbox": [
+    271,
+    499,
+    379,
+    583
+   ]
+  },
+  {
+   "id": "dev0-a:tog_night",
+   "shot": "dev0-a",
+   "target": "tog_night",
+   "group": "toggle",
+   "instruction": "click the Night mode toggle",
+   "bbox": [
+    394,
+    499,
+    501,
+    583
+   ]
+  },
+  {
+   "id": "dev0-a:sw_red",
+   "shot": "dev0-a",
+   "target": "sw_red",
+   "group": "swatch",
+   "instruction": "click the red circle",
+   "bbox": [
+    516,
+    499,
+    624,
+    583
+   ]
+  },
+  {
+   "id": "dev0-a:sw_green",
+   "shot": "dev0-a",
+   "target": "sw_green",
+   "group": "swatch",
+   "instruction": "click the green circle",
+   "bbox": [
+    26,
+    598,
+    134,
+    682
+   ]
+  },
+  {
+   "id": "dev0-a:sw_blue",
+   "shot": "dev0-a",
+   "target": "sw_blue",
+   "group": "swatch",
+   "instruction": "click the blue circle",
+   "bbox": [
+    149,
+    598,
+    256,
+    682
+   ]
+  },
+  {
+   "id": "dev0-a:tb_export_pdf",
+   "shot": "dev0-a",
+   "target": "tb_export_pdf",
+   "group": "similar",
+   "instruction": "click the Export PDF button",
+   "bbox": [
+    271,
+    598,
+    379,
+    682
+   ]
+  },
+  {
+   "id": "dev0-a:tb_export_png",
+   "shot": "dev0-a",
+   "target": "tb_export_png",
+   "group": "similar",
+   "instruction": "click the Export PNG button",
+   "bbox": [
+    394,
+    598,
+    501,
+    682
+   ]
+  },
+  {
+   "id": "dev0-a:menu_file",
+   "shot": "dev0-a",
+   "target": "menu_file",
+   "group": "menu",
+   "instruction": "open the File menu",
+   "bbox": [
+    0,
+    0,
+    65,
+    39
+   ]
+  },
+  {
+   "id": "dev0-a:menu_view",
+   "shot": "dev0-a",
+   "target": "menu_view",
+   "group": "menu",
+   "instruction": "open the View menu",
+   "bbox": [
+    65,
+    0,
+    140,
+    39
+   ]
+  },
+  {
+   "id": "dev0-a:menu_tools",
+   "shot": "dev0-a",
+   "target": "menu_tools",
+   "group": "menu",
+   "instruction": "open the Tools menu",
+   "bbox": [
+    140,
+    0,
+    217,
+    39
+   ]
+  },
+  {
+   "id": "dev0-b:btn_save_draft",
+   "shot": "dev0-b",
+   "target": "btn_save_draft",
+   "group": "similar",
+   "instruction": "click the Save draft button",
+   "bbox": [
+    181,
+    52,
+    286,
+    92
+   ]
+  },
+  {
+   "id": "dev0-b:btn_save_copy",
+   "shot": "dev0-b",
+   "target": "btn_save_copy",
+   "group": "similar",
+   "instruction": "click the Save copy button",
+   "bbox": [
+    294,
+    52,
+    399,
+    92
+   ]
+  },
+  {
+   "id": "dev0-b:chk_autosave",
+   "shot": "dev0-b",
+   "target": "chk_autosave",
+   "group": "checkbox",
+   "instruction": "click the Auto-save checkbox",
+   "bbox": [
+    11,
+    137,
+    119,
+    167
+   ]
+  },
+  {
+   "id": "dev0-b:rad_low",
+   "shot": "dev0-b",
+   "target": "rad_low",
+   "group": "radio",
+   "instruction": "select the Low option",
+   "bbox": [
+    66,
+    174,
+    134,
+    204
+   ]
+  },
+  {
+   "id": "dev0-b:rad_med",
+   "shot": "dev0-b",
+   "target": "rad_med",
+   "group": "radio",
+   "instruction": "select the Medium option",
+   "bbox": [
+    141,
+    174,
+    238,
+    204
+   ]
+  },
+  {
+   "id": "dev0-b:rad_high",
+   "shot": "dev0-b",
+   "target": "rad_high",
+   "group": "radio",
+   "instruction": "select the High option",
+   "bbox": [
+    245,
+    174,
+    318,
+    204
+   ]
+  },
+  {
+   "id": "dev0-b:dlg_ok",
+   "shot": "dev0-b",
+   "target": "dlg_ok",
+   "group": "dialog",
+   "instruction": "click OK",
+   "bbox": [
+    1032,
+    398,
+    1085,
+    436
+   ]
+  },
+  {
+   "id": "dev0-b:dlg_dismiss",
+   "shot": "dev0-b",
+   "target": "dlg_dismiss",
+   "group": "dialog",
+   "instruction": "click Dismiss",
+   "bbox": [
+    1092,
+    398,
+    1175,
+    436
+   ]
+  },
+  {
+   "id": "dev0-b:ico_paw",
+   "shot": "dev0-b",
+   "target": "ico_paw",
+   "group": "icon",
+   "instruction": "click the paw icon",
+   "bbox": [
+    26,
+    472,
+    134,
+    556
+   ]
+  },
+  {
+   "id": "dev0-b:ico_star",
+   "shot": "dev0-b",
+   "target": "ico_star",
+   "group": "icon",
+   "instruction": "click the star icon",
+   "bbox": [
+    149,
+    472,
+    256,
+    556
+   ]
+  },
+  {
+   "id": "dev0-b:ico_heart",
+   "shot": "dev0-b",
+   "target": "ico_heart",
+   "group": "icon",
+   "instruction": "click the heart icon",
+   "bbox": [
+    271,
+    472,
+    379,
+    556
+   ]
+  },
+  {
+   "id": "dev0-b:ico_moon",
+   "shot": "dev0-b",
+   "target": "ico_moon",
+   "group": "icon",
+   "instruction": "click the moon icon",
+   "bbox": [
+    394,
+    472,
+    501,
+    556
+   ]
+  },
+  {
+   "id": "dev0-b:ico_bell",
+   "shot": "dev0-b",
+   "target": "ico_bell",
+   "group": "icon",
+   "instruction": "click the bell icon",
+   "bbox": [
+    516,
+    472,
+    624,
+    556
+   ]
+  },
+  {
+   "id": "dev0-b:sw_red",
+   "shot": "dev0-b",
+   "target": "sw_red",
+   "group": "swatch",
+   "instruction": "click the red circle",
+   "bbox": [
+    516,
+    571,
+    624,
+    655
+   ]
+  },
+  {
+   "id": "dev0-b:sw_green",
+   "shot": "dev0-b",
+   "target": "sw_green",
+   "group": "swatch",
+   "instruction": "click the green circle",
+   "bbox": [
+    26,
+    670,
+    134,
+    754
+   ]
+  },
+  {
+   "id": "dev0-b:sw_blue",
+   "shot": "dev0-b",
+   "target": "sw_blue",
+   "group": "swatch",
+   "instruction": "click the blue circle",
+   "bbox": [
+    149,
+    670,
+    256,
+    754
+   ]
+  },
+  {
+   "id": "dev0-c:act_compact",
+   "shot": "dev0-c",
+   "target": "act_compact",
+   "group": "menuitem",
+   "instruction": "click Compact mode",
+   "bbox": [
+    68,
+    43,
+    229,
+    74
+   ]
+  },
+  {
+   "id": "dev0-c:act_wide",
+   "shot": "dev0-c",
+   "target": "act_wide",
+   "group": "menuitem",
+   "instruction": "click Wide mode",
+   "bbox": [
+    68,
+    74,
+    229,
+    105
+   ]
+  },
+  {
+   "id": "dev0-c:menu_file",
+   "shot": "dev0-c",
+   "target": "menu_file",
+   "group": "menu",
+   "instruction": "open the File menu",
+   "bbox": [
+    0,
+    0,
+    65,
+    39
+   ]
+  },
+  {
+   "id": "dev0-c:menu_tools",
+   "shot": "dev0-c",
+   "target": "menu_tools",
+   "group": "menu",
+   "instruction": "open the Tools menu",
+   "bbox": [
+    140,
+    0,
+    217,
+    39
+   ]
+  },
+  {
+   "id": "dev1-a:btn_apply",
+   "shot": "dev1-a",
+   "target": "btn_apply",
+   "group": "button",
+   "instruction": "click the Apply button",
+   "bbox": [
+    106,
+    52,
+    188,
+    94
+   ]
+  },
+  {
+   "id": "dev1-a:btn_cancel",
+   "shot": "dev1-a",
+   "target": "btn_cancel",
+   "group": "button",
+   "instruction": "click the Cancel button",
+   "bbox": [
+    11,
+    52,
+    99,
+    94
+   ]
+  },
+  {
+   "id": "dev1-a:btn_save_draft",
+   "shot": "dev1-a",
+   "target": "btn_save_draft",
+   "group": "similar",
+   "instruction": "click the Save draft button",
+   "bbox": [
+    319,
+    52,
+    435,
+    94
+   ]
+  },
+  {
+   "id": "dev1-a:btn_save_copy",
+   "shot": "dev1-a",
+   "target": "btn_save_copy",
+   "group": "similar",
+   "instruction": "click the Save copy button",
+   "bbox": [
+    195,
+    52,
+    311,
+    94
+   ]
+  },
+  {
+   "id": "dev1-a:btn_show_dialog",
+   "shot": "dev1-a",
+   "target": "btn_show_dialog",
+   "group": "button",
+   "instruction": "click the Show dialog button",
+   "bbox": [
+    554,
+    52,
+    689,
+    94
+   ]
+  },
+  {
+   "id": "dev1-a:btn_counter",
+   "shot": "dev1-a",
+   "target": "btn_counter",
+   "group": "button",
+   "instruction": "click the Add one button",
+   "bbox": [
+    442,
+    52,
+    546,
+    94
+   ]
+  },
+  {
+   "id": "dev1-a:chk_notify",
+   "shot": "dev1-a",
+   "target": "chk_notify",
+   "group": "checkbox",
+   "instruction": "click the Enable notifications checkbox",
+   "bbox": [
+    11,
+    102,
+    181,
+    132
+   ]
+  },
+  {
+   "id": "dev1-a:chk_autosave",
+   "shot": "dev1-a",
+   "target": "chk_autosave",
+   "group": "checkbox",
+   "instruction": "click the Auto-save checkbox",
+   "bbox": [
+    11,
+    140,
+    119,
+    170
+   ]
+  },
+  {
+   "id": "dev1-a:rad_low",
+   "shot": "dev1-a",
+   "target": "rad_low",
+   "group": "radio",
+   "instruction": "select the Low option",
+   "bbox": [
+    66,
+    177,
+    134,
+    207
+   ]
+  },
+  {
+   "id": "dev1-a:rad_med",
+   "shot": "dev1-a",
+   "target": "rad_med",
+   "group": "radio",
+   "instruction": "select the Medium option",
+   "bbox": [
+    141,
+    177,
+    238,
+    207
+   ]
+  },
+  {
+   "id": "dev1-a:rad_high",
+   "shot": "dev1-a",
+   "target": "rad_high",
+   "group": "radio",
+   "instruction": "select the High option",
+   "bbox": [
+    245,
+    177,
+    318,
+    207
+   ]
+  },
+  {
+   "id": "dev1-a:txt_note",
+   "shot": "dev1-a",
+   "target": "txt_note",
+   "group": "textfield",
+   "instruction": "click the Note text field",
+   "bbox": [
+    81,
+    214,
+    714,
+    250
+   ]
+  },
+  {
+   "id": "dev1-a:txt_name",
+   "shot": "dev1-a",
+   "target": "txt_name",
+   "group": "textfield",
+   "instruction": "click the Name text field",
+   "bbox": [
+    81,
+    257,
+    714,
+    292
+   ]
+  },
+  {
+   "id": "dev1-a:ico_moon",
+   "shot": "dev1-a",
+   "target": "ico_moon",
+   "group": "icon",
+   "instruction": "click the moon icon",
+   "bbox": [
+    26,
+    403,
+    141,
+    492
+   ]
+  },
+  {
+   "id": "dev1-a:ico_paw",
+   "shot": "dev1-a",
+   "target": "ico_paw",
+   "group": "icon",
+   "instruction": "click the paw icon",
+   "bbox": [
+    156,
+    403,
+    271,
+    492
+   ]
+  },
+  {
+   "id": "dev1-a:ico_bell",
+   "shot": "dev1-a",
+   "target": "ico_bell",
+   "group": "icon",
+   "instruction": "click the bell icon",
+   "bbox": [
+    286,
+    403,
+    401,
+    492
+   ]
+  },
+  {
+   "id": "dev1-a:ico_star",
+   "shot": "dev1-a",
+   "target": "ico_star",
+   "group": "icon",
+   "instruction": "click the star icon",
+   "bbox": [
+    416,
+    403,
+    531,
+    492
+   ]
+  },
+  {
+   "id": "dev1-a:ico_heart",
+   "shot": "dev1-a",
+   "target": "ico_heart",
+   "group": "icon",
+   "instruction": "click the heart icon",
+   "bbox": [
+    546,
+    403,
+    661,
+    492
+   ]
+  },
+  {
+   "id": "dev1-a:tog_night",
+   "shot": "dev1-a",
+   "target": "tog_night",
+   "group": "toggle",
+   "instruction": "click the Night mode toggle",
+   "bbox": [
+    26,
+    507,
+    141,
+    597
+   ]
+  },
+  {
+   "id": "dev1-a:chip_turbo",
+   "shot": "dev1-a",
+   "target": "chip_turbo",
+   "group": "chip",
+   "instruction": "click the Turbo chip",
+   "bbox": [
+    156,
+    507,
+    271,
+    597
+   ]
+  },
+  {
+   "id": "dev1-a:chip_eco",
+   "shot": "dev1-a",
+   "target": "chip_eco",
+   "group": "chip",
+   "instruction": "click the Eco chip",
+   "bbox": [
+    286,
+    507,
+    401,
+    597
+   ]
+  },
+  {
+   "id": "dev1-a:chip_quiet",
+   "shot": "dev1-a",
+   "target": "chip_quiet",
+   "group": "chip",
+   "instruction": "click the Quiet chip",
+   "bbox": [
+    416,
+    507,
+    531,
+    597
+   ]
+  },
+  {
+   "id": "dev1-a:sw_blue",
+   "shot": "dev1-a",
+   "target": "sw_blue",
+   "group": "swatch",
+   "instruction": "click the blue circle",
+   "bbox": [
+    546,
+    507,
+    661,
+    597
+   ]
+  },
+  {
+   "id": "dev1-a:sw_red",
+   "shot": "dev1-a",
+   "target": "sw_red",
+   "group": "swatch",
+   "instruction": "click the red circle",
+   "bbox": [
+    26,
+    612,
+    141,
+    702
+   ]
+  },
+  {
+   "id": "dev1-a:sw_green",
+   "shot": "dev1-a",
+   "target": "sw_green",
+   "group": "swatch",
+   "instruction": "click the green circle",
+   "bbox": [
+    156,
+    612,
+    271,
+    702
+   ]
+  },
+  {
+   "id": "dev1-a:tb_export_png",
+   "shot": "dev1-a",
+   "target": "tb_export_png",
+   "group": "similar",
+   "instruction": "click the Export PNG button",
+   "bbox": [
+    286,
+    612,
+    401,
+    702
+   ]
+  },
+  {
+   "id": "dev1-a:tb_export_pdf",
+   "shot": "dev1-a",
+   "target": "tb_export_pdf",
+   "group": "similar",
+   "instruction": "click the Export PDF button",
+   "bbox": [
+    416,
+    612,
+    531,
+    702
+   ]
+  },
+  {
+   "id": "dev1-a:menu_file",
+   "shot": "dev1-a",
+   "target": "menu_file",
+   "group": "menu",
+   "instruction": "open the File menu",
+   "bbox": [
+    0,
+    0,
+    65,
+    39
+   ]
+  },
+  {
+   "id": "dev1-a:menu_view",
+   "shot": "dev1-a",
+   "target": "menu_view",
+   "group": "menu",
+   "instruction": "open the View menu",
+   "bbox": [
+    65,
+    0,
+    140,
+    39
+   ]
+  },
+  {
+   "id": "dev1-a:menu_tools",
+   "shot": "dev1-a",
+   "target": "menu_tools",
+   "group": "menu",
+   "instruction": "open the Tools menu",
+   "bbox": [
+    140,
+    0,
+    217,
+    39
+   ]
+  },
+  {
+   "id": "dev1-b:btn_save_draft",
+   "shot": "dev1-b",
+   "target": "btn_save_draft",
+   "group": "similar",
+   "instruction": "click the Save draft button",
+   "bbox": [
+    319,
+    52,
+    435,
+    94
+   ]
+  },
+  {
+   "id": "dev1-b:btn_save_copy",
+   "shot": "dev1-b",
+   "target": "btn_save_copy",
+   "group": "similar",
+   "instruction": "click the Save copy button",
+   "bbox": [
+    195,
+    52,
+    311,
+    94
+   ]
+  },
+  {
+   "id": "dev1-b:chk_autosave",
+   "shot": "dev1-b",
+   "target": "chk_autosave",
+   "group": "checkbox",
+   "instruction": "click the Auto-save checkbox",
+   "bbox": [
+    11,
+    140,
+    119,
+    170
+   ]
+  },
+  {
+   "id": "dev1-b:rad_low",
+   "shot": "dev1-b",
+   "target": "rad_low",
+   "group": "radio",
+   "instruction": "select the Low option",
+   "bbox": [
+    66,
+    177,
+    134,
+    207
+   ]
+  },
+  {
+   "id": "dev1-b:rad_med",
+   "shot": "dev1-b",
+   "target": "rad_med",
+   "group": "radio",
+   "instruction": "select the Medium option",
+   "bbox": [
+    141,
+    177,
+    238,
+    207
+   ]
+  },
+  {
+   "id": "dev1-b:rad_high",
+   "shot": "dev1-b",
+   "target": "rad_high",
+   "group": "radio",
+   "instruction": "select the High option",
+   "bbox": [
+    245,
+    177,
+    318,
+    207
+   ]
+  },
+  {
+   "id": "dev1-b:dlg_ok",
+   "shot": "dev1-b",
+   "target": "dlg_ok",
+   "group": "dialog",
+   "instruction": "click OK",
+   "bbox": [
+    1032,
+    401,
+    1085,
+    438
+   ]
+  },
+  {
+   "id": "dev1-b:dlg_dismiss",
+   "shot": "dev1-b",
+   "target": "dlg_dismiss",
+   "group": "dialog",
+   "instruction": "click Dismiss",
+   "bbox": [
+    1092,
+    401,
+    1175,
+    438
+   ]
+  },
+  {
+   "id": "dev1-b:ico_moon",
+   "shot": "dev1-b",
+   "target": "ico_moon",
+   "group": "icon",
+   "instruction": "click the moon icon",
+   "bbox": [
+    26,
+    475,
+    141,
+    565
+   ]
+  },
+  {
+   "id": "dev1-b:ico_paw",
+   "shot": "dev1-b",
+   "target": "ico_paw",
+   "group": "icon",
+   "instruction": "click the paw icon",
+   "bbox": [
+    156,
+    475,
+    271,
+    565
+   ]
+  },
+  {
+   "id": "dev1-b:ico_bell",
+   "shot": "dev1-b",
+   "target": "ico_bell",
+   "group": "icon",
+   "instruction": "click the bell icon",
+   "bbox": [
+    286,
+    475,
+    401,
+    565
+   ]
+  },
+  {
+   "id": "dev1-b:ico_star",
+   "shot": "dev1-b",
+   "target": "ico_star",
+   "group": "icon",
+   "instruction": "click the star icon",
+   "bbox": [
+    416,
+    475,
+    531,
+    565
+   ]
+  },
+  {
+   "id": "dev1-b:ico_heart",
+   "shot": "dev1-b",
+   "target": "ico_heart",
+   "group": "icon",
+   "instruction": "click the heart icon",
+   "bbox": [
+    546,
+    475,
+    661,
+    565
+   ]
+  },
+  {
+   "id": "dev1-b:sw_blue",
+   "shot": "dev1-b",
+   "target": "sw_blue",
+   "group": "swatch",
+   "instruction": "click the blue circle",
+   "bbox": [
+    546,
+    580,
+    661,
+    669
+   ]
+  },
+  {
+   "id": "dev1-b:sw_red",
+   "shot": "dev1-b",
+   "target": "sw_red",
+   "group": "swatch",
+   "instruction": "click the red circle",
+   "bbox": [
+    26,
+    684,
+    141,
+    774
+   ]
+  },
+  {
+   "id": "dev1-b:sw_green",
+   "shot": "dev1-b",
+   "target": "sw_green",
+   "group": "swatch",
+   "instruction": "click the green circle",
+   "bbox": [
+    156,
+    684,
+    271,
+    774
+   ]
+  },
+  {
+   "id": "dev1-c:act_compact",
+   "shot": "dev1-c",
+   "target": "act_compact",
+   "group": "menuitem",
+   "instruction": "click Compact mode",
+   "bbox": [
+    68,
+    43,
+    245,
+    78
+   ]
+  },
+  {
+   "id": "dev1-c:act_wide",
+   "shot": "dev1-c",
+   "target": "act_wide",
+   "group": "menuitem",
+   "instruction": "click Wide mode",
+   "bbox": [
+    68,
+    78,
+    245,
+    113
+   ]
+  },
+  {
+   "id": "dev1-c:menu_file",
+   "shot": "dev1-c",
+   "target": "menu_file",
+   "group": "menu",
+   "instruction": "open the File menu",
+   "bbox": [
+    0,
+    0,
+    65,
+    39
+   ]
+  },
+  {
+   "id": "dev1-c:menu_tools",
+   "shot": "dev1-c",
+   "target": "menu_tools",
+   "group": "menu",
+   "instruction": "open the Tools menu",
+   "bbox": [
+    140,
+    0,
+    217,
+    39
+   ]
+  },
+  {
+   "id": "dev2-a:btn_apply",
+   "shot": "dev2-a",
+   "target": "btn_apply",
+   "group": "button",
+   "instruction": "click the Apply button",
+   "bbox": [
+    9,
+    42,
+    68,
+    73
+   ]
+  },
+  {
+   "id": "dev2-a:btn_cancel",
+   "shot": "dev2-a",
+   "target": "btn_cancel",
+   "group": "button",
+   "instruction": "click the Cancel button",
+   "bbox": [
+    74,
+    42,
+    138,
+    73
+   ]
+  },
+  {
+   "id": "dev2-a:btn_save_draft",
+   "shot": "dev2-a",
+   "target": "btn_save_draft",
+   "group": "similar",
+   "instruction": "click the Save draft button",
+   "bbox": [
+    144,
+    42,
+    229,
+    73
+   ]
+  },
+  {
+   "id": "dev2-a:btn_save_copy",
+   "shot": "dev2-a",
+   "target": "btn_save_copy",
+   "group": "similar",
+   "instruction": "click the Save copy button",
+   "bbox": [
+    235,
+    42,
+    320,
+    73
+   ]
+  },
+  {
+   "id": "dev2-a:btn_show_dialog",
+   "shot": "dev2-a",
+   "target": "btn_show_dialog",
+   "group": "button",
+   "instruction": "click the Show dialog button",
+   "bbox": [
+    326,
+    42,
+    424,
+    73
+   ]
+  },
+  {
+   "id": "dev2-a:btn_counter",
+   "shot": "dev2-a",
+   "target": "btn_counter",
+   "group": "button",
+   "instruction": "click the Add one button",
+   "bbox": [
+    430,
+    42,
+    506,
+    73
+   ]
+  },
+  {
+   "id": "dev2-a:chk_notify",
+   "shot": "dev2-a",
+   "target": "chk_notify",
+   "group": "checkbox",
+   "instruction": "click the Enable notifications checkbox",
+   "bbox": [
+    9,
+    79,
+    145,
+    103
+   ]
+  },
+  {
+   "id": "dev2-a:chk_autosave",
+   "shot": "dev2-a",
+   "target": "chk_autosave",
+   "group": "checkbox",
+   "instruction": "click the Auto-save checkbox",
+   "bbox": [
+    9,
+    109,
+    95,
+    133
+   ]
+  },
+  {
+   "id": "dev2-a:rad_low",
+   "shot": "dev2-a",
+   "target": "rad_low",
+   "group": "radio",
+   "instruction": "select the Low option",
+   "bbox": [
+    53,
+    139,
+    107,
+    163
+   ]
+  },
+  {
+   "id": "dev2-a:rad_med",
+   "shot": "dev2-a",
+   "target": "rad_med",
+   "group": "radio",
+   "instruction": "select the Medium option",
+   "bbox": [
+    113,
+    139,
+    190,
+    163
+   ]
+  },
+  {
+   "id": "dev2-a:rad_high",
+   "shot": "dev2-a",
+   "target": "rad_high",
+   "group": "radio",
+   "instruction": "select the High option",
+   "bbox": [
+    196,
+    139,
+    254,
+    163
+   ]
+  },
+  {
+   "id": "dev2-a:txt_note",
+   "shot": "dev2-a",
+   "target": "txt_note",
+   "group": "textfield",
+   "instruction": "click the Note text field",
+   "bbox": [
+    65,
+    169,
+    571,
+    197
+   ]
+  },
+  {
+   "id": "dev2-a:txt_name",
+   "shot": "dev2-a",
+   "target": "txt_name",
+   "group": "textfield",
+   "instruction": "click the Name text field",
+   "bbox": [
+    65,
+    203,
+    571,
+    231
+   ]
+  },
+  {
+   "id": "dev2-a:sw_red",
+   "shot": "dev2-a",
+   "target": "sw_red",
+   "group": "swatch",
+   "instruction": "click the red circle",
+   "bbox": [
+    21,
+    319,
+    117,
+    394
+   ]
+  },
+  {
+   "id": "dev2-a:sw_green",
+   "shot": "dev2-a",
+   "target": "sw_green",
+   "group": "swatch",
+   "instruction": "click the green circle",
+   "bbox": [
+    129,
+    319,
+    225,
+    394
+   ]
+  },
+  {
+   "id": "dev2-a:sw_blue",
+   "shot": "dev2-a",
+   "target": "sw_blue",
+   "group": "swatch",
+   "instruction": "click the blue circle",
+   "bbox": [
+    237,
+    319,
+    333,
+    394
+   ]
+  },
+  {
+   "id": "dev2-a:ico_paw",
+   "shot": "dev2-a",
+   "target": "ico_paw",
+   "group": "icon",
+   "instruction": "click the large paw icon",
+   "bbox": [
+    345,
+    319,
+    441,
+    394
+   ]
+  },
+  {
+   "id": "dev2-a:ico_star",
+   "shot": "dev2-a",
+   "target": "ico_star",
+   "group": "icon",
+   "instruction": "click the yellow star icon",
+   "bbox": [
+    453,
+    319,
+    549,
+    394
+   ]
+  },
+  {
+   "id": "dev2-a:ico_heart",
+   "shot": "dev2-a",
+   "target": "ico_heart",
+   "group": "icon",
+   "instruction": "click the heart icon",
+   "bbox": [
+    21,
+    406,
+    117,
+    481
+   ]
+  },
+  {
+   "id": "dev2-a:ico_moon",
+   "shot": "dev2-a",
+   "target": "ico_moon",
+   "group": "icon",
+   "instruction": "click the moon icon",
+   "bbox": [
+    129,
+    406,
+    225,
+    481
+   ]
+  },
+  {
+   "id": "dev2-a:ico_bell",
+   "shot": "dev2-a",
+   "target": "ico_bell",
+   "group": "icon",
+   "instruction": "click the bell icon",
+   "bbox": [
+    237,
+    406,
+    333,
+    481
+   ]
+  },
+  {
+   "id": "dev2-a:tb_export_pdf",
+   "shot": "dev2-a",
+   "target": "tb_export_pdf",
+   "group": "similar",
+   "instruction": "click the Export PDF button",
+   "bbox": [
+    345,
+    406,
+    441,
+    481
+   ]
+  },
+  {
+   "id": "dev2-a:tb_export_png",
+   "shot": "dev2-a",
+   "target": "tb_export_png",
+   "group": "similar",
+   "instruction": "click the Export PNG button",
+   "bbox": [
+    453,
+    406,
+    549,
+    481
+   ]
+  },
+  {
+   "id": "dev2-a:chip_turbo",
+   "shot": "dev2-a",
+   "target": "chip_turbo",
+   "group": "chip",
+   "instruction": "click the Turbo chip",
+   "bbox": [
+    21,
+    493,
+    117,
+    568
+   ]
+  },
+  {
+   "id": "dev2-a:chip_quiet",
+   "shot": "dev2-a",
+   "target": "chip_quiet",
+   "group": "chip",
+   "instruction": "click the Quiet chip",
+   "bbox": [
+    129,
+    493,
+    225,
+    568
+   ]
+  },
+  {
+   "id": "dev2-a:chip_eco",
+   "shot": "dev2-a",
+   "target": "chip_eco",
+   "group": "chip",
+   "instruction": "click the Eco chip",
+   "bbox": [
+    237,
+    493,
+    333,
+    568
+   ]
+  },
+  {
+   "id": "dev2-a:tog_night",
+   "shot": "dev2-a",
+   "target": "tog_night",
+   "group": "toggle",
+   "instruction": "click the Night mode toggle",
+   "bbox": [
+    345,
+    493,
+    441,
+    568
+   ]
+  },
+  {
+   "id": "dev2-a:menu_file",
+   "shot": "dev2-a",
+   "target": "menu_file",
+   "group": "menu",
+   "instruction": "open the File menu",
+   "bbox": [
+    0,
+    0,
+    52,
+    32
+   ]
+  },
+  {
+   "id": "dev2-a:menu_view",
+   "shot": "dev2-a",
+   "target": "menu_view",
+   "group": "menu",
+   "instruction": "open the View menu",
+   "bbox": [
+    52,
+    0,
+    111,
+    32
+   ]
+  },
+  {
+   "id": "dev2-a:menu_tools",
+   "shot": "dev2-a",
+   "target": "menu_tools",
+   "group": "menu",
+   "instruction": "open the Tools menu",
+   "bbox": [
+    111,
+    0,
+    173,
+    32
+   ]
+  },
+  {
+   "id": "dev2-b:btn_save_draft",
+   "shot": "dev2-b",
+   "target": "btn_save_draft",
+   "group": "similar",
+   "instruction": "click the Save draft button",
+   "bbox": [
+    144,
+    42,
+    229,
+    73
+   ]
+  },
+  {
+   "id": "dev2-b:btn_save_copy",
+   "shot": "dev2-b",
+   "target": "btn_save_copy",
+   "group": "similar",
+   "instruction": "click the Save copy button",
+   "bbox": [
+    235,
+    42,
+    320,
+    73
+   ]
+  },
+  {
+   "id": "dev2-b:chk_autosave",
+   "shot": "dev2-b",
+   "target": "chk_autosave",
+   "group": "checkbox",
+   "instruction": "click the Auto-save checkbox",
+   "bbox": [
+    9,
+    109,
+    95,
+    133
+   ]
+  },
+  {
+   "id": "dev2-b:rad_low",
+   "shot": "dev2-b",
+   "target": "rad_low",
+   "group": "radio",
+   "instruction": "select the Low option",
+   "bbox": [
+    53,
+    139,
+    107,
+    163
+   ]
+  },
+  {
+   "id": "dev2-b:rad_med",
+   "shot": "dev2-b",
+   "target": "rad_med",
+   "group": "radio",
+   "instruction": "select the Medium option",
+   "bbox": [
+    113,
+    139,
+    190,
+    163
+   ]
+  },
+  {
+   "id": "dev2-b:rad_high",
+   "shot": "dev2-b",
+   "target": "rad_high",
+   "group": "radio",
+   "instruction": "select the High option",
+   "bbox": [
+    196,
+    139,
+    254,
+    163
+   ]
+  },
+  {
+   "id": "dev2-b:dlg_ok",
+   "shot": "dev2-b",
+   "target": "dlg_ok",
+   "group": "dialog",
+   "instruction": "click OK",
+   "bbox": [
+    826,
+    318,
+    868,
+    348
+   ]
+  },
+  {
+   "id": "dev2-b:dlg_dismiss",
+   "shot": "dev2-b",
+   "target": "dlg_dismiss",
+   "group": "dialog",
+   "instruction": "click Dismiss",
+   "bbox": [
+    874,
+    318,
+    940,
+    348
+   ]
+  },
+  {
+   "id": "dev2-b:sw_red",
+   "shot": "dev2-b",
+   "target": "sw_red",
+   "group": "swatch",
+   "instruction": "click the red circle",
+   "bbox": [
+    21,
+    377,
+    117,
+    452
+   ]
+  },
+  {
+   "id": "dev2-b:sw_green",
+   "shot": "dev2-b",
+   "target": "sw_green",
+   "group": "swatch",
+   "instruction": "click the green circle",
+   "bbox": [
+    129,
+    377,
+    225,
+    452
+   ]
+  },
+  {
+   "id": "dev2-b:sw_blue",
+   "shot": "dev2-b",
+   "target": "sw_blue",
+   "group": "swatch",
+   "instruction": "click the blue circle",
+   "bbox": [
+    237,
+    377,
+    333,
+    452
+   ]
+  },
+  {
+   "id": "dev2-b:ico_paw",
+   "shot": "dev2-b",
+   "target": "ico_paw",
+   "group": "icon",
+   "instruction": "click the large paw icon",
+   "bbox": [
+    345,
+    377,
+    441,
+    452
+   ]
+  },
+  {
+   "id": "dev2-b:ico_star",
+   "shot": "dev2-b",
+   "target": "ico_star",
+   "group": "icon",
+   "instruction": "click the yellow star icon",
+   "bbox": [
+    453,
+    377,
+    549,
+    452
+   ]
+  },
+  {
+   "id": "dev2-b:ico_heart",
+   "shot": "dev2-b",
+   "target": "ico_heart",
+   "group": "icon",
+   "instruction": "click the heart icon",
+   "bbox": [
+    21,
+    464,
+    117,
+    539
+   ]
+  },
+  {
+   "id": "dev2-b:ico_moon",
+   "shot": "dev2-b",
+   "target": "ico_moon",
+   "group": "icon",
+   "instruction": "click the moon icon",
+   "bbox": [
+    129,
+    464,
+    225,
+    539
+   ]
+  },
+  {
+   "id": "dev2-b:ico_bell",
+   "shot": "dev2-b",
+   "target": "ico_bell",
+   "group": "icon",
+   "instruction": "click the bell icon",
+   "bbox": [
+    237,
+    464,
+    333,
+    539
+   ]
+  },
+  {
+   "id": "dev2-c:act_compact",
+   "shot": "dev2-c",
+   "target": "act_compact",
+   "group": "menuitem",
+   "instruction": "click Compact mode",
+   "bbox": [
+    55,
+    35,
+    185,
+    60
+   ]
+  },
+  {
+   "id": "dev2-c:act_wide",
+   "shot": "dev2-c",
+   "target": "act_wide",
+   "group": "menuitem",
+   "instruction": "click Wide mode",
+   "bbox": [
+    55,
+    60,
+    185,
+    85
+   ]
+  },
+  {
+   "id": "dev2-c:menu_file",
+   "shot": "dev2-c",
+   "target": "menu_file",
+   "group": "menu",
+   "instruction": "open the File menu",
+   "bbox": [
+    0,
+    0,
+    52,
+    32
+   ]
+  },
+  {
+   "id": "dev2-c:menu_tools",
+   "shot": "dev2-c",
+   "target": "menu_tools",
+   "group": "menu",
+   "instruction": "open the Tools menu",
+   "bbox": [
+    111,
+    0,
+    173,
+    32
+   ]
+  },
+  {
+   "id": "dev3-a:btn_apply",
+   "shot": "dev3-a",
+   "target": "btn_apply",
+   "group": "button",
+   "instruction": "click the Apply button",
+   "bbox": [
+    664,
+    62,
+    754,
+    110
+   ]
+  },
+  {
+   "id": "dev3-a:btn_cancel",
+   "shot": "dev3-a",
+   "target": "btn_cancel",
+   "group": "button",
+   "instruction": "click the Cancel button",
+   "bbox": [
+    560,
+    62,
+    656,
+    110
+   ]
+  },
+  {
+   "id": "dev3-a:btn_save_draft",
+   "shot": "dev3-a",
+   "target": "btn_save_draft",
+   "group": "similar",
+   "instruction": "click the Save draft button",
+   "bbox": [
+    424,
+    62,
+    550,
+    110
+   ]
+  },
+  {
+   "id": "dev3-a:btn_save_copy",
+   "shot": "dev3-a",
+   "target": "btn_save_copy",
+   "group": "similar",
+   "instruction": "click the Save copy button",
+   "bbox": [
+    290,
+    62,
+    416,
+    110
+   ]
+  },
+  {
+   "id": "dev3-a:btn_show_dialog",
+   "shot": "dev3-a",
+   "target": "btn_show_dialog",
+   "group": "button",
+   "instruction": "click the Show dialog button",
+   "bbox": [
+    135,
+    62,
+    280,
+    110
+   ]
+  },
+  {
+   "id": "dev3-a:btn_counter",
+   "shot": "dev3-a",
+   "target": "btn_counter",
+   "group": "button",
+   "instruction": "click the Add one button",
+   "bbox": [
+    14,
+    62,
+    126,
+    110
+   ]
+  },
+  {
+   "id": "dev3-a:chk_notify",
+   "shot": "dev3-a",
+   "target": "chk_notify",
+   "group": "checkbox",
+   "instruction": "click the Enable notifications checkbox",
+   "bbox": [
+    14,
+    120,
+    218,
+    156
+   ]
+  },
+  {
+   "id": "dev3-a:chk_autosave",
+   "shot": "dev3-a",
+   "target": "chk_autosave",
+   "group": "checkbox",
+   "instruction": "click the Auto-save checkbox",
+   "bbox": [
+    14,
+    164,
+    142,
+    200
+   ]
+  },
+  {
+   "id": "dev3-a:rad_low",
+   "shot": "dev3-a",
+   "target": "rad_low",
+   "group": "radio",
+   "instruction": "select the Low option",
+   "bbox": [
+    80,
+    210,
+    160,
+    246
+   ]
+  },
+  {
+   "id": "dev3-a:rad_med",
+   "shot": "dev3-a",
+   "target": "rad_med",
+   "group": "radio",
+   "instruction": "select the Medium option",
+   "bbox": [
+    170,
+    210,
+    285,
+    246
+   ]
+  },
+  {
+   "id": "dev3-a:rad_high",
+   "shot": "dev3-a",
+   "target": "rad_high",
+   "group": "radio",
+   "instruction": "select the High option",
+   "bbox": [
+    294,
+    210,
+    381,
+    246
+   ]
+  },
+  {
+   "id": "dev3-a:txt_note",
+   "shot": "dev3-a",
+   "target": "txt_note",
+   "group": "textfield",
+   "instruction": "click the Note text field",
+   "bbox": [
+    98,
+    254,
+    802,
+    296
+   ]
+  },
+  {
+   "id": "dev3-a:txt_name",
+   "shot": "dev3-a",
+   "target": "txt_name",
+   "group": "textfield",
+   "instruction": "click the Name text field",
+   "bbox": [
+    98,
+    306,
+    802,
+    348
+   ]
+  },
+  {
+   "id": "dev3-a:ico_paw",
+   "shot": "dev3-a",
+   "target": "ico_paw",
+   "group": "icon",
+   "instruction": "click the paw icon",
+   "bbox": [
+    32,
+    480,
+    148,
+    571
+   ]
+  },
+  {
+   "id": "dev3-a:ico_star",
+   "shot": "dev3-a",
+   "target": "ico_star",
+   "group": "icon",
+   "instruction": "click the star icon",
+   "bbox": [
+    166,
+    480,
+    284,
+    571
+   ]
+  },
+  {
+   "id": "dev3-a:ico_heart",
+   "shot": "dev3-a",
+   "target": "ico_heart",
+   "group": "icon",
+   "instruction": "click the heart icon",
+   "bbox": [
+    302,
+    480,
+    418,
+    571
+   ]
+  },
+  {
+   "id": "dev3-a:ico_moon",
+   "shot": "dev3-a",
+   "target": "ico_moon",
+   "group": "icon",
+   "instruction": "click the moon icon",
+   "bbox": [
+    436,
+    480,
+    554,
+    571
+   ]
+  },
+  {
+   "id": "dev3-a:ico_bell",
+   "shot": "dev3-a",
+   "target": "ico_bell",
+   "group": "icon",
+   "instruction": "click the bell icon",
+   "bbox": [
+    572,
+    480,
+    688,
+    571
+   ]
+  },
+  {
+   "id": "dev3-a:chip_turbo",
+   "shot": "dev3-a",
+   "target": "chip_turbo",
+   "group": "chip",
+   "instruction": "click the Turbo chip",
+   "bbox": [
+    706,
+    480,
+    824,
+    571
+   ]
+  },
+  {
+   "id": "dev3-a:chip_quiet",
+   "shot": "dev3-a",
+   "target": "chip_quiet",
+   "group": "chip",
+   "instruction": "click the Quiet chip",
+   "bbox": [
+    842,
+    480,
+    958,
+    571
+   ]
+  },
+  {
+   "id": "dev3-a:chip_eco",
+   "shot": "dev3-a",
+   "target": "chip_eco",
+   "group": "chip",
+   "instruction": "click the Eco chip",
+   "bbox": [
+    32,
+    589,
+    148,
+    681
+   ]
+  },
+  {
+   "id": "dev3-a:tog_night",
+   "shot": "dev3-a",
+   "target": "tog_night",
+   "group": "toggle",
+   "instruction": "click the Night mode toggle",
+   "bbox": [
+    166,
+    589,
+    284,
+    681
+   ]
+  },
+  {
+   "id": "dev3-a:sw_red",
+   "shot": "dev3-a",
+   "target": "sw_red",
+   "group": "swatch",
+   "instruction": "click the red circle",
+   "bbox": [
+    302,
+    589,
+    418,
+    681
+   ]
+  },
+  {
+   "id": "dev3-a:sw_green",
+   "shot": "dev3-a",
+   "target": "sw_green",
+   "group": "swatch",
+   "instruction": "click the green circle",
+   "bbox": [
+    436,
+    589,
+    554,
+    681
+   ]
+  },
+  {
+   "id": "dev3-a:sw_blue",
+   "shot": "dev3-a",
+   "target": "sw_blue",
+   "group": "swatch",
+   "instruction": "click the blue circle",
+   "bbox": [
+    572,
+    589,
+    688,
+    681
+   ]
+  },
+  {
+   "id": "dev3-a:tb_export_pdf",
+   "shot": "dev3-a",
+   "target": "tb_export_pdf",
+   "group": "similar",
+   "instruction": "click the Export PDF button",
+   "bbox": [
+    706,
+    589,
+    824,
+    681
+   ]
+  },
+  {
+   "id": "dev3-a:tb_export_png",
+   "shot": "dev3-a",
+   "target": "tb_export_png",
+   "group": "similar",
+   "instruction": "click the Export PNG button",
+   "bbox": [
+    842,
+    589,
+    958,
+    681
+   ]
+  },
+  {
+   "id": "dev3-a:menu_file",
+   "shot": "dev3-a",
+   "target": "menu_file",
+   "group": "menu",
+   "instruction": "open the File menu",
+   "bbox": [
+    0,
+    0,
+    78,
+    47
+   ]
+  },
+  {
+   "id": "dev3-a:menu_view",
+   "shot": "dev3-a",
+   "target": "menu_view",
+   "group": "menu",
+   "instruction": "open the View menu",
+   "bbox": [
+    78,
+    0,
+    168,
+    47
+   ]
+  },
+  {
+   "id": "dev3-a:menu_tools",
+   "shot": "dev3-a",
+   "target": "menu_tools",
+   "group": "menu",
+   "instruction": "open the Tools menu",
+   "bbox": [
+    168,
+    0,
+    261,
+    47
+   ]
+  },
+  {
+   "id": "dev3-b:btn_save_draft",
+   "shot": "dev3-b",
+   "target": "btn_save_draft",
+   "group": "similar",
+   "instruction": "click the Save draft button",
+   "bbox": [
+    424,
+    62,
+    550,
+    110
+   ]
+  },
+  {
+   "id": "dev3-b:btn_save_copy",
+   "shot": "dev3-b",
+   "target": "btn_save_copy",
+   "group": "similar",
+   "instruction": "click the Save copy button",
+   "bbox": [
+    290,
+    62,
+    416,
+    110
+   ]
+  },
+  {
+   "id": "dev3-b:chk_autosave",
+   "shot": "dev3-b",
+   "target": "chk_autosave",
+   "group": "checkbox",
+   "instruction": "click the Auto-save checkbox",
+   "bbox": [
+    14,
+    164,
+    142,
+    200
+   ]
+  },
+  {
+   "id": "dev3-b:rad_low",
+   "shot": "dev3-b",
+   "target": "rad_low",
+   "group": "radio",
+   "instruction": "select the Low option",
+   "bbox": [
+    80,
+    210,
+    160,
+    246
+   ]
+  },
+  {
+   "id": "dev3-b:rad_med",
+   "shot": "dev3-b",
+   "target": "rad_med",
+   "group": "radio",
+   "instruction": "select the Medium option",
+   "bbox": [
+    170,
+    210,
+    285,
+    246
+   ]
+  },
+  {
+   "id": "dev3-b:rad_high",
+   "shot": "dev3-b",
+   "target": "rad_high",
+   "group": "radio",
+   "instruction": "select the High option",
+   "bbox": [
+    294,
+    210,
+    381,
+    246
+   ]
+  },
+  {
+   "id": "dev3-b:dlg_ok",
+   "shot": "dev3-b",
+   "target": "dlg_ok",
+   "group": "dialog",
+   "instruction": "click OK",
+   "bbox": [
+    1149,
+    478,
+    1212,
+    523
+   ]
+  },
+  {
+   "id": "dev3-b:dlg_dismiss",
+   "shot": "dev3-b",
+   "target": "dlg_dismiss",
+   "group": "dialog",
+   "instruction": "click Dismiss",
+   "bbox": [
+    1221,
+    478,
+    1320,
+    523
+   ]
+  },
+  {
+   "id": "dev3-b:ico_paw",
+   "shot": "dev3-b",
+   "target": "ico_paw",
+   "group": "icon",
+   "instruction": "click the paw icon",
+   "bbox": [
+    32,
+    567,
+    148,
+    658
+   ]
+  },
+  {
+   "id": "dev3-b:ico_star",
+   "shot": "dev3-b",
+   "target": "ico_star",
+   "group": "icon",
+   "instruction": "click the star icon",
+   "bbox": [
+    166,
+    567,
+    284,
+    658
+   ]
+  },
+  {
+   "id": "dev3-b:ico_heart",
+   "shot": "dev3-b",
+   "target": "ico_heart",
+   "group": "icon",
+   "instruction": "click the heart icon",
+   "bbox": [
+    302,
+    567,
+    418,
+    658
+   ]
+  },
+  {
+   "id": "dev3-b:ico_moon",
+   "shot": "dev3-b",
+   "target": "ico_moon",
+   "group": "icon",
+   "instruction": "click the moon icon",
+   "bbox": [
+    436,
+    567,
+    554,
+    658
+   ]
+  },
+  {
+   "id": "dev3-b:ico_bell",
+   "shot": "dev3-b",
+   "target": "ico_bell",
+   "group": "icon",
+   "instruction": "click the bell icon",
+   "bbox": [
+    572,
+    567,
+    688,
+    658
+   ]
+  },
+  {
+   "id": "dev3-b:sw_red",
+   "shot": "dev3-b",
+   "target": "sw_red",
+   "group": "swatch",
+   "instruction": "click the red circle",
+   "bbox": [
+    302,
+    676,
+    418,
+    768
+   ]
+  },
+  {
+   "id": "dev3-b:sw_green",
+   "shot": "dev3-b",
+   "target": "sw_green",
+   "group": "swatch",
+   "instruction": "click the green circle",
+   "bbox": [
+    436,
+    676,
+    554,
+    768
+   ]
+  },
+  {
+   "id": "dev3-b:sw_blue",
+   "shot": "dev3-b",
+   "target": "sw_blue",
+   "group": "swatch",
+   "instruction": "click the blue circle",
+   "bbox": [
+    572,
+    676,
+    688,
+    768
+   ]
+  },
+  {
+   "id": "dev3-c:act_compact",
+   "shot": "dev3-c",
+   "target": "act_compact",
+   "group": "menuitem",
+   "instruction": "click Compact mode",
+   "bbox": [
+    82,
+    52,
+    275,
+    89
+   ]
+  },
+  {
+   "id": "dev3-c:act_wide",
+   "shot": "dev3-c",
+   "target": "act_wide",
+   "group": "menuitem",
+   "instruction": "click Wide mode",
+   "bbox": [
+    82,
+    89,
+    275,
+    126
+   ]
+  },
+  {
+   "id": "dev3-c:menu_file",
+   "shot": "dev3-c",
+   "target": "menu_file",
+   "group": "menu",
+   "instruction": "open the File menu",
+   "bbox": [
+    0,
+    0,
+    78,
+    47
+   ]
+  },
+  {
+   "id": "dev3-c:menu_tools",
+   "shot": "dev3-c",
+   "target": "menu_tools",
+   "group": "menu",
+   "instruction": "open the Tools menu",
+   "bbox": [
+    168,
+    0,
+    261,
+    47
+   ]
+  }
+ ]
+}

@@ -115,6 +115,7 @@ class Controller:
         self.sm = StateMachine()
         self.stop_ctl = StopController()
         self.uia = Uia(cfg.uia.max_elements, cfg.uia.timeout_s)
+        self.uia.warm()         # start it now, in the background, so nobody waits on it later
         self.perception = Perception(cfg.capture.fps, tuple(cfg.capture.change_grid), cfg.capture.change_threshold)
         self.approvals = ApprovalStore(cfg.limits.confirm_expiry_s)
         self.gate = Gate(cfg, self.stop_ctl, self.uia, self.approvals)
@@ -175,6 +176,8 @@ class Controller:
     # ------------------------------------------------------------ user-driven session control
     def arm(self, pin: WindowPin, app_opt_in: bool = False) -> None:
         """explicit user action: start a session pinned to one window."""
+        if not self.uia.warm(15.0):
+            raise RuntimeError("ui automation didn't come up, so there is nothing to check targets against")
         with self._lock:
             if self.require_hotkey and not self.hotkey_ok:
                 raise PermissionError(f"stop hotkey {self.cfg.session.stop_hotkey} isn't registered, so execution stays off: {self.hotkey.error}")

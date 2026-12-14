@@ -29,7 +29,7 @@ class Frame:
 def grab_region(region: Rect, sct: "mss.base.MSSBase | None" = None, frame_id: int = 0) -> Frame:
     """one-shot grab. cursor is not included (mss default), which is what we want."""
     own = sct is None
-    sct = sct or mss.mss()
+    sct = sct or mss.MSS()
     try:
         shot = sct.grab({"left": region.left, "top": region.top, "width": region.width, "height": region.height})
         arr = np.frombuffer(shot.raw, dtype=np.uint8).reshape(shot.height, shot.width, 4)
@@ -84,7 +84,7 @@ class CaptureLoop:
     def _loop(self) -> None:
         period = 1.0 / max(1.0, self.target_fps)
         try:
-            with mss.mss() as sct:
+            with mss.MSS() as sct:
                 nxt = time.perf_counter()
                 while self._run.is_set():
                     region = self._region

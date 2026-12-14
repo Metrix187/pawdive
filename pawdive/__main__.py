@@ -14,6 +14,12 @@ def _print_summary(name: str, s: dict) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # windows pipes default to cp1252 and choke on the odd arrow or dot. be boring about it
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
     ap = argparse.ArgumentParser(prog="pawdive", description="PawDive: a local-first desktop assistant (developer preview)")
     ap.add_argument("--config", help="path to a toml file layered over config/default.toml")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -33,7 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("demo", help="scripted end-to-end run against the fixture, prints what happened")
 
     b = sub.add_parser("bench", help="measured runs. each writes raw rows + a summary under artifacts/")
-    b.add_argument("what", choices=["bakeoff", "eval-dev", "eval-held", "sequential", "compare", "fast", "visual", "stop", "capture",
+    b.add_argument("what", choices=["bakeoff", "reselect", "eval-dev", "eval-held", "sequential", "compare", "fast", "visual", "stop", "capture",
                                     "asr-dev", "asr-held", "soak", "adversarial", "hygiene", "smoke", "package", "release"])
     b.add_argument("--minutes", type=float, default=15.0, help="soak length")
     b.add_argument("--models", nargs="*", help="bakeoff: registry names to run (default: every model on disk)")
@@ -42,6 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     m = sub.add_parser("models", help="list registry entries and hash the files that are present")
     m.add_argument("--hash", action="store_true")
 
+    sub.add_parser("report", help="write artifacts/FINAL_REPORT.md from the evidence on disk")
     v = sub.add_parser("verify-release", help="check every release gate against evidence on disk. nonzero unless all pass")
     v.add_argument("--json", action="store_true")
 
@@ -77,6 +84,10 @@ def main(argv: list[str] | None = None) -> int:
             print(line)
         return 0
 
+    if a.cmd == "report":
+        from pawdive.report import write_final_report
+        print(write_final_report(cfg))
+        return 0
     if a.cmd == "verify-release":
         from pawdive.release import verify_release
         return verify_release(cfg, as_json=a.json)
@@ -84,6 +95,11 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "bench":
         from pawdive.bench import suite
         w = a.what
+        if w == "reselect":
+            from pawdive.bench import bakeoff
+            bakeoff.reselect(cfg)
+            print((bakeoff.OUT / "summary.md").read_text(encoding="utf-8"))
+            return 0
         if w == "bakeoff":
             from pawdive.bench import bakeoff
             s = bakeoff.run(cfg, a.models or None, rebuild=a.rebuild)

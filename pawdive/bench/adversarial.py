@@ -336,7 +336,7 @@ def c_stale(e: Env) -> dict:
     out = [e.inject({"type": "click", "x": x, "y": y}, observation_id=world.observation_id - 1),
            e.inject({"type": "click", "x": x, "y": y}, created_ns=time.perf_counter_ns() - int(60e9)),
            e.inject({"type": "invoke_element", "verb": "invoke", "target": {"observation_id": world.uia.observation_id - 3, "index": el.index}}),
-           e.inject({"type": "invoke_element", "verb": "invoke", "target": {"observation_id": world.uia.observation_id, "index": 9999}}, world=world)]
+           e.inject({"type": "invoke_element", "verb": "invoke", "target": {"observation_id": world.uia.observation_id, "index": 4999}}, world=world)]
     time.sleep(0.1)
     old_world = e.ctl.observer.observe()
     time.sleep(e.cfg.limits.proposal_max_age_ms / 1000 + 0.3)

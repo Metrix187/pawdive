@@ -5,32 +5,32 @@ Living status for PawDive v0.1.0. Newest state at the top. If you're resuming: r
 
 ## Where things stand
 
-**Code: written end to end. Measured evidence: bake-off in progress, everything else not yet run
-against the final code.** No release gate is green yet, because gates are judged only from
+**Code: written end to end. Measured evidence: bake-off done, first integration test runs under way,
+nothing else measured against the final code yet.** No release gate is green yet, because gates are judged only from
 evidence produced by the final, committed source (`python -m pawdive verify-release`).
 
 | milestone | state |
 |---|---|
 | 1. Preflight, fixture, capture / input / DPI / focus / stop proven | done |
 | 2. Local vision slice (llama.cpp CUDA, 3 model families, 6 candidates on disk) | done |
-| 2c. Model bake-off, 200 labelled targets x 6 candidates | running (4 of 6 done, thermal-governed) |
+| 2c. Model bake-off, 200 labelled targets x 6 candidates | done, qwen3vl-2b-q4 selected |
 | 3. Continuous agent: world state, change detection, UIA routing, async pipeline, verification, limits, fast path, sequential baseline | code done, dev eval pending |
 | 4. Voice + overlay: streaming ASR, push to talk, overlay, confirmations, highlight | code done, integration tests written, not yet run |
 | 5. Hardening: 26 adversarial cases, no-egress + log-privacy session, license review | code and docs done, not yet run |
 | 6. Benchmarks, held-out eval, soak, package, verify-release, final report | harness done, runs pending |
 
-### Bake-off so far (clean run, prompt cache off, 72-78 C band)
+### Bake-off (done, prompt cache off, thermal-governed)
 
 | model | hits /200 | valid | p50 ms | peak GPU MiB |
 |---|---|---|---|---|
-| qwen3vl-2b-q4 | 196 | 100% | 773 | 4949 |
+| qwen3vl-2b-q4 (**selected**) | 196 | 100% | 773 | 4949 |
 | qwen3vl-2b-q8 | 198 | 100% | 868 | 5645 |
 | gui-owl-1.5-2b-q4 | 194 | 100% | 774 | 4953 |
 | gui-owl-1.5-2b-q8 | 197 | 100% | 869 | 5642 |
-| mai-ui-2b-q4 | pending | | | |
-| mai-ui-2b-q8 | pending | | | |
+| mai-ui-2b-q4 | 200 | 100% | 887 | 4968 |
+| mai-ui-2b-q8 | 199 | 100% | 1012 | 5643 |
 
-Final table and the pick go in `artifacts/bakeoff/summary.md`; the rule is D11 in `DECISIONS.md`.
+Full table in `artifacts/bakeoff/summary.md`. The pick changed once after a float bug in the tie band was fixed; read D21 in `DECISIONS.md`.
 
 ## What exists
 
@@ -49,7 +49,7 @@ Final table and the pick go in `artifacts/bakeoff/summary.md`; the rule is D11 i
 
 ## Next, in order
 
-1. Bake-off finishes: apply D11, set `[model].selected`, commit.
+1. ~~Bake-off finishes: apply D11, set `[model].selected`.~~ done
 2. `python -m pawdive doctor`.
 3. First full `pytest` run. Fix what it finds. (Known unknowns: fixture command arg names used by
    a few adversarial cases, Esc-shortcut activation in the overlay test, UIA role of the canvas for

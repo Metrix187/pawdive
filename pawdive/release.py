@@ -419,7 +419,7 @@ def run_release_suite(cfg: Config, soak_minutes: float = SOAK_MINUTES) -> int:
     from pawdive.bench import suite
     from pawdive.demo import run_demo
     from pawdive.doctor import run_doctor
-    from pawdive.runtime import GpuSampler
+    from pawdive.runtime import GpuSampler, provenance
     gpu = GpuSampler()
     done: list[tuple[str, str, float]] = []
 
@@ -437,9 +437,10 @@ def run_release_suite(cfg: Config, soak_minutes: float = SOAK_MINUTES) -> int:
         done.append((name, status, time.perf_counter() - t0))
         print(f"--- {name}: {status} ({done[-1][2]:.0f} s)", flush=True)
 
+    step("model file hashes", lambda: provenance(None, True))
     step("doctor", lambda: run_doctor(cfg))
     # the test run includes the adversarial suite and the egress / log-privacy session, and writes their evidence files
-    step("tests (unit, integration, adversarial, egress, privacy)", lambda: subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=str(ROOT)).returncode)
+    step("tests (unit, integration, adversarial, egress, privacy)", lambda: subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=str(ROOT), timeout=2700).returncode)
     step("eval dev (hybrid)", lambda: suite.eval_tasks(cfg, "dev", "hybrid"))
     step("eval dev (sequential baseline)", lambda: suite.eval_tasks(cfg, "dev", "sequential"))
     step("compare", lambda: suite.compare_modes(cfg))
@@ -458,4 +459,7 @@ def run_release_suite(cfg: Config, soak_minutes: float = SOAK_MINUTES) -> int:
     write_json(ART / "release" / "suite_run.json", {**stamp("release_suite", cfg, "hardware-measured"),
                                                     "steps": [{"step": n, "status": s, "seconds": round(t, 1)} for n, s, t in done]})
     print("\n" + md_table(["step", "status", "seconds"], [[n, s, f"{t:.0f}"] for n, s, t in done]))
-    return verify_release(cfg)
+    rc = verify_release(cfg)
+    from pawdive.report import write_final_report
+    print(f"report: {write_final_report(cfg)}")
+    return rc

@@ -96,6 +96,20 @@ class Uia:
         self._cache_req = None
         self._obs = 0
         self._obs_lock = threading.Lock()
+        self._warm = None
+
+    def warm(self, wait_s: float | None = None) -> bool:
+        """get the COM thread started ahead of time. the first call imports a big generated module and sets up
+        UI Automation, which can take a couple of seconds, and a task's first observation shouldn't be the one paying for it.
+        with wait_s it blocks (bounded) until that's done."""
+        if self._warm is None:
+            self._warm = self._pool.submit(lambda: self._ia is not None)
+        if wait_s is None:
+            return self._warm.done()
+        try:
+            return bool(self._warm.result(wait_s))
+        except Exception:
+            return False
 
     def _init(self) -> None:
         import comtypes

@@ -43,4 +43,6 @@ include = ["pawdive*", "fixtures*"]
 testpaths = ["tests"]
 addopts = "-ra -p no:cacheprovider --junitxml=artifacts/tests/junit.xml"
 junit_family = "xunit2"
+# if something hangs, dump every thread's stack after this long so the log says where
+faulthandler_timeout = 180
 # a test that needs the gpu or the desktop and can't have it must fail, not skip. see tests/conftest.py

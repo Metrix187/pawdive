@@ -399,13 +399,14 @@ class NativeInput:
     def move_to(self, x: int, y: int, guard: Guard) -> None:
         vx, vy = user32.GetSystemMetrics(SM_XVIRTUALSCREEN), user32.GetSystemMetrics(SM_YVIRTUALSCREEN)
         vw, vh = user32.GetSystemMetrics(SM_CXVIRTUALSCREEN), user32.GetSystemMetrics(SM_CYVIRTUALSCREEN)
-        # +0.5-ish rounding so the 0..65535 grid lands back on the pixel we meant
-        nx = int(((x - vx) * 65536 + vw // 2) // vw)
-        ny = int(((y - vy) * 65536 + vh // 2) // vh)
+        # windows turns the 0..65535 grid back into pixels by truncating (n * width >> 16), so round UP here.
+        # rounding to nearest put about half of all targets one pixel left of where we aimed
+        nx = -(-(x - vx) * 65536 // vw)
+        ny = -(-(y - vy) * 65536 // vh)
         self._emit(self._mouse(MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK, nx, ny),
                    guard, "mouse_move", x=x, y=y)
         got = cursor_pos()
-        if abs(got[0] - x) > 1 or abs(got[1] - y) > 1:
+        if got != (x, y):
             # one settle retry, pointer ballistics can lag a frame
             time.sleep(0.005)
             got = cursor_pos()
