@@ -78,6 +78,22 @@ Full table in `artifacts/bakeoff/summary.md`. The pick changed once after a floa
 2. Read spoken free-form requests back before acting, or refuse them when no control name matched.
 3. Look-alike targets far from the first guess (the paw case): needs more than a crop around the first answer.
 4. Human speech and a live microphone. Real-application mode on something disposable.
+5. Look at Dexter-1 0.8B as the clicking model (noted 2026-12-14, sky's pointer, nothing downloaded or run yet).
+   - Where: https://huggingface.co/SteelmanLabs/Dexter-1-0.8B, code at github.com/Steelman-Labs/dexter,
+     announced in https://x.com/steelmanlabs/status/2132577009947553846 ("let us know if you're building
+     an open source version of Skydive").
+   - What it is, per its own model card: Apache-2.0, 0.8B parameters, safetensors, released 2026-12-10,
+     built on Holo-3.1-0.8B / Qwen 3.5 0.8B. A vision-language-action model: one short instruction in,
+     then it watches the screen as video and moves the cursor itself, a new prediction about every 133 ms,
+     with a done / in progress / impossible status. Its input already includes a zoomed crop around the
+     cursor and a frame from 200 ms earlier, which is the closed-loop version of our second look (D22).
+   - Why it matters here: it's aimed at exactly our weak spots (look-alike targets, 1.7 s visual clicks).
+   - Open questions before any bake-off: the card says "4090-class GPU" and 700 ms+ per step is already
+     too slow for it, so does it hold its step rate on an 8 GB 4060 Laptop next to the desktop. It runs
+     through its own server and drives the mouse directly, so every state it emits would have to go
+     through our gate, executor and stop path instead. No GGUF route that I know of; two community
+     quantizations exist, unchecked. Its benchmark numbers are the vendor's, with a GPT planner on top.
+   - Not done and not mine to do: replying to that post or telling anyone about PawDive. That's sky's call.
 
 ## Known issues and open questions
 
