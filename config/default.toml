@@ -26,6 +26,10 @@ image_max_tokens = 2048
 max_output_tokens = 96
 request_timeout_s = 20.0
 gpu_layers = "all"
+# for "click the <thing>" on something only the model can find: ask a second time on a crop around the first
+# answer and go with the zoomed one. costs one more inference (about 0.7 s here), fixes look-alike mix-ups (D22)
+second_look = true
+second_look_frac = 0.5
 
 [limits]
 max_steps = 12

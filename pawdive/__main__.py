@@ -15,6 +15,9 @@ def _print_summary(name: str, s: dict) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     # windows pipes default to cp1252 and choke on the odd arrow or dot. be boring about it
+    # see real pixels, everywhere. without this a 125% display hands us scaled coordinates and a 1536x864 "1080p" screen
+    from pawdive.platform import windows as W
+    W.enable_dpi_awareness()
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")

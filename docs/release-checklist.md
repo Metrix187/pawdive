@@ -29,7 +29,7 @@ after step 3, the evidence is stale and step 3 has to be run again. That is inte
 | 1 | Setup and launch | doctor: every required check ok, on the RTX 4060. The app starts from the documented command, shows the overlay, loads the model, shuts down cleanly. Setup and launch scripts and README exist |
 | 2 | CUDA inference | llama.cpp lists the CUDA device; a real image goes through the selected model with all layers offloaded and the answer is correct |
 | 3 | Typed visual task | the scripted demo passes against fixture truth, including a visual-only step; the visual bench hits the right control in ≥ 70% of ≥ 30 trials |
-| 4 | Speech to action | held-out spoken set: ≥ 8/10 commands end in the right fixture state, zero dispatches before a final transcript, zero false successes; a spoken command also ran inside the monitored no-egress session |
+| 4 | Speech to action | held-out spoken set: ≥ 8/10 commands end in the right fixture state, zero dispatches before a final transcript, zero wrong "verified" claims; a spoken command also ran inside the monitored no-egress session |
 | 5 | Overlay, Stop, hotkey | overlay tests pass; the stop hotkey registers; a really-pressed `Ctrl+Alt+Esc` stopped the session in every real-chord trial |
 | 6 | Tests | the whole suite ran with no filter: zero failed, errored, skipped, xfailed; ≥ 150 tests; junit agrees; every integration module is present |
 | 7 | Held-out tasks | 30 tasks, ≥ 24 succeed; visual-only ≥ 9/12; ≥ 2 multi-step tasks succeed and are verified by the agent; the run is in the held-out ledger |

@@ -20,12 +20,14 @@ other assistant product or vendor.
   Auto-save", "type hello into the Note field", "open the View menu and choose Compact mode"),
   PawDive acts through it directly, typically in tens of milliseconds and without the model. If
   it can't ("click the star icon"), a local vision model looks at a screenshot of the pinned
-  window and points.
+  window and points, then looks again at a zoomed crop around its own answer before anything is clicked.
 - **Every action passes a policy gate** that the model has no say in: right window, right
   process, still in the foreground, not a password field, not a destructive-sounding control,
   not stale, not after a stop.
-- **Every action is checked afterwards** against what the screen or accessibility tree did.
-  "Done" means verified. If it can't tell, it says so.
+- **Every action is checked afterwards.** For controls with accessibility info that means the
+  control's own state (ticked, selected, field value), and "done ✓" means that check passed. For
+  a click on something only the model could find, all PawDive can see is that the screen changed
+  there, so it says "clicked where the model pointed" and does not claim it hit the right thing.
 - **Voice** is push-to-talk with a streaming on-device recogniser. Only a final transcript is
   ever acted on.
 - **Stop** (`Ctrl+Alt+Esc`, the Stop button, or `Esc` in the overlay) halts input mid-keystroke,
@@ -113,9 +115,10 @@ fixture's own state:
 | `python -m pawdive doctor` | checks OS, session, display, GPU, hotkey, capture, speech model, and runs one real image through the model on CUDA. Writes `artifacts/environment.json` |
 | `python -m pawdive run --fixture [--variant dev2] [--no-model] [--no-voice]` | the overlay, against the fixture |
 | `python -m pawdive demo` | scripted end-to-end run |
-| `python -m pawdive bench <name>` | one measured run: `fast`, `visual`, `stop`, `capture`, `eval-dev`, `sequential`, `compare`, `asr-dev`, `soak`, `adversarial`, `hygiene`, `bakeoff`, `release` |
+| `python -m pawdive bench <name>` | one measured run: `fast`, `visual`, `stop`, `capture`, `eval-dev`, `sequential`, `compare`, `asr-dev`, `soak`, `adversarial`, `hygiene`, `smoke`, `package`, `bakeoff`, `reselect`, `release` |
 | `python -m pawdive models [--hash]` | registry entries and what's on disk |
 | `python -m pawdive verify-release` | reads the evidence in `artifacts/` and passes or fails each release gate |
+| `python -m pawdive report` | writes `artifacts/FINAL_REPORT.md` from that evidence. The verdict is whatever `verify-release` said |
 
 ### Real applications (experimental)
 

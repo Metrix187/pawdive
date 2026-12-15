@@ -10,8 +10,10 @@ How every number in `artifacts/` is produced, what it does and doesn't mean, and
   accepted as release evidence.
 - **Ground truth comes from the fixture**, never from the agent. The fixture is a separate process
   with its own state. A task passes when the change in that state is *exactly* the expected one:
-  nothing missing, nothing extra. The agent's own verdict is recorded next to it, and
-  `false_success` counts the times it claimed success and was wrong.
+  nothing missing, nothing extra. The agent's own verdict is recorded next to it:
+  `false_success` counts the times it said "verified" and was wrong, and `unconfirmed_wrong`
+  counts the times it said "clicked where the model pointed, can't confirm" and the click was on
+  the wrong thing. The first should be zero. The second is the model's miss rate showing through.
 - **Raw rows are kept.** Each run writes a `.jsonl` with one row per trial and a `.json` summary
   (some also a `.md`). Summaries reference their raw file.
 - **Every evidence file is stamped**: creation time, git commit and tree, a digest of the source
@@ -74,9 +76,10 @@ commands the same ratios are applied (9/12, 8/10).
   event or UIA action being issued. For typed commands the clock starts at `submit()`; key travel
   and UI latency before that aren't included.
 - **Intent → verified**: until the verifier has confirmed the effect and the task is reported done.
-- **Warm visual**: model already loaded and warmed with two requests. Screenshot differs from the
-  previous request. Includes capture, PNG encode, inference, gate, input and (for "verified") the
-  wait for the screen to change.
+- **Warm visual**: model already loaded and warmed with two requests. The harness makes the model
+  server forget the previous prompt before every task (D26), so no task is answered from the cached
+  state of an identical earlier screenshot. Includes capture, PNG encode, both model calls (the first look and the zoomed
+  second look), gate, input and (for the total) the wait for the screen to change.
 - **Stop latency (receipt → done)**: from the hotkey thread timestamping the message it took off
   its queue, to: inhibit flag set, in-flight `SendInput` drained, held input released. It does not
   include keyboard hardware, the OS delivering `WM_HOTKEY`, or the model server noticing its

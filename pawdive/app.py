@@ -36,12 +36,23 @@ class FixtureApp:
         while time.monotonic() < deadline:
             if self.proc.poll() is not None:
                 raise RuntimeError("the fixture app exited before showing a window")
-            for h in W.top_level_windows(self.proc.pid):
-                wi = W.window_info(h)
-                if wi and wi.visible and wi.title == "PawDive Fixture":
-                    return h
+            for pid in self._pids():
+                for h in W.top_level_windows(pid):
+                    wi = W.window_info(h)
+                    if wi and wi.visible and wi.title == "PawDive Fixture":
+                        return h
             time.sleep(0.05)
         raise TimeoutError("fixture window never showed up")
+
+    def _pids(self) -> list[int]:
+        # a venv's python.exe can be a tiny launcher that starts the real interpreter as its child, so the window
+        # belongs to a descendant of the process we started, not to that process itself. descendants only:
+        # that's what makes this "the fixture we launched" and not just some window with the right title
+        import psutil
+        try:
+            return [self.proc.pid] + [c.pid for c in psutil.Process(self.proc.pid).children(recursive=True)]
+        except psutil.Error:
+            return [self.proc.pid]
 
     def pin(self) -> WindowPin:
         return WindowPin.from_hwnd(self.hwnd, "fixture", trusted_fixture=True)
@@ -83,6 +94,7 @@ def run_app(cfg: Config, fixture: bool = True, variant: str = "dev0", app_title:
     ctl = Controller(cfg, None, log)
     fx: FixtureApp | None = None
     voice = None
+    ov = None
     try:
         if fixture and not app_title:
             from fixtures.variants import fixture_variant_arg
@@ -132,4 +144,12 @@ def run_app(cfg: Config, fixture: bool = True, variant: str = "dev0", app_title:
         ctl.shutdown()
         if fx is not None:
             fx.close()
+        # take the windows down by hand, in order, while the QApplication is still alive. leaving it to
+        # interpreter shutdown tears things down in whatever order it likes and that ended in an access violation
+        if ov is not None:
+            ov.close()
+            ov.deleteLater()
+        app.processEvents()
+        ov = None
+        app.processEvents()
         log.close()

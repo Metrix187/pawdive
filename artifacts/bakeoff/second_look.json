@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "kind": "second_look_experiment",
+ "pawdive": "0.1.0",
+ "created_utc": "2026-12-15T00:15:54Z",
+ "git": {
+  "commit": "b4d7de585a80c3ab60cb03e4d4b83b72287a6b02",
+  "tree": "cd399f152bda0b77fcc45293348b8d49adc91cde",
+  "dirty": true
+ },
+ "source_digest": "1ef10e87facbd43cc402",
+ "config_digest": "d42b912fc9483f42",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "what": "dev screenshots only (the bake-off's 200 labelled targets). pass one grounds on the full window; pass two grounds the same instruction on a crop centred on pass one's answer. run with scripts/experiments/second_look.py before the feature was wired into the controller.",
+ "model": "qwen3vl-2b-q4",
+ "items": 200,
+ "crop_frac": 0.5,
+ "one_pass_hits": 196,
+ "two_pass_hits": 199,
+ "fixed": [
+  "dev0-a:chk_autosave",
+  "dev2-a:ico_star",
+  "dev2-b:ico_star"
+ ],
+ "broke": [],
+ "second_pass_ms_p50": 710.8475000131875
+}

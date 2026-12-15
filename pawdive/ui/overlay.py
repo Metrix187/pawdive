@@ -400,14 +400,14 @@ class Overlay(QWidget):
             self._hint(f"stopped ({d.get('source')}) in {d.get('ms', 0):.1f} ms. press Rearm to continue")
         elif kind == "task_done":
             st = d.get("status")
-            msg = {"success": "done ✓", "unknown": "done, couldn't verify", "denied": "refused by policy", "asked": "need more info",
+            msg = {"success": "done ✓", "unknown": "done, couldn't verify", "unconfirmed": "clicked where the model pointed (can't confirm it was the right thing)", "denied": "refused by policy", "asked": "need more info",
                    "stopped": "stopped", "failed": "couldn't do that", "superseded": "replaced by newer command",
                    "rejected": "not accepted", "error": "error", "timeout": "timed out"}.get(st, st)
             detail = d.get("question") or d.get("detail") or ""
-            self.lbl_action.setText(f"{msg}{': ' + detail if detail and st != 'success' else ''}"[:200])
+            self.lbl_action.setText(f"{msg}{': ' + detail if detail and st not in ('success', 'unconfirmed') else ''}"[:200])
             fa, tot = d.get("ms_to_first_action"), d.get("ms_total")
             self.lbl_latency.setText(" · ".join(x for x in (f"first action {fa:.0f} ms" if fa else "", f"total {tot:.0f} ms" if tot else "") if x))
-            if self.cfg.voice.tts and st in ("success", "denied", "asked", "failed"):
+            if self.cfg.voice.tts and st in ("success", "unconfirmed", "denied", "asked", "failed"):
                 try:
                     from pawdive.voice.synth import say
                     say(msg)

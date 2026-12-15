@@ -134,7 +134,11 @@ class GpuSampler:
         """if the gpu is at or over hot_c, sit still until it's back to cool_c. returns seconds waited.
         measured runs call this between requests so a long bench can't park the laptop at its thermal limit."""
         _, temp = self.read()
-        if temp < hot_c:
+        # the temperature drops several degrees in the half second after a request ends, so "right now" misses
+        # the peaks. go by the hottest reading of the last couple of seconds as well
+        n = max(1, int(2.0 / max(self.period_s, 0.01)))
+        recent = max([t for _, _, t in self.samples[-n:]] + [temp])
+        if recent < hot_c:
             return 0.0
         t0 = time.monotonic()
         while time.monotonic() - t0 < max_s:

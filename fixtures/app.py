@@ -711,6 +711,16 @@ class Control(QObject):
         if not self.server.listen(name):
             raise RuntimeError(f"can't listen on pipe {name}: {self.server.errorString()}")
         self.server.newConnection.connect(self._conn)
+        # belt and braces. now and then a fresh connection's first message never produced a signal here and the
+        # harness sat waiting on a fixture that was idling happily. sweeping a few times a second costs nothing
+        self._sweep = QTimer(self)
+        self._sweep.timeout.connect(self._poll)
+        self._sweep.start(150)
+
+    def _poll(self):
+        self._conn()
+        for key in list(self._socks):
+            self._ready(key)
 
     def _conn(self):
         while self.server.hasPendingConnections():

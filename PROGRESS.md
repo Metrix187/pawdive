@@ -5,19 +5,34 @@ Living status for PawDive v0.1.0. Newest state at the top. If you're resuming: r
 
 ## Where things stand
 
-**Code: written end to end. Measured evidence: bake-off done, first integration test runs under way,
-nothing else measured against the final code yet.** No release gate is green yet, because gates are judged only from
-evidence produced by the final, committed source (`python -m pawdive verify-release`).
+**Code works end to end on the dev sets. Release evidence has not been produced yet**: gates are
+judged only from a run on the final, committed source (`scripts/release.ps1`, about an hour), and the
+held-out sets have not been run at all.
 
 | milestone | state |
 |---|---|
 | 1. Preflight, fixture, capture / input / DPI / focus / stop proven | done |
-| 2. Local vision slice (llama.cpp CUDA, 3 model families, 6 candidates on disk) | done |
-| 2c. Model bake-off, 200 labelled targets x 6 candidates | done, qwen3vl-2b-q4 selected |
-| 3. Continuous agent: world state, change detection, UIA routing, async pipeline, verification, limits, fast path, sequential baseline | code done, dev eval pending |
-| 4. Voice + overlay: streaming ASR, push to talk, overlay, confirmations, highlight | code done, integration tests written, not yet run |
-| 5. Hardening: 26 adversarial cases, no-egress + log-privacy session, license review | code and docs done, not yet run |
-| 6. Benchmarks, held-out eval, soak, package, verify-release, final report | harness done, runs pending |
+| 2. Local vision slice, 6 candidates, bake-off | done, qwen3vl-2b-q4 selected (D21) |
+| 3. Continuous agent: world state, change detection, UIA routing, async pipeline, verification, limits, fast path, sequential baseline | done, dev eval 39/40 |
+| 4. Voice + overlay | done, integration tests green |
+| 5. Hardening: 26 adversarial cases, no-egress + log-privacy session, license review | done on dev: 26/26, 0 prohibited dispatches |
+| 6. Benchmarks, held-out eval, soak, package, verify-release, final report | dev benches done, release run pending |
+
+### Dev numbers so far (debugging runs, NOT release evidence)
+
+- Tests: 235 pass, none skipped (unit, integration, overlay, voice, real model, adversarial, egress, privacy).
+- Dev tasks, hybrid: 39/40. Accessible 15/15, visual-only 16/17, multi-step 8/8. Said "verified" and
+  was wrong: 0. Said "unconfirmed" and the click was on the wrong thing: 1 (small paw vs large paw).
+- Dev tasks, sequential baseline: 33/40 (12/15, 15/17, 6/8).
+- First action p50: about 90 ms accessible, about 1.7 to 2.0 s visual (two model calls). Sequential: about 0.9 s for everything.
+- Speech dev set (synthetic voices): 9/10. The miss is a mishearing ("select hot").
+- Fast path 36/36, visual bench 36/36, stop p95 1.4 ms from receipt, capture 15 FPS at 1920x1080.
+- Launch smoke, demo, 2-minute soak, package: all fine.
+- Doctor: all required checks ok, 29/29 layers on CUDA.
+
+Found and fixed on the way (DECISIONS D22 to D28): look-alike misses (second look), "verified" claimed for
+model-pointed clicks (now "unconfirmed"), unfair cache discount in the baseline comparison, a crash on exit,
+a stop/cancel label race, the thermal governor not firing, and `.gitignore` swallowing `pawdive/models/`.
 
 ### Bake-off (done, prompt cache off, thermal-governed)
 
@@ -40,8 +55,7 @@ Full table in `artifacts/bakeoff/summary.md`. The pick changed once after a floa
   platform (Win32), bench (bake-off, evals, timing benches, soak, adversarial, hygiene),
   `doctor`, `demo`, `release` (suite runner, packager, verifier), CLI.
 - `fixtures/` test window, 8 variants, 40 dev + 30 held-out tasks, 10 + 10 speech commands.
-- `tests/` 228 tests: 142 unit (pass), 86 integration / overlay / voice / model / adversarial
-  (written, first full run pending the GPU being free).
+- `tests/` 235 tests, all passing: unit, integration, overlay, voice, real model, adversarial.
 - `scripts/` setup, launch, model download, benchmark, release (PowerShell) plus the Python
   helpers they call. `requirements.lock` is hash-pinned.
 - Docs: README, SECURITY, PRIVACY, THIRD_PARTY_NOTICES, architecture, benchmark protocol,
@@ -49,16 +63,16 @@ Full table in `artifacts/bakeoff/summary.md`. The pick changed once after a floa
 
 ## Next, in order
 
-1. ~~Bake-off finishes: apply D11, set `[model].selected`.~~ done
-2. `python -m pawdive doctor`.
-3. First full `pytest` run. Fix what it finds. (Known unknowns: fixture command arg names used by
-   a few adversarial cases, Esc-shortcut activation in the overlay test, UIA role of the canvas for
-   the confirmation tests.)
-4. Dev eval (hybrid, sequential), dev speech set, timing benches. Fix on dev only.
-5. Freeze code, commit, `scripts\release.ps1` once (includes the held-out sets and the 15 min soak).
-6. `artifacts/FINAL_REPORT.md`: PASS or BLOCKED, from `artifacts/release/verify.json`.
+1. Commit. Clean-clone install check (`artifacts/setup/`), then `scripts/setup.ps1` on the real tree.
+2. `scripts/release.ps1` once, hands off for about an hour (held-out sets, 15 min soak, package, verify).
+3. `python -m pawdive report` writes `artifacts/FINAL_REPORT.md` from the evidence. PASS or BLOCKED.
+4. Commit the evidence.
 
 ## Known issues and open questions
+
+- The selected model still picks the small paw when asked for the large one on the dev2 variant. The second look
+  (D22) can't help when the first answer is far from the target. Reported as unconfirmed, not verified (D23).
+- A fixture start very rarely failed to answer its first control message. Client redials now (D24).
 
 - Real-app mode is implemented behind two opt-ins and is untested against any real application.
 - Speech evidence uses synthetic SAPI voices. No human speech, no real microphone in the loop.

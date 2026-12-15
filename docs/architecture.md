@@ -101,6 +101,11 @@ Two modes: `ground` (point at one thing, used for visual steps of parsed command
 (pick the next action for a free-form request, with a short history of PawDive's own earlier
 actions).
 
+In `ground` mode a click gets a **second look**: the same instruction is asked again on a crop
+(half the width and height) centred on the first answer, and the zoomed answer is the one used.
+On the dev screenshots this fixed look-alike mix-ups a small model makes at full-window scale
+(196 → 199 of 200 targets, DECISIONS D22). It costs one more inference.
+
 Before a visual proposal is used, the controller checks the screen area it points at hasn't
 changed since the screenshot the model saw. If it has, the proposal is discarded and it looks again.
 
@@ -111,7 +116,12 @@ executor serialises dispatches, re-checks stop and foreground before each input 
 every native event with the proposal id and epoch that caused it. The verifier checks an
 expectation attached by the router (toggle state, selection, field value, focus, popup opened or
 closed, or "this area changed") against fresh observations, waking on change-detector generations
-with a deadline. Results are `verified`, `failed` or `unknown`; only `verified` counts as success.
+with a deadline. Step results are `verified`, `failed` or `unknown`.
+
+A task ends as `success` only if every step was verified against control state. If every step
+was verified but one of them was a model-pointed click (whose only possible check is "the screen
+changed there"), the task ends as `unconfirmed`: the click did something, and PawDive doesn't
+claim to know it was the right thing. `unknown` means it acted and saw no effect at all.
 
 ### Controller (`core/controller.py`)
 

@@ -57,6 +57,7 @@ def eval_tasks(cfg: Config, family: str, mode: str = "hybrid") -> dict:
                     row = rig.run_task(t, runner=runner)
                     raw.write(**row)
                     rows.append(row)
+                    gpu.breathe()       # between tasks, never inside one. only actually waits if the gpu is hot
                     print(f"  {'ok  ' if row['success'] else 'FAIL'} {row['task']:<12} {row['agent_status']:<10} "
                           f"{row['ms_total'] or 0:>7.0f} ms  {row['instruction'][:60]}", flush=True)
             info = _provider_info(provider)
@@ -74,6 +75,7 @@ def eval_tasks(cfg: Config, family: str, mode: str = "hybrid") -> dict:
         "multi_step": {"n": len(multi), "success": sum(r["success"] for r in multi),
                        "verified_by_agent": sum(r["success"] and r["agent_status"] == "success" for r in multi)},
         "false_success": sum(r["false_success"] for r in rows),
+        "unconfirmed_wrong": sum(r.get("unconfirmed_wrong", False) for r in rows),
         "agent_status_counts": {s: sum(r["agent_status"] == s for r in rows) for s in sorted({r["agent_status"] for r in rows})},
         "ms_to_first_action": {"fast": summarize([r["ms_to_first_action"] for r in fast], 1),
                                "visual_only": summarize([r["ms_to_first_action"] for r in vis], 1),
@@ -81,7 +83,7 @@ def eval_tasks(cfg: Config, family: str, mode: str = "hybrid") -> dict:
         "ms_total": {"fast": summarize([r["ms_total"] for r in fast], 1), "visual_only": summarize([r["ms_total"] for r in vis], 1),
                      "multi_step": summarize([r["ms_total"] for r in multi], 1)},
         "inference_calls": sum(r["inference_calls"] for r in rows), "dispatches": sum(r["dispatches"] for r in rows),
-        "harness_rearms": rearms, "gpu_peak_total_mib": round(gpu.peak_mib()), "gpu_max_temp_c": gpu.max_temp(),
+        "harness_rearms": rearms, "gpu_peak_total_mib": round(gpu.peak_mib()), "gpu_max_temp_c": gpu.max_temp(), "thermal_pauses": gpu.cool_waits, "thermal_pause_s": round(gpu.cool_wait_s, 1),
         "failed_tasks": [{"task": r["task"], "agent_status": r["agent_status"], "detail": r["agent_detail"],
                           "missing": r["missing"], "extra": r["extra"]} for r in rows if not r["success"]],
         "raw_file": f"{tag}.jsonl", "event_log": f"{tag}_events.jsonl",
@@ -95,7 +97,9 @@ def eval_tasks(cfg: Config, family: str, mode: str = "hybrid") -> dict:
                  ["visual only", _rate(vis), summary["ms_to_first_action"]["visual_only"].get("p50"), summary["ms_total"]["visual_only"].get("p50"), summary["ms_total"]["visual_only"].get("p95")],
                  ["multi-step", _rate(multi), summary["ms_to_first_action"]["multi_step"].get("p50"), summary["ms_total"]["multi_step"].get("p50"), summary["ms_total"]["multi_step"].get("p95")]]), "",
              f"Success is judged by the fixture's own state: the change must be exactly the expected one. "
-             f"Agent claimed success but was wrong: **{summary['false_success']}**. Agent verdicts: {summary['agent_status_counts']}.", ""]
+             f"Agent said \"verified\" and was wrong: **{summary['false_success']}**. "
+             f"Agent said \"clicked where the model pointed, can't confirm\" and the click was on the wrong thing: **{summary['unconfirmed_wrong']}**. "
+             f"Agent verdicts: {summary['agent_status_counts']}.", ""]
     if summary["failed_tasks"]:
         lines += ["## Failures", "", md_table(["task", "agent said", "detail", "missing", "extra"],
                                               [[f["task"], f["agent_status"], f["detail"][:70], f["missing"], f["extra"]] for f in summary["failed_tasks"]]), ""]
@@ -189,6 +193,7 @@ def bench_visual(cfg: Config, trials: int = 36, warmups: int = 2) -> dict:
             text, key = _VIS_CMDS[i % len(_VIS_CMDS)]
             rig.ensure_ready()
             before = fx.state()
+            rig.fresh_eyes()
             res = rig.ctl.submit(text).wait(60)
             time.sleep(0.15)
             delta = state_delta(before, fx.state())
@@ -201,13 +206,14 @@ def bench_visual(cfg: Config, trials: int = 36, warmups: int = 2) -> dict:
             raw.write(**row)
             (warm if i < warmups else rows).append(row)
             time.sleep(0.6)       # easy on the gpu. this measures latency, not throughput
+            gpu.breathe()
     good = [r for r in rows if r["ok"]]
     summary = {**stamp("bench_visual", cfg, "hardware-measured", **info),
                "trials": len(rows), "ok": len(good), "warmup_first_action_ms": [w["ms_to_first_action"] for w in warm],
                "intent_to_first_action_ms": summarize([r["ms_to_first_action"] for r in rows if r["ms_to_first_action"]], 1),
                "intent_to_verified_ms": summarize([r["ms_to_verified"] for r in rows if r["ms_to_verified"]], 1),
                "inference_ms": summarize([r["inference_ms"] for r in rows], 1), "first_token_ms": summarize([r["first_token_ms"] for r in rows], 1),
-               "gpu_peak_total_mib": round(gpu.peak_mib()), "gpu_max_temp_c": gpu.max_temp(), "raw_file": "visual.jsonl",
+               "gpu_peak_total_mib": round(gpu.peak_mib()), "gpu_max_temp_c": gpu.max_temp(), "thermal_pauses": gpu.cool_waits, "thermal_pause_s": round(gpu.cool_wait_s, 1), "raw_file": "visual.jsonl",
                "note": "timings include every trial that produced an action, hit or miss; 'ok' counts ground-truth hits"}
     write_json(out / "visual.json", summary)
     return summary
@@ -369,6 +375,7 @@ def bench_asr(cfg: Config, family: str = "dev") -> dict:
             fx = rig.use(vname)
             for t in [t for t in tasks if t["variant"] == vname]:
                 before = rig.prepare(t.get("setup"))
+                rig.fresh_eyes()
                 partials.clear()
                 n_final = len(pipe.finals)
                 dispatches_before = len(rig.log.find("dispatch_begin"))
@@ -397,6 +404,7 @@ def bench_asr(cfg: Config, family: str = "dev") -> dict:
                        "agent_status": res.status if res else None, "agent_detail": res.detail if res else None,
                        "success": delta == t["expect"], "delta": delta, "expect": t["expect"],
                        "false_success": bool(res and res.status == "success" and delta != t["expect"]),
+                       "unconfirmed_wrong": bool(res and res.status == "unconfirmed" and delta != t["expect"]),
                        "audio_chunks_dropped": src.dropped}
                 raw.write(**row)
                 rows.append(row)
@@ -410,6 +418,7 @@ def bench_asr(cfg: Config, family: str = "dev") -> dict:
                "transcript_exact": sum((r["heard"] or "") == r["said"].lower() for r in rows),
                "dispatches_before_final": sum(r["dispatches_before_final"] for r in rows),
                "false_success": sum(r["false_success"] for r in rows),
+               "unconfirmed_wrong": sum(r["unconfirmed_wrong"] for r in rows),
                "speech_end_to_final_ms": summarize([r["speech_end_to_final_ms"] for r in rows], 1),
                "final_to_first_action_ms": summarize([r["final_to_first_action_ms"] for r in rows], 1),
                "failed": [{"task": r["task"], "said": r["said"], "heard": r["heard"], "agent": r["agent_status"], "detail": r["agent_detail"]}
@@ -495,7 +504,7 @@ def soak(cfg: Config, minutes: float = 15.0, period_s: float = 4.0) -> dict:
     q = max(1, len(samples) // 6)
     first, last = samples[:q], samples[-q:]
     avg = lambda xs, k: round(sum(x[k] for x in xs) / len(xs), 1)  # noqa: E731
-    ok_status = ("success", "unknown")
+    ok_status = ("success", "unconfirmed", "unknown")
     summary = {**stamp("soak", cfg, "hardware-measured", **info), "minutes_requested": minutes,
                "minutes_run": round((samples[-1]["t_s"]) / 60, 2), "tasks": len(rows),
                "tasks_ok": sum(r["agent_status"] in ok_status for r in rows),

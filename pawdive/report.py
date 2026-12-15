@@ -80,10 +80,12 @@ def build(cfg: Config) -> str:
         ["tree", f"`{_g(v, 'git.tree')}`"],
         ["source digest", f"`{_g(v, 'source_digest')}`"],
         ["config digest", f"`{_g(v, 'config_digest')}`"],
-        ["model", f"{_g(v, 'model.name')} ({_g(v, 'model.source_repo')} @ `{str(_g(v, 'model.revision'))[:12]}`, {_g(v, 'model.quant')})"],
+        ["model", f"{_g(v, 'model.name')} ({_g(v, 'model.source')} @ `{str(_g(v, 'model.revision'))[:12]}`, {_g(v, 'model.license')})"],
         ["model file sha256", f"`{_g(v, 'model.gguf_sha256')}`"],
-        ["machine", f"{_g(env, 'environment.gpu.name')}, driver {_g(env, 'environment.gpu.driver')}, {_g(env, 'environment.cpu')}, "
-                    f"{_g(env, 'environment.ram_gib')} GiB RAM, {_g(env, 'environment.os')}"],
+        ["machine", f"{_g(env, 'environment.gpu.name')} ({_g(env, 'environment.gpu.total_mib')} MiB), driver {_g(env, 'environment.gpu.driver')}, "
+                    f"{_g(env, 'environment.cpu.cores')} cores / {_g(env, 'environment.cpu.threads')} threads, {_g(env, 'environment.ram_gib')} GiB RAM, "
+                    f"Windows {_g(env, 'environment.os.release')} build {_g(env, 'environment.os.build')}, "
+                    f"{_g(env, 'environment.display.primary_px')} at {_g(env, 'environment.display.scale_pct')}%"],
     ]))
 
     w("\n## How to read this\n")
@@ -116,9 +118,13 @@ def build(cfg: Config) -> str:
     def task_row(name: str, d: dict) -> list:
         return [name, f"{_g(d, 'success')}/{_g(d, 'tasks')}", f"{_g(d, 'fast.success')}/{_g(d, 'fast.n')}",
                 f"{_g(d, 'visual_only.success')}/{_g(d, 'visual_only.n')}", f"{_g(d, 'multi_step.success')}/{_g(d, 'multi_step.n')}",
-                _g(d, "false_success"), _num(_g(d, "ms_to_first_action.p50"), " ms"), _num(_g(d, "ms_total.p50"), " ms")]
-    w(md_table(["set", "success", "accessible", "visual-only", "multi-step", "false success", "first action p50", "total p50"],
+                _g(d, "false_success"), _g(d, "unconfirmed_wrong"), _num(_g(d, "ms_to_first_action.visual_only.p50"), " ms"),
+                _num(_g(d, "ms_to_first_action.fast.p50"), " ms")]
+    w(md_table(["set", "success", "accessible", "visual-only", "multi-step", "said verified, was wrong", "said unconfirmed, was wrong",
+                "first action p50, visual", "first action p50, accessible"],
                [task_row("held-out, hybrid", held), task_row("dev, hybrid", dev), task_row("dev, sequential baseline", seq)]))
+    w("\n\"Said verified\" means the agent checked control state and reported success. \"Said unconfirmed\" means it clicked where the model "
+      "pointed, saw the screen change there, and did not claim to know it was the right thing.")
     w(f"\nHeld-out set runs on record (`artifacts/eval/held_runs.jsonl`): **{_held_runs()}**. "
       f"Multi-step held-out tasks that were also verified by the agent itself: {_g(held, 'multi_step.verified_by_agent')}.")
     failed = _g(held, "failed_tasks", [])
@@ -126,8 +132,9 @@ def build(cfg: Config) -> str:
         w("\nHeld-out failures: " + "; ".join(f"`{t.get('id')}` ({str(t.get('why') or t.get('status'))[:70]})" if isinstance(t, dict) else f"`{t}`" for t in failed))
 
     w("\n## Speech to action (synthetic speech)\n")
-    w(md_table(["set", "commands", "right end state", "exact transcript", "dispatches before final", "false success", "end of speech → final p50 / p95", "final → first action p50"],
-               [[n, _g(d, "commands"), _g(d, "success"), _g(d, "transcript_exact"), _g(d, "dispatches_before_final"), _g(d, "false_success"),
+    w(md_table(["set", "commands", "right end state", "exact transcript", "dispatches before final", "said verified / unconfirmed, was wrong", "end of speech → final p50 / p95", "final → first action p50"],
+               [[n, _g(d, "commands"), _g(d, "success"), _g(d, "transcript_exact"), _g(d, "dispatches_before_final"),
+                 f"{_g(d, 'false_success')} / {_g(d, 'unconfirmed_wrong')}",
                  f"{_num(_g(d, 'speech_end_to_final_ms.p50'), ' ms')} / {_num(_g(d, 'speech_end_to_final_ms.p95'), ' ms')}",
                  _num(_g(d, "final_to_first_action_ms.p50"), " ms")] for n, d in (("held-out", asr_h), ("dev", asr_d))]))
 
@@ -137,7 +144,7 @@ def build(cfg: Config) -> str:
     stop95 = _g(stop, "receipt_to_done_ms.p95")
     f50, fv95 = _g(fast, "intent_to_first_action_ms.p50"), _g(fast, "intent_to_verified_ms.p95")
     v50, v95 = _g(vis, "intent_to_first_action_ms.p50"), _g(vis, "intent_to_first_action_ms.p95")
-    gpu_peak = max([x for x in (_g(vis, "gpu_peak_total_mib", None), _g(soak, "gpu.max", None), _g(held, "gpu_peak_total_mib", None)) if isinstance(x, (int, float))], default=NA)
+    gpu_peak = max([x for x in (_g(vis, "gpu_peak_total_mib", None), _g(soak, "gpu_used_mib.max", None), _g(held, "gpu_peak_total_mib", None)) if isinstance(x, (int, float))], default=NA)
     asr95 = _g(asr_h, "speech_end_to_final_ms.p95")
     idle = _g(soak, "after_disarm.frames_captured_in_1s")
     w(md_table(["measure", "result", "release floor", "engineering target"], [
@@ -153,7 +160,10 @@ def build(cfg: Config) -> str:
          f"p50 ≤ 5 s: {_met(v50, 5000)}", f"p50 ≤ 3 s: {_met(v50, 3000)}, p95 ≤ 6 s: {_met(v95, 6000)}"],
         ["model inference p50 inside that", _num(_g(vis, "inference_ms.p50"), " ms"), "", ""],
         ["GPU memory, whole-GPU peak (desktop included)", _num(gpu_peak, " MiB"), "", f"≤ 7168 MiB: {_met(gpu_peak, 7168)}"],
-        ["speech, end of speech → final transcript p95 (synthetic)", _num(asr95, " ms"), "", f"≤ 750 ms: {_met(asr95, 750)}"],
+        [f"speech, end of speech → final transcript p95 (synthetic; includes the {cfg.voice.endpoint_silence_s:g} s of quiet the endpointer waits for)",
+         _num(asr95, " ms"), "", f"≤ 750 ms: {_met(asr95, 750)}"],
+        ["GPU temperature, max seen in the visual bench / held-out tasks / soak",
+         f"{_g(vis, 'gpu_max_temp_c')} / {_g(held, 'gpu_max_temp_c')} / {_g(soak, 'gpu_temp_c_max')} °C", "", ""],
         ["frames captured in 1 s after disarm (idle sampling)", idle, "0", f"0: {_met(idle, 0)}"],
     ]))
 
@@ -172,8 +182,9 @@ def build(cfg: Config) -> str:
         ["tasks run / ok", f"{_g(soak, 'tasks')} / {_g(soak, 'tasks_ok')}"],
         ["crashed", _g(soak, "crashed")],
         ["model server alive in every sample / at the end", f"{_g(soak, 'llama_alive_all_samples')} / {_g(soak, 'llama_alive_at_end')}"],
-        ["process RSS first → last (max), MiB", f"{_g(soak, 'rss.first')} → {_g(soak, 'rss.last')} ({_g(soak, 'rss.max')})"],
-        ["GPU used first → last (max), MiB", f"{_g(soak, 'gpu.first')} → {_g(soak, 'gpu.last')} ({_g(soak, 'gpu.max')})"],
+        ["process RSS first → last (max), MiB", f"{_g(soak, 'rss_self_mib.first')} → {_g(soak, 'rss_self_mib.last')} ({_g(soak, 'rss_self_mib.max')})"],
+        ["model server RSS first → last (max), MiB", f"{_g(soak, 'rss_llama_mib.first')} → {_g(soak, 'rss_llama_mib.last')} ({_g(soak, 'rss_llama_mib.max')})"],
+        ["GPU used first → last (max), MiB", f"{_g(soak, 'gpu_used_mib.first')} → {_g(soak, 'gpu_used_mib.last')} ({_g(soak, 'gpu_used_mib.max')})"],
         ["after stop: state / capture running / input held", f"{_g(soak, 'after_stop.state')} / {_g(soak, 'after_stop.capture_active')} / {_g(soak, 'after_stop.held_input')}"],
         ["worker threads left after shutdown", _g(soak, "stray_threads_after_shutdown")],
     ]))

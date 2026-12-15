@@ -8,6 +8,9 @@ we never ask for their value.
 """
 from __future__ import annotations
 
+import atexit
+import gc
+import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutTimeout
@@ -85,7 +88,8 @@ class UiaError(RuntimeError):
 
 
 class Uia:
-    """all COM work happens on one dedicated MTA thread. callers get plain data back."""
+    """all COM work happens on one dedicated thread, which also sets COM up and tears it down again.
+    callers get plain data back."""
 
     def __init__(self, max_elements: int = 400, timeout_s: float = 1.5):
         self.max_elements = max_elements
@@ -97,6 +101,7 @@ class Uia:
         self._obs = 0
         self._obs_lock = threading.Lock()
         self._warm = None
+        self._coinits = 0
 
     def warm(self, wait_s: float | None = None) -> bool:
         """get the COM thread started ahead of time. the first call imports a big generated module and sets up
@@ -112,12 +117,22 @@ class Uia:
             return False
 
     def _init(self) -> None:
+        first = "comtypes" not in sys.modules
         import comtypes
         import comtypes.client
+        if first:
+            # importing comtypes initialises COM on this thread and books a CoUninitialize for interpreter exit.
+            # exit handlers run on the MAIN thread, which never got that init, so it would pull COM out from under
+            # whoever does own the main thread (Qt, and the process then dies with an access violation on the way out).
+            # we balance our own books in close() instead and only leave the "don't Release anything now" flag for exit
+            self._coinits += 1
+            atexit.unregister(comtypes._shutdown)
+            atexit.register(_no_release_at_exit)
         try:
             comtypes.CoInitializeEx(comtypes.COINIT_MULTITHREADED)
+            self._coinits += 1
         except OSError:
-            pass
+            pass        # already set up in the other mode by the import above. fine
         self._core = comtypes.client.GetModule("UIAutomationCore.dll")
         self._ia = comtypes.client.CreateObject(self._core.CUIAutomation8, interface=self._core.IUIAutomation2)
         ms = int(self.timeout_s * 1000)
@@ -261,5 +276,23 @@ class Uia:
                 raise UiaError(f"unknown verb {verb}")
         self._run(do)
 
+    def _teardown(self) -> None:
+        import comtypes
+        self._cache_req = self._ia = None
+        gc.collect()        # let go of every COM pointer while COM is still up on this thread
+        while self._coinits > 0:
+            self._coinits -= 1
+            comtypes.CoUninitialize()
+
     def close(self) -> None:
+        try:
+            self._pool.submit(self._teardown).result(3.0)
+        except Exception:
+            pass            # stuck or already shut down. the process is on its way out anyway
         self._pool.shutdown(wait=False, cancel_futures=True)
+
+
+def _no_release_at_exit() -> None:
+    from comtypes._post_coinit import unknwn
+    if unknwn._cominterface_meta is not None:
+        unknwn._cominterface_meta._com_shutting_down = True

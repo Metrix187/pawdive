@@ -49,6 +49,8 @@ class ModelCfg(_S):
     max_output_tokens: Annotated[int, Field(ge=16, le=512)] = 96
     request_timeout_s: Annotated[float, Field(gt=1, le=120)] = 20.0
     gpu_layers: str = "all"
+    second_look: bool = True
+    second_look_frac: Annotated[float, Field(ge=0.2, le=0.9)] = 0.5
 
 
 class LimitsCfg(_S):

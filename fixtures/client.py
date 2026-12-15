@@ -6,13 +6,20 @@ its knowledge of the fixture through pixels and UIA like everyone else.
 """
 from __future__ import annotations
 
+import ctypes
 import json
+import msvcrt
 import os
 import subprocess
 import sys
 import time
 import uuid
+from ctypes import wintypes as _wt
 from pathlib import Path
+
+_k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+_k32.PeekNamedPipe.argtypes = [_wt.HANDLE, ctypes.c_void_p, _wt.DWORD, ctypes.c_void_p, ctypes.POINTER(ctypes.c_ulong), ctypes.c_void_p]
+_k32.PeekNamedPipe.restype = _wt.BOOL
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -48,20 +55,40 @@ class FixtureProc:
                 raise RuntimeError(f"fixture exited early with code {self.proc.returncode}")
             try:
                 self._pipe = open(path, "r+b", buffering=0)
-                return self.call("hello")
-            except OSError as e:
+                # short leash on the first hello: once in a blue moon the server side never sees the first
+                # message on a fresh connection. hang up and dial again instead of waiting forever
+                return self.call("hello", timeout=1.5)
+            except OSError as e:        # includes TimeoutError and ConnectionError
                 last = e
+                try:
+                    if self._pipe:
+                        self._pipe.close()
+                except OSError:
+                    pass
+                self._pipe = None
                 time.sleep(0.05)
         raise TimeoutError(f"fixture pipe never came up: {last}")
 
-    def call(self, cmd: str, **kw) -> dict:
+    def call(self, cmd: str, timeout: float = 10.0, **kw) -> dict:
         self._pipe.write(json.dumps({"cmd": cmd, **kw}).encode() + b"\n")
+        # never block on the read. a fixture that has gone quiet used to hang the whole test run right here,
+        # so peek for bytes and give up after a while instead
+        handle = msvcrt.get_osfhandle(self._pipe.fileno())
+        avail = ctypes.c_ulong(0)
+        deadline = time.monotonic() + timeout
+        spins = 0
         buf = b""
         while not buf.endswith(b"\n"):
-            chunk = self._pipe.read(65536)
-            if not chunk:
+            if not _k32.PeekNamedPipe(handle, None, 0, None, ctypes.byref(avail), None):
                 raise ConnectionError("fixture hung up")
-            buf += chunk
+            if avail.value:
+                buf += self._pipe.read(avail.value)
+                continue
+            if time.monotonic() > deadline:
+                raise TimeoutError(f"fixture didn't answer {cmd!r} within {timeout:g} s")
+            spins += 1
+            if spins > 200:             # answers normally land in well under a millisecond, so spin first, nap later
+                time.sleep(0.0005)
         resp = json.loads(buf)
         if "error" in resp:
             raise RuntimeError(f"fixture said no to {cmd}: {resp['error']}")

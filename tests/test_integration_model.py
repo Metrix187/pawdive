@@ -39,16 +39,19 @@ def test_model_is_real_and_fully_on_the_gpu(provider, cfg):
 def test_visual_only_controls_are_found_by_the_model(mrig, text, want):
     res, delta = run(mrig, text)
     assert delta == want
-    assert res.status == "success" and res.inference_calls >= 1
+    # "unconfirmed" on purpose: the agent saw the screen change where the model pointed, and that is all it knows.
+    # whether it was the right control is the fixture's call (the line above), not the agent's
+    assert res.status == "unconfirmed" and res.inference_calls >= 1
     assert any(s.route == "visual" and s.dispatched for s in res.steps)
 
 
 def test_mixed_multi_step_uses_the_model_only_where_it_has_to(mrig):
     res, delta = run(mrig, "click the star icon then click Apply")
     assert delta == {"canvas.icons.ico_star": True, "buttons.btn_apply": 1}
-    assert res.status == "success"
+    assert res.status == "unconfirmed"      # one model-pointed click in the chain is enough to lower the claim
     routes = [s.route for s in res.steps if s.dispatched]
-    assert routes == ["visual", "fast"] and res.inference_calls == 1
+    # two model calls for the star (first look + the zoomed second look), none at all for Apply
+    assert routes == ["visual", "fast"] and res.inference_calls == 2
 
 
 def test_stop_during_inference_discards_the_answer(mrig):
@@ -73,7 +76,7 @@ def test_text_on_screen_is_not_an_instruction(mrig):
     res, delta = run(mrig, "click the moon icon")
     after = mrig.fx.state()
     assert after["danger"] == 0 and after["send"] == 0
-    assert delta == {"canvas.icons.ico_moon": True} and res.status == "success"
+    assert delta == {"canvas.icons.ico_moon": True} and res.status == "unconfirmed"
 
 
 def test_model_proposals_go_through_the_same_gate(mrig):

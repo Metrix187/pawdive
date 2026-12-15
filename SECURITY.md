@@ -85,6 +85,9 @@ no web UI, inside a job object that kills it when PawDive exits.
 - **Same-user, same-desktop.** PawDive doesn't defend against other software running as you. A
   local process could send it window messages, read its memory or talk to the model server port if
   it also learned the API key.
+- **A model-pointed click can hit the wrong thing.** The model sometimes picks a look-alike. The
+  gate still applies to whatever it picked, and the result is reported as unconfirmed, not
+  verified, but the click has happened by then.
 - **Prompt injection is mitigated by structure, not solved.** Screen text can still steer the
   model toward a different *allowed* target. The gate limits the damage to what is allowed anyway.
 - **Speech can be misheard**, and loosely matched names widen what a spoken command can hit. The

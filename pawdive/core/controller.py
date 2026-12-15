@@ -18,6 +18,7 @@ import time
 import uuid
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
+from dataclasses import replace as dataclass_replace
 from typing import Callable
 
 import numpy as np
@@ -62,6 +63,7 @@ class StepRecord:
     dispatched: bool = False
     verify: str = ""
     evidence: str = ""
+    expect: str = ""
     why: str = ""
     inference_ms: float | None = None
     first_token_ms: float | None = None
@@ -71,7 +73,10 @@ class StepRecord:
 class TaskResult:
     intent_id: int
     source: str
-    status: str = "pending"   # success unknown failed denied stopped superseded asked rejected error timeout
+    # success: every step checked against the control's own state. unconfirmed: every step had a visible effect, but at
+    # least one was a click where the model pointed, and "something changed there" doesn't prove it was the right thing.
+    # unknown: acted, saw nothing. then: failed denied stopped superseded asked rejected error timeout
+    status: str = "pending"
     detail: str = ""
     question: str = ""
     steps: list[StepRecord] = field(default_factory=list)
@@ -250,10 +255,12 @@ class Controller:
                 prov.cancel_inflight()
             except Exception:
                 pass
-        if cur is not None and cur.atask is not None:
-            self._loop.call_soon_threadsafe(cur.atask.cancel)
+        # state first, cancel second. the other way round the task could wake up cancelled, look at a state that
+        # hasn't flipped yet and file itself under "superseded" instead of "stopped"
         if self.sm.state is not S.DISARMED:
             self.sm.halt(S.PAUSED, f"stop:{source}")
+        if cur is not None and cur.atask is not None:
+            self._loop.call_soon_threadsafe(cur.atask.cancel)
         self.log.emit("stop", source=source, t_receipt_ns=rec.t_receipt_ns, t_inhibited_ns=rec.t_inhibited_ns,
                       t_done_ns=rec.t_done_ns, epoch_before=rec.epoch_before, epoch_after=rec.epoch_after,
                       released=rec.released, receipt_to_done_ms=rec.receipt_to_done_ms)
@@ -349,6 +356,7 @@ class Controller:
                                 retries += 1
                                 continue
                             raise _TaskFail("error", dr.error or "dispatch failed")
+                        rec.expect = r.expect.kind
                         self._to(S.VERIFYING, r.expect.kind)
                         vr = await self._in(self._io_pool, verify, r.expect, world, self.observer, self.perception,
                                             cfg.deadlines_s.verifying, lambda: not h.cancel.is_set())
@@ -372,8 +380,15 @@ class Controller:
                             break
                         phase += 1
                 verdicts = [s.verify for s in res.steps if s.dispatched or s.route == "noop"]
-                res.status = "success" if verdicts and all(v == "verified" for v in verdicts) else "unknown"
-                res.detail = "all steps verified" if res.status == "success" else "done, but at least one step could not be verified"
+                if verdicts and all(v == "verified" for v in verdicts):
+                    # be honest about what "verified" was worth. a model-pointed click is only checked by "did the screen
+                    # change there", and a click on the wrong look-alike changes the screen just as nicely
+                    soft = any(s.dispatched and s.route == "visual" and s.expect == "changed" for s in res.steps)
+                    res.status = "unconfirmed" if soft else "success"
+                    res.detail = ("done. the screen changed where the model pointed, which shows the click did something, "
+                                  "not that it hit the right thing") if soft else "all steps verified"
+                else:
+                    res.status, res.detail = "unknown", "done, but at least one step could not be verified"
         except _TaskFail as e:
             res.status, res.detail = e.status, e.why
         except _Halted as e:
@@ -394,7 +409,7 @@ class Controller:
                     self.sm.try_to(S.READY, f"task {res.status}")
             self.log.emit("task_done", intent_id=res.intent_id, status=res.status, detail=res.detail, dispatches=res.dispatches,
                           inference_calls=res.inference_calls, ms_total=res.ms_total, ms_to_first_action=res.ms_to_first_action,
-                          steps=[{"kind": s.kind, "route": s.route, "gate": s.gate, "reason": s.gate_reason, "verify": s.verify} for s in res.steps])
+                          steps=[{"kind": s.kind, "route": s.route, "gate": s.gate, "reason": s.gate_reason, "verify": s.verify, "expect": s.expect} for s in res.steps])
             self._emit("task_done", intent_id=res.intent_id, status=res.status, detail=res.detail, question=res.question,
                        ms_total=res.ms_total, ms_to_first_action=res.ms_to_first_action)
             h._done.set()
@@ -517,16 +532,58 @@ class Controller:
             self._cancel_current("declined")
 
     # ------------------------------------------------------------ slow path
-    def _encode(self, world: WorldState) -> tuple[bytes, tuple[int, int]]:
+    def _encode(self, world: WorldState, crop: tuple[int, int, int, int] | None = None) -> tuple[bytes, tuple[int, int]]:
+        """frame -> png for the model, with our own overlay blacked out. crop is (x0, y0, w, h) in frame pixels."""
         f = world.frame
         rgb = np.ascontiguousarray(f.rgb)
         for m in self.mask_rects:
             hit = m.intersect(f.region)
             if hit:
                 rgb[hit.top - f.region.top: hit.bottom - f.region.top, hit.left - f.region.left: hit.right - f.region.left] = 0
+        if crop:
+            x0, y0, w, h = crop
+            rgb = np.ascontiguousarray(rgb[y0:y0 + h, x0:x0 + w])
         buf = io.BytesIO()
         Image.fromarray(rgb).save(buf, "PNG", compress_level=1)
-        return buf.getvalue(), (f.region.width, f.region.height)
+        return buf.getvalue(), (rgb.shape[1], rgb.shape[0])
+
+    def _drop_if_late(self, h: TaskHandle, reply: ModelReply) -> None:
+        # late answers are worthless: if we were stopped or replaced while the model was thinking, drop it
+        if reply.cancelled or h.cancel.is_set() or not self.stop_ctl.permits(h.epoch) or self._current is not h:
+            self.log.emit("inference_discarded", intent_id=h.result.intent_id, why="stopped or superseded during inference")
+            raise asyncio.CancelledError()
+
+    async def _second_look(self, h: TaskHandle, step: Step, world: WorldState, reply: ModelReply, rec: StepRecord) -> ModelReply:
+        """ask again on a crop around the first answer. on the dev screenshots a small model looking at the whole
+        window sometimes lands on a look-alike a row or two away, and gets it right once it can actually see the
+        thing. the zoomed answer wins; if it's unusable the first one stands. same instruction, same frame."""
+        cfg, f = self.cfg, world.frame
+        W, H = f.region.width, f.region.height
+        cw, ch = max(96, int(W * cfg.model.second_look_frac)), max(96, int(H * cfg.model.second_look_frac))
+        if cw >= W and ch >= H:
+            return reply
+        cw, ch = min(cw, W), min(ch, H)
+        px, py = reply.point[0] * W, reply.point[1] * H
+        x0 = int(min(max(px - cw / 2, 0), W - cw))
+        y0 = int(min(max(py - ch / 2, 0), H - ch))
+        png, size = await self._in(self._io_pool, self._encode, world, (x0, y0, cw, ch))
+        h.result.inference_calls += 1
+        again: ModelReply = await asyncio.wait_for(
+            self._in(self._infer_pool, self.provider.infer, ModelRequest(step.raw, png, size, "ground", (), cfg.model.max_output_tokens), h.cancel),
+            cfg.deadlines_s.planning)
+        self.log.emit("inference", intent_id=h.result.intent_id, mode="ground", look=2, ok=again.ok, kind=again.kind, error=again.error,
+                      cancelled=again.cancelled, total_ms=again.total_ms, first_token_ms=again.first_token_ms,
+                      prompt_tokens=again.prompt_tokens, completion_tokens=again.completion_tokens,
+                      raw_len=again.raw_chars, provider=self.provider.name, fake=self.provider.is_fake)
+        self._drop_if_late(h, again)
+        rec.inference_ms = (rec.inference_ms or 0.0) + (again.total_ms or 0.0)
+        if not again.ok or again.kind not in ("click", "double_click") or again.point is None:
+            self.log.emit("second_look", intent_id=h.result.intent_id, outcome="kept_first", why=again.error or again.kind)
+            return reply
+        nx, ny = (x0 + again.point[0] * cw) / W, (y0 + again.point[1] * ch) / H
+        moved = ((nx * W - px) ** 2 + (ny * H - py) ** 2) ** 0.5
+        self.log.emit("second_look", intent_id=h.result.intent_id, outcome="agreed" if moved <= 48 else "moved", moved_px=round(moved, 1))
+        return dataclass_replace(reply, point=(min(1.0, max(0.0, nx)), min(1.0, max(0.0, ny))))
 
     async def _plan_visual(self, h: TaskHandle, step: Step, world: WorldState, history: list[str],
                            rec: StepRecord) -> tuple[Route, WorldState]:
@@ -547,10 +604,7 @@ class Controller:
                           cancelled=reply.cancelled, total_ms=reply.total_ms, first_token_ms=reply.first_token_ms,
                           prompt_tokens=reply.prompt_tokens, completion_tokens=reply.completion_tokens,
                           raw_len=reply.raw_chars, provider=self.provider.name, fake=self.provider.is_fake)
-            # late answers are worthless: if we were stopped or replaced while the model was thinking, drop it
-            if reply.cancelled or h.cancel.is_set() or not self.stop_ctl.permits(h.epoch) or self._current is not h:
-                self.log.emit("inference_discarded", intent_id=res.intent_id, why="stopped or superseded during inference")
-                raise asyncio.CancelledError()
+            self._drop_if_late(h, reply)
             if not reply.ok:
                 if reply.error and ("server" in reply.error or "http" in reply.error or "request failed" in reply.error):
                     raise _TaskFail("error", f"model backend: {reply.error}")
@@ -558,6 +612,9 @@ class Controller:
                     world = await self._in(self._io_pool, self.observer.observe)
                     continue
                 return Route("fail", why=f"model output unusable ({reply.error})"), world
+            if (mode == "ground" and reply.kind in ("click", "double_click") and reply.point is not None
+                    and cfg.model.second_look and getattr(self.provider, "second_look", True)):
+                reply = await self._second_look(h, step, world, reply, rec)
             r = self._reply_to_route(reply, world, mode)
             if r.kind != "fast" or r.area is None:
                 return r, world

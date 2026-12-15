@@ -58,10 +58,17 @@ class Rig:
         time.sleep(0.25)
         return self.fx.state()
 
+    def fresh_eyes(self) -> None:
+        """every task starts with a model that hasn't just been shown this exact screen (DECISIONS D26)"""
+        forget = getattr(self.ctl.provider, "forget_last_screen", None)
+        if forget is not None:
+            forget()
+
     def run_task(self, task: dict, timeout: float = 75.0, runner=None, source: str = "typed") -> dict:
         """one task, scored against the fixture's own state. success means the state changed
         in exactly the expected way: nothing missing, nothing extra."""
         before = self.prepare(task.get("setup"))
+        self.fresh_eyes()
         seq0 = self.log.seq
         res: TaskResult = runner(task["instruction"]) if runner else self.ctl.submit(task["instruction"], source).wait(timeout)
         time.sleep(0.25)
@@ -75,6 +82,8 @@ class Rig:
             "success": ok, "agent_status": res.status, "agent_detail": res.detail,
             # the agent said "done and verified" but the fixture disagrees. the number we most want at zero
             "false_success": res.status == "success" and not ok,
+            # softer claim: "i clicked where the model pointed and something changed". wrong here means the model picked the wrong thing
+            "unconfirmed_wrong": res.status == "unconfirmed" and not ok,
             "missing": missing, "extra": extra,
             "ms_to_first_action": round(res.ms_to_first_action, 1) if res.ms_to_first_action else None,
             "ms_total": round(res.ms_total, 1) if res.ms_total else None,
