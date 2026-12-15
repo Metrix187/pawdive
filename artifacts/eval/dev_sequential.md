@@ -1,16 +1,16 @@
 # Task eval: dev set, sequential mode
 
-2026-12-15T06:23:36Z · qwen3vl-2b-q4-lean · evidence: hardware-measured · source `cc1eb0deca3d4521a7d4`
+2026-12-15T19:10:13Z · qwen3vl-2b-q4-lean · evidence: hardware-measured · source `d420f51d8ac5d712bf5e`
 
 | slice | passed | first action p50 ms | total p50 ms | total p95 ms |
 |---|---|---|---|---|
-| all | 44/51 |  |  |  |
-| accessible fast path | 12/15 | 954.8 | 1579.9 | 2945.5 |
-| visual only | 17/19 | 919.9 | 1435.1 | 1809.7 |
-| gestures (drag, right-click, double-click, hover) | 7/7 | 1157.0 | 1734.5 | 1889.4 |
-| multi-step | 8/10 | 1155.4 | 3060.3 | 4454.3 |
+| all | 52/62 |  |  |  |
+| accessible fast path | 12/15 | 1098.2 | 1763.8 | 3157.2 |
+| visual only | 20/24 | 1130.2 | 1638.3 | 1759.7 |
+| gestures (drag, right-click, double-click, hover) | 12/12 | 1219.0 | 1770.7 | 2435.1 |
+| multi-step | 8/11 | 1220.6 | 3233.6 | 4606.0 |
 
-Success is judged by the fixture's own state: the change must be exactly the expected one. Agent said "verified" and was wrong: **0**. Agent said "clicked where the model pointed, can't confirm" and the click was on the wrong thing: **0**. Agent verdicts: {'failed': 3, 'unknown': 48}. How each step found its target: {'fast': 0, 'text': 0, 'visual': 0, 'noop': 0} (fast = accessibility, text = label read off the screen, visual = the model).
+Success is judged by the fixture's own state: the change must be exactly the expected one. Agent said "verified" and was wrong: **0**. Agent said "clicked where the model pointed, can't confirm" and the click was on the wrong thing: **0**. Agent verdicts: {'failed': 3, 'unknown': 59}. How each step found its target: {'fast': 0, 'text': 0, 'visual': 0, 'noop': 0} (fast = accessibility, text = label read off the screen, visual = the model).
 
 ## Failures
 
@@ -23,3 +23,6 @@ Success is judged by the fixture's own state: the change must be exactly the exp
 | dev2-V2 | unknown | actions sent, nothing verified | {'canvas.icons.ico_paw': True} | {'canvas.distractor_hits': 1} |
 | dev2-M6 | unknown | actions sent, nothing verified | {'checks.chk_bottom': True} | {'canvas.distractor_hits': 1} |
 | dev3-F13 | failed | a step could not be carried out | {'text.txt_name': 'soft paws'} | {} |
+| dev5-V1 | unknown | actions sent, nothing verified | {'canvas.icons.ico_star': True} | {'canvas.distractor_hits': 1} |
+| dev5-V14 | unknown | actions sent, nothing verified | {'canvas.icons.ico_star': True} | {'canvas.distractor_hits': 1} |
+| dev5-M2 | unknown | actions sent, nothing verified | {'canvas.icons.ico_star': True} | {'canvas.distractor_hits': 1} |

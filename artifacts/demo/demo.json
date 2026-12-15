@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "kind": "demo",
- "pawdive": "0.2.0",
- "created_utc": "2026-12-15T06:28:38Z",
+ "pawdive": "0.3.0",
+ "created_utc": "2026-12-15T19:33:10Z",
  "git": {
-  "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-  "tree": "535119b5e639a54cc25e556243758a07b310e9cd",
+  "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+  "tree": "cb85ddb284475635610aa004b2db034944afafa6",
   "dirty": true
  },
- "source_digest": "cc1eb0deca3d4521a7d4",
- "config_digest": "557ee020dcc51011",
+ "source_digest": "d420f51d8ac5d712bf5e",
+ "config_digest": "8d34e48dbc506dfb",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
@@ -36,8 +36,8 @@
     "checks.chk_notify": true
    },
    "ok": true,
-   "ms_to_first_action": 68.6,
-   "ms_total": 137.7
+   "ms_to_first_action": 174.0,
+   "ms_total": 306.0
   },
   {
    "step": "typed, text entry",
@@ -51,8 +51,8 @@
     "text.txt_note": "hello from pawdive"
    },
    "ok": true,
-   "ms_to_first_action": 82.2,
-   "ms_total": 416.5
+   "ms_to_first_action": 150.5,
+   "ms_total": 686.2
   },
   {
    "step": "typed, visual only (no accessibility info)",
@@ -66,8 +66,8 @@
     "canvas.icons.ico_star": true
    },
    "ok": true,
-   "ms_to_first_action": 297.7,
-   "ms_total": 414.0
+   "ms_to_first_action": 433.2,
+   "ms_total": 543.6
   },
   {
    "step": "typed, multi-step mixed",
@@ -81,12 +81,12 @@
    },
    "actual_change": {
     "radio": "rad_high",
-    "buttons.btn_apply": 1,
-    "canvas.mode": "chip_turbo"
+    "canvas.mode": "chip_turbo",
+    "buttons.btn_apply": 1
    },
    "ok": true,
-   "ms_to_first_action": 81.0,
-   "ms_total": 685.3
+   "ms_to_first_action": 150.2,
+   "ms_total": 1082.3
   },
   {
    "step": "spoken (synthetic wav, streaming recogniser)",
@@ -100,16 +100,16 @@
     "compact": true
    },
    "ok": true,
-   "ms_to_first_action": 107.0,
-   "ms_total": 639.6
+   "ms_to_first_action": 124.6,
+   "ms_total": 858.7
   },
   {
    "step": "stop mid-typing, then rearm",
    "command": "(stop hotkey path)",
    "agent_status": "stopped",
    "ok": true,
-   "stop_ms": 0.015,
-   "typed_before_stop": 20,
+   "stop_ms": 0.013,
+   "typed_before_stop": 18,
    "typed_after_stop": 0,
    "command_while_paused": "rejected",
    "command_after_rearm": "success"

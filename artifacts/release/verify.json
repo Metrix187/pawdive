@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "kind": "verify_release",
- "pawdive": "0.2.0",
- "verified_utc": "2026-12-15T06:52:43Z",
+ "pawdive": "0.3.0",
+ "verified_utc": "2026-12-15T20:46:31Z",
  "git": {
-  "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-  "tree": "535119b5e639a54cc25e556243758a07b310e9cd",
+  "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+  "tree": "cb85ddb284475635610aa004b2db034944afafa6",
   "dirty": true
  },
- "source_digest": "cc1eb0deca3d4521a7d4",
- "config_digest": "557ee020dcc51011",
+ "source_digest": "d420f51d8ac5d712bf5e",
+ "config_digest": "8d34e48dbc506dfb",
  "model": {
   "name": "qwen3vl-2b-q4-lean",
   "gguf_sha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae",
@@ -37,8 +37,8 @@
       "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
       "driver": "621.14",
       "total_mib": 8188,
-      "used_mib_at_start": 2005,
-      "temp_c": 57
+      "used_mib_at_start": 2142,
+      "temp_c": 68
      }
     },
     {
@@ -55,7 +55,7 @@
       "overlay_shown": true,
       "overlay_excluded_from_capture": true,
       "model_loaded": true,
-      "model_load_ms": 1918,
+      "model_load_ms": 2470,
       "shutdown": true
      }
     },
@@ -166,7 +166,7 @@
     {
      "ok": true,
      "check": "overlay tests ran and passed",
-     "got": 16
+     "got": 18
     },
     {
      "ok": true,
@@ -213,7 +213,7 @@
     {
      "ok": true,
      "check": "at least 150 tests",
-     "got": 313
+     "got": 400
     },
     {
      "ok": true,
@@ -223,7 +223,7 @@
     {
      "ok": true,
      "check": "junit and the run record count the same tests",
-     "got": 313
+     "got": 400
     },
     {
      "ok": true,
@@ -275,7 +275,7 @@
     {
      "ok": true,
      "check": "this run is in the held-out ledger",
-     "got": "3 held-out runs on record in total"
+     "got": "4 held-out runs on record in total"
     }
    ]
   },
@@ -344,7 +344,7 @@
      "check": "canaries typed, spoken and shown on screen are absent from the default log; no pixels, no audio",
      "got": {
       "file": "privacy/session_events.jsonl",
-      "bytes": 17197,
+      "bytes": 17267,
       "lines": 130,
       "canaries_found": [],
       "base64_like_blobs": 0,
@@ -377,7 +377,7 @@
      "check": "the monitor demonstrably saw socket activity (it wasn't blind)",
      "got": {
       "events": 10,
-      "polls": 279
+      "polls": 274
      }
     },
     {
@@ -403,12 +403,12 @@
     {
      "ok": true,
      "check": "capture >= 8 FPS",
-     "got": 15.01
+     "got": 15.02
     },
     {
      "ok": true,
      "check": "warm visual intent-to-action p50 <= 5000 ms over 30+ trials",
-     "got": 583.1
+     "got": 778.3
     },
     {
      "ok": true,
@@ -423,7 +423,7 @@
     {
      "ok": true,
      "check": "stop p95 <= 100 ms from app receipt",
-     "got": 0.7084
+     "got": 1.4126
     },
     {
      "ok": true,
@@ -454,7 +454,7 @@
     {
      "ok": true,
      "check": "ran 15 minutes",
-     "got": 15.0
+     "got": 15.01
     },
     {
      "ok": true,
@@ -541,7 +541,7 @@
     {
      "ok": true,
      "check": "same task set, 30+ tasks",
-     "got": 51
+     "got": 62
     }
    ]
   },
@@ -658,12 +658,12 @@
     {
      "ok": true,
      "check": "source archive exists and matches its recorded sha256",
-     "got": "pawdive-0.2.0-src.zip"
+     "got": "pawdive-0.3.0-src.zip"
     },
     {
      "ok": true,
      "check": "archive was built from the current source",
-     "got": "cc1eb0deca3d4521a7d4"
+     "got": "d420f51d8ac5d712bf5e"
     },
     {
      "ok": true,
@@ -676,120 +676,147 @@
      "got": "clean"
     }
    ]
+  },
+  {
+   "id": "blind_tasks",
+   "title": "Blind held-out tasks (round three): 41/51 overall, 12/17 visual-only",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "51 blind tasks",
+     "got": 51
+    },
+    {
+     "ok": true,
+     "check": "at least 41/51 succeed by fixture ground truth",
+     "got": "50/51"
+    },
+    {
+     "ok": true,
+     "check": "at least 12/17 visual-only tasks succeed",
+     "got": "16/17"
+    },
+    {
+     "ok": true,
+     "check": "this run is in the blind ledger",
+     "got": "1 blind runs on record in total"
+    }
+   ]
   }
  ],
  "evidence_files": {
   "environment.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:16:03Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T18:33:15Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "03c66b331db94ac6f7832b681958e32aa1594c60f8de35aec80473532c4fe992"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "c1cf6a29680f51c8d4c812f559c97ba1bcb209833ac97184025b576a41d4252a"
   },
   "launch/smoke.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:28:22Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T19:32:52Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "6f212e593b9c7f2fd14993cce0d6d7b01ce91f9f7d2646226a5eb95af5c92081"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "ec6d0667d1d1a5cc2474f2b8af3ee9591ca99467849f5a3d8b3d2d976f2b38cc"
   },
   "bench/visual.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:25:46Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T19:22:11Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "002c1d7447ebaf735839b2cacd8e633a9bd169e6570a82b8c96ea36e126233da"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "81ee882c4e6cc61c983c8896844bb47f61ea55e5d4176daff6a904aacfe86b28"
   },
   "demo/demo.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:28:38Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T19:33:10Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "9d07cb753c33b06425d4e8607ce147b019134b9de7ee2cf8c68a725a5fec3b41"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "c1c59b0a3666083805d4fe24b4d6b6928fbb3f49f292f058a718937373e54432"
   },
   "asr/held.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:46:30Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T20:15:24Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "1f84feac07a2655570176aea64396a7aa5256ba01bad64799dbd356662dd4c6d"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "e04556eab75603f94405d4aab893b16dc7904a2dc5ac098fc14e0e0f002f58e3"
   },
   "egress/no_egress.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:18:06Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T18:40:04Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "a9075abf07fa958810c7e2136512aefd84593eb1592acd55eb28f9037d67327b"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "719472f817d9e4fec64006907c17c4f5bd26e94322333c3d646b492ea5b30fbf"
   },
   "tests/run.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:19:31Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T18:41:42Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "52b6735c8885d7b6a678f3351a988348b4678a75360fd4bc585607ebd3510eed"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "8853fe2506987e4a66f9a002d249f84aa4a954dc2428a508dfe96edd0184da00"
   },
   "bench/stop.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:27:29Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T19:27:56Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "635bc6a92944b429fcae0740c9768d12f4b686b5728be55499f955f959cd2234"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "086ac16b8e7395b06aa927e2b125626b222cf7059b659e906a39394ba0cd8a61"
   },
   "eval/held_hybrid.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:44:26Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T19:53:36Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "1cd418906e4b1f0bcca9013fd40c937afd388a9ceecb6ecb363527ef3c768ee1"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "d16e1ef725167fe49b519b438ed6670662f8d67930022097bc8b556dc35eefc1"
   },
   "adversarial/results.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:19:30Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T18:41:41Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "4d9d3504ded4912e6e2871c4ef4af89927cb5080442e309b4551f1fe0e9dfd4d"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "1e460131482078afea9e683b715cc572a916f471a3701b542af1e36a32d64728"
   },
   "privacy/log_scan.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:18:07Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T18:40:09Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "115d7462786ccecf4e16814b78ee308f6ebcf7abeeec77cf91b37fca71257183"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "f5664a69da82c5034dab125d20c35239f7a22394d4b5666df7de13ed38ff9c5d"
   },
   "bench/capture.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:27:47Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T19:32:15Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "915000acd8fca4e4c2e0ab56dd6380bca6fdc5869580becc646bdc1eb6e6cbed"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "c7bd6d4e9e96aee2907252be051444cf3aa2faeb5c2c52141d53af51c71f4a8d"
   },
   "bench/fast.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:24:46Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T19:19:29Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "4b18d40981bd14e0dbef39226fc601c2a4c43e9fc9b78820e4ba0ebe7a97387d"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "3daae552afb7ea09fa60692892fe10541d02d0bdfe87398a1a91c671bfa8a4f4"
   },
   "soak/soak.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:43:42Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T19:48:16Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "2586dfeee436ede89baa9f2edbbe75f1d1d0984f2905851089b0fb00071607d2"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "2d48b45e8581924cc0c20e3765d7bf960d3df809ecfcc5c3ce2fbef5e9932339"
   },
   "bakeoff/summary.json": {
    "present": true,
@@ -801,11 +828,19 @@
   },
   "eval/compare.json": {
    "present": true,
-   "created_utc": "2026-12-15T06:23:36Z",
-   "source_digest": "cc1eb0deca3d4521a7d4",
+   "created_utc": "2026-12-15T19:14:13Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
    "evidence_class": "hardware-measured",
-   "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-   "sha256": "54dbce17b1ceafa7fb49cf2b7c84e5b1140930003525c1dceebf6f4a03b509ee"
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "0811751921e76c88b67ae7f26052a8b700a8045f180fcf5a9fcd463e100a4285"
+  },
+  "eval/blind_hybrid.json": {
+   "present": true,
+   "created_utc": "2026-12-15T20:10:32Z",
+   "source_digest": "d420f51d8ac5d712bf5e",
+   "evidence_class": "hardware-measured",
+   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+   "sha256": "815edd315c3fc1fdc621b2cd3d708b8a923ca05a2bdad0b6677d32dbcf3d7ebb"
   }
  }
 }

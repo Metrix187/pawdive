@@ -1,20 +1,49 @@
 # Progress
 
-Living status for PawDive. v0.2.0 is the current release; v0.1.0's section is kept below it. Newest state at the top. If you're resuming: read this, then
+Living status for PawDive. v0.3.0 is the current release; older rounds are kept below it. Newest state at the top. If you're resuming: read this, then
 `DECISIONS.md`, then `git status`, then `artifacts/tmp/bakeoff_run.log` if a bake-off was in flight.
 
-## Round 3 (IN PROGRESS): v0.3.0. sky's ask on 2026-12-15: "we need to make sure ours is da best best"
+## Round 3 (done): v0.3.0. sky's asks on 2026-12-15: "we need to make sure ours is da best best", then "can we make it win picture clicks"
 
-<!-- R3-STATUS -->
-State right now: code written and dev-verified, docs written, version bumped. NOT yet done: freeze commit, the
-release run (`python -m pawdive bench release`, about 40 min), Dexter-1 on the blind and fresh sets
-(`scripts/experiments/rival_dexter.py --family blind`, then `--family fresh`), `verify-release`, `report`,
-evidence commit. Nothing from round 3 is pushed. Pushing needs sky's say-so.
+**Release verifier: PASS, 16 of 16 gates** (`artifacts/release/verify.json`, source digest `d420f51d8ac5d712bf5e`,
+code frozen at commit `7c092b4`, model `qwen3vl-2b-q4-lean`, 400 tests). Write-up: `artifacts/FINAL_REPORT.md`.
+Nothing from round 3 is pushed. Pushing needs sky's say-so.
 
-If resuming: `git status` first. If the tree is dirty under `pawdive/`, the freeze commit hasn't happened. The blind
-family must not be run on anything until it has. Check `artifacts/eval/blind_runs.jsonl`: if it exists, blind has
-been run and no agent code may change after that without saying so in the report.
-<!-- /R3-STATUS -->
+### Head to head, blind held-out tasks (hardware-measured, same machine, same fixture, same judge)
+
+51 tasks on four layouts nothing had been run on. PawDive got exactly one run, after the freeze
+(`artifacts/eval/blind_runs.jsonl` has the one line). Dexter-1 0.8B ran the same tasks afterwards through its own
+server with the scripted planner from D35. `artifacts/eval/blind_hybrid.*`, `artifacts/rival/dexter_blind.json`,
+both at the same source digest.
+
+| slice | PawDive | Dexter-1 |
+|---|---|---|
+| all | **50/51** | 43/51 |
+| accessible controls | 12/12 | 10/12 |
+| picture-only clicks | **16/17** | 14/17 |
+| gestures | 14/14 | 13/14 |
+| multi-step | 8/8 | 6/8 |
+| total time, p50 | 982 ms | 2824 ms |
+
+Picture clicks were the one slice we lost last round (14 vs 15 on fresh). On blind it's 16 vs 14. Dexter-1's three
+picture misses are all look-alikes (large bell, large paw, red heart), which is the thing the adjective check is for.
+
+Fresh set, re-run at the same digest (no longer blind for us, round two looked at its failures, D38):
+PawDive 47/48, Dexter-1 44/48, picture clicks 15/15 each. Held: 29/30.
+
+What we still get wrong, plainly:
+- `blind0-V8` "click the blue circle": landed on a decoy. Reported as unconfirmed, not as success.
+- `held1-V2` "click the large paw icon": same, on a layout from round one. The adjective check did not save this
+  one. Not investigated on purpose: held-out failures don't get tuned on.
+- `fresh2-G4` slider drag to the right: the slider did not end up at the high end, same miss as round two. It said it could not verify the step.
+- one held-out speech clip ("click Confirm" heard as "clicked and firm").
+- false "I'm sure" count stays 0 across dev, held, fresh and blind. Two wrong clicks were labelled unconfirmed.
+
+Caveats that haven't gone away: it's our fixture, one run per system, small n (17 picture clicks is not a lot),
+Dexter-1's fast path is Linux-only so its timings here are worse than on its home setup, and its planner is ours
+(written to their guide, D35). Freefall was read and not run (D42), so there is no number for it at all.
+
+If resuming: round 3 is finished and committed locally. The only open item is whether sky wants it pushed.
 
 What was built (DECISIONS D38 to D42):
 - **Adjective check** (`pawdive/perception/lookalike.py`): "the yellow star", "the large paw", "the solid moon" are

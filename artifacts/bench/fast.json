@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "kind": "bench_fast",
- "pawdive": "0.2.0",
- "created_utc": "2026-12-15T06:24:46Z",
+ "pawdive": "0.3.0",
+ "created_utc": "2026-12-15T19:19:29Z",
  "git": {
-  "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-  "tree": "535119b5e639a54cc25e556243758a07b310e9cd",
+  "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+  "tree": "cb85ddb284475635610aa004b2db034944afafa6",
   "dirty": true
  },
- "source_digest": "cc1eb0deca3d4521a7d4",
- "config_digest": "557ee020dcc51011",
+ "source_digest": "d420f51d8ac5d712bf5e",
+ "config_digest": "8d34e48dbc506dfb",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
@@ -17,33 +17,33 @@
  "trials": 36,
  "ok": 36,
  "warmups": [
-  109.92,
-  122.19,
-  61.43
+  115.82,
+  134.68,
+  130.82
  ],
  "intent_to_first_action_ms": {
   "n": 36,
-  "min": 60.01,
-  "p50": 121.5,
-  "p90": 130.66,
-  "p95": 131.49,
-  "max": 131.62,
-  "mean": 96.55
+  "min": 74.36,
+  "p50": 123.74,
+  "p90": 131.31,
+  "p95": 133.01,
+  "max": 139.85,
+  "mean": 124.55
  },
  "intent_to_verified_ms": {
   "n": 36,
-  "min": 122.27,
-  "p50": 192.87,
-  "p90": 262.05,
-  "p95": 262.84,
-  "max": 263.38,
-  "mean": 189.16
+  "min": 192.78,
+  "p50": 260.68,
+  "p90": 262.57,
+  "p95": 262.7,
+  "max": 265.87,
+  "mean": 246.44
  },
  "stages_p50_ms": {
-  "observe_route_gate_ms": 121.34,
-  "gate_to_dispatch_ms": 0.16,
-  "dispatch_ms": 3.48,
-  "verify_ms": 65.89
+  "observe_route_gate_ms": 123.54,
+  "gate_to_dispatch_ms": 0.2,
+  "dispatch_ms": 4.04,
+  "verify_ms": 126.95
  },
  "raw_file": "fast.jsonl"
 }

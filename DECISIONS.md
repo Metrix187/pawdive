@@ -255,6 +255,8 @@ What changed because of them:
 
 After: sweep 1002/1008 with **zero** right answers moved (the six left are an 18 px paw on two low-contrast themes, left alone, not mis-moved). Pairs: 0 of 26,320 strangers pass, 92.9% of twins do. Dev real-model numbers above are from after these changes. The cost of the stricter rule is recall on shapes under about 20 px: small outlined stars and moons often don't count as twins any more, and then the model's answer just stands.
 
+How it went on tasks it had never seen (hardware-measured, one run, after the freeze): blind picture clicks 16/17 against Dexter-1's 14/17, and Dexter-1's three misses were all look-alikes. Fresh 15/15 each. It is not a cure: `held1-V2` "the large paw" still landed on a decoy, and so did `blind0-V8` "the blue circle". Both were reported as unconfirmed. Neither was looked into, because the next round would then be tuning on held-out failures.
+
 What it is not: general. It needs flat shapes on a flat background, which is what icons are. A photo, a gradient, two twins that both fit: it stays out of it. It also means "the yellow star" now depends on a hue table (`_HUES`) that has opinions about where orange stops.
 
 It has a switch, `[model] adjective_check`, on by default.

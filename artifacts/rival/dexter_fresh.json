@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "kind": "rival_dexter_eval",
- "pawdive": "0.2.0",
- "created_utc": "2026-12-15T06:50:06Z",
+ "pawdive": "0.3.0",
+ "created_utc": "2026-12-15T20:46:16Z",
  "git": {
-  "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-  "tree": "535119b5e639a54cc25e556243758a07b310e9cd",
+  "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+  "tree": "cb85ddb284475635610aa004b2db034944afafa6",
   "dirty": true
  },
- "source_digest": "cc1eb0deca3d4521a7d4",
+ "source_digest": "d420f51d8ac5d712bf5e",
  "config_digest": null,
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
@@ -25,24 +25,24 @@
  "summary": {
   "all": {
    "n": 48,
-   "success": 43,
+   "success": 44,
    "first_action_ms": {
-    "n": 43,
-    "min": 469.1,
-    "p50": 1183.3,
-    "p90": 2176.2,
-    "p95": 2434.1,
-    "max": 4318.2,
-    "mean": 1379.8
+    "n": 44,
+    "min": 729.1,
+    "p50": 1581.6,
+    "p90": 2838.9,
+    "p95": 2955.4,
+    "max": 4245.2,
+    "mean": 1818.1
    },
    "total_ms": {
-    "n": 43,
-    "min": 834.7,
-    "p50": 1968.2,
-    "p90": 3834.5,
-    "p95": 4603.4,
-    "max": 4678.3,
-    "mean": 2212.0
+    "n": 44,
+    "min": 1109.4,
+    "p50": 2433.6,
+    "p90": 4590.9,
+    "p95": 5489.9,
+    "max": 9069.6,
+    "mean": 2880.7
    }
   },
   "accessible": {
@@ -50,21 +50,21 @@
    "success": 10,
    "first_action_ms": {
     "n": 10,
-    "min": 1174.6,
-    "p50": 1841.0,
-    "p90": 2186.9,
-    "p95": 2816.1,
-    "max": 2816.1,
-    "mean": 1890.1
+    "min": 1412.5,
+    "p50": 2245.5,
+    "p90": 2955.4,
+    "p95": 4245.2,
+    "max": 4245.2,
+    "mean": 2454.1
    },
    "total_ms": {
     "n": 10,
-    "min": 1546.4,
-    "p50": 2286.6,
-    "p90": 3369.8,
-    "p95": 3505.9,
-    "max": 3505.9,
-    "mean": 2457.5
+    "min": 1781.4,
+    "p50": 2837.7,
+    "p90": 4291.6,
+    "p95": 4619.4,
+    "max": 4619.4,
+    "mean": 3038.8
    }
   },
   "visual_only": {
@@ -72,43 +72,43 @@
    "success": 15,
    "first_action_ms": {
     "n": 15,
-    "min": 501.5,
-    "p50": 1068.4,
-    "p90": 1329.3,
-    "p95": 1712.8,
-    "max": 1712.8,
-    "mean": 1021.3
+    "min": 892.3,
+    "p50": 1531.4,
+    "p90": 2071.9,
+    "p95": 2947.0,
+    "max": 2947.0,
+    "mean": 1551.6
    },
    "total_ms": {
     "n": 15,
-    "min": 868.7,
-    "p50": 1438.6,
-    "p90": 1711.6,
-    "p95": 2072.4,
-    "max": 2072.4,
-    "mean": 1386.8
+    "min": 1240.2,
+    "p50": 1914.6,
+    "p90": 2433.6,
+    "p95": 3310.6,
+    "max": 3310.6,
+    "mean": 1922.3
    }
   },
   "gesture": {
    "n": 14,
-   "success": 12,
+   "success": 13,
    "first_action_ms": {
-    "n": 12,
-    "min": 469.1,
-    "p50": 1057.4,
-    "p90": 2434.1,
-    "p95": 4318.2,
-    "max": 4318.2,
-    "mean": 1422.0
+    "n": 13,
+    "min": 729.1,
+    "p50": 1592.5,
+    "p90": 2838.9,
+    "p95": 3146.4,
+    "max": 3146.4,
+    "mean": 1702.5
    },
    "total_ms": {
-    "n": 12,
-    "min": 834.7,
-    "p50": 1968.2,
-    "p90": 4619.1,
-    "p95": 4678.3,
-    "max": 4678.3,
-    "mean": 2396.6
+    "n": 13,
+    "min": 1109.4,
+    "p50": 3139.7,
+    "p90": 5489.9,
+    "p95": 9069.6,
+    "max": 9069.6,
+    "mean": 3282.3
    }
   },
   "multi_step": {
@@ -116,43 +116,43 @@
    "success": 6,
    "first_action_ms": {
     "n": 6,
-    "min": 568.5,
-    "p50": 1173.3,
-    "p90": 1894.9,
-    "p95": 1894.9,
-    "max": 1894.9,
-    "mean": 1341.2
+    "min": 888.1,
+    "p50": 1514.7,
+    "p90": 2347.8,
+    "p95": 2347.8,
+    "max": 2347.8,
+    "mean": 1674.6
    },
    "total_ms": {
     "n": 6,
-    "min": 2031.1,
-    "p50": 3702.6,
-    "p90": 4603.4,
-    "p95": 4603.4,
-    "max": 4603.4,
-    "mean": 3496.4
+    "min": 2380.7,
+    "p50": 3830.9,
+    "p90": 6177.7,
+    "p95": 6177.7,
+    "max": 6177.7,
+    "mean": 4143.0
    }
   },
   "blocked_presses": 0,
   "timed_out_tasks": 0,
   "model_call_ms_p50_per_action": {
    "n": 58,
-   "min": 428.1,
-   "p50": 478.1,
-   "p90": 544.9,
-   "p95": 587.9,
-   "max": 629.2,
-   "mean": 488.9
+   "min": 508.9,
+   "p50": 571.6,
+   "p90": 857.9,
+   "p95": 941.1,
+   "max": 997.7,
+   "mean": 656.2
   },
   "gpu": {
-   "idle_before_mib": 2083,
-   "peak_used_mib": 4566,
-   "peak_temp_c": 76,
-   "thermal_pauses": 0,
-   "thermal_pause_s": 0.0
+   "idle_before_mib": 2068,
+   "peak_used_mib": 4572,
+   "peak_temp_c": 88,
+   "thermal_pauses": 48,
+   "thermal_pause_s": 614.1
   },
-  "load_s": 19.1,
-  "ready_s": 21.2
+  "load_s": 25.6,
+  "ready_s": 28.5
  },
  "rows": [
   {
@@ -164,8 +164,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 2816.1,
-   "ms_total": 3171.3,
+   "ms_to_first_action": 4245.2,
+   "ms_total": 4619.4,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -173,9 +173,9 @@
      "do": "pointer",
      "instruction": "Click the \"Commit\" button",
      "how": "released",
-     "seconds": 2.87,
+     "seconds": 4.32,
      "error": null,
-     "wall_ms": 2870.5,
+     "wall_ms": 4318.6,
      "capture": [
       41,
       54,
@@ -183,34 +183,34 @@
       982
      ],
      "frames": 68,
-     "grab_ms_mean": 11.96,
+     "grab_ms_mean": 18.31,
      "model_calls": 4,
-     "model_ms_p50": 462.1,
-     "model_ms_max": 478.4,
+     "model_ms_p50": 720.6,
+     "model_ms_max": 765.0,
      "last_status": "none",
      "trace": {
-      "commands": 14,
-      "first_move_ms": 1129.3,
-      "first_press_ms": 2816.1,
-      "first_release_ms": 2845.9,
+      "commands": 11,
+      "first_move_ms": 1679.0,
+      "first_press_ms": 4245.2,
+      "first_release_ms": 4283.8,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 546,
+        "x": 544,
         "y": 121,
-        "ms": 2816.1,
+        "ms": 4245.2,
         "blocked": false,
         "up": {
-         "x": 546,
+         "x": 544,
          "y": 121,
-         "ms": 2845.9
+         "ms": 4283.9
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 918.6352828695258,
+      "path_px": 920.06539697834,
       "start": [
        1198,
        768
@@ -232,8 +232,8 @@
    "extra": {
     "text.txt_name": "soft paws"
    },
-   "ms_to_first_action": 1739.8,
-   "ms_total": 2306.6,
+   "ms_to_first_action": 2203.0,
+   "ms_total": 2817.1,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -241,44 +241,44 @@
      "do": "pointer",
      "instruction": "Click the \"Remark\" field",
      "how": "released",
-     "seconds": 1.8,
+     "seconds": 2.3,
      "error": null,
-     "wall_ms": 1800.4,
+     "wall_ms": 2298.0,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 54,
-     "grab_ms_mean": 12.08,
+     "frames": 57,
+     "grab_ms_mean": 17.07,
      "model_calls": 3,
-     "model_ms_p50": 475.6,
-     "model_ms_max": 520.9,
+     "model_ms_p50": 525.5,
+     "model_ms_max": 835.9,
      "last_status": "none",
      "trace": {
       "commands": 10,
-      "first_move_ms": 501.6,
-      "first_press_ms": 1739.8,
-      "first_release_ms": 1767.4,
+      "first_move_ms": 891.8,
+      "first_press_ms": 2203.0,
+      "first_release_ms": 2250.1,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 460,
         "y": 316,
-        "ms": 1739.8,
+        "ms": 2203.1,
         "blocked": false,
         "up": {
          "x": 460,
          "y": 316,
-         "ms": 1767.4
+         "ms": 2250.1
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 550.94378703865,
+      "path_px": 549.2434199412213,
       "start": [
        767,
        763
@@ -300,8 +300,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 2173.2,
-   "ms_total": 3369.8,
+   "ms_to_first_action": 2955.4,
+   "ms_total": 4291.6,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -309,44 +309,44 @@
      "do": "pointer",
      "instruction": "Click the \"View\" menu",
      "how": "released",
-     "seconds": 2.23,
+     "seconds": 3.03,
      "error": null,
-     "wall_ms": 2234.1,
+     "wall_ms": 3033.6,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 67,
-     "grab_ms_mean": 11.97,
+     "frames": 74,
+     "grab_ms_mean": 16.89,
      "model_calls": 4,
-     "model_ms_p50": 469.6,
-     "model_ms_max": 483.9,
+     "model_ms_p50": 555.1,
+     "model_ms_max": 894.7,
      "last_status": "none",
      "trace": {
-      "commands": 14,
-      "first_move_ms": 501.9,
-      "first_press_ms": 2173.2,
-      "first_release_ms": 2203.0,
+      "commands": 13,
+      "first_move_ms": 960.3,
+      "first_press_ms": 2955.4,
+      "first_release_ms": 2995.1,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 154,
         "y": 67,
-        "ms": 2173.2,
+        "ms": 2955.4,
         "blocked": false,
         "up": {
          "x": 154,
          "y": 67,
-         "ms": 2203.0
+         "ms": 2995.1
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 1207.3027078512764,
+      "path_px": 1205.4228492268207,
       "start": [
        1194,
        665
@@ -357,38 +357,38 @@
      "do": "pointer",
      "instruction": "Click \"Snug view\" in the menu",
      "how": "released",
-     "seconds": 0.53,
+     "seconds": 0.66,
      "error": null,
-     "wall_ms": 534.0,
+     "wall_ms": 656.0,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 16,
-     "grab_ms_mean": 11.98,
+     "frames": 18,
+     "grab_ms_mean": 14.27,
      "model_calls": 1,
-     "model_ms_p50": 437.1,
-     "model_ms_max": 437.1,
+     "model_ms_p50": 551.8,
+     "model_ms_max": 551.8,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 467.8,
-      "first_press_ms": 470.4,
-      "first_release_ms": 502.1,
+      "first_move_ms": 589.4,
+      "first_press_ms": 591.9,
+      "first_release_ms": 623.7,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 185,
         "y": 109,
-        "ms": 470.4,
+        "ms": 591.9,
         "blocked": false,
         "up": {
          "x": 185,
          "y": 109,
-         "ms": 502.1
+         "ms": 623.7
         }
        }
       ],
@@ -412,8 +412,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1087.0,
-   "ms_total": 1444.1,
+   "ms_to_first_action": 1557.3,
+   "ms_total": 1927.3,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -421,44 +421,44 @@
      "do": "pointer",
      "instruction": "Click the star icon",
      "how": "released",
-     "seconds": 1.14,
+     "seconds": 1.63,
      "error": null,
-     "wall_ms": 1143.2,
+     "wall_ms": 1626.5,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 34,
-     "grab_ms_mean": 12.58,
+     "frames": 40,
+     "grab_ms_mean": 18.6,
      "model_calls": 2,
-     "model_ms_p50": 476.7,
-     "model_ms_max": 476.7,
+     "model_ms_p50": 835.4,
+     "model_ms_max": 835.4,
      "last_status": "none",
      "trace": {
       "commands": 6,
-      "first_move_ms": 503.2,
-      "first_press_ms": 1087.0,
-      "first_release_ms": 1116.0,
+      "first_move_ms": 904.9,
+      "first_press_ms": 1557.3,
+      "first_release_ms": 1590.9,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 631,
         "y": 590,
-        "ms": 1087.0,
+        "ms": 1557.3,
         "blocked": false,
         "up": {
          "x": 631,
          "y": 590,
-         "ms": 1116.0
+         "ms": 1591.0
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 473.2255155985182,
+      "path_px": 473.1450028452136,
       "start": [
        166,
        503
@@ -476,8 +476,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1036.1,
-   "ms_total": 1401.4,
+   "ms_to_first_action": 1397.4,
+   "ms_total": 1764.4,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -485,44 +485,44 @@
      "do": "pointer",
      "instruction": "Click the \"Sprint\" chip",
      "how": "released",
-     "seconds": 1.1,
+     "seconds": 1.46,
      "error": null,
-     "wall_ms": 1100.6,
+     "wall_ms": 1463.5,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 33,
-     "grab_ms_mean": 12.43,
+     "frames": 34,
+     "grab_ms_mean": 18.89,
      "model_calls": 2,
-     "model_ms_p50": 450.0,
-     "model_ms_max": 450.0,
+     "model_ms_p50": 714.3,
+     "model_ms_max": 714.3,
      "last_status": "none",
      "trace": {
-      "commands": 6,
-      "first_move_ms": 480.2,
-      "first_press_ms": 1036.1,
-      "first_release_ms": 1068.2,
+      "commands": 5,
+      "first_move_ms": 757.1,
+      "first_press_ms": 1397.4,
+      "first_release_ms": 1430.6,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 256,
-        "y": 693,
-        "ms": 1036.1,
+        "x": 257,
+        "y": 694,
+        "ms": 1397.4,
         "blocked": false,
         "up": {
-         "x": 256,
-         "y": 693,
-         "ms": 1068.2
+         "x": 257,
+         "y": 694,
+         "ms": 1430.6
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 805.6117048016331,
+      "path_px": 804.4297351607672,
       "start": [
        1043,
        865
@@ -540,8 +540,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1068.4,
-   "ms_total": 1438.6,
+   "ms_to_first_action": 1612.7,
+   "ms_total": 1975.2,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -549,44 +549,44 @@
      "do": "pointer",
      "instruction": "Click the blue circle",
      "how": "released",
-     "seconds": 1.14,
+     "seconds": 1.67,
      "error": null,
-     "wall_ms": 1137.6,
+     "wall_ms": 1674.2,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 34,
-     "grab_ms_mean": 11.78,
+     "frames": 42,
+     "grab_ms_mean": 15.67,
      "model_calls": 2,
-     "model_ms_p50": 481.9,
-     "model_ms_max": 481.9,
+     "model_ms_p50": 827.2,
+     "model_ms_max": 827.2,
      "last_status": "none",
      "trace": {
       "commands": 6,
-      "first_move_ms": 468.0,
-      "first_press_ms": 1068.4,
-      "first_release_ms": 1109.8,
+      "first_move_ms": 891.5,
+      "first_press_ms": 1612.7,
+      "first_release_ms": 1646.2,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 133,
+        "x": 132,
         "y": 802,
-        "ms": 1068.4,
+        "ms": 1612.8,
         "blocked": false,
         "up": {
-         "x": 133,
+         "x": 132,
          "y": 802,
-         "ms": 1109.8
+         "ms": 1646.2
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 646.867085571276,
+      "path_px": 647.9179456128346,
       "start": [
        769,
        688
@@ -604,8 +604,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1023.7,
-   "ms_total": 1380.4,
+   "ms_to_first_action": 1602.7,
+   "ms_total": 1967.7,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -613,44 +613,44 @@
      "do": "pointer",
      "instruction": "Click the \"Export SVG\" button",
      "how": "released",
-     "seconds": 1.08,
+     "seconds": 1.67,
      "error": null,
-     "wall_ms": 1079.4,
+     "wall_ms": 1667.1,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 31,
-     "grab_ms_mean": 12.2,
+     "frames": 40,
+     "grab_ms_mean": 16.06,
      "model_calls": 2,
-     "model_ms_p50": 456.4,
-     "model_ms_max": 456.4,
+     "model_ms_p50": 941.1,
+     "model_ms_max": 941.1,
      "last_status": "none",
      "trace": {
       "commands": 6,
-      "first_move_ms": 470.9,
-      "first_press_ms": 1023.7,
-      "first_release_ms": 1051.9,
+      "first_move_ms": 992.1,
+      "first_press_ms": 1602.7,
+      "first_release_ms": 1634.9,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 132,
+        "x": 131,
         "y": 693,
-        "ms": 1023.7,
+        "ms": 1602.7,
         "blocked": false,
         "up": {
-         "x": 132,
+         "x": 131,
          "y": 693,
-         "ms": 1051.9
+         "ms": 1634.9
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 485.3148921894527,
+      "path_px": 486.6019353631048,
       "start": [
        576,
        887
@@ -668,8 +668,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1057.4,
-   "ms_total": 1451.2,
+   "ms_to_first_action": 1461.9,
+   "ms_total": 1829.7,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -677,44 +677,44 @@
      "do": "pointer",
      "instruction": "Right-click the heart icon",
      "how": "released",
-     "seconds": 1.15,
+     "seconds": 1.53,
      "error": null,
-     "wall_ms": 1150.5,
+     "wall_ms": 1529.0,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 32,
-     "grab_ms_mean": 13.13,
+     "frames": 35,
+     "grab_ms_mean": 17.07,
      "model_calls": 2,
-     "model_ms_p50": 449.4,
-     "model_ms_max": 449.4,
+     "model_ms_p50": 764.2,
+     "model_ms_max": 764.2,
      "last_status": "none",
      "trace": {
       "commands": 6,
-      "first_move_ms": 467.6,
-      "first_press_ms": 1057.4,
-      "first_release_ms": 1109.7,
+      "first_move_ms": 815.3,
+      "first_press_ms": 1461.9,
+      "first_release_ms": 1494.8,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "right",
         "x": 135,
-        "y": 496,
-        "ms": 1057.4,
+        "y": 497,
+        "ms": 1461.9,
         "blocked": false,
         "up": {
          "x": 135,
-         "y": 496,
-         "ms": 1109.7
+         "y": 497,
+         "ms": 1494.9
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 517.005088170698,
+      "path_px": 516.4912315685935,
       "start": [
        565,
        783
@@ -732,8 +732,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1686.7,
-   "ms_total": 3134.8,
+   "ms_to_first_action": 2082.3,
+   "ms_total": 3740.9,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -741,44 +741,44 @@
      "do": "pointer",
      "instruction": "Drag the \"Loudness\" slider all the way to the right",
      "how": "released",
-     "seconds": 2.83,
+     "seconds": 3.44,
      "error": null,
-     "wall_ms": 2834.0,
+     "wall_ms": 3439.8,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 82,
-     "grab_ms_mean": 13.4,
+     "frames": 91,
+     "grab_ms_mean": 15.49,
      "model_calls": 5,
-     "model_ms_p50": 455.2,
-     "model_ms_max": 496.0,
+     "model_ms_p50": 526.9,
+     "model_ms_max": 727.2,
      "last_status": "none",
      "trace": {
       "commands": 18,
-      "first_move_ms": 535.3,
-      "first_press_ms": 1686.7,
-      "first_release_ms": 2801.6,
+      "first_move_ms": 778.5,
+      "first_press_ms": 2082.3,
+      "first_release_ms": 3407.3,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 694,
         "y": 507,
-        "ms": 1686.7,
+        "ms": 2082.3,
         "blocked": false,
         "up": {
          "x": 818,
          "y": 506,
-         "ms": 2801.6
+         "ms": 3407.4
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 704.4820351602391,
+      "path_px": 702.2968906434277,
       "start": [
        123,
        443
@@ -798,8 +798,8 @@
     "canvas.filed": true
    },
    "extra": {},
-   "ms_to_first_action": 1536.1,
-   "ms_total": 4100.8,
+   "ms_to_first_action": 2230.6,
+   "ms_total": 5229.5,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -807,44 +807,44 @@
      "do": "pointer",
      "instruction": "Drag the \"Ticket\" card onto the \"Queue\" tray",
      "how": "released",
-     "seconds": 3.8,
+     "seconds": 4.93,
      "error": null,
-     "wall_ms": 3800.2,
+     "wall_ms": 4928.9,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 111,
-     "grab_ms_mean": 13.64,
+     "frames": 119,
+     "grab_ms_mean": 16.47,
      "model_calls": 7,
-     "model_ms_p50": 428.1,
-     "model_ms_max": 480.6,
+     "model_ms_p50": 542.3,
+     "model_ms_max": 855.7,
      "last_status": "none",
      "trace": {
       "commands": 26,
-      "first_move_ms": 468.0,
-      "first_press_ms": 1536.1,
-      "first_release_ms": 3769.0,
+      "first_move_ms": 905.7,
+      "first_press_ms": 2230.6,
+      "first_release_ms": 4896.0,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 384,
         "y": 594,
-        "ms": 1536.1,
+        "ms": 2230.6,
         "blocked": false,
         "up": {
-         "x": 749,
-         "y": 596,
-         "ms": 3769.0
+         "x": 747,
+         "y": 598,
+         "ms": 4896.0
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 1018.686262380409,
+      "path_px": 1016.693571884205,
       "start": [
        917,
        967
@@ -862,8 +862,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1591.4,
-   "ms_total": 2817.4,
+   "ms_to_first_action": 2347.8,
+   "ms_total": 3704.0,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -871,44 +871,44 @@
      "do": "pointer",
      "instruction": "Click the \"Chat pings\" checkbox",
      "how": "released",
-     "seconds": 1.65,
+     "seconds": 2.42,
      "error": null,
-     "wall_ms": 1647.4,
+     "wall_ms": 2415.5,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 48,
-     "grab_ms_mean": 15.21,
+     "frames": 59,
+     "grab_ms_mean": 16.29,
      "model_calls": 3,
-     "model_ms_p50": 438.1,
-     "model_ms_max": 475.8,
+     "model_ms_p50": 632.4,
+     "model_ms_max": 856.9,
      "last_status": "none",
      "trace": {
       "commands": 10,
-      "first_move_ms": 480.4,
-      "first_press_ms": 1591.4,
-      "first_release_ms": 1623.9,
+      "first_move_ms": 900.0,
+      "first_press_ms": 2347.8,
+      "first_release_ms": 2381.4,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 75,
         "y": 163,
-        "ms": 1591.4,
+        "ms": 2347.8,
         "blocked": false,
         "up": {
          "x": 75,
          "y": 163,
-         "ms": 1623.9
+         "ms": 2381.4
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 638.6650624619676,
+      "path_px": 638.7450228840016,
       "start": [
        357,
        736
@@ -919,44 +919,44 @@
      "do": "pointer",
      "instruction": "Click the \"Brisk\" option",
      "how": "released",
-     "seconds": 0.57,
+     "seconds": 0.69,
      "error": null,
-     "wall_ms": 568.0,
+     "wall_ms": 686.9,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 17,
-     "grab_ms_mean": 12.3,
+     "frames": 16,
+     "grab_ms_mean": 16.36,
      "model_calls": 1,
-     "model_ms_p50": 457.8,
-     "model_ms_max": 457.8,
+     "model_ms_p50": 548.1,
+     "model_ms_max": 548.1,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 500.2,
-      "first_press_ms": 501.0,
-      "first_release_ms": 534.7,
+      "first_move_ms": 615.8,
+      "first_press_ms": 616.8,
+      "first_release_ms": 650.7,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 333,
+        "x": 332,
         "y": 235,
-        "ms": 501.0,
+        "ms": 616.8,
         "blocked": false,
         "up": {
-         "x": 333,
+         "x": 332,
          "y": 235,
-         "ms": 534.7
+         "ms": 650.7
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 267.8581714265966,
+      "path_px": 266.8951104835006,
       "start": [
        75,
        163
@@ -974,8 +974,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1173.3,
-   "ms_total": 4603.4,
+   "ms_to_first_action": 1514.7,
+   "ms_total": 6177.7,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -983,44 +983,44 @@
      "do": "pointer",
      "instruction": "Drag the \"Ticket\" card onto the \"Queue\" tray",
      "how": "released",
-     "seconds": 2.9,
+     "seconds": 3.5,
      "error": null,
-     "wall_ms": 2901.1,
+     "wall_ms": 3498.4,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 82,
-     "grab_ms_mean": 13.2,
+     "frames": 88,
+     "grab_ms_mean": 15.71,
      "model_calls": 5,
-     "model_ms_p50": 472.5,
-     "model_ms_max": 497.5,
+     "model_ms_p50": 531.6,
+     "model_ms_max": 830.6,
      "last_status": "none",
      "trace": {
-      "commands": 18,
-      "first_move_ms": 534.7,
-      "first_press_ms": 1173.3,
-      "first_release_ms": 2867.6,
+      "commands": 17,
+      "first_move_ms": 898.9,
+      "first_press_ms": 1514.7,
+      "first_release_ms": 3465.3,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 383,
+        "x": 380,
         "y": 596,
-        "ms": 1173.3,
+        "ms": 1514.7,
         "blocked": false,
         "up": {
          "x": 501,
          "y": 592,
-         "ms": 2867.6
+         "ms": 3465.3
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 780.5521166928465,
+      "path_px": 785.7645285055447,
       "start": [
        857,
        1051
@@ -1031,44 +1031,44 @@
      "do": "pointer",
      "instruction": "Click the \"Commit\" button",
      "how": "released",
-     "seconds": 1.1,
+     "seconds": 2.08,
      "error": null,
-     "wall_ms": 1100.6,
+     "wall_ms": 2077.4,
      "capture": [
       41,
       54,
       1243,
       982
      ],
-     "frames": 33,
-     "grab_ms_mean": 13.25,
-     "model_calls": 2,
-     "model_ms_p50": 441.0,
-     "model_ms_max": 441.0,
+     "frames": 54,
+     "grab_ms_mean": 15.71,
+     "model_calls": 3,
+     "model_ms_p50": 555.2,
+     "model_ms_max": 584.2,
      "last_status": "none",
      "trace": {
-      "commands": 6,
-      "first_move_ms": 467.9,
-      "first_press_ms": 1034.5,
-      "first_release_ms": 1068.2,
+      "commands": 9,
+      "first_move_ms": 623.6,
+      "first_press_ms": 2002.3,
+      "first_release_ms": 2043.8,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 544,
-        "y": 126,
-        "ms": 1034.6,
+        "x": 543,
+        "y": 121,
+        "ms": 2002.3,
         "blocked": false,
         "up": {
-         "x": 544,
-         "y": 126,
-         "ms": 1068.2
+         "x": 543,
+         "y": 121,
+         "ms": 2043.9
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 468.0269787022106,
+      "path_px": 473.04123437940586,
       "start": [
        501,
        592
@@ -1086,8 +1086,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 2186.9,
-   "ms_total": 2552.6,
+   "ms_to_first_action": 2824.1,
+   "ms_total": 3184.9,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1095,44 +1095,44 @@
      "do": "pointer",
      "instruction": "Click the \"Sound cues\" checkbox",
      "how": "released",
-     "seconds": 2.25,
+     "seconds": 2.88,
      "error": null,
-     "wall_ms": 2251.8,
+     "wall_ms": 2884.3,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 50,
-     "grab_ms_mean": 10.1,
+     "frames": 63,
+     "grab_ms_mean": 12.88,
      "model_calls": 3,
-     "model_ms_p50": 435.3,
-     "model_ms_max": 444.9,
+     "model_ms_p50": 610.1,
+     "model_ms_max": 628.7,
      "last_status": "none",
      "trace": {
       "commands": 10,
-      "first_move_ms": 1085.5,
-      "first_press_ms": 2186.9,
-      "first_release_ms": 2218.9,
+      "first_move_ms": 1383.3,
+      "first_press_ms": 2824.1,
+      "first_release_ms": 2853.1,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 60,
+        "x": 61,
         "y": 140,
-        "ms": 2186.9,
+        "ms": 2824.1,
         "blocked": false,
         "up": {
-         "x": 60,
+         "x": 61,
          "y": 140,
-         "ms": 2218.9
+         "ms": 2853.1
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 575.5847771411017,
+      "path_px": 575.728087454366,
       "start": [
        65,
        714
@@ -1150,8 +1150,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1923.0,
-   "ms_total": 2286.6,
+   "ms_to_first_action": 2812.2,
+   "ms_total": 3168.7,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1159,44 +1159,44 @@
      "do": "pointer",
      "instruction": "Click the \"Spicy\" option",
      "how": "released",
-     "seconds": 1.99,
+     "seconds": 2.87,
      "error": null,
-     "wall_ms": 1985.6,
+     "wall_ms": 2867.9,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 58,
-     "grab_ms_mean": 12.1,
-     "model_calls": 3,
-     "model_ms_p50": 552.1,
-     "model_ms_max": 644.3,
+     "frames": 82,
+     "grab_ms_mean": 15.34,
+     "model_calls": 4,
+     "model_ms_p50": 533.1,
+     "model_ms_max": 885.5,
      "last_status": "none",
      "trace": {
-      "commands": 10,
-      "first_move_ms": 500.2,
-      "first_press_ms": 1923.0,
-      "first_release_ms": 1948.7,
+      "commands": 14,
+      "first_move_ms": 926.1,
+      "first_press_ms": 2812.2,
+      "first_release_ms": 2839.8,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 276,
         "y": 201,
-        "ms": 1923.0,
+        "ms": 2812.2,
         "blocked": false,
         "up": {
          "x": 276,
          "y": 201,
-         "ms": 1948.7
+         "ms": 2839.8
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 695.7679713880168,
+      "path_px": 695.7413574777605,
       "start": [
        562,
        835
@@ -1214,8 +1214,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 2176.2,
-   "ms_total": 3505.9,
+   "ms_to_first_action": 1973.4,
+   "ms_total": 3271.7,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1223,44 +1223,44 @@
      "do": "pointer",
      "instruction": "Click the \"Tools\" menu",
      "how": "released",
-     "seconds": 2.24,
+     "seconds": 2.03,
      "error": null,
-     "wall_ms": 2236.7,
+     "wall_ms": 2034.7,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 66,
-     "grab_ms_mean": 12.78,
+     "frames": 59,
+     "grab_ms_mean": 12.75,
      "model_calls": 3,
-     "model_ms_p50": 629.2,
-     "model_ms_max": 668.9,
+     "model_ms_p50": 533.3,
+     "model_ms_max": 721.0,
      "last_status": "none",
      "trace": {
       "commands": 10,
-      "first_move_ms": 676.9,
-      "first_press_ms": 2176.2,
-      "first_release_ms": 2205.9,
+      "first_move_ms": 752.7,
+      "first_press_ms": 1973.4,
+      "first_release_ms": 2001.9,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 183,
-        "y": 62,
-        "ms": 2176.2,
+        "x": 184,
+        "y": 63,
+        "ms": 1973.4,
         "blocked": false,
         "up": {
-         "x": 183,
-         "y": 62,
-         "ms": 2205.9
+         "x": 184,
+         "y": 63,
+         "ms": 2001.9
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 697.2517924027312,
+      "path_px": 696.3703343070001,
       "start": [
        661,
        567
@@ -1271,9 +1271,9 @@
      "do": "pointer",
      "instruction": "Click \"Run diagnostics\" in the menu",
      "how": "released",
-     "seconds": 0.67,
+     "seconds": 0.63,
      "error": null,
-     "wall_ms": 667.6,
+     "wall_ms": 634.8,
      "capture": [
       31,
       56,
@@ -1281,37 +1281,37 @@
       851
      ],
      "frames": 19,
-     "grab_ms_mean": 13.76,
+     "grab_ms_mean": 11.69,
      "model_calls": 1,
-     "model_ms_p50": 544.6,
-     "model_ms_max": 544.6,
+     "model_ms_p50": 523.4,
+     "model_ms_max": 523.4,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 601.4,
-      "first_press_ms": 604.7,
-      "first_release_ms": 635.6,
+      "first_move_ms": 568.0,
+      "first_press_ms": 575.3,
+      "first_release_ms": 601.1,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 221,
+        "x": 222,
         "y": 97,
-        "ms": 604.7,
+        "ms": 575.3,
         "blocked": false,
         "up": {
-         "x": 221,
+         "x": 222,
          "y": 97,
-         "ms": 635.6
+         "ms": 601.1
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 51.66236541235796,
+      "path_px": 50.99019513592785,
       "start": [
-       183,
-       62
+       184,
+       63
       ]
      }
     }
@@ -1326,8 +1326,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 573.4,
-   "ms_total": 935.0,
+   "ms_to_first_action": 892.3,
+   "ms_total": 1240.2,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1335,44 +1335,44 @@
      "do": "pointer",
      "instruction": "Click the large paw icon",
      "how": "released",
-     "seconds": 0.63,
+     "seconds": 0.94,
      "error": null,
-     "wall_ms": 634.0,
+     "wall_ms": 939.4,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 19,
-     "grab_ms_mean": 11.32,
+     "frames": 26,
+     "grab_ms_mean": 16.02,
      "model_calls": 1,
-     "model_ms_p50": 539.0,
-     "model_ms_max": 539.0,
+     "model_ms_p50": 847.0,
+     "model_ms_max": 847.0,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 567.3,
-      "first_press_ms": 573.4,
-      "first_release_ms": 600.9,
+      "first_move_ms": 886.0,
+      "first_press_ms": 892.3,
+      "first_release_ms": 917.1,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 660,
-        "y": 401,
-        "ms": 573.5,
+        "y": 402,
+        "ms": 892.3,
         "blocked": false,
         "up": {
          "x": 660,
-         "y": 401,
-         "ms": 600.9
+         "y": 402,
+         "ms": 917.1
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 164.17368851311102,
+      "path_px": 163.88410539158457,
       "start": [
        817,
        449
@@ -1390,8 +1390,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1283.9,
-   "ms_total": 1648.2,
+   "ms_to_first_action": 1571.2,
+   "ms_total": 1935.1,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1399,44 +1399,44 @@
      "do": "pointer",
      "instruction": "Click the heart icon",
      "how": "released",
-     "seconds": 1.35,
+     "seconds": 1.63,
      "error": null,
-     "wall_ms": 1347.6,
+     "wall_ms": 1634.3,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 40,
-     "grab_ms_mean": 11.29,
+     "frames": 49,
+     "grab_ms_mean": 14.48,
      "model_calls": 2,
-     "model_ms_p50": 612.9,
-     "model_ms_max": 612.9,
+     "model_ms_p50": 857.9,
+     "model_ms_max": 857.9,
      "last_status": "none",
      "trace": {
       "commands": 6,
-      "first_move_ms": 567.3,
-      "first_press_ms": 1283.9,
-      "first_release_ms": 1319.3,
+      "first_move_ms": 901.5,
+      "first_press_ms": 1571.2,
+      "first_release_ms": 1601.8,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 222,
         "y": 408,
-        "ms": 1284.0,
+        "ms": 1571.2,
         "blocked": false,
         "up": {
          "x": 222,
          "y": 408,
-         "ms": 1319.3
+         "ms": 1601.8
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 385.41611112845516,
+      "path_px": 385.66841374465463,
       "start": [
        580,
        550
@@ -1454,8 +1454,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1183.3,
-   "ms_total": 1538.1,
+   "ms_to_first_action": 1501.7,
+   "ms_total": 1868.3,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1463,44 +1463,44 @@
      "do": "pointer",
      "instruction": "Click the \"Evening tint\" toggle",
      "how": "released",
-     "seconds": 1.24,
+     "seconds": 1.57,
      "error": null,
-     "wall_ms": 1237.6,
+     "wall_ms": 1567.7,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 37,
-     "grab_ms_mean": 11.67,
+     "frames": 46,
+     "grab_ms_mean": 13.44,
      "model_calls": 2,
-     "model_ms_p50": 549.9,
-     "model_ms_max": 549.9,
+     "model_ms_p50": 783.5,
+     "model_ms_max": 783.5,
      "last_status": "none",
      "trace": {
       "commands": 6,
-      "first_move_ms": 534.3,
-      "first_press_ms": 1183.3,
-      "first_release_ms": 1211.1,
+      "first_move_ms": 835.9,
+      "first_press_ms": 1501.7,
+      "first_release_ms": 1535.1,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 108,
+        "x": 110,
         "y": 510,
-        "ms": 1183.3,
+        "ms": 1501.7,
         "blocked": false,
         "up": {
-         "x": 108,
+         "x": 110,
          "y": 510,
-         "ms": 1211.1
+         "ms": 1535.1
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 316.60674093087755,
+      "path_px": 316.47013058815907,
       "start": [
        160,
        822
@@ -1518,8 +1518,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1202.5,
-   "ms_total": 1569.1,
+   "ms_to_first_action": 2071.9,
+   "ms_total": 2433.6,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1527,44 +1527,44 @@
      "do": "pointer",
      "instruction": "Click the \"Export RTF\" button",
      "how": "released",
-     "seconds": 1.27,
+     "seconds": 2.13,
      "error": null,
-     "wall_ms": 1268.5,
+     "wall_ms": 2133.0,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 38,
-     "grab_ms_mean": 11.27,
-     "model_calls": 2,
-     "model_ms_p50": 544.9,
-     "model_ms_max": 544.9,
+     "frames": 60,
+     "grab_ms_mean": 13.49,
+     "model_calls": 3,
+     "model_ms_p50": 543.3,
+     "model_ms_max": 766.6,
      "last_status": "none",
      "trace": {
-      "commands": 6,
-      "first_move_ms": 534.4,
-      "first_press_ms": 1202.5,
-      "first_release_ms": 1234.8,
+      "commands": 10,
+      "first_move_ms": 801.9,
+      "first_press_ms": 2071.9,
+      "first_release_ms": 2102.1,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 218,
-        "y": 495,
-        "ms": 1202.5,
+        "x": 219,
+        "y": 496,
+        "ms": 2072.0,
         "blocked": false,
         "up": {
-         "x": 218,
-         "y": 495,
-         "ms": 1234.8
+         "x": 219,
+         "y": 496,
+         "ms": 2102.1
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 460.1973363802677,
+      "path_px": 461.0373951292223,
       "start": [
        671,
        574
@@ -1582,8 +1582,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1102.4,
-   "ms_total": 2168.2,
+   "ms_to_first_action": 1620.7,
+   "ms_total": 4035.3,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1591,56 +1591,80 @@
      "do": "pointer",
      "instruction": "Double-click the folder icon",
      "how": "complete",
-     "seconds": 1.87,
+     "seconds": 3.73,
      "error": null,
-     "wall_ms": 1867.4,
+     "wall_ms": 3734.1,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 56,
-     "grab_ms_mean": 11.13,
-     "model_calls": 3,
-     "model_ms_p50": 473.0,
-     "model_ms_max": 486.2,
+     "frames": 107,
+     "grab_ms_mean": 14.18,
+     "model_calls": 5,
+     "model_ms_p50": 547.3,
+     "model_ms_max": 796.9,
      "last_status": "complete",
      "trace": {
-      "commands": 12,
-      "first_move_ms": 501.2,
-      "first_press_ms": 1102.4,
-      "first_release_ms": 1134.7,
+      "commands": 20,
+      "first_move_ms": 854.9,
+      "first_press_ms": 1620.7,
+      "first_release_ms": 1667.6,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 550,
         "y": 406,
-        "ms": 1102.4,
+        "ms": 1620.7,
         "blocked": false,
         "up": {
          "x": 550,
          "y": 406,
-         "ms": 1134.7
+         "ms": 1667.6
         }
        },
        {
         "button": "left",
         "x": 550,
         "y": 406,
-        "ms": 1168.1,
+        "ms": 1668.9,
         "blocked": false,
         "up": {
          "x": 550,
          "y": 406,
-         "ms": 1200.9
+         "ms": 1710.3
+        }
+       },
+       {
+        "button": "left",
+        "x": 550,
+        "y": 406,
+        "ms": 2947.4,
+        "blocked": false,
+        "up": {
+         "x": 550,
+         "y": 406,
+         "ms": 2975.2
+        }
+       },
+       {
+        "button": "left",
+        "x": 550,
+        "y": 406,
+        "ms": 3005.3,
+        "blocked": false,
+        "up": {
+         "x": 550,
+         "y": 406,
+         "ms": 3034.0
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 506.6401332189489,
+      "path_px": 506.5508111056626,
       "start": [
        1049,
        319
@@ -1658,8 +1682,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 2434.1,
-   "ms_total": 2734.8,
+   "ms_to_first_action": 2838.9,
+   "ms_total": 3139.7,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1667,31 +1691,31 @@
      "do": "pointer",
      "instruction": "Hover over the info icon",
      "how": "complete",
-     "seconds": 2.43,
+     "seconds": 2.84,
      "error": null,
-     "wall_ms": 2434.1,
+     "wall_ms": 2838.9,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 70,
-     "grab_ms_mean": 13.47,
+     "frames": 84,
+     "grab_ms_mean": 14.04,
      "model_calls": 4,
-     "model_ms_p50": 502.8,
-     "model_ms_max": 528.6,
+     "model_ms_p50": 540.9,
+     "model_ms_max": 769.9,
      "last_status": "complete",
      "trace": {
       "commands": 16,
-      "first_move_ms": 478.5,
+      "first_move_ms": 835.2,
       "first_press_ms": null,
       "first_release_ms": null,
       "first_scroll_ms": null,
       "presses": [],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 475.9901197517258,
+      "path_px": 476.0446435205281,
       "start": [
        804,
        425
@@ -1709,8 +1733,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 469.1,
-   "ms_total": 1968.2,
+   "ms_to_first_action": 872.9,
+   "ms_total": 2500.0,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1718,38 +1742,38 @@
      "do": "pointer",
      "instruction": "Drag the \"Brightness\" slider all the way to the left",
      "how": "released",
-     "seconds": 1.67,
+     "seconds": 2.2,
      "error": null,
-     "wall_ms": 1667.4,
+     "wall_ms": 2199.4,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 50,
-     "grab_ms_mean": 11.35,
+     "frames": 62,
+     "grab_ms_mean": 15.47,
      "model_calls": 3,
-     "model_ms_p50": 446.6,
-     "model_ms_max": 473.8,
+     "model_ms_p50": 566.2,
+     "model_ms_max": 821.9,
      "last_status": "none",
      "trace": {
       "commands": 10,
-      "first_move_ms": 468.2,
-      "first_press_ms": 469.1,
-      "first_release_ms": 1636.0,
+      "first_move_ms": 868.1,
+      "first_press_ms": 872.9,
+      "first_release_ms": 2168.0,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 273,
         "y": 596,
-        "ms": 469.1,
+        "ms": 872.9,
         "blocked": false,
         "up": {
          "x": 109,
          "y": 586,
-         "ms": 1636.0
+         "ms": 2168.0
         }
        }
       ],
@@ -1773,8 +1797,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 469.2,
-   "ms_total": 834.7,
+   "ms_to_first_action": 823.1,
+   "ms_total": 1177.1,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1782,44 +1806,44 @@
      "do": "pointer",
      "instruction": "Right-click the bell icon",
      "how": "released",
-     "seconds": 0.53,
+     "seconds": 0.88,
      "error": null,
-     "wall_ms": 534.0,
+     "wall_ms": 876.4,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 16,
-     "grab_ms_mean": 12.4,
+     "frames": 25,
+     "grab_ms_mean": 16.05,
      "model_calls": 1,
-     "model_ms_p50": 440.4,
-     "model_ms_max": 440.4,
+     "model_ms_p50": 775.9,
+     "model_ms_max": 775.9,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 468.3,
-      "first_press_ms": 469.2,
-      "first_release_ms": 501.4,
+      "first_move_ms": 815.1,
+      "first_press_ms": 823.1,
+      "first_release_ms": 850.4,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "right",
-        "x": 661,
+        "x": 662,
         "y": 491,
-        "ms": 469.3,
+        "ms": 823.2,
         "blocked": false,
         "up": {
-         "x": 661,
+         "x": 662,
          "y": 491,
-         "ms": 501.4
+         "ms": 850.4
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 304.64733709651887,
+      "path_px": 303.65934861288235,
       "start": [
        962,
        538
@@ -1837,8 +1861,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 568.5,
-   "ms_total": 2031.1,
+   "ms_to_first_action": 888.1,
+   "ms_total": 2380.7,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1846,44 +1870,44 @@
      "do": "pointer",
      "instruction": "Click the \"Alias\" field",
      "how": "released",
-     "seconds": 0.63,
+     "seconds": 0.94,
      "error": null,
-     "wall_ms": 634.6,
+     "wall_ms": 939.1,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 19,
-     "grab_ms_mean": 12.92,
+     "frames": 27,
+     "grab_ms_mean": 15.45,
      "model_calls": 1,
-     "model_ms_p50": 516.3,
-     "model_ms_max": 516.3,
+     "model_ms_p50": 849.1,
+     "model_ms_max": 849.1,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 567.3,
-      "first_press_ms": 568.5,
-      "first_release_ms": 601.7,
+      "first_move_ms": 887.2,
+      "first_press_ms": 888.1,
+      "first_release_ms": 914.1,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 384,
-        "y": 266,
-        "ms": 568.5,
+        "x": 383,
+        "y": 267,
+        "ms": 888.1,
         "blocked": false,
         "up": {
-         "x": 384,
-         "y": 266,
-         "ms": 601.7
+         "x": 383,
+         "y": 267,
+         "ms": 914.1
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 175.78680269007683,
+      "path_px": 177.15812146215595,
       "start": [
        535,
        176
@@ -1898,9 +1922,9 @@
      "do": "pointer",
      "instruction": "Click the \"Stash draft\" button",
      "how": "released",
-     "seconds": 0.57,
+     "seconds": 0.62,
      "error": null,
-     "wall_ms": 573.0,
+     "wall_ms": 618.9,
      "capture": [
       31,
       56,
@@ -1908,37 +1932,37 @@
       851
      ],
      "frames": 16,
-     "grab_ms_mean": 14.54,
+     "grab_ms_mean": 14.8,
      "model_calls": 1,
-     "model_ms_p50": 476.7,
-     "model_ms_max": 476.7,
+     "model_ms_p50": 508.9,
+     "model_ms_max": 508.9,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 508.1,
-      "first_press_ms": 512.0,
-      "first_release_ms": 538.7,
+      "first_move_ms": 557.2,
+      "first_press_ms": 564.8,
+      "first_release_ms": 591.2,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 401,
         "y": 103,
-        "ms": 512.0,
+        "ms": 564.9,
         "blocked": false,
         "up": {
          "x": 401,
          "y": 103,
-         "ms": 538.7
+         "ms": 591.2
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 163.88410539158457,
+      "path_px": 164.98484778912274,
       "start": [
-       384,
-       266
+       383,
+       267
       ]
      }
     }
@@ -1953,8 +1977,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1068.5,
-   "ms_total": 3702.6,
+   "ms_to_first_action": 1371.0,
+   "ms_total": 4173.7,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -1962,56 +1986,56 @@
      "do": "pointer",
      "instruction": "Double-click the folder icon",
      "how": "complete",
-     "seconds": 1.87,
+     "seconds": 2.2,
      "error": null,
-     "wall_ms": 1866.9,
+     "wall_ms": 2202.9,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 55,
-     "grab_ms_mean": 11.6,
+     "frames": 63,
+     "grab_ms_mean": 15.45,
      "model_calls": 3,
-     "model_ms_p50": 474.2,
-     "model_ms_max": 509.1,
+     "model_ms_p50": 540.8,
+     "model_ms_max": 701.2,
      "last_status": "complete",
      "trace": {
       "commands": 12,
-      "first_move_ms": 467.8,
-      "first_press_ms": 1068.5,
-      "first_release_ms": 1102.0,
+      "first_move_ms": 735.6,
+      "first_press_ms": 1371.0,
+      "first_release_ms": 1401.6,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 553,
+        "x": 554,
         "y": 404,
-        "ms": 1068.5,
+        "ms": 1371.0,
         "blocked": false,
         "up": {
-         "x": 553,
+         "x": 554,
          "y": 404,
-         "ms": 1102.0
+         "ms": 1401.6
         }
        },
        {
         "button": "left",
-        "x": 553,
+        "x": 554,
         "y": 404,
-        "ms": 1134.5,
+        "ms": 1434.9,
         "blocked": false,
         "up": {
-         "x": 553,
+         "x": 554,
          "y": 404,
-         "ms": 1168.5
+         "ms": 1467.8
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 406.10045591880197,
+      "path_px": 405.1343545568472,
       "start": [
        953,
        334
@@ -2022,46 +2046,46 @@
      "do": "pointer",
      "instruction": "Click the \"Sound cues\" checkbox",
      "how": "released",
-     "seconds": 1.23,
+     "seconds": 1.37,
      "error": null,
-     "wall_ms": 1234.3,
+     "wall_ms": 1369.4,
      "capture": [
       31,
       56,
       1078,
       851
      ],
-     "frames": 36,
-     "grab_ms_mean": 12.88,
+     "frames": 37,
+     "grab_ms_mean": 13.54,
      "model_calls": 2,
-     "model_ms_p50": 471.4,
-     "model_ms_max": 471.4,
+     "model_ms_p50": 524.6,
+     "model_ms_max": 524.6,
      "last_status": "none",
      "trace": {
       "commands": 6,
-      "first_move_ms": 601.3,
-      "first_press_ms": 1168.4,
-      "first_release_ms": 1201.0,
+      "first_move_ms": 667.5,
+      "first_press_ms": 1316.1,
+      "first_release_ms": 1344.8,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 92,
-        "y": 137,
-        "ms": 1168.4,
+        "x": 94,
+        "y": 136,
+        "ms": 1316.1,
         "blocked": false,
         "up": {
-         "x": 92,
-         "y": 137,
-         "ms": 1201.0
+         "x": 94,
+         "y": 136,
+         "ms": 1344.8
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 532.7673064174337,
+      "path_px": 532.4420427125978,
       "start": [
-       553,
+       554,
        404
       ]
      }
@@ -2077,8 +2101,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1841.0,
-   "ms_total": 2211.9,
+   "ms_to_first_action": 2206.1,
+   "ms_total": 2586.7,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -2086,44 +2110,44 @@
      "do": "pointer",
      "instruction": "Click the \"Mirror changes\" checkbox",
      "how": "released",
-     "seconds": 1.91,
+     "seconds": 2.29,
      "error": null,
-     "wall_ms": 1911.0,
+     "wall_ms": 2285.7,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 36,
-     "grab_ms_mean": 14.57,
+     "frames": 33,
+     "grab_ms_mean": 19.11,
      "model_calls": 2,
-     "model_ms_p50": 511.3,
-     "model_ms_max": 511.3,
+     "model_ms_p50": 552.4,
+     "model_ms_max": 552.4,
      "last_status": "none",
      "trace": {
-      "commands": 6,
-      "first_move_ms": 1185.2,
-      "first_press_ms": 1841.0,
-      "first_release_ms": 1877.1,
+      "commands": 5,
+      "first_move_ms": 1488.7,
+      "first_press_ms": 2206.1,
+      "first_release_ms": 2246.6,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 138,
-        "y": 242,
-        "ms": 1841.0,
+        "x": 137,
+        "y": 243,
+        "ms": 2206.1,
         "blocked": false,
         "up": {
-         "x": 138,
-         "y": 242,
-         "ms": 1877.1
+         "x": 137,
+         "y": 243,
+         "ms": 2246.6
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 545.5157092672654,
+      "path_px": 544.8276308126397,
       "start": [
        293,
        765
@@ -2141,8 +2165,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1174.6,
-   "ms_total": 1546.4,
+   "ms_to_first_action": 1526.5,
+   "ms_total": 1936.2,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -2150,44 +2174,44 @@
      "do": "pointer",
      "instruction": "Click the \"Skip it\" button",
      "how": "released",
-     "seconds": 1.25,
+     "seconds": 1.64,
      "error": null,
-     "wall_ms": 1245.7,
+     "wall_ms": 1635.5,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 32,
-     "grab_ms_mean": 15.69,
+     "frames": 35,
+     "grab_ms_mean": 18.09,
      "model_calls": 2,
-     "model_ms_p50": 506.1,
-     "model_ms_max": 506.1,
+     "model_ms_p50": 751.3,
+     "model_ms_max": 751.3,
      "last_status": "none",
      "trace": {
       "commands": 6,
-      "first_move_ms": 542.9,
-      "first_press_ms": 1174.6,
-      "first_release_ms": 1209.8,
+      "first_move_ms": 842.2,
+      "first_press_ms": 1526.5,
+      "first_release_ms": 1569.7,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 1403,
-        "y": 550,
-        "ms": 1174.7,
+        "x": 1402,
+        "y": 551,
+        "ms": 1526.5,
         "blocked": false,
         "up": {
-         "x": 1403,
-         "y": 550,
-         "ms": 1209.9
+         "x": 1402,
+         "y": 551,
+         "ms": 1569.7
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 590.4759239441296,
+      "path_px": 589.1177707017752,
       "start": [
        892,
        845
@@ -2205,8 +2229,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1766.6,
-   "ms_total": 2354.4,
+   "ms_to_first_action": 2245.5,
+   "ms_total": 2837.7,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -2214,44 +2238,44 @@
      "do": "pointer",
      "instruction": "Click the \"Handle\" field",
      "how": "released",
-     "seconds": 1.83,
+     "seconds": 2.32,
      "error": null,
-     "wall_ms": 1834.3,
+     "wall_ms": 2315.8,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 46,
-     "grab_ms_mean": 14.98,
+     "frames": 50,
+     "grab_ms_mean": 17.91,
      "model_calls": 3,
-     "model_ms_p50": 503.6,
-     "model_ms_max": 522.5,
+     "model_ms_p50": 553.7,
+     "model_ms_max": 827.3,
      "last_status": "none",
      "trace": {
       "commands": 9,
-      "first_move_ms": 532.4,
-      "first_press_ms": 1766.6,
-      "first_release_ms": 1801.2,
+      "first_move_ms": 903.9,
+      "first_press_ms": 2245.5,
+      "first_release_ms": 2282.5,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 541,
-        "y": 380,
-        "ms": 1766.6,
+        "x": 538,
+        "y": 378,
+        "ms": 2245.5,
         "blocked": false,
         "up": {
-         "x": 541,
-         "y": 380,
-         "ms": 1801.2
+         "x": 538,
+         "y": 378,
+         "ms": 2282.5
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 880.7480649388508,
+      "path_px": 876.7335386564332,
       "start": [
        1269,
        859
@@ -2273,8 +2297,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1329.3,
-   "ms_total": 1711.6,
+   "ms_to_first_action": 1581.6,
+   "ms_total": 1962.5,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -2282,38 +2306,38 @@
      "do": "pointer",
      "instruction": "Click the yellow star icon",
      "how": "released",
-     "seconds": 1.41,
+     "seconds": 1.66,
      "error": null,
-     "wall_ms": 1410.5,
+     "wall_ms": 1661.8,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 33,
-     "grab_ms_mean": 16.85,
+     "frames": 38,
+     "grab_ms_mean": 17.65,
      "model_calls": 2,
-     "model_ms_p50": 587.9,
-     "model_ms_max": 587.9,
+     "model_ms_p50": 863.3,
+     "model_ms_max": 863.3,
      "last_status": "none",
      "trace": {
       "commands": 5,
-      "first_move_ms": 629.3,
-      "first_press_ms": 1329.3,
-      "first_release_ms": 1369.8,
+      "first_move_ms": 929.0,
+      "first_press_ms": 1581.6,
+      "first_release_ms": 1625.6,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 278,
         "y": 573,
-        "ms": 1329.3,
+        "ms": 1581.6,
         "blocked": false,
         "up": {
          "x": 278,
          "y": 573,
-         "ms": 1369.8
+         "ms": 1625.6
         }
        }
       ],
@@ -2337,8 +2361,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 590.2,
-   "ms_total": 963.5,
+   "ms_to_first_action": 1531.4,
+   "ms_total": 1914.6,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -2346,44 +2370,44 @@
      "do": "pointer",
      "instruction": "Click the moon icon",
      "how": "released",
-     "seconds": 0.66,
+     "seconds": 1.61,
      "error": null,
-     "wall_ms": 662.8,
+     "wall_ms": 1613.3,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 16,
-     "grab_ms_mean": 15.56,
-     "model_calls": 1,
-     "model_ms_p50": 524.2,
-     "model_ms_max": 524.2,
+     "frames": 35,
+     "grab_ms_mean": 18.82,
+     "model_calls": 2,
+     "model_ms_p50": 741.6,
+     "model_ms_max": 741.6,
      "last_status": "none",
      "trace": {
-      "commands": 2,
-      "first_move_ms": 589.2,
-      "first_press_ms": 590.2,
-      "first_release_ms": 630.4,
+      "commands": 5,
+      "first_move_ms": 787.9,
+      "first_press_ms": 1531.4,
+      "first_release_ms": 1570.6,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 664,
-        "y": 583,
-        "ms": 590.2,
+        "x": 673,
+        "y": 575,
+        "ms": 1531.4,
         "blocked": false,
         "up": {
-         "x": 664,
-         "y": 583,
-         "ms": 630.4
+         "x": 673,
+         "y": 575,
+         "ms": 1570.6
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 511.117403342911,
+      "path_px": 523.1589979217033,
       "start": [
        160,
        668
@@ -2401,8 +2425,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 515.8,
-   "ms_total": 889.4,
+   "ms_to_first_action": 1086.1,
+   "ms_total": 1493.1,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -2410,38 +2434,38 @@
      "do": "pointer",
      "instruction": "Click the red circle",
      "how": "released",
-     "seconds": 0.59,
+     "seconds": 1.19,
      "error": null,
-     "wall_ms": 588.7,
+     "wall_ms": 1192.3,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 14,
-     "grab_ms_mean": 14.83,
+     "frames": 25,
+     "grab_ms_mean": 19.26,
      "model_calls": 1,
-     "model_ms_p50": 481.0,
-     "model_ms_max": 481.0,
+     "model_ms_p50": 997.7,
+     "model_ms_max": 997.7,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 514.7,
-      "first_press_ms": 515.8,
-      "first_release_ms": 554.2,
+      "first_move_ms": 1085.1,
+      "first_press_ms": 1086.1,
+      "first_release_ms": 1151.8,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 145,
         "y": 591,
-        "ms": 515.8,
+        "ms": 1086.1,
         "blocked": false,
         "up": {
          "x": 145,
          "y": 591,
-         "ms": 554.2
+         "ms": 1151.8
         }
        }
       ],
@@ -2465,8 +2489,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1164.8,
-   "ms_total": 1532.3,
+   "ms_to_first_action": 1492.9,
+   "ms_total": 1871.9,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -2474,44 +2498,44 @@
      "do": "pointer",
      "instruction": "Click the \"Frugal\" chip",
      "how": "released",
-     "seconds": 1.23,
+     "seconds": 1.57,
      "error": null,
-     "wall_ms": 1231.4,
+     "wall_ms": 1571.3,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 32,
-     "grab_ms_mean": 14.55,
+     "frames": 35,
+     "grab_ms_mean": 20.22,
      "model_calls": 2,
-     "model_ms_p50": 501.6,
-     "model_ms_max": 501.6,
+     "model_ms_p50": 794.3,
+     "model_ms_max": 794.3,
      "last_status": "none",
      "trace": {
-      "commands": 6,
-      "first_move_ms": 537.5,
-      "first_press_ms": 1164.8,
-      "first_release_ms": 1197.3,
+      "commands": 5,
+      "first_move_ms": 861.8,
+      "first_press_ms": 1492.9,
+      "first_release_ms": 1530.8,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 433,
-        "y": 787,
-        "ms": 1164.8,
+        "x": 435,
+        "y": 802,
+        "ms": 1492.9,
         "blocked": false,
         "up": {
-         "x": 433,
-         "y": 787,
-         "ms": 1197.3
+         "x": 435,
+         "y": 802,
+         "ms": 1530.8
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 580.3346146128835,
+      "path_px": 574.0424495123708,
       "start": [
        974,
        997
@@ -2529,8 +2553,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1785.2,
-   "ms_total": 4678.3,
+   "ms_to_first_action": 2293.7,
+   "ms_total": 5489.9,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -2538,44 +2562,44 @@
      "do": "pointer",
      "instruction": "Drag the \"Ticket\" card onto the \"Queue\" tray",
      "how": "released",
-     "seconds": 4.38,
+     "seconds": 5.19,
      "error": null,
-     "wall_ms": 4377.6,
+     "wall_ms": 5189.1,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 114,
-     "grab_ms_mean": 15.21,
+     "frames": 115,
+     "grab_ms_mean": 17.04,
      "model_calls": 7,
-     "model_ms_p50": 500.9,
-     "model_ms_max": 521.5,
+     "model_ms_p50": 563.0,
+     "model_ms_max": 761.4,
      "last_status": "none",
      "trace": {
-      "commands": 26,
-      "first_move_ms": 529.0,
-      "first_press_ms": 1785.2,
-      "first_release_ms": 4340.5,
+      "commands": 25,
+      "first_move_ms": 844.4,
+      "first_press_ms": 2293.7,
+      "first_release_ms": 5151.7,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 287,
+        "x": 286,
         "y": 680,
-        "ms": 1785.2,
+        "ms": 2293.7,
         "blocked": false,
         "up": {
          "x": 1077,
-         "y": 578,
-         "ms": 4340.5
+         "y": 575,
+         "ms": 5151.7
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 1912.4929228428684,
+      "path_px": 1917.337526666901,
       "start": [
        1362,
        777
@@ -2593,8 +2617,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 487.9,
-   "ms_total": 856.0,
+   "ms_to_first_action": 729.1,
+   "ms_total": 1109.4,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -2602,38 +2626,38 @@
      "do": "pointer",
      "instruction": "Right-click the moon icon",
      "how": "released",
-     "seconds": 0.56,
+     "seconds": 0.81,
      "error": null,
-     "wall_ms": 555.2,
+     "wall_ms": 808.4,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 15,
-     "grab_ms_mean": 15.59,
+     "frames": 17,
+     "grab_ms_mean": 18.56,
      "model_calls": 1,
-     "model_ms_p50": 435.1,
-     "model_ms_max": 435.1,
+     "model_ms_p50": 667.1,
+     "model_ms_max": 667.1,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 487.0,
-      "first_press_ms": 487.9,
-      "first_release_ms": 521.8,
+      "first_move_ms": 728.1,
+      "first_press_ms": 729.1,
+      "first_release_ms": 764.6,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "right",
         "x": 685,
         "y": 578,
-        "ms": 487.9,
+        "ms": 729.1,
         "blocked": false,
         "up": {
          "x": 685,
          "y": 578,
-         "ms": 521.8
+         "ms": 764.6
         }
        }
       ],
@@ -2654,13 +2678,11 @@
    "category": "gesture",
    "visual_only": true,
    "instruction": "drag the Loudness slider all the way to the right",
-   "success": false,
-   "missing": {
-    "canvas.slider": "high"
-   },
+   "success": true,
+   "missing": {},
    "extra": {},
-   "ms_to_first_action": 1128.2,
-   "ms_total": 2761.0,
+   "ms_to_first_action": 2305.0,
+   "ms_total": 9069.6,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -2668,44 +2690,44 @@
      "do": "pointer",
      "instruction": "Drag the \"Loudness\" slider all the way to the right",
      "how": "released",
-     "seconds": 2.46,
+     "seconds": 8.77,
      "error": null,
-     "wall_ms": 2460.1,
+     "wall_ms": 8768.5,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 61,
-     "grab_ms_mean": 15.85,
-     "model_calls": 4,
-     "model_ms_p50": 498.9,
-     "model_ms_max": 521.2,
+     "frames": 205,
+     "grab_ms_mean": 16.7,
+     "model_calls": 12,
+     "model_ms_p50": 580.2,
+     "model_ms_max": 837.8,
      "last_status": "none",
      "trace": {
-      "commands": 14,
-      "first_move_ms": 528.1,
-      "first_press_ms": 1128.2,
-      "first_release_ms": 2412.9,
+      "commands": 45,
+      "first_move_ms": 892.8,
+      "first_press_ms": 2305.0,
+      "first_release_ms": 8722.3,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 217,
-        "y": 794,
-        "ms": 1128.2,
+        "x": 215,
+        "y": 799,
+        "ms": 2305.0,
         "blocked": false,
         "up": {
-         "x": 217,
-         "y": 797,
-         "ms": 2412.9
+         "x": 729,
+         "y": 943,
+         "ms": 8722.3
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 821.6835995225113,
+      "path_px": 2911.718386840647,
       "start": [
        995,
        1047
@@ -2723,8 +2745,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1750.7,
-   "ms_total": 3989.4,
+   "ms_to_first_action": 2234.2,
+   "ms_total": 4590.9,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -2732,44 +2754,44 @@
      "do": "pointer",
      "instruction": "Click the \"View\" menu",
      "how": "released",
-     "seconds": 1.82,
+     "seconds": 2.32,
      "error": null,
-     "wall_ms": 1822.5,
+     "wall_ms": 2318.7,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 46,
-     "grab_ms_mean": 16.02,
+     "frames": 53,
+     "grab_ms_mean": 16.3,
      "model_calls": 3,
-     "model_ms_p50": 497.7,
-     "model_ms_max": 498.4,
+     "model_ms_p50": 569.2,
+     "model_ms_max": 788.9,
      "last_status": "none",
      "trace": {
-      "commands": 10,
-      "first_move_ms": 507.2,
-      "first_press_ms": 1750.7,
-      "first_release_ms": 1787.4,
+      "commands": 9,
+      "first_move_ms": 855.9,
+      "first_press_ms": 2234.2,
+      "first_release_ms": 2281.3,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 185,
-        "y": 74,
-        "ms": 1750.7,
+        "x": 190,
+        "y": 73,
+        "ms": 2234.3,
         "blocked": false,
         "up": {
-         "x": 185,
-         "y": 74,
-         "ms": 1787.4
+         "x": 190,
+         "y": 73,
+         "ms": 2281.4
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 1012.2807717990034,
+      "path_px": 1008.8959996944577,
       "start": [
        1186,
        200
@@ -2780,47 +2802,47 @@
      "do": "pointer",
      "instruction": "Click \"Roomy view\" in the menu",
      "how": "released",
-     "seconds": 0.63,
+     "seconds": 0.7,
      "error": null,
-     "wall_ms": 627.4,
+     "wall_ms": 703.6,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 14,
-     "grab_ms_mean": 16.52,
+     "frames": 18,
+     "grab_ms_mean": 14.42,
      "model_calls": 1,
-     "model_ms_p50": 480.1,
-     "model_ms_max": 480.1,
+     "model_ms_p50": 556.1,
+     "model_ms_max": 556.1,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 551.7,
-      "first_press_ms": 555.3,
-      "first_release_ms": 594.6,
+      "first_move_ms": 617.3,
+      "first_press_ms": 620.8,
+      "first_release_ms": 664.7,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 226,
-        "y": 161,
-        "ms": 555.3,
+        "x": 225,
+        "y": 162,
+        "ms": 620.8,
         "blocked": false,
         "up": {
-         "x": 226,
-         "y": 161,
-         "ms": 594.6
+         "x": 225,
+         "y": 162,
+         "ms": 664.8
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 96.17692030835673,
+      "path_px": 95.63472172804185,
       "start": [
-       185,
-       74
+       190,
+       73
       ]
      }
     },
@@ -2828,9 +2850,9 @@
      "do": "pointer",
      "instruction": "Click the \"Abandon\" button",
      "how": "released",
-     "seconds": 0.64,
+     "seconds": 0.67,
      "error": null,
-     "wall_ms": 636.7,
+     "wall_ms": 666.2,
      "capture": [
       67,
       12,
@@ -2838,37 +2860,37 @@
       1068
      ],
      "frames": 16,
-     "grab_ms_mean": 17.69,
+     "grab_ms_mean": 16.01,
      "model_calls": 1,
-     "model_ms_p50": 499.6,
-     "model_ms_max": 499.6,
+     "model_ms_p50": 530.8,
+     "model_ms_max": 530.8,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 561.1,
-      "first_press_ms": 563.4,
-      "first_release_ms": 602.3,
+      "first_move_ms": 585.3,
+      "first_press_ms": 587.6,
+      "first_release_ms": 626.7,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 531,
         "y": 134,
-        "ms": 563.4,
+        "ms": 587.6,
         "blocked": false,
         "up": {
          "x": 531,
          "y": 134,
-         "ms": 602.3
+         "ms": 626.7
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 306.19274975087177,
+      "path_px": 307.2783754187723,
       "start": [
-       226,
-       161
+       225,
+       162
       ]
      }
     }
@@ -2883,8 +2905,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1894.9,
-   "ms_total": 3834.5,
+   "ms_to_first_action": 1691.8,
+   "ms_total": 3830.9,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -2892,44 +2914,44 @@
      "do": "pointer",
      "instruction": "Click the yellow star icon",
      "how": "released",
-     "seconds": 1.97,
+     "seconds": 1.77,
      "error": null,
-     "wall_ms": 1968.9,
+     "wall_ms": 1768.4,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 49,
-     "grab_ms_mean": 15.52,
-     "model_calls": 3,
-     "model_ms_p50": 514.0,
-     "model_ms_max": 539.1,
+     "frames": 37,
+     "grab_ms_mean": 19.01,
+     "model_calls": 2,
+     "model_ms_p50": 955.2,
+     "model_ms_max": 955.2,
      "last_status": "none",
      "trace": {
-      "commands": 10,
-      "first_move_ms": 567.8,
-      "first_press_ms": 1894.9,
-      "first_release_ms": 1934.3,
+      "commands": 5,
+      "first_move_ms": 1013.5,
+      "first_press_ms": 1691.8,
+      "first_release_ms": 1732.9,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 283,
-        "y": 570,
-        "ms": 1894.9,
+        "x": 280,
+        "y": 577,
+        "ms": 1691.8,
         "blocked": false,
         "up": {
-         "x": 283,
-         "y": 570,
-         "ms": 1934.3
+         "x": 280,
+         "y": 577,
+         "ms": 1732.9
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 565.7127606905296,
+      "path_px": 570.5200559926946,
       "start": [
        660,
        163
@@ -2940,47 +2962,47 @@
      "do": "pointer",
      "instruction": "Click the \"Commit\" button",
      "how": "released",
-     "seconds": 1.26,
+     "seconds": 1.46,
      "error": null,
-     "wall_ms": 1264.0,
+     "wall_ms": 1460.9,
      "capture": [
       67,
       12,
       1426,
       1068
      ],
-     "frames": 31,
-     "grab_ms_mean": 16.99,
+     "frames": 33,
+     "grab_ms_mean": 17.77,
      "model_calls": 2,
-     "model_ms_p50": 520.3,
-     "model_ms_max": 520.3,
+     "model_ms_p50": 640.6,
+     "model_ms_max": 640.6,
      "last_status": "none",
      "trace": {
-      "commands": 6,
-      "first_move_ms": 571.8,
-      "first_press_ms": 1193.5,
-      "first_release_ms": 1230.1,
+      "commands": 5,
+      "first_move_ms": 582.4,
+      "first_press_ms": 1389.1,
+      "first_release_ms": 1425.7,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 777,
-        "y": 139,
-        "ms": 1193.5,
+        "y": 140,
+        "ms": 1389.1,
         "blocked": false,
         "up": {
          "x": 777,
-         "y": 139,
-         "ms": 1230.1
+         "y": 140,
+         "ms": 1425.7
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 656.1241964758967,
+      "path_px": 662.4885556774816,
       "start": [
-       283,
-       570
+       280,
+       577
       ]
      }
     }
@@ -2995,8 +3017,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1194.4,
-   "ms_total": 1555.0,
+   "ms_to_first_action": 1412.5,
+   "ms_total": 1781.4,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -3004,44 +3026,44 @@
      "do": "pointer",
      "instruction": "Click the \"Bump count\" button",
      "how": "released",
-     "seconds": 1.25,
+     "seconds": 1.48,
      "error": null,
-     "wall_ms": 1253.8,
+     "wall_ms": 1480.5,
      "capture": [
       41,
       44,
       1268,
       1001
      ],
-     "frames": 18,
-     "grab_ms_mean": 13.17,
+     "frames": 21,
+     "grab_ms_mean": 14.62,
      "model_calls": 1,
-     "model_ms_p50": 479.7,
-     "model_ms_max": 479.7,
+     "model_ms_p50": 571.0,
+     "model_ms_max": 571.0,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 1186.8,
-      "first_press_ms": 1194.4,
-      "first_release_ms": 1227.4,
+      "first_move_ms": 1408.8,
+      "first_press_ms": 1412.5,
+      "first_release_ms": 1447.9,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 117,
-        "y": 125,
-        "ms": 1194.4,
+        "x": 116,
+        "y": 124,
+        "ms": 1412.5,
         "blocked": false,
         "up": {
-         "x": 117,
-         "y": 125,
-         "ms": 1227.4
+         "x": 116,
+         "y": 124,
+         "ms": 1447.9
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 128.87590930814028,
+      "path_px": 130.17296186228538,
       "start": [
        237,
        172
@@ -3059,8 +3081,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1648.9,
-   "ms_total": 2021.3,
+   "ms_to_first_action": 2340.3,
+   "ms_total": 2709.6,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -3068,44 +3090,44 @@
      "do": "pointer",
      "instruction": "Click the \"Mild\" option",
      "how": "released",
-     "seconds": 1.72,
+     "seconds": 2.41,
      "error": null,
-     "wall_ms": 1720.1,
+     "wall_ms": 2408.6,
      "capture": [
       41,
       44,
       1268,
       1001
      ],
-     "frames": 50,
-     "grab_ms_mean": 13.38,
+     "frames": 68,
+     "grab_ms_mean": 14.79,
      "model_calls": 3,
-     "model_ms_p50": 471.1,
-     "model_ms_max": 502.1,
+     "model_ms_p50": 589.6,
+     "model_ms_max": 899.2,
      "last_status": "none",
      "trace": {
       "commands": 10,
-      "first_move_ms": 471.8,
-      "first_press_ms": 1648.9,
-      "first_release_ms": 1684.7,
+      "first_move_ms": 945.9,
+      "first_press_ms": 2340.3,
+      "first_release_ms": 2376.1,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 132,
         "y": 244,
-        "ms": 1648.9,
+        "ms": 2340.3,
         "blocked": false,
         "up": {
          "x": 132,
          "y": 244,
-         "ms": 1684.7
+         "ms": 2376.1
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 620.081084314048,
+      "path_px": 620.0492224674349,
       "start": [
        240,
        840
@@ -3125,40 +3147,53 @@
     "scrolled": true
    },
    "extra": {},
-   "ms_to_first_action": null,
-   "ms_total": 12307.7,
+   "ms_to_first_action": 5498.6,
+   "ms_total": 6571.8,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
     {
      "do": "pointer",
      "instruction": "Scroll down in the list",
-     "how": "timed out",
-     "seconds": 12.01,
+     "how": "complete",
+     "seconds": 6.27,
      "error": null,
-     "wall_ms": 12007.1,
+     "wall_ms": 6271.0,
      "capture": [
       41,
       44,
       1268,
       1001
      ],
-     "frames": 356,
-     "grab_ms_mean": 13.06,
-     "model_calls": 20,
-     "model_ms_p50": 474.2,
-     "model_ms_max": 527.7,
-     "last_status": "none",
+     "frames": 169,
+     "grab_ms_mean": 15.31,
+     "model_calls": 9,
+     "model_ms_p50": 551.9,
+     "model_ms_max": 794.2,
+     "last_status": "complete",
      "trace": {
-      "commands": 80,
-      "first_move_ms": 509.7,
-      "first_press_ms": null,
-      "first_release_ms": null,
+      "commands": 36,
+      "first_move_ms": 859.3,
+      "first_press_ms": 5498.6,
+      "first_release_ms": 5535.8,
       "first_scroll_ms": null,
-      "presses": [],
+      "presses": [
+       {
+        "button": "left",
+        "x": 831,
+        "y": 388,
+        "ms": 5498.6,
+        "blocked": false,
+        "up": {
+         "x": 831,
+         "y": 388,
+         "ms": 5535.8
+        }
+       }
+      ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 823.7920856609985,
+      "path_px": 816.5375745242949,
       "start": [
        213,
        916
@@ -3176,8 +3211,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1712.8,
-   "ms_total": 2072.4,
+   "ms_to_first_action": 2947.0,
+   "ms_total": 3310.6,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -3185,44 +3220,44 @@
      "do": "pointer",
      "instruction": "Click the bell icon",
      "how": "released",
-     "seconds": 1.77,
+     "seconds": 3.01,
      "error": null,
-     "wall_ms": 1771.5,
+     "wall_ms": 3009.6,
      "capture": [
       41,
       44,
       1268,
       1001
      ],
-     "frames": 53,
-     "grab_ms_mean": 13.35,
-     "model_calls": 3,
-     "model_ms_p50": 478.1,
-     "model_ms_max": 479.9,
+     "frames": 83,
+     "grab_ms_mean": 15.88,
+     "model_calls": 4,
+     "model_ms_p50": 571.6,
+     "model_ms_max": 825.9,
      "last_status": "none",
      "trace": {
-      "commands": 10,
-      "first_move_ms": 544.9,
-      "first_press_ms": 1712.8,
-      "first_release_ms": 1743.6,
+      "commands": 13,
+      "first_move_ms": 900.4,
+      "first_press_ms": 2947.0,
+      "first_release_ms": 2981.3,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 130,
-        "y": 497,
-        "ms": 1712.8,
+        "y": 496,
+        "ms": 2947.0,
         "blocked": false,
         "up": {
          "x": 130,
-         "y": 497,
-         "ms": 1743.6
+         "y": 496,
+         "ms": 2981.3
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 828.7803225060906,
+      "path_px": 829.8636636543546,
       "start": [
        839,
        922
@@ -3240,8 +3275,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 501.5,
-   "ms_total": 868.7,
+   "ms_to_first_action": 911.1,
+   "ms_total": 1281.7,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -3249,38 +3284,38 @@
      "do": "pointer",
      "instruction": "Click the green circle",
      "how": "released",
-     "seconds": 0.57,
+     "seconds": 0.98,
      "error": null,
-     "wall_ms": 567.9,
+     "wall_ms": 980.7,
      "capture": [
       41,
       44,
       1268,
       1001
      ],
-     "frames": 16,
-     "grab_ms_mean": 15.2,
+     "frames": 25,
+     "grab_ms_mean": 14.75,
      "model_calls": 1,
-     "model_ms_p50": 472.5,
-     "model_ms_max": 472.5,
+     "model_ms_p50": 844.8,
+     "model_ms_max": 844.8,
      "last_status": "none",
      "trace": {
       "commands": 2,
-      "first_move_ms": 500.7,
-      "first_press_ms": 501.5,
-      "first_release_ms": 534.6,
+      "first_move_ms": 909.6,
+      "first_press_ms": 911.1,
+      "first_release_ms": 946.5,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 605,
         "y": 494,
-        "ms": 501.5,
+        "ms": 911.1,
         "blocked": false,
         "up": {
          "x": 605,
          "y": 494,
-         "ms": 534.6
+         "ms": 946.5
         }
        }
       ],
@@ -3304,8 +3339,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1047.4,
-   "ms_total": 1408.8,
+   "ms_to_first_action": 1516.8,
+   "ms_total": 1888.9,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -3313,44 +3348,44 @@
      "do": "pointer",
      "instruction": "Click the \"Hasty\" chip",
      "how": "released",
-     "seconds": 1.11,
+     "seconds": 1.59,
      "error": null,
-     "wall_ms": 1108.2,
+     "wall_ms": 1587.9,
      "capture": [
       41,
       44,
       1268,
       1001
      ],
-     "frames": 31,
-     "grab_ms_mean": 13.74,
+     "frames": 43,
+     "grab_ms_mean": 16.15,
      "model_calls": 2,
-     "model_ms_p50": 455.7,
-     "model_ms_max": 455.7,
+     "model_ms_p50": 747.3,
+     "model_ms_max": 747.3,
      "last_status": "none",
      "trace": {
       "commands": 6,
-      "first_move_ms": 466.9,
-      "first_press_ms": 1047.4,
-      "first_release_ms": 1080.6,
+      "first_move_ms": 801.9,
+      "first_press_ms": 1516.8,
+      "first_release_ms": 1552.0,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
         "x": 615,
         "y": 590,
-        "ms": 1047.4,
+        "ms": 1516.8,
         "blocked": false,
         "up": {
          "x": 615,
          "y": 590,
-         "ms": 1080.6
+         "ms": 1552.0
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 412.00108738278124,
+      "path_px": 412.6670031480528,
       "start": [
        960,
        369
@@ -3368,8 +3403,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1049.2,
-   "ms_total": 1425.7,
+   "ms_to_first_action": 1564.2,
+   "ms_total": 1930.3,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -3377,38 +3412,38 @@
      "do": "pointer",
      "instruction": "Right-click the heart icon",
      "how": "released",
-     "seconds": 1.12,
+     "seconds": 1.63,
      "error": null,
-     "wall_ms": 1124.9,
+     "wall_ms": 1629.4,
      "capture": [
       41,
       44,
       1268,
       1001
      ],
-     "frames": 32,
-     "grab_ms_mean": 14.65,
+     "frames": 46,
+     "grab_ms_mean": 14.47,
      "model_calls": 2,
-     "model_ms_p50": 471.7,
-     "model_ms_max": 471.7,
+     "model_ms_p50": 887.7,
+     "model_ms_max": 887.7,
      "last_status": "none",
      "trace": {
       "commands": 6,
-      "first_move_ms": 450.9,
-      "first_press_ms": 1049.2,
-      "first_release_ms": 1080.6,
+      "first_move_ms": 935.8,
+      "first_press_ms": 1564.2,
+      "first_release_ms": 1595.8,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "right",
         "x": 129,
         "y": 690,
-        "ms": 1049.2,
+        "ms": 1564.2,
         "blocked": false,
         "up": {
          "x": 129,
          "y": 690,
-         "ms": 1080.6
+         "ms": 1595.8
         }
        }
       ],
@@ -3432,8 +3467,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 502.8,
-   "ms_total": 1553.2,
+   "ms_to_first_action": 802.2,
+   "ms_total": 1968.9,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -3441,56 +3476,56 @@
      "do": "pointer",
      "instruction": "Double-click the folder icon",
      "how": "complete",
-     "seconds": 1.25,
+     "seconds": 1.67,
      "error": null,
-     "wall_ms": 1252.4,
+     "wall_ms": 1668.1,
      "capture": [
       41,
       44,
       1268,
       1001
      ],
-     "frames": 35,
-     "grab_ms_mean": 13.66,
+     "frames": 46,
+     "grab_ms_mean": 15.04,
      "model_calls": 2,
-     "model_ms_p50": 455.0,
-     "model_ms_max": 455.0,
+     "model_ms_p50": 758.7,
+     "model_ms_max": 758.7,
      "last_status": "complete",
      "trace": {
       "commands": 8,
-      "first_move_ms": 502.1,
-      "first_press_ms": 502.8,
-      "first_release_ms": 535.9,
+      "first_move_ms": 801.1,
+      "first_press_ms": 802.2,
+      "first_release_ms": 835.2,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 371,
+        "x": 370,
         "y": 491,
-        "ms": 502.8,
+        "ms": 802.2,
         "blocked": false,
         "up": {
-         "x": 371,
+         "x": 370,
          "y": 491,
-         "ms": 535.9
+         "ms": 835.2
         }
        },
        {
         "button": "left",
-        "x": 371,
+        "x": 370,
         "y": 491,
-        "ms": 568.4,
+        "ms": 869.6,
         "blocked": false,
         "up": {
-         "x": 371,
+         "x": 370,
          "y": 491,
-         "ms": 601.3
+         "ms": 904.1
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 130.39171752837677,
+      "path_px": 129.40247292845683,
       "start": [
        242,
        510
@@ -3508,8 +3543,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 4318.2,
-   "ms_total": 4619.1,
+   "ms_to_first_action": 3146.4,
+   "ms_total": 3447.0,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -3517,31 +3552,31 @@
      "do": "pointer",
      "instruction": "Hover over the info icon",
      "how": "complete",
-     "seconds": 4.32,
+     "seconds": 3.15,
      "error": null,
-     "wall_ms": 4318.2,
+     "wall_ms": 3146.4,
      "capture": [
       41,
       44,
       1268,
       1001
      ],
-     "frames": 123,
-     "grab_ms_mean": 13.41,
-     "model_calls": 7,
-     "model_ms_p50": 508.2,
-     "model_ms_max": 536.5,
+     "frames": 85,
+     "grab_ms_mean": 14.89,
+     "model_calls": 4,
+     "model_ms_p50": 577.4,
+     "model_ms_max": 894.8,
      "last_status": "complete",
      "trace": {
-      "commands": 28,
-      "first_move_ms": 521.5,
+      "commands": 14,
+      "first_move_ms": 942.7,
       "first_press_ms": null,
       "first_release_ms": null,
       "first_scroll_ms": null,
       "presses": [],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 622.0238760662352,
+      "path_px": 619.7975567843758,
       "start": [
        171,
        253
@@ -3559,8 +3594,8 @@
    "success": true,
    "missing": {},
    "extra": {},
-   "ms_to_first_action": 1702.3,
-   "ms_total": 3335.1,
+   "ms_to_first_action": 1592.5,
+   "ms_total": 3232.3,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -3568,44 +3603,44 @@
      "do": "pointer",
      "instruction": "Drag the \"Brightness\" slider all the way to the left",
      "how": "released",
-     "seconds": 3.03,
+     "seconds": 2.93,
      "error": null,
-     "wall_ms": 3034.2,
+     "wall_ms": 2931.7,
      "capture": [
       41,
       44,
       1268,
       1001
      ],
-     "frames": 84,
-     "grab_ms_mean": 15.16,
-     "model_calls": 5,
-     "model_ms_p50": 479.6,
-     "model_ms_max": 520.9,
+     "frames": 81,
+     "grab_ms_mean": 15.44,
+     "model_calls": 4,
+     "model_ms_p50": 546.7,
+     "model_ms_max": 880.8,
      "last_status": "none",
      "trace": {
-      "commands": 18,
-      "first_move_ms": 511.4,
-      "first_press_ms": 1702.3,
-      "first_release_ms": 3002.0,
+      "commands": 14,
+      "first_move_ms": 920.9,
+      "first_press_ms": 1592.5,
+      "first_release_ms": 2899.6,
       "first_scroll_ms": null,
       "presses": [
        {
         "button": "left",
-        "x": 307,
-        "y": 798,
-        "ms": 1702.3,
+        "x": 308,
+        "y": 797,
+        "ms": 1592.5,
         "blocked": false,
         "up": {
-         "x": 113,
-         "y": 799,
-         "ms": 3002.0
+         "x": 93,
+         "y": 785,
+         "ms": 2899.6
         }
        }
       ],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 655.4248015315854,
+      "path_px": 675.7888447341954,
       "start": [
        705,
        565
@@ -3626,8 +3661,8 @@
     "checks.chk_bottom": true
    },
    "extra": {},
-   "ms_to_first_action": 516.2,
-   "ms_total": 24617.0,
+   "ms_to_first_action": 970.0,
+   "ms_total": 24642.7,
    "blocked_presses": 0,
    "timed_out": false,
    "steps": [
@@ -3635,31 +3670,31 @@
      "do": "pointer",
      "instruction": "Scroll the list down until \"Power tools\" is visible",
      "how": "timed out",
-     "seconds": 12.0,
+     "seconds": 12.02,
      "error": null,
-     "wall_ms": 12001.1,
+     "wall_ms": 12020.8,
      "capture": [
       41,
       44,
       1268,
       1001
      ],
-     "frames": 331,
-     "grab_ms_mean": 14.52,
-     "model_calls": 19,
-     "model_ms_p50": 495.5,
-     "model_ms_max": 537.0,
+     "frames": 319,
+     "grab_ms_mean": 14.74,
+     "model_calls": 16,
+     "model_ms_p50": 550.5,
+     "model_ms_max": 894.6,
      "last_status": "none",
      "trace": {
-      "commands": 74,
-      "first_move_ms": 515.5,
+      "commands": 61,
+      "first_move_ms": 969.0,
       "first_press_ms": null,
       "first_release_ms": null,
-      "first_scroll_ms": 516.2,
+      "first_scroll_ms": 970.0,
       "presses": [],
-      "scroll_ticks": -9,
+      "scroll_ticks": -8,
       "blocked_presses": 0,
-      "path_px": 192.62917743685665,
+      "path_px": 193.62076334938874,
       "start": [
        660,
        370
@@ -3670,34 +3705,34 @@
      "do": "pointer",
      "instruction": "Click the \"Power tools\" checkbox",
      "how": "timed out",
-     "seconds": 12.01,
+     "seconds": 12.02,
      "error": null,
-     "wall_ms": 12014.4,
+     "wall_ms": 12020.0,
      "capture": [
       41,
       44,
       1268,
       1001
      ],
-     "frames": 329,
-     "grab_ms_mean": 14.69,
-     "model_calls": 19,
-     "model_ms_p50": 493.9,
-     "model_ms_max": 522.3,
+     "frames": 296,
+     "grab_ms_mean": 15.41,
+     "model_calls": 14,
+     "model_ms_p50": 687.2,
+     "model_ms_max": 747.9,
      "last_status": "none",
      "trace": {
-      "commands": 75,
-      "first_move_ms": 472.2,
+      "commands": 51,
+      "first_move_ms": 767.9,
       "first_press_ms": null,
       "first_release_ms": null,
       "first_scroll_ms": null,
       "presses": [],
       "scroll_ticks": 0,
       "blocked_presses": 0,
-      "path_px": 239.69938998659632,
+      "path_px": 239.86282950264695,
       "start": [
        685,
-       561
+       562
       ]
      }
     }

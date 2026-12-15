@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "kind": "bench_capture",
- "pawdive": "0.2.0",
- "created_utc": "2026-12-15T06:27:47Z",
+ "pawdive": "0.3.0",
+ "created_utc": "2026-12-15T19:32:15Z",
  "git": {
-  "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
-  "tree": "535119b5e639a54cc25e556243758a07b310e9cd",
+  "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
+  "tree": "cb85ddb284475635610aa004b2db034944afafa6",
   "dirty": true
  },
- "source_digest": "cc1eb0deca3d4521a7d4",
- "config_digest": "557ee020dcc51011",
+ "source_digest": "d420f51d8ac5d712bf5e",
+ "config_digest": "8d34e48dbc506dfb",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
@@ -21,24 +21,24 @@
  "configured": {
   "requested_fps": 15.0,
   "frames": 120,
-  "achieved_fps": 15.01,
+  "achieved_fps": 15.02,
   "frame_gap_ms": {
    "n": 119,
-   "min": 58.89,
-   "p50": 68.3,
-   "p90": 70.56,
-   "p95": 71.3,
-   "max": 73.5,
-   "mean": 66.64
+   "min": 53.72,
+   "p50": 67.25,
+   "p90": 74.72,
+   "p95": 76.86,
+   "max": 78.6,
+   "mean": 66.56
   },
   "change_detect_ms": {
    "n": 120,
-   "min": 0.068,
-   "p50": 0.245,
-   "p90": 0.266,
-   "p95": 0.28,
-   "max": 0.32,
-   "mean": 0.24
+   "min": 0.09,
+   "p50": 0.193,
+   "p90": 0.217,
+   "p95": 0.241,
+   "max": 0.333,
+   "mean": 0.196
   },
   "frames_captured_in_1s_after_stop": 0,
   "latest_frame_dropped_on_stop": true
@@ -49,21 +49,21 @@
   "achieved_fps": 20.0,
   "frame_gap_ms": {
    "n": 159,
-   "min": 44.62,
-   "p50": 48.95,
-   "p90": 55.37,
-   "p95": 56.17,
-   "max": 59.29,
+   "min": 39.12,
+   "p50": 48.69,
+   "p90": 56.2,
+   "p95": 62.98,
+   "max": 65.46,
    "mean": 50.0
   },
   "change_detect_ms": {
    "n": 160,
-   "min": 0.079,
-   "p50": 0.235,
-   "p90": 0.263,
-   "p95": 0.271,
-   "max": 0.306,
-   "mean": 0.224
+   "min": 0.067,
+   "p50": 0.179,
+   "p90": 0.197,
+   "p95": 0.201,
+   "max": 0.25,
+   "mean": 0.181
   },
   "frames_captured_in_1s_after_stop": 0,
   "latest_frame_dropped_on_stop": true

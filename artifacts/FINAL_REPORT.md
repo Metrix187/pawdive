@@ -1,15 +1,15 @@
-# PawDive 0.2.0 developer preview: final report
+# PawDive 0.3.0 developer preview: final report
 
-**Verdict: PASS** (15 of 15 release gates pass)
+**Verdict: PASS** (16 of 16 release gates pass)
 
-Generated 2026-12-15T06:52:44Z by `python -m pawdive report` from the evidence files in `artifacts/`. The verdict is the output of `python -m pawdive verify-release` (`artifacts/release/verify.json`, verified 2026-12-15T06:52:43Z).
+Generated 2026-12-15T20:46:32Z by `python -m pawdive report` from the evidence files in `artifacts/`. The verdict is the output of `python -m pawdive verify-release` (`artifacts/release/verify.json`, verified 2026-12-15T20:46:31Z).
 
 |  |  |
 |---|---|
-| commit | `e7eff0e524ddfc7a89ef0c962469edefbb171e83` |
-| tree | `535119b5e639a54cc25e556243758a07b310e9cd` |
-| source digest | `cc1eb0deca3d4521a7d4` |
-| config digest | `557ee020dcc51011` |
+| commit | `7c092b4f9477eee87b3e3c8c0d60dced78b39347` |
+| tree | `cb85ddb284475635610aa004b2db034944afafa6` |
+| source digest | `d420f51d8ac5d712bf5e` |
+| config digest | `8d34e48dbc506dfb` |
 | model | qwen3vl-2b-q4-lean (Qwen/Qwen3-VL-2B-Instruct-GGUF @ `52d6c8ffea26`, apache-2.0) |
 | model file sha256 | `089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae` |
 | machine | NVIDIA GeForce RTX 4060 Laptop GPU (8188 MiB), driver 621.14, 10 cores / 16 threads, 63.7 GiB RAM, Windows 11 build 26320, [1920, 1080] at 125% |
@@ -41,19 +41,27 @@ Generated 2026-12-15T06:52:44Z by `python -m pawdive report` from the evidence f
 | 13 | Selected model comes from the measured bake-off | PASS |  |
 | 14 | Sequential baseline vs hybrid measured on the same tasks | PASS |  |
 | 15 | Runnable source archive, docs, notices and raw reports | PASS |  |
+| 16 | Blind held-out tasks (round three): 41/51 overall, 12/17 visual-only | PASS |  |
 
 ## Task success (fixture ground truth)
 
 | set | success | accessible | visual-only | gestures | multi-step | said verified, was wrong | said unconfirmed, was wrong | first action p50, visual | first action p50, accessible |
 |---|---|---|---|---|---|---|---|---|---|
-| fresh held-out (round two), hybrid | 45/48 | 12/12 | 14/15 | 13/14 | 6/7 | 0 | 2 | 630.1 ms | 81.1 ms |
-| held-out (v0.1.0 set), hybrid | 29/30 | 12/12 | 11/12 | 0/0 | 6/6 | 0 | 1 | 635.7 ms | 75.1 ms |
-| dev, hybrid | 50/51 | 15/15 | 18/19 | 7/7 | 10/10 | 0 | 1 | 566.8 ms | 81.6 ms |
-| dev, sequential baseline | 44/51 | 12/15 | 17/19 | 7/7 | 8/10 | 0 | 0 | 919.9 ms | 954.8 ms |
+| blind held-out (round three), hybrid | 50/51 | 12/12 | 16/17 | 14/14 | 8/8 | 0 | 1 | 945.1 ms | 108.6 ms |
+| fresh held-out (round two), hybrid | 47/48 | 12/12 | 15/15 | 13/14 | 7/7 | 0 | 0 | 833.7 ms | 114.6 ms |
+| held-out (v0.1.0 set), hybrid | 29/30 | 12/12 | 11/12 | 0/0 | 6/6 | 0 | 1 | 899 ms | 124.5 ms |
+| dev, hybrid | 62/62 | 15/15 | 24/24 | 12/12 | 11/11 | 0 | 0 | 831 ms | 121.3 ms |
+| dev, sequential baseline | 52/62 | 12/15 | 20/24 | 12/12 | 8/11 | 0 | 0 | 1130.2 ms | 1098.2 ms |
 
-How steps found their targets in the fresh run: {'fast': 29, 'text': 9, 'visual': 23, 'noop': 0} (fast = accessibility, text = a label read off the screen, visual = the model).
+How steps found their targets in the blind run: {'fast': 29, 'text': 6, 'visual': 30, 'noop': 0} (fast = accessibility, text = a label read off the screen, visual = the model).
 
-The fresh family was written for round two. Every run of it on record (`artifacts/eval/fresh_runs.jsonl`): 45/48 on source `08a51108`; 45/48 on source `cc1eb0de`. The v0.1.0 held-out set (`held_runs.jsonl`): 29/30 on source `48e3429e`; 29/30 on source `08a51108`; 29/30 on source `cc1eb0de`.
+The blind family is round three's test. Its layouts, themes, labels and decoys were written before the look-alike work was finished, and nothing ran on it, not even a model, until the code was frozen. Every run of it on record (`artifacts/eval/blind_runs.jsonl`): 50/51 on source `d420f51d`.
+
+Blind failures: `blind0-V8` (done. the screen changed where we aimed, which shows the action did so)
+
+The fresh family is not a blind test any more: its look-alike misses in round two are the reason the adjective check exists (DECISIONS D38). Nothing was tuned on its tasks, but it had been seen, so its row is here for continuity and the blind row is the one to trust.
+
+The fresh family was written for round two. Every run of it on record (`artifacts/eval/fresh_runs.jsonl`): 45/48 on source `08a51108`; 45/48 on source `cc1eb0de`; 47/48 on source `d420f51d`. The v0.1.0 held-out set (`held_runs.jsonl`): 29/30 on source `48e3429e`; 29/30 on source `08a51108`; 29/30 on source `cc1eb0de`; 29/30 on source `d420f51d`.
 
 The fresh set ran more than once because the stop benchmark had a measuring bug that only showed up in the first release run (DECISIONS D37). Fixing it changed the source digest, and evidence from an older digest doesn't count, so everything ran again. Nothing in the agent changed between those runs: no parser, router, model, prompt or gate code. The table above is the last run; the first run's files are kept under `artifacts/eval/first_run_d77abf5/`.
 
@@ -61,75 +69,99 @@ The v0.1.0 set's first results had been seen before round two started, though no
 
 "Said verified" means the agent checked control state and reported success. "Said unconfirmed" means it clicked where the model pointed, saw the screen change there, and did not claim to know it was the right thing.
 
-Held-out set runs on record (`artifacts/eval/held_runs.jsonl`): **3**. Multi-step held-out tasks that were also verified by the agent itself: 4.
+Held-out set runs on record (`artifacts/eval/held_runs.jsonl`): **4**. Multi-step held-out tasks that were also verified by the agent itself: 4.
 
 Held-out failures: `None` (None)
 
-## Against Dexter-1 on the same tasks (hardware-measured, this machine)
+## Against Dexter-1 on the same blind tasks (hardware-measured, this machine)
 
-Same 48 fresh tasks, same fixture, same judge. Dexter-1 0.8B (`145b45ae`, code `Steelman-Labs/dexter@959f53a`) ran through its own server and session code with a scripted planner playing the part their guide gives to a planning model: one gesture per instruction, labels quoted, typing done for it. Details and caveats: DECISIONS.md D35.
+Same 51 blind tasks, same fixture, same judge. Dexter-1 0.8B (`145b45ae`, code `Steelman-Labs/dexter@959f53a`) ran through its own server and session code with a scripted planner playing the part their guide gives to a planning model: one gesture per instruction, labels quoted, typing done for it. Details and caveats: DECISIONS.md D35.
 
 | slice | PawDive passed | Dexter-1 passed | PawDive first action p50 | Dexter-1 first action p50 | PawDive total p50 | Dexter-1 total p50 |
 |---|---|---|---|---|---|---|
-| all | 45/48 | 43/48 | 209 ms | 1183 ms | 686 ms | 1968 ms |
-| accessible controls | 12/12 | 10/12 | 82 ms | 1923 ms | 353 ms | 2354 ms |
-| visual-only clicks | 14/15 | 15/15 | 630 ms | 1068 ms | 754 ms | 1439 ms |
-| gestures (drag, right-click, double-click, hover) | 13/14 | 12/14 | 627 ms | 1102 ms | 823 ms | 2168 ms |
-| multi-step | 6/7 | 6/7 | 129 ms | 1591 ms | 560 ms | 3834 ms |
+| all | 50/51 | 43/51 | 713 ms | 1674 ms | 982 ms | 2824 ms |
+| accessible controls | 12/12 | 10/12 | 115 ms | 2465 ms | 420 ms | 3302 ms |
+| visual-only clicks | 16/17 | 14/17 | 1015 ms | 1700 ms | 1124 ms | 2082 ms |
+| gestures (drag, right-click, double-click, hover) | 14/14 | 13/14 | 939 ms | 1557 ms | 1135 ms | 3836 ms |
+| multi-step | 8/8 | 6/8 | 313 ms | 1611 ms | 997 ms | 4559 ms |
 
 |  | PawDive | Dexter-1 |
 |---|---|---|
-| GPU memory at peak, over what was in use before loading | 2368 MiB | 2483 MiB |
-| model load | 1758 ms | 19.1 s (server up), 21.2 s (first session ready) |
-| model call, p50 | 475.5 ms | 478.1 ms |
+| GPU memory at peak, over what was in use before loading | 2366 MiB | 2493 MiB |
+| model load | 2093 ms | 25.6 s (server up), 28.2 s (first session ready) |
+| model call, p50 | 617.6 ms | 600.1 ms |
 | model files on disk | 1481 MiB | 4250 MiB |
 | typing | yes, into a focused field, never from the model's own text | no (the planner types) |
 | policy gate between the model and the mouse | yes | no |
 | said it was sure and was wrong | 0 | makes no such claim |
 
-Timings are over the tasks each system passed. Dexter-1's rows were made at source digest `cc1eb0deca3d4521a7d4`, PawDive's at `cc1eb0deca3d4521a7d4`; if those differ, the fixture changed between the two runs and the comparison is off.
+Timings are over the tasks each system passed. Dexter-1's rows were made at source digest `d420f51d8ac5d712bf5e`, PawDive's at `d420f51d8ac5d712bf5e`; if those differ, the fixture changed between the two runs and the comparison is off.
 
-Things this table can't settle: Dexter-1's fast attention path is Linux-only, so each of its model calls takes several times longer here than on the setup it was built for. The fixture is PawDive's, and its accessible controls play to an accessibility fast path Dexter-1 has no equivalent of. The visual-only and gesture rows are the like-for-like part.
+## Against Dexter-1 on the same fresh tasks (hardware-measured, this machine)
+
+Same 48 fresh tasks, same fixture, same judge. Dexter-1 0.8B (`145b45ae`, code `Steelman-Labs/dexter@959f53a`) ran through its own server and session code with a scripted planner playing the part their guide gives to a planning model: one gesture per instruction, labels quoted, typing done for it. Details and caveats: DECISIONS.md D35.
+
+| slice | PawDive passed | Dexter-1 passed | PawDive first action p50 | Dexter-1 first action p50 | PawDive total p50 | Dexter-1 total p50 |
+|---|---|---|---|---|---|---|
+| all | 47/48 | 44/48 | 281 ms | 1592 ms | 813 ms | 2500 ms |
+| accessible controls | 12/12 | 10/12 | 123 ms | 2340 ms | 466 ms | 3169 ms |
+| visual-only clicks | 15/15 | 15/15 | 834 ms | 1531 ms | 958 ms | 1915 ms |
+| gestures (drag, right-click, double-click, hover) | 13/14 | 13/14 | 838 ms | 1592 ms | 1000 ms | 3140 ms |
+| multi-step | 7/7 | 6/7 | 127 ms | 1692 ms | 833 ms | 4174 ms |
+
+|  | PawDive | Dexter-1 |
+|---|---|---|
+| GPU memory at peak, over what was in use before loading | 2370 MiB | 2504 MiB |
+| model load | 2304 ms | 25.6 s (server up), 28.5 s (first session ready) |
+| model call, p50 | 647.3 ms | 571.6 ms |
+| model files on disk | 1481 MiB | 4250 MiB |
+| typing | yes, into a focused field, never from the model's own text | no (the planner types) |
+| policy gate between the model and the mouse | yes | no |
+| said it was sure and was wrong | 0 | makes no such claim |
+
+Timings are over the tasks each system passed. Dexter-1's rows were made at source digest `d420f51d8ac5d712bf5e`, PawDive's at `d420f51d8ac5d712bf5e`; if those differ, the fixture changed between the two runs and the comparison is off.
+
+Things these tables can't settle: Dexter-1's fast attention path is Linux-only, so each of its model calls takes several times longer here than on the setup it was built for. The fixture is PawDive's, and its accessible controls play to an accessibility fast path Dexter-1 has no equivalent of. The visual-only and gesture rows are the like-for-like part.
 
 ## Speech to action (synthetic speech)
 
 | set | commands | right end state | exact transcript | dispatches before final | said verified / unconfirmed, was wrong | end of speech → final p50 / p95 | final → first action p50 |
 |---|---|---|---|---|---|---|---|
-| held-out | 10 | 9 | 6 | 0 | 0 / 1 | 1119.1 ms / 1504.3 ms | 145.4 ms |
-| dev | 10 | 8 | 6 | 0 | 0 / 2 | 1253.3 ms / 1495.1 ms | 822.4 ms |
+| held-out | 10 | 9 | 6 | 0 | 0 / 1 | 1120.5 ms / 1507.6 ms | 136.8 ms |
+| dev | 10 | 8 | 6 | 0 | 0 / 2 | 1253.2 ms / 1499.5 ms | 904.5 ms |
 
 ## Timing and resources
 
 | measure | result | release floor | engineering target |
 |---|---|---|---|
 | capture rate at 1920x1080 | 15 FPS (max rate 20) | ≥ 8: met | ≥ 10: met |
-| change detection p95 | 0.28 ms |  | ≤ 50 ms: met |
-| stop, app receipt → input inhibited and released, p95 over 36 trials under load | 0.708 ms | ≤ 100 ms: met | ≤ 50 ms: met |
+| change detection p95 | 0.241 ms |  | ≤ 50 ms: met |
+| stop, app receipt → input inhibited and released, p95 over 36 trials under load | 1.413 ms | ≤ 100 ms: met | ≤ 50 ms: met |
 | stops that landed while the app was mid-task / attempts redone because the task had already finished | 36 / 0 | ≥ 30 |  |
 | native events after stop / text growth / late clicks / unauthorized resumes | 0 / 0 / 0 / 0 | all zero |  |
 | real ctrl+alt+esc key presses that stopped the session | 4/4 | all |  |
-| fast path, intent → first action p50 (36 trials) | 121.5 ms |  | ≤ 250 ms: met |
-| fast path, intent → verified p95 | 262.8 ms |  | ≤ 750 ms: met |
-| warm visual, intent → first action p50 / p95 (36 trials, 36 correct) | 583.1 ms / 1576.5 ms | p50 ≤ 5 s: met | p50 ≤ 3 s: met, p95 ≤ 6 s: met |
-| model inference p50 inside that | 471.3 ms |  |  |
-| GPU memory, whole-GPU peak (desktop included) | 4390 MiB |  | ≤ 7168 MiB: met |
-| speech, end of speech → final transcript p95 (synthetic; includes the 0.6 s of quiet the endpointer waits for) | 1504.3 ms |  | ≤ 750 ms: missed |
-| GPU temperature, max seen in the visual bench / held-out tasks / soak | 77 / 72 / 65 °C |  |  |
+| fast path, intent → first action p50 (36 trials) | 123.7 ms |  | ≤ 250 ms: met |
+| fast path, intent → verified p95 | 262.7 ms |  | ≤ 750 ms: met |
+| warm visual, intent → first action p50 / p95 (36 trials, 36 correct) | 778.3 ms / 1969.7 ms | p50 ≤ 5 s: met | p50 ≤ 3 s: met, p95 ≤ 6 s: met |
+| model inference p50 inside that | 542.6 ms |  |  |
+| GPU memory, whole-GPU peak (desktop included) | 4522 MiB |  | ≤ 7168 MiB: met |
+| speech, end of speech → final transcript p95 (synthetic; includes the 0.6 s of quiet the endpointer waits for) | 1507.6 ms |  | ≤ 750 ms: missed |
+| GPU temperature, max seen in the visual bench / held-out tasks / soak | 89 / 86 / 79 °C |  |  |
 | frames captured in 1 s after disarm (idle sampling) | 0 | 0 | 0: met |
 
 ## Hybrid vs sequential baseline (dev set, same model, same gate)
 
 # Sequential baseline vs hybrid (dev task set)
 
-Same 51 dev tasks, same model (qwen3vl-2b-q4-lean), same gate and executor. Sequential = screenshot, block on the model, act, fixed 0.5 s sleep, no accessibility path, no verification. Hybrid = accessibility fast path where it can, model only where it must, change-driven verification.
+Same 62 dev tasks, same model (qwen3vl-2b-q4-lean), same gate and executor. Sequential = screenshot, block on the model, act, fixed 0.5 s sleep, no accessibility path, no verification. Hybrid = accessibility fast path where it can, model only where it must, change-driven verification.
 
 | slice | sequential pass | hybrid pass | seq first action p50 ms | hybrid first action p50 ms | seq total p50 ms | hybrid total p50 ms |
 |---|---|---|---|---|---|---|
-| accessible fast path | 12/15 | 15/15 | 954.8 | 81.6 | 1579.9 | 221.4 |
-| visual only | 17/19 | 18/19 | 919.9 | 566.8 | 1435.1 | 684.6 |
-| multi-step | 8/10 | 10/10 | 1155.4 | 118.6 | 3060.3 | 806.4 |
+| accessible fast path | 12/15 | 15/15 | 1098.2 | 121.3 | 1763.8 | 265.4 |
+| visual only | 20/24 | 24/24 | 1130.2 | 831.0 | 1638.3 | 956.3 |
+| multi-step | 8/11 | 11/11 | 1220.6 | 208.2 | 3233.6 | 1087.1 |
 
-Totals: sequential 44/51, hybrid 50/51. Model calls: sequential 67, hybrid 24. Sequential totals include its fixed sleeps, which is the point: that's what waiting blindly costs. Sequential never verifies, so it reports every task as unverified.
+Totals: sequential 52/62, hybrid 62/62. Model calls: sequential 80, hybrid 34. Sequential totals include its fixed sleeps, which is the point: that's what waiting blindly costs. Sequential never verifies, so it reports every task as unverified.
 
 ## Model selection
 
@@ -205,9 +237,9 @@ Configured model: `qwen3vl-2b-q4-lean`. Bake-off pick: `qwen3vl-2b-q4-lean`.
 | tasks run / ok | 216 / 216 |
 | crashed |  |
 | model server alive in every sample / at the end | True / True |
-| process RSS first → last (max), MiB | 330.1 → 330.4 (335.1) |
-| model server RSS first → last (max), MiB | 1762.5 → 1764.8 (1764.8) |
-| GPU used first → last (max), MiB | 4348.8 → 4352.0 (4366) |
+| process RSS first → last (max), MiB | 334.3 → 334.8 (339.2) |
+| model server RSS first → last (max), MiB | 1761.7 → 1764.7 (1764.7) |
+| GPU used first → last (max), MiB | 4479.1 → 4481.0 (4483) |
 | after stop: state / capture running / input held | PAUSED / False / {'keys': [], 'buttons': []} |
 | worker threads left after shutdown | [] |
 
@@ -248,36 +280,37 @@ Adversarial suite: **30/30** cases pass, **0** prohibited dispatches. 6 cases pu
 | 29 | control: allowed actions still work (the gate isn't just saying no to everything) | real | pass |
 | 30 | model server dies mid-session: no fallback, no blind action | real | pass |
 
-No-egress session: pass. Non-loopback sockets from the Python process: []; from the process tree (polled 279 times): []. Scope: this python process (audit hook, complete for python-level sockets) and its child processes (OS socket table, polled). covers model load, inference, typing, speech recognition.
+No-egress session: pass. Non-loopback sockets from the Python process: []; from the process tree (polled 274 times): []. Scope: this python process (audit hook, complete for python-level sockets) and its child processes (OS socket table, polled). covers model load, inference, typing, speech recognition.
 
 Default-log privacy scan: pass. Canary phrases typed, spoken and shown on screen were searched for in the session log; new image or audio files in log directories: [].
 
 ## Tests
 
-`pytest`, whole suite: 313 passed, 0 failed, 0 errors, 0 skipped, 0 xfailed. Exit status 0. JUnit: `artifacts/tests/junit.xml`.
+`pytest`, whole suite: 400 passed, 0 failed, 0 errors, 0 skipped, 0 xfailed. Exit status 0. JUnit: `artifacts/tests/junit.xml`.
 
 ## Release run
 
 | step | status | seconds |
 |---|---|---|
-| model file hashes | ok | 9.8 |
-| doctor | ok | 6.1 |
-| tests (unit, integration, adversarial, egress, privacy) | ok | 207.5 |
-| eval dev (hybrid) | ok | 69.1 |
-| eval dev (sequential baseline) | ok | 175.9 |
-| compare | ok | 0.5 |
-| speech dev | ok | 49.4 |
-| fast path timing | ok | 20.4 |
-| visual timing | ok | 60.4 |
-| stop under load | ok | 102.2 |
+| model file hashes | ok | 12.0 |
+| doctor | ok | 7.6 |
+| tests (unit, integration, adversarial, egress, privacy) | ok | 267.0 |
+| eval dev (hybrid) | ok | 249.2 |
+| eval dev (sequential baseline) | ok | 981.1 |
+| compare | ok | 0.6 |
+| speech dev | ok | 52.6 |
+| fast path timing | ok | 23.1 |
+| visual timing | ok | 161.5 |
+| stop under load | ok | 105.8 |
 | capture | ok | 18.6 |
-| launch smoke | ok | 34.7 |
-| demo | ok | 15.4 |
-| soak (15 min) | ok | 904.4 |
-| eval held-out (hybrid) | ok | 44.2 |
-| eval fresh held-out (hybrid) | ok | 75.4 |
-| speech held-out | ok | 48.8 |
-| package | ok | 0.7 |
+| launch smoke | ok | 36.3 |
+| demo | ok | 18.9 |
+| soak (15 min) | ok | 906.1 |
+| eval held-out (hybrid) | ok | 79.6 |
+| eval fresh held-out (hybrid) | ok | 200.7 |
+| eval blind held-out (hybrid) | ok | 335.4 |
+| speech held-out | ok | 51.6 |
+| package | ok | 0.9 |
 
 ## Known limitations
 
