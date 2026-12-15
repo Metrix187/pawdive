@@ -62,9 +62,16 @@ def ui(cfg, tmp_path_factory):
     u.log = EventLog(tmp / "events.jsonl")
     u.ctl = Controller(cfg, None, u.log)
     u.fx = FixtureProc(fixture_variant_arg("dev0"))
-    u.wav = tmp / "cancel.wav"
-    synth.synth_wav("click cancel", u.wav)
-    u.voice = VoicePipeline(u.ctl, StreamingAsr(endpoint_silence_s=cfg.voice.endpoint_silence_s), make_source=lambda: WavSource(u.wav, realtime=True))
+    try:
+        u.wav = tmp / "cancel.wav"
+        synth.synth_wav("click cancel", u.wav)
+        u.voice = VoicePipeline(u.ctl, StreamingAsr(endpoint_silence_s=cfg.voice.endpoint_silence_s), make_source=lambda: WavSource(u.wav, realtime=True))
+    except Exception:
+        # no teardown runs for a fixture that never reached its yield, so clean up here
+        u.ctl.shutdown()
+        u.fx.close()
+        u.log.close()
+        raise
     u.state_file = tmp / "state.json"
     u.ov = Overlay(u.ctl, cfg, lambda: WindowPin.from_hwnd(u.fx.hwnd, "fixture", trusted_fixture=True), u.voice,
                    model_label="test", state_file=u.state_file)

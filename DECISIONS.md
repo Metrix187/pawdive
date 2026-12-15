@@ -106,3 +106,6 @@ Side effect worth knowing: with the second look on, a grounding click never bene
 
 ## D28. Stop: flip the state before cancelling the task
 `stop()` scheduled the task's cancellation and then moved the state machine to PAUSED. Once in a few hundred runs the task woke up cancelled before the state had flipped and recorded itself as "superseded" instead of "stopped". Input was already inhibited at that point, so nothing unsafe could happen, but the label was wrong and a test caught it. The order is now state first, cancel second.
+
+## D29. Harness-started fixtures die with the harness
+The clean-clone check ran the overlay tests without the speech model. Their setup failed after the fixture window had started, pytest runs no teardown for a fixture that never yielded, and the window stayed on the desktop after pytest exited. The app's own `FixtureApp` already used a kill-on-close job object; the test client `FixtureProc` didn't. It does now, and the overlay test setup cleans up when it fails partway. Checked by killing a harness with `os._exit` and counting fixture processes afterwards: zero.

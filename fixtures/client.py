@@ -43,6 +43,11 @@ class FixtureProc:
         errlog.parent.mkdir(parents=True, exist_ok=True)
         self._err = errlog.open("ab")
         self.proc = subprocess.Popen(args, cwd=str(ROOT), env=env, stdout=self._err, stderr=self._err)
+        # if whoever started us crashes, errors out mid-setup or just forgets close(), the window still goes away
+        # with them. found the hard way: a failed test setup left a fixture sitting on the desktop
+        from pawdive.platform.windows import KillOnExitJob
+        self._job = KillOnExitJob()
+        self._job.add(self.proc)
         self._pipe = None
         self.info = self._connect()
 
