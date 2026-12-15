@@ -454,6 +454,7 @@ def run_release_suite(cfg: Config, soak_minutes: float = SOAK_MINUTES) -> int:
     step(f"soak ({soak_minutes:g} min)", lambda: suite.soak(cfg, soak_minutes))
     # held-out last, once, after everything else has had its chance to shake out problems
     step("eval held-out (hybrid)", lambda: suite.eval_tasks(cfg, "held", "hybrid"))
+    step("eval fresh held-out (hybrid)", lambda: suite.eval_tasks(cfg, "fresh", "hybrid"))
     step("speech held-out", lambda: suite.bench_asr(cfg, "held"))
     step("package", lambda: build_package(cfg))
     write_json(ART / "release" / "suite_run.json", {**stamp("release_suite", cfg, "hardware-measured"),

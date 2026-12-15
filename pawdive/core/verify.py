@@ -10,12 +10,15 @@ from dataclasses import dataclass
 from pawdive.core.world import Observer, Perception, WorldState
 from pawdive.perception.change import region_changed
 from pawdive.perception.uia import UiaElement
+from pawdive.platform import windows as W
 from pawdive.platform.windows import Rect
+
+HOVER_DWELL_S = 0.6     # how long a hover waits to see if the ui answers (tooltips take a moment to make up their mind)
 
 
 @dataclass(frozen=True)
 class Expect:
-    kind: str                       # toggle selected value focus popup_open popup_closed changed none
+    kind: str                       # toggle selected value focus popup_open popup_closed changed pointer none
     automation_id: str | None = None
     want: object = None
     area: Rect | None = None        # where a visual effect should show up, if we know
@@ -33,6 +36,28 @@ def _find(world: WorldState, automation_id: str | None) -> UiaElement | None:
     if not automation_id or world.uia is None or world.uia.error:
         return None
     return next((e for e in world.uia.elements if e.automation_id == automation_id), None)
+
+
+def _rested(ex: Expect, before: WorldState, observer: Observer, perception: Perception, dwell_s: float, alive, t0: float) -> VerifyResult:
+    """a hover's whole job is to leave the pointer somewhere, so that's what gets checked. it hangs around
+    for a moment first in case the ui answers. a tooltip showing up is nice to know, not the proof."""
+    reacted, after, gen = False, None, before.generation
+    while alive() and time.perf_counter() - t0 < dwell_s:
+        after = observer.observe(want_frame=True, want_uia=False)
+        if before.frame is not None and after.frame is not None and region_changed(before.frame, after.frame, ex.area or after.frame.region):
+            reacted = True
+            break
+        left = dwell_s - (time.perf_counter() - t0)
+        if perception.active:
+            perception.wait_change(gen, max(0.0, min(left, 0.12)))
+            gen = perception.generation
+        else:
+            time.sleep(max(0.0, min(left, 0.06)))
+    waited = (time.perf_counter() - t0) * 1000
+    px, py = W.cursor_pos()
+    if abs(px - ex.want[0]) > 3 or abs(py - ex.want[1]) > 3:
+        return VerifyResult("failed", "the pointer isn't where it was sent", waited, after)
+    return VerifyResult("verified", "the pointer is resting there" + (", and the screen answered" if reacted else ". nothing on screen reacted"), waited, after)
 
 
 def _check(ex: Expect, before: WorldState, after: WorldState) -> tuple[str, str] | None:
@@ -74,6 +99,8 @@ def verify(ex: Expect, before: WorldState, observer: Observer, perception: Perce
     t0 = time.perf_counter()
     if ex.kind == "none":
         return VerifyResult("unknown", "nothing checkable was expected", 0.0)
+    if ex.kind == "pointer":
+        return _rested(ex, before, observer, perception, min(deadline_s, HOVER_DWELL_S), alive, t0)
     after = None
     gen = before.generation
     while alive():

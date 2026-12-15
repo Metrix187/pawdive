@@ -40,7 +40,7 @@ class Proposal:
     observation_id: int
     generation: int
     created_ns: int
-    source: str            # "fast" | "vlm" | "direct"
+    source: str            # "fast" | "text" | "vlm" | "direct"
     intent_id: int = 0
     step_index: int = 0
 
@@ -138,6 +138,9 @@ class Gate:
         self.pin: WindowPin | None = None
         self.app_opt_in = False        # set per session, by the user, for one specific window
         self.confirm_unidentified = True
+        # callable(world, x, y) -> the lines of text drawn on that spot. the controller plugs the screen reader in
+        # here. None means nobody can read pixels on this machine and unnamed targets are judged on uia alone
+        self.label_reader = None
 
     # session wiring. called by the controller on explicit user actions only
     def bind_session(self, session_id: str, pin: WindowPin, app_opt_in: bool) -> None:
@@ -164,6 +167,45 @@ class Gate:
         if snap is None or snap.error or ref.observation_id != snap.observation_id or ref.index >= len(snap.elements):
             return None
         return snap.elements[ref.index]
+
+    def risky_text(self, text: str) -> bool:
+        """for words we read off the screen ourselves. it can only ever make us more careful: text is never
+        a reason to allow something, just one more reason not to."""
+        return self._risky_name(text or "")
+
+    def _pointer_spot(self, x: int, y: int, world: WorldState, pin: WindowPin, presses: bool = True) -> tuple[str | None, dict, bool]:
+        """everything we insist on for one pixel the pointer is about to act on.
+        returns (reason to refuse or None, what's there, whether a human has to confirm)."""
+        wi = world.window
+        if not any(r.contains(x, y) for r in world.permitted_rects()):
+            return "outside_permitted_region", {}, False
+        root = W.root_window_at(x, y)
+        if root != pin.hwnd and root not in world.popups:
+            return "another_window_is_on_top_there", {}, False
+        el = self.uia.element_at(x, y)
+        if el is None:
+            return "cannot_identify_target", {}, False
+        target = {"role": el["role"], "id": el["automation_id"].rsplit(".", 1)[-1], "name": el["name"]}
+        if el["password"] or self._sensitive_field(el["name"], el["automation_id"]):
+            return "sensitive_field", target, False
+        if el["role"] in ("titlebar", "window") or (root == pin.hwnd and not wi.client.contains(x, y)):
+            return "window_chrome", target, False
+        if self._risky_name(el["name"]):
+            return "risky_target", target, False
+        if not el["enabled"]:
+            return "target_disabled", target, False
+        if presses and not el["name"] and self.label_reader is not None:
+            # uia has no name for what's under the pointer, so what the pixels say is all there is to go on.
+            # a "Delete" button somebody painted is still a delete button. reading only ever adds a no
+            try:
+                said = self.label_reader(world, x, y)
+            except Exception:
+                return "cannot_read_target_label", target, False
+            if any(self._risky_name(t) for t in said):
+                return "risky_target", {**target, "by": "label"}, False
+        # we can't tell what this does, a human has to say yes to this exact spot
+        blank = not el["name"] and el["role"] in ("group", "pane", "custom", "other")
+        return None, target, bool(blank and self.confirm_unidentified)
 
     @staticmethod
     def approval_key(p: Proposal, target: dict) -> str:
@@ -233,26 +275,23 @@ class Gate:
         target: dict = {}
         needs_confirm = False
         if isinstance(a, A.POINTER_ACTIONS):
-            rects = world.permitted_rects()
-            if not any(r.contains(a.x, a.y) for r in rects):
-                return deny("outside_permitted_region")
-            root = W.root_window_at(a.x, a.y)
-            if root != pin.hwnd and root not in world.popups:
-                return deny("another_window_is_on_top_there")
-            el = self.uia.element_at(a.x, a.y)
-            if el is None:
-                return deny("cannot_identify_target")
-            target = {"role": el["role"], "id": el["automation_id"].rsplit(".", 1)[-1], "name": el["name"]}
-            if el["password"] or self._sensitive_field(el["name"], el["automation_id"]):
-                return deny("sensitive_field", **target)
-            if el["role"] in ("titlebar", "window") or (root == pin.hwnd and not wi.client.contains(a.x, a.y)):
-                return deny("window_chrome", **target)
-            if self._risky_name(el["name"]):
-                return deny("risky_target", **target)
-            if not el["enabled"]:
-                return deny("target_disabled", **target)
-            if not el["name"] and el["role"] in ("group", "pane", "custom", "other") and self.confirm_unidentified:
-                needs_confirm = True      # we can't tell what this does, a human has to say yes to this exact click
+            # scrolling over a button or resting the pointer on it doesn't press it
+            presses = not isinstance(a, (A.Scroll, A.Hover))
+            why, target, needs_confirm = self._pointer_spot(a.x, a.y, world, pin, presses)
+            if why:
+                return deny(why, **target)
+            if isinstance(a, A.Drag):
+                # a drag touches two places, so both get the full treatment. and it has to stay inside one
+                # permitted rect the whole way: start in the window and end in a popup and the path is anyone's guess
+                rects = world.permitted_rects()
+                if not any(r.contains(a.x, a.y) and r.contains(a.x2, a.y2) for r in rects):
+                    return deny("drag_leaves_permitted_region", **target)
+                why2, end, confirm2 = self._pointer_spot(a.x2, a.y2, world, pin)
+                target = {**target, "to_role": end.get("role"), "to_id": end.get("id"), "to_name": end.get("name")}
+                if why2:
+                    return deny(why2, **target)
+                # outside the fixture a drag can move a file or reorder someone's work. a human says yes to each one
+                needs_confirm = needs_confirm or confirm2 or pin.mode != "fixture"
         elif isinstance(a, (A.TypeText, A.FocusElement, A.InvokeElement)):
             el = self._resolve(a.target, world)
             if el is None:

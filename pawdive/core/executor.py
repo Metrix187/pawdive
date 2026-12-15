@@ -83,6 +83,12 @@ class Executor:
                     self.input.click(a.x, a.y, guard)
                 elif isinstance(a, A.DoubleClick):
                     self.input.click(a.x, a.y, guard, double=True)
+                elif isinstance(a, A.RightClick):
+                    self.input.click(a.x, a.y, guard, which="right")
+                elif isinstance(a, A.Hover):
+                    self.input.move_to(a.x, a.y, guard)
+                elif isinstance(a, A.Drag):
+                    self.input.drag(a.x, a.y, a.x2, a.y2, guard)
                 elif isinstance(a, A.Scroll):
                     self.input.wheel(a.x, a.y, a.notches, guard)
                 elif isinstance(a, A.TypeText):

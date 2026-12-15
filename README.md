@@ -5,7 +5,7 @@ spoken command, looks at **one window you picked**, and acts on it with real mou
 input. A vision model running on your own GPU finds the things accessibility APIs can't name.
 One hotkey stops everything.
 
-**v0.1.0 is a developer preview.** It is built and measured against a bundled test window
+**v0.2.0 is still a developer preview.** It is built and measured against a bundled test window
 ("the fixture"). Pointing it at real applications is possible but experimental, off by default,
 and not something this release makes any promises about. Read [SECURITY.md](SECURITY.md) first.
 
@@ -16,18 +16,24 @@ other assistant product or vendor.
 
 - **Overlay**: a small always-on-top panel with state, the pinned window, a command box, a mic
   button, a confirmation prompt and a big Stop.
-- **Two ways to act.** If Windows UI Automation can name the control ("click Apply", "turn on
-  Auto-save", "type hello into the Note field", "open the View menu and choose Compact mode"),
-  PawDive acts through it directly, typically in tens of milliseconds and without the model. If
-  it can't ("click the star icon"), a local vision model looks at a screenshot of the pinned
-  window and points, then looks again at a zoomed crop around its own answer before anything is clicked.
+- **Three ways to find a thing, cheapest first.** If Windows UI Automation can name the control
+  ("click Apply", "turn on Auto-save", "type hello into the Note field", "open the View menu and
+  choose Compact mode"), PawDive acts through it directly, typically in tens of milliseconds and
+  without the model. If accessibility is blind there but the thing has its name written on it
+  (a painted "Export PDF" button), Windows' built-in text recogniser reads it, in about a tenth
+  of a second, still no model. Only pictures ("click the star icon") go to the local vision
+  model, which is shown just the part of the window accessibility can't see into.
+- **Gestures**: click, double-click, right-click, hover, drag and drop, drag a slider to an end,
+  scroll, type, key presses.
 - **Every action passes a policy gate** that the model has no say in: right window, right
-  process, still in the foreground, not a password field, not a destructive-sounding control,
-  not stale, not after a stop.
+  process, still in the foreground, not a password field, not a destructive-sounding control
+  (by its accessibility name, or by what is painted on it if it has none), not stale, not after
+  a stop.
 - **Every action is checked afterwards.** For controls with accessibility info that means the
   control's own state (ticked, selected, field value), and "done ✓" means that check passed. For
   a click on something only the model could find, all PawDive can see is that the screen changed
   there, so it says "clicked where the model pointed" and does not claim it hit the right thing.
+  A label read word for word off the screen counts as knowing what was clicked.
 - **Voice** is push-to-talk with a streaming on-device recogniser. Only a final transcript is
   ever acted on.
 - **Stop** (`Ctrl+Alt+Esc`, the Stop button, or `Esc` in the overlay) halts input mid-keystroke,
@@ -38,9 +44,10 @@ other assistant product or vendor.
 
 ## What it doesn't do
 
-No real-app guarantees, no drag and drop, no right-click, no clipboard, no shell, no browser
-automation, no multi-monitor, no installer, no wake word, no memory between sessions. Multi-step
-free-form planning by the model exists but is basic. The speech tests use synthetic voices.
+No real-app guarantees, no clipboard, no shell, no browser automation, no multi-monitor, no
+installer, no wake word, no memory between sessions. No "set the slider to 40%", only all the
+way to an end. No middle button, no modifier-clicks, no freehand paths. Multi-step free-form
+planning by the model exists but is basic. The speech tests use synthetic voices.
 
 ## Requirements
 
@@ -137,6 +144,7 @@ Don't point it at anything where a wrong click costs you something.
 typed text / final transcript
         │
    intent parser ──► router ──► fast path (UI Automation)  ──┐
+        │                ├────► text path (read the label) ──┤
         │                └────► visual path (local VLM) ─────┤
         │                                                    ▼
         │                              typed action  ──► policy gate ──► executor ──► verify
@@ -146,13 +154,15 @@ typed text / final transcript
 
 - `pawdive/core` state machine, controller, intent parser, router, executor, verifier, event log
 - `pawdive/policy` action schema, policy gate, stop controller
-- `pawdive/perception` capture, change detection, UI Automation
+- `pawdive/perception` capture, change detection, UI Automation, screen text
 - `pawdive/models` provider interface, llama.cpp server adapter, per-family prompt templates
 - `pawdive/voice` streaming ASR, audio sources, push-to-talk pipeline
 - `pawdive/ui` the overlay
 - `pawdive/platform` Win32: input, windows, hotkey, job objects
 - `pawdive/bench` evals, benchmarks, adversarial suite, egress and log checks
-- `fixtures/` the test window, its layout variants and the dev / held-out task sets
+- `fixtures/` the test window, its layout variants and the dev / held-out / fresh task sets
+- `rivals/`, `scripts/experiments/` the Dexter-1 head-to-head and the experiments behind round two's decisions.
+  Not part of the app, not in the evidence digest
 
 ## Evidence
 

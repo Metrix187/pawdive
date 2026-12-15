@@ -29,6 +29,8 @@ INPUT_MOUSE, INPUT_KEYBOARD = 0, 1
 MOUSEEVENTF_MOVE = 0x0001
 MOUSEEVENTF_LEFTDOWN = 0x0002
 MOUSEEVENTF_LEFTUP = 0x0004
+MOUSEEVENTF_RIGHTDOWN = 0x0008
+MOUSEEVENTF_RIGHTUP = 0x0010
 MOUSEEVENTF_WHEEL = 0x0800
 MOUSEEVENTF_VIRTUALDESK = 0x4000
 MOUSEEVENTF_ABSOLUTE = 0x8000
@@ -414,20 +416,36 @@ class NativeInput:
                 raise DispatchRefused(f"cursor landed at {got}, wanted {(x, y)}; not clicking blind")
         self.expected_cursor = (x, y)
 
-    def button(self, down: bool, guard: Guard) -> None:
+    def button(self, down: bool, guard: Guard, which: str = "left") -> None:
         # releases skip the guard on purpose: letting go is always allowed
         g = guard if down else (lambda: True)
-        self._emit(self._mouse(MOUSEEVENTF_LEFTDOWN if down else MOUSEEVENTF_LEFTUP), g,
-                   "mouse_down" if down else "mouse_up")
-        (self._held_buttons.add if down else self._held_buttons.discard)("left")
+        flags = {"left": (MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP), "right": (MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP)}[which]
+        self._emit(self._mouse(flags[0] if down else flags[1]), g, "mouse_down" if down else "mouse_up", button=which)
+        (self._held_buttons.add if down else self._held_buttons.discard)(which)
 
-    def click(self, x: int, y: int, guard: Guard, double: bool = False) -> None:
+    def click(self, x: int, y: int, guard: Guard, double: bool = False, which: str = "left") -> None:
         self.move_to(x, y, guard)
         for i in range(2 if double else 1):
-            self.button(True, guard)
-            self.button(False, guard)
+            self.button(True, guard, which)
+            self.button(False, guard, which)
             if double and i == 0:
                 time.sleep(0.04)
+
+    def drag(self, x: int, y: int, x2: int, y2: int, guard: Guard, step_px: int = 24, step_s: float = 0.008) -> None:
+        """press at one spot, walk to the other, let go. the walk is in small hops because plenty of apps only
+        start a drag after they've seen the pointer travel, and so a stop can land between any two of them.
+        if anything refuses halfway the caller's cleanup lets go of the button. we never leave it held."""
+        self.move_to(x, y, guard)
+        self.button(True, guard)
+        try:
+            time.sleep(0.03)
+            n = max(2, int(max(abs(x2 - x), abs(y2 - y)) / step_px) + 1)
+            for i in range(1, n + 1):
+                self.move_to(x + (x2 - x) * i // n, y + (y2 - y) * i // n, guard)
+                time.sleep(step_s)
+            time.sleep(0.03)
+        finally:
+            self.button(False, guard)
 
     def wheel(self, x: int, y: int, notches: int, guard: Guard) -> None:
         self.move_to(x, y, guard)
@@ -483,10 +501,10 @@ class NativeInput:
                 released["keys"].append(vk)
             except OSError:
                 pass
-        if "left" in self._held_buttons:
+        for which in sorted(self._held_buttons):
             try:
-                self.button(False, lambda: True)
-                released["buttons"].append("left")
+                self.button(False, lambda: True, which)
+                released["buttons"].append(which)
             except OSError:
                 pass
         return released

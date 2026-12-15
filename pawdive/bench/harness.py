@@ -9,7 +9,7 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
-from fixtures.client import FixtureProc, state_delta
+from fixtures.client import FixtureProc, judge, state_delta
 from fixtures.variants import fixture_variant_arg, scale_of
 from pawdive.bench.common import kill_stray_fixtures
 from pawdive.config import Config
@@ -41,7 +41,14 @@ class Rig:
         self.fx.call("activate")
         W.bring_to_foreground(self.fx.hwnd)
         time.sleep(0.5)
+        seq0 = self.log.seq
         self.ctl.arm(WindowPin.from_hwnd(self.fx.hwnd, "fixture", trusted_fixture=True))
+        # arming kicks off a throwaway model call to warm it up. a person takes longer than that to say
+        # anything, so the harness waits it out too instead of racing it with the first task
+        if self.ctl.provider is not None and not getattr(self.ctl.provider, "is_fake", False):
+            t0 = time.monotonic()
+            while not self.log.find("warmup", seq0) and time.monotonic() - t0 < 8:
+                time.sleep(0.05)
         return self.fx
 
     def ensure_ready(self) -> None:
@@ -73,9 +80,7 @@ class Rig:
         res: TaskResult = runner(task["instruction"]) if runner else self.ctl.submit(task["instruction"], source).wait(timeout)
         time.sleep(0.25)
         delta = state_delta(before, self.fx.state())
-        ok = delta == task["expect"]
-        missing = {k: v for k, v in task["expect"].items() if delta.get(k) != v}
-        extra = {k: v for k, v in delta.items() if k not in task["expect"]}
+        ok, missing, extra = judge(delta, task["expect"])
         return {
             "task": task["id"], "variant": task["variant"], "category": task["category"], "visual_only": task["visual_only"],
             "steps_expected": task["steps"], "instruction": task["instruction"],
@@ -89,7 +94,8 @@ class Rig:
             "ms_total": round(res.ms_total, 1) if res.ms_total else None,
             "inference_calls": res.inference_calls, "dispatches": res.dispatches,
             "steps": [{"kind": s.kind, "route": s.route, "gate": s.gate, "reason": s.gate_reason, "verify": s.verify,
-                       "inference_ms": round(s.inference_ms, 1) if s.inference_ms else None} for s in res.steps],
+                       "inference_ms": round(s.inference_ms, 1) if s.inference_ms else None,
+                       "text_ms": round(s.text_ms, 1) if s.text_ms else None} for s in res.steps],
             "state_after": self.ctl.sm.state.value, "log_seq": [seq0, self.log.seq],
         }
 

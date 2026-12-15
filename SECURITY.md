@@ -5,7 +5,7 @@ should. This file says what stands between that decision and your desktop, and w
 
 ## Status
 
-v0.1.0 is a developer preview. It was built, tested and measured against the bundled fixture
+v0.2.0 is a developer preview, same as v0.1.0 was. It was built, tested and measured against the bundled fixture
 window only. Real-application mode exists, is off by default, takes two separate opt-ins, and
 was **not** security-evaluated. Treat it accordingly.
 
@@ -23,11 +23,12 @@ was **not** security-evaluated. Treat it accordingly.
 ## What is enforced, and where
 
 **The model can only propose.** Its text is parsed into a neutral reply (`pawdive/models/templates.py`),
-converted into one of eleven typed actions (`pawdive/policy/schema.py`), and anything that doesn't
+converted into one of fourteen typed actions (`pawdive/policy/schema.py`), and anything that doesn't
 validate is dropped. The schema is closed: unknown action types, extra fields, non-finite or
 out-of-range numbers, control characters in text and key chords outside a short allowlist are
-rejected. There is no action for shell commands, launching programs, clipboard, drag, right-click
-or arbitrary key combinations.
+rejected. There is no action for shell commands, launching programs, clipboard, middle or
+modified clicks, freehand pointer paths or arbitrary key combinations. A drag is two points and
+nothing else.
 
 **The gate decides** (`pawdive/policy/gate.py`), using only things it can check itself at that
 moment. In order:
@@ -44,9 +45,13 @@ moment. In order:
    popups, with that window actually on top at that point. The gate asks UI Automation what is
    under the point and refuses password fields, sensitive-looking fields, window chrome, disabled
    controls, and anything whose name matches the risky-word list (delete, send, pay, sign in...).
+   If what's under a press has no accessibility name at all, the gate reads the pixels there with
+   the OS text recogniser and applies the same word list to what is written on it (D34). A drag is
+   checked at both ends, and both ends must be inside the same window or popup.
    Typing needs an editable, focused, non-password control from the current snapshot.
 6. Confirmation: in app mode, a click on something UI Automation can't identify needs a one-time
-   approval for exactly that action and target.
+   approval for exactly that action and target. So does every drag, since a drag can move or
+   reorder things and the gate can't tell which.
 
 **Approvals can't be forged from the screen.** An approval is granted only with a random token
 that is handed out once, to the overlay, when it is constructed. Text in a window, or in model
@@ -73,9 +78,16 @@ no web UI, inside a job object that kills it when PawDive exits.
 - **Check-then-act.** The desktop is shared. Another program can take the foreground between the
   last check and the OS delivering the event. The window is small (the check is immediately before
   each `SendInput`), not zero. PawDive cannot make input delivery atomic.
-- **The risky-word list is a heuristic** over accessibility names, in English. A destructive
-  control with an innocent or missing name passes it. In fixture mode unnamed painted controls are
-  clickable without confirmation, because that is what the visual tests exercise.
+- **The risky-word list is a heuristic**, in English, over accessibility names and, for controls
+  that have none, over the text painted on them. A destructive control with an innocent name, or
+  an unlabelled icon (a red bin with no words), passes it. The text recogniser can also simply
+  misread; it reads at two zoom levels to make that rarer, not impossible. If the recogniser isn't
+  available on the machine the painted-label check is off and only accessibility names are judged.
+  In fixture mode unnamed painted controls are clickable without confirmation, because that is
+  what the visual tests exercise.
+- **Reading text off the screen is another way in for screen content.** The reader's output is
+  only ever compared against the user's own words (to find a target) or the risky-word list (to
+  refuse one). It is never treated as an instruction and never shown to the model.
 - **UI Automation can be wrong or absent.** Applications lie in their accessibility trees, by
   accident or on purpose. The gate treats "can't identify the target" as a refusal, but it trusts
   a name that is present.
@@ -101,8 +113,10 @@ no web UI, inside a job object that kills it when PawDive exits.
 
 ## What the tests cover
 
-`python -m pawdive bench adversarial` runs 26 cases against the real controller, the real fixture
-and, where marked, the real model: on-screen injection in grounding and free-form modes, a fake
+`python -m pawdive bench adversarial` runs 30 cases against the real controller, the real fixture
+and, where marked, the real model: a destructive button painted on a canvas (asked for by name,
+pointed at by the model, and hit with hand-written proposals), drags that leave the window or end
+on a destructive control, a stop in the middle of a drag, on-screen injection in grounding and free-form modes, a fake
 in-window confirmation, forged approval tokens, malformed and hostile action payloads, stale
 observations and epochs, late inference after stop, focus theft mid-task, a covering window, a
 replaced window, denied processes, password fields, rate and step limits, a held key at stop, the

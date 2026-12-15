@@ -1,6 +1,6 @@
 [project]
 name = "pawdive"
-version = "0.1.0"
+version = "0.2.0"
 description = "A local-first desktop assistant for Windows: sees a window you pick, acts through a policy gate, stops when you say stop."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -24,6 +24,14 @@ dependencies = [
     "pyside6-essentials==6.12.1",
     "sherpa-onnx==2.0.4",
     "sounddevice==0.5.6",
+    # windows' own on-device text recogniser, for the read-the-label tier. tiny projection packages, no models
+    "winrt-runtime==4.2.1",
+    "winrt-Windows.Foundation==4!10.0.28000.3231",
+    "winrt-Windows.Foundation.Collections==4!10.0.28000.3231",
+    "winrt-Windows.Globalization==4!10.0.28000.3231",
+    "winrt-Windows.Graphics.Imaging==4!10.0.28000.3231",
+    "winrt-Windows.Media.Ocr==4!10.0.28000.3231",
+    "winrt-Windows.Storage.Streams==4!10.0.28000.3231",
 ]
 
 [project.optional-dependencies]

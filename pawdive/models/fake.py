@@ -15,6 +15,7 @@ from pawdive.models.templates import parse_reply
 class FakeProvider:
     is_fake = True
     second_look = False     # scripted replies are tied to the full frame, re-asking on a crop would just replay them wrong
+    focused_look = False    # same reason: a script written in whole-window coordinates means nothing on a crop
     name = "FAKE-test-only"
 
     def __init__(self, replies=None, delay_s: float = 0.0, family: str = "gui_owl"):

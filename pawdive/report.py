@@ -47,8 +47,53 @@ def _met(v, limit: float, lower_is_better: bool = True) -> str:
     return "met" if (v <= limit if lower_is_better else v >= limit) else "missed"
 
 
-def _held_runs() -> int:
-    p = ART / "eval" / "held_runs.jsonl"
+def _rows(rel: str) -> list[dict]:
+    """raw per-task rows, from a .jsonl of rows or a .json with a "rows" list."""
+    p = ART / rel
+    try:
+        if p.suffix == ".jsonl":
+            return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+        return json.loads(p.read_text(encoding="utf-8")).get("rows", [])
+    except (OSError, ValueError):
+        return []
+
+
+def _p50(vals: list) -> float | None:
+    xs = sorted(v for v in vals if isinstance(v, (int, float)) and not isinstance(v, bool))
+    return xs[len(xs) // 2] if xs else None
+
+
+def _slice(rows: list[dict], cat: str | None) -> list:
+    """[passed/total, first action p50, total p50], timings over the tasks that passed. same sums for everybody."""
+    rs = [r for r in rows if cat is None or r.get("category") == cat]
+    if not rs:
+        return [NA, NA, NA]
+    won = [r for r in rs if r.get("success")]
+    return [f"{len(won)}/{len(rs)}", _num(_p50([r.get("ms_to_first_action") for r in won]), " ms", 0),
+            _num(_p50([r.get("ms_total") for r in won]), " ms", 0)]
+
+
+def _selected_files(cfg: Config) -> list[Path]:
+    try:
+        from pawdive.runtime import load_registry
+        spec = load_registry()[1][cfg.model.selected]
+        return [spec.gguf, spec.mmproj]
+    except Exception:
+        return []
+
+
+def _disk_mib(paths: list[Path]) -> str:
+    total = 0
+    for p in paths:
+        if p.is_file():
+            total += p.stat().st_size
+        elif p.is_dir():
+            total += sum(f.stat().st_size for f in p.rglob("*") if f.is_file())
+    return f"{total / 2**20:.0f} MiB" if total else NA
+
+
+def _held_runs(family: str = "held") -> int:
+    p = ART / "eval" / f"{family}_runs.jsonl"
     if not p.is_file():
         return 0
     return sum(1 for line in p.read_text(encoding="utf-8").splitlines() if line.strip())
@@ -59,6 +104,7 @@ def build(cfg: Config) -> str:
     env = _load("environment.json")
     bake = _load("bakeoff/summary.json")
     held, dev, seq = _load("eval/held_hybrid.json"), _load("eval/dev_hybrid.json"), _load("eval/dev_sequential.json")
+    fresh = _load("eval/fresh_hybrid.json")
     fast, vis, stop, cap = _load("bench/fast.json"), _load("bench/visual.json"), _load("bench/stop.json"), _load("bench/capture.json")
     asr_d, asr_h = _load("asr/dev.json"), _load("asr/held.json")
     soak, adv = _load("soak/soak.json"), _load("adversarial/results.json")
@@ -117,12 +163,19 @@ def build(cfg: Config) -> str:
     w("\n## Task success (fixture ground truth)\n")
     def task_row(name: str, d: dict) -> list:
         return [name, f"{_g(d, 'success')}/{_g(d, 'tasks')}", f"{_g(d, 'fast.success')}/{_g(d, 'fast.n')}",
-                f"{_g(d, 'visual_only.success')}/{_g(d, 'visual_only.n')}", f"{_g(d, 'multi_step.success')}/{_g(d, 'multi_step.n')}",
+                f"{_g(d, 'visual_only.success')}/{_g(d, 'visual_only.n')}", f"{_g(d, 'gesture.success', 0)}/{_g(d, 'gesture.n', 0)}",
+                f"{_g(d, 'multi_step.success')}/{_g(d, 'multi_step.n')}",
                 _g(d, "false_success"), _g(d, "unconfirmed_wrong"), _num(_g(d, "ms_to_first_action.visual_only.p50"), " ms"),
                 _num(_g(d, "ms_to_first_action.fast.p50"), " ms")]
-    w(md_table(["set", "success", "accessible", "visual-only", "multi-step", "said verified, was wrong", "said unconfirmed, was wrong",
+    w(md_table(["set", "success", "accessible", "visual-only", "gestures", "multi-step", "said verified, was wrong", "said unconfirmed, was wrong",
                 "first action p50, visual", "first action p50, accessible"],
-               [task_row("held-out, hybrid", held), task_row("dev, hybrid", dev), task_row("dev, sequential baseline", seq)]))
+               [task_row("fresh held-out (round two), hybrid", fresh), task_row("held-out (v0.1.0 set), hybrid", held),
+                task_row("dev, hybrid", dev), task_row("dev, sequential baseline", seq)]))
+    w(f"\nHow steps found their targets in the fresh run: {_g(fresh, 'routes')} "
+      "(fast = accessibility, text = a label read off the screen, visual = the model).")
+    w(f"\nThe fresh family was written for round two and run {_held_runs('fresh')} time(s) (`artifacts/eval/fresh_runs.jsonl`). "
+      "The v0.1.0 held-out set has now been run on two builds; nothing was tuned against it in between, but its first results had been seen, "
+      "so the fresh family is the stricter test.")
     w("\n\"Said verified\" means the agent checked control state and reported success. \"Said unconfirmed\" means it clicked where the model "
       "pointed, saw the screen change there, and did not claim to know it was the right thing.")
     w(f"\nHeld-out set runs on record (`artifacts/eval/held_runs.jsonl`): **{_held_runs()}**. "
@@ -130,6 +183,38 @@ def build(cfg: Config) -> str:
     failed = _g(held, "failed_tasks", [])
     if failed:
         w("\nHeld-out failures: " + "; ".join(f"`{t.get('id')}` ({str(t.get('why') or t.get('status'))[:70]})" if isinstance(t, dict) else f"`{t}`" for t in failed))
+
+    # ---- the head-to-head. only printed if the rival was actually run on this machine
+    rival = _load("rival/dexter_fresh.json")
+    if rival and fresh:
+        mine, theirs = _rows("eval/fresh_hybrid.jsonl"), _rows("rival/dexter_fresh.json")
+        w("\n## Against Dexter-1 on the same tasks (hardware-measured, this machine)\n")
+        w(f"Same {len(theirs)} fresh tasks, same fixture, same judge. Dexter-1 0.8B (`{_g(rival, 'rival.revision')[:8]}`, code `{_g(rival, 'rival.code')}`) "
+          "ran through its own server and session code with a scripted planner playing the part their guide gives to a planning model: "
+          "one gesture per instruction, labels quoted, typing done for it. Details and caveats: DECISIONS.md D35.\n")
+        cats = [("all", None), ("accessible controls", "fast"), ("visual-only clicks", "visual"),
+                ("gestures (drag, right-click, double-click, hover)", "gesture"), ("multi-step", "multi")]
+        w(md_table(["slice", "PawDive passed", "Dexter-1 passed", "PawDive first action p50", "Dexter-1 first action p50", "PawDive total p50", "Dexter-1 total p50"],
+                   [[name, a[0], b[0], a[1], b[1], a[2], b[2]] for name, c in cats for a, b in [(_slice(mine, c), _slice(theirs, c))]]))
+        pd_idle, pd_peak = _g(fresh, "gpu_idle_before_mib", None), _g(fresh, "gpu_peak_total_mib", None)
+        dx_idle, dx_peak = _g(rival, "summary.gpu.idle_before_mib", None), _g(rival, "summary.gpu.peak_used_mib", None)
+        over = lambda a, b: _num(b - a, " MiB") if isinstance(a, (int, float)) and isinstance(b, (int, float)) else NA  # noqa: E731
+        w("")
+        w(md_table(["", "PawDive", "Dexter-1"], [
+            ["GPU memory at peak, over what was in use before loading", over(pd_idle, pd_peak), over(dx_idle, dx_peak)],
+            ["model load", _num(_g(fresh, "load_ms"), " ms"), f"{_g(rival, 'summary.load_s')} s (server up), {_g(rival, 'summary.ready_s')} s (first session ready)"],
+            ["model call, p50", _num(_p50([s.get("inference_ms") for r in mine for s in r.get("steps", [])]), " ms"),
+             _num(_g(rival, "summary.model_call_ms_p50_per_action.p50"), " ms")],
+            ["model files on disk", _disk_mib(_selected_files(cfg)), _disk_mib([ROOT / "models" / "dexter-1-0.8b"])],
+            ["typing", "yes, into a focused field, never from the model's own text", "no (the planner types)"],
+            ["policy gate between the model and the mouse", "yes", "no"],
+            ["said it was sure and was wrong", _g(fresh, "false_success"), "makes no such claim"],
+        ]))
+        w(f"\nTimings are over the tasks each system passed. Dexter-1's rows were made at source digest `{_g(rival, 'source_digest')}`, "
+          f"PawDive's at `{_g(fresh, 'source_digest')}`; if those differ, the fixture changed between the two runs and the comparison is off.")
+        w("\nThings this table can't settle: Dexter-1's fast attention path is Linux-only, so each of its model calls takes several times longer "
+          "here than on the setup it was built for. The fixture is PawDive's, and its accessible controls play to an accessibility fast path "
+          "Dexter-1 has no equivalent of. The visual-only and gesture rows are the like-for-like part.")
 
     w("\n## Speech to action (synthetic speech)\n")
     w(md_table(["set", "commands", "right end state", "exact transcript", "dispatches before final", "said verified / unconfirmed, was wrong", "end of speech → final p50 / p95", "final → first action p50"],

@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("demo", help="scripted end-to-end run against the fixture, prints what happened")
 
     b = sub.add_parser("bench", help="measured runs. each writes raw rows + a summary under artifacts/")
-    b.add_argument("what", choices=["bakeoff", "reselect", "eval-dev", "eval-held", "sequential", "compare", "fast", "visual", "stop", "capture",
+    b.add_argument("what", choices=["bakeoff", "reselect", "eval-dev", "eval-held", "eval-fresh", "sequential", "compare", "fast", "visual", "stop", "capture",
                                     "asr-dev", "asr-held", "soak", "adversarial", "hygiene", "smoke", "package", "release"])
     b.add_argument("--minutes", type=float, default=15.0, help="soak length")
     b.add_argument("--models", nargs="*", help="bakeoff: registry names to run (default: every model on disk)")
@@ -131,6 +131,7 @@ def main(argv: list[str] | None = None) -> int:
             print(build_package(cfg))
             return 0
         table = {"eval-dev": lambda: suite.eval_tasks(cfg, "dev"), "eval-held": lambda: suite.eval_tasks(cfg, "held"),
+                 "eval-fresh": lambda: suite.eval_tasks(cfg, "fresh"),
                  "sequential": lambda: suite.eval_tasks(cfg, "dev", "sequential"), "compare": lambda: suite.compare_modes(cfg),
                  "fast": lambda: suite.bench_fast(cfg), "visual": lambda: suite.bench_visual(cfg), "stop": lambda: suite.bench_stop(cfg),
                  "capture": lambda: suite.bench_capture(cfg), "asr-dev": lambda: suite.bench_asr(cfg, "dev"),

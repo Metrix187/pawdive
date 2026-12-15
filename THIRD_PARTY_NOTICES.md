@@ -55,6 +55,7 @@ upstream license. The conversion commands and input/output hashes are recorded i
 | cffi | 2.1.1 | MIT-0 |
 | pycparser | 3.12 | BSD-3-Clause |
 | nvidia-ml-py | 13.620.70 | BSD-3-Clause |
+| winrt-runtime, winrt-Windows.Foundation, .Foundation.Collections, .Globalization, .Graphics.Imaging, .Media.Ocr, .Storage.Streams (PyWinRT) | 4.2.1, 4!10.0.28000.3231 | MIT |
 
 PySide6 and Qt are used as unmodified dynamically loaded libraries installed from PyPI, under the
 LGPL-3.0 option. You can replace them with your own build by installing a different PySide6 into
@@ -89,6 +90,18 @@ Only created if you rebuild the locally converted candidates. Not used by the ap
 The speech tests synthesize audio with the Windows Speech API voices installed on the test
 machine ("Microsoft David Desktop", "Microsoft Zira Desktop"). Those voices are part of Windows
 and are not distributed with PawDive. Generated test audio is not committed.
+
+Reading labels off the screen uses `Windows.Media.Ocr`, the text recogniser that ships with
+Windows, through the PyWinRT bindings listed above. Nothing is downloaded for it and nothing
+leaves the machine.
+
+## Benchmarked against, not shipped
+
+Dexter-1 0.8B by Steelman Labs (weights `SteelmanLabs/Dexter-1-0.8B`, code `Steelman-Labs/dexter`,
+both Apache-2.0) was run on the test machine for comparison. Its weights and code are fetched into
+git-ignored folders by whoever wants to repeat that; none of it is in this repository or in the
+release archive. `rivals/dexter/` holds PawDive's own glue for driving it on Windows. PawDive is
+not affiliated with Steelman Labs.
 
 ## Not used
 

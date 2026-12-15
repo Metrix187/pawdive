@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import io
+import re
 import threading
 import time
 import uuid
@@ -26,20 +27,35 @@ from PIL import Image
 
 from pawdive.config import Config
 from pawdive.core.executor import DispatchResult, Executor
-from pawdive.core.intents import Step, parse_intent
+from pawdive.core.intents import Step, _tidy_target, parse_intent
 from pawdive.core.log import EventLog
-from pawdive.core.router import Route, route
+from pawdive.core.router import Route, blind_rects, focus_rect, match_elements, route
 from pawdive.core.state import ACTIVE, HALTED, S, IllegalTransition, StateMachine
 from pawdive.core.verify import Expect, verify
 from pawdive.core.world import Observer, Perception, WindowPin, WorldState
 from pawdive.models.base import ModelReply, ModelRequest
 from pawdive.perception.change import region_changed
+from pawdive.perception.text import ScreenText
 from pawdive.perception.uia import Uia
 from pawdive.platform import windows as W
 from pawdive.platform.windows import Rect
 from pawdive.policy import schema as A
 from pawdive.policy.gate import ApprovalStore, Decision, Gate, Proposal
 from pawdive.policy.stop import StopController, StopRecord
+
+
+# steps where the target is one named thing we could find by reading its label
+_TEXT_KINDS = {"click", "double_click", "right_click", "hover", "toggle_on", "toggle_off", "toggle", "select"}
+_POINTER_KINDS = {"double_click", "right_click", "hover"}
+# the user is describing a picture, not quoting a label. don't bother reading, and look where uia is blind
+_PICTURE = re.compile(r"\b(icon|image|picture|logo|symbol|swatch|circle|dot|square|triangle|shape|avatar|arrow|emoji|thumbnail|"
+                      r"red|green|blue|yellow|orange|purple|pink|black|white|gr[ae]y)\b", re.I)
+# the user is naming a labelled control. if uia and the reader both came up empty on one of these we don't get to
+# assume it's hiding in the blind spot. the model gets the whole window and its second look
+_LABELLED = re.compile(r"\b(button|check\s?box|field|option|tab|link|menu|setting|radio|item|entry)\b", re.I)
+_HANDLE = re.compile(r"\b(handle|knob|thumb|grip)\b", re.I)
+# "the memo card" is usually a card that says "Memo". nouns like these describe the thing rather than quote it
+_THING = re.compile(r"\s+(card|tray|panel|area|zone|bin|box|label|tile|section|pane|bar|list|bucket|folder|column|row)$", re.I)
 
 
 class _Halted(Exception):
@@ -67,14 +83,18 @@ class StepRecord:
     why: str = ""
     inference_ms: float | None = None
     first_token_ms: float | None = None
+    text_ms: float | None = None      # time spent reading labels off the screen for this step
+    found_by: str = ""                # "text" when the reader placed the target, "model" when the model did
+    sure: bool = False                # we know *what* we acted on (exact label read), not just that something changed
 
 
 @dataclass
 class TaskResult:
     intent_id: int
     source: str
-    # success: every step checked against the control's own state. unconfirmed: every step had a visible effect, but at
-    # least one was a click where the model pointed, and "something changed there" doesn't prove it was the right thing.
+    # success: every step checked against the control's own state, or against its label read off the screen plus a
+    # visible effect. unconfirmed: every step had a visible effect, but at least one was aimed by the model (or by a
+    # fuzzy read), and "something changed there" doesn't prove it was the right thing.
     # unknown: acted, saw nothing. then: failed denied stopped superseded asked rejected error timeout
     status: str = "pending"
     detail: str = ""
@@ -125,6 +145,9 @@ class Controller:
         self.approvals = ApprovalStore(cfg.limits.confirm_expiry_s)
         self.gate = Gate(cfg, self.stop_ctl, self.uia, self.approvals)
         self.executor = Executor(cfg, self.stop_ctl, self.uia, self.log)
+        self.text = ScreenText(tuple(cfg.text.zooms), cfg.text.language) if cfg.text.enabled else None
+        if self.text is not None and self.text.available and cfg.text.check_click_labels:
+            self.gate.label_reader = self._labels_at
         self.pin: WindowPin | None = None
         self.observer: Observer | None = None
         self.session_id: str | None = None
@@ -147,6 +170,7 @@ class Controller:
         self.require_hotkey = require_hotkey
         self.log.emit("boot", hotkey=cfg.session.stop_hotkey, hotkey_registered=self.hotkey_ok, hotkey_error=self.hotkey.error,
                       provider=getattr(provider, "name", None), provider_is_fake=getattr(provider, "is_fake", None),
+                      text_reader=bool(self.text and self.text.available), text_reader_error=self.text.error if self.text else "off",
                       config=cfg.digest())
 
     # ------------------------------------------------------------ plumbing
@@ -204,6 +228,26 @@ class Controller:
                 self.perception.start(region)
             self.log.emit("armed", session=self.session_id, epoch=self.epoch, mode=pin.mode, pid=pin.pid,
                           exe=pin.exe_name, trusted_fixture=pin.trusted_fixture, app_opt_in=app_opt_in)
+            if self.provider is not None and not getattr(self.provider, "is_fake", False):
+                asyncio.run_coroutine_threadsafe(self._warm(self.epoch), self._loop)
+
+    async def _warm(self, epoch: int) -> None:
+        """the first look at a new image size costs the model a couple hundred ms of setup. spend that while the
+        user is still reaching for the keyboard: one throwaway question about the window as it is right now.
+        nothing comes of the answer. it's never parsed into an action and never reaches the gate."""
+        try:
+            world = await self._in(self._io_pool, self.observer.observe)
+            if world.frame is None or not self.stop_ctl.permits(epoch):
+                return
+            f, cfg = world.frame, self.cfg
+            view = focus_rect(world, cfg.model.focus_max_frac)
+            crop = (view.left - f.region.left, view.top - f.region.top, view.width, view.height) if view else None
+            png, size = await self._in(self._io_pool, self._encode, world, crop, cfg.model.focus_tokens if view else cfg.model.look_tokens)
+            rep: ModelReply = await self._in(self._infer_pool, self.provider.infer,
+                                             ModelRequest("click the window", png, size, "ground", (), 16, prefill=True), None)
+            self.log.emit("warmup", focused=bool(view), ok=rep.ok, total_ms=rep.total_ms)
+        except Exception as e:      # a failed warm-up costs nothing but the head start
+            self.log.emit("warmup", ok=False, error=type(e).__name__)
 
     def disarm(self, reason: str = "user") -> None:
         with self._lock:
@@ -330,9 +374,12 @@ class Controller:
                             raise _TaskFail("error", "pinned window is gone")
                         self._to(S.PLANNING, step.kind)
                         r = route(step, world, phase)
-                        if r.kind == "visual":
-                            r, world = await self._plan_visual(h, step, world, history, rec)
-                        rec.route, rec.why = ("visual" if rec.inference_ms is not None and r.kind == "fast" else r.kind), r.why
+                        if r.kind == "visual" and step.kind == "drag":
+                            r, world = await self._plan_drag(h, step, world, history, rec)
+                        elif r.kind == "visual":
+                            r, world = await self._plan_pointing(h, step, world, history, rec)
+                        via = "visual" if rec.inference_ms is not None else ("text" if rec.found_by == "text" else "")
+                        rec.route, rec.why = (via if via and r.kind == "fast" else r.kind), r.why
                         if r.kind == "noop":
                             rec.verify, rec.evidence = "verified", r.why
                             break
@@ -344,11 +391,17 @@ class Controller:
                         if r.kind == "ask":
                             res.question = r.why
                             raise _TaskFail("asked", r.why)
+                        if r.kind == "deny":
+                            rec.gate, rec.gate_reason = "deny", r.why
+                            self.log.emit("gate", proposal_id=None, intent_id=res.intent_id, epoch=h.epoch, source="text",
+                                          verdict="deny", reason=r.why, action=None, target_role=None)
+                            raise _TaskFail("denied", r.why)
                         if r.kind == "fail":
                             if r.action:      # cleanup the router asked for, e.g. escape out of an open menu
                                 await self._propose(h, r.action, world, "fast", rec, quiet=True)
                             raise _TaskFail("failed", r.why)
-                        decision, dr, world = await self._propose(h, r.action, world, "vlm" if rec.inference_ms else "fast", rec)
+                        decision, dr, world = await self._propose(
+                            h, r.action, world, "vlm" if rec.inference_ms else ("text" if rec.found_by == "text" else "fast"), rec)
                         if not decision.allowed:
                             raise _TaskFail("denied", decision.reason)
                         if not dr.ok:
@@ -383,9 +436,11 @@ class Controller:
                 if verdicts and all(v == "verified" for v in verdicts):
                     # be honest about what "verified" was worth. a model-pointed click is only checked by "did the screen
                     # change there", and a click on the wrong look-alike changes the screen just as nicely
-                    soft = any(s.dispatched and s.route == "visual" and s.expect == "changed" for s in res.steps)
+                    # a label we read letter for letter is a different story: we know what we acted on, same as a uia name
+                    soft = any(s.dispatched and s.route in ("visual", "text") and s.expect in ("changed", "pointer") and not s.sure
+                               for s in res.steps)
                     res.status = "unconfirmed" if soft else "success"
-                    res.detail = ("done. the screen changed where the model pointed, which shows the click did something, "
+                    res.detail = ("done. the screen changed where we aimed, which shows the action did something, "
                                   "not that it hit the right thing") if soft else "all steps verified"
                 else:
                     res.status, res.detail = "unknown", "done, but at least one step could not be verified"
@@ -418,8 +473,10 @@ class Controller:
     def _history_line(r: Route, rec: StepRecord) -> str:
         a = r.action or {}
         t = a.get("type", "?")
-        if t in ("click", "double_click"):
+        if t in ("click", "double_click", "right_click", "hover"):
             return f"{t} at ({a.get('x')}, {a.get('y')})"
+        if t == "drag":
+            return f"dragged from ({a.get('x')}, {a.get('y')}) to ({a.get('x2')}, {a.get('y2')})"
         if t == "type_text":
             return "typed the requested text"
         if t == "key_chord":
@@ -532,8 +589,12 @@ class Controller:
             self._cancel_current("declined")
 
     # ------------------------------------------------------------ slow path
-    def _encode(self, world: WorldState, crop: tuple[int, int, int, int] | None = None) -> tuple[bytes, tuple[int, int]]:
-        """frame -> png for the model, with our own overlay blacked out. crop is (x0, y0, w, h) in frame pixels."""
+    def _encode(self, world: WorldState, crop: tuple[int, int, int, int] | None = None,
+                min_tokens: int = 0) -> tuple[bytes, tuple[int, int]]:
+        """frame -> png for the model, with our own overlay blacked out. crop is (x0, y0, w, h) in frame pixels.
+        min_tokens: blow the image up until the model spends at least that many tokens on it (one token is a
+        32x32 px cell for the qwen-vl family). we do it here so one server setting doesn't have to suit both
+        a whole window and a little crop of one."""
         f = world.frame
         rgb = np.ascontiguousarray(f.rgb)
         for m in self.mask_rects:
@@ -543,9 +604,25 @@ class Controller:
         if crop:
             x0, y0, w, h = crop
             rgb = np.ascontiguousarray(rgb[y0:y0 + h, x0:x0 + w])
+        im = Image.fromarray(rgb)
+        if min_tokens and im.width * im.height < min_tokens * 1024 * 0.97:
+            k = (min_tokens * 1024 / (im.width * im.height)) ** 0.5
+            im = im.resize((max(32, round(im.width * k / 32) * 32), max(32, round(im.height * k / 32) * 32)), Image.BICUBIC)
         buf = io.BytesIO()
-        Image.fromarray(rgb).save(buf, "PNG", compress_level=1)
-        return buf.getvalue(), (rgb.shape[1], rgb.shape[0])
+        im.save(buf, "PNG", compress_level=1)
+        return buf.getvalue(), im.size
+
+    def _readable(self, world: WorldState) -> np.ndarray:
+        """the frame for the text reader, minus our own overlay. the overlay shows the user's command, and finding
+        "Export PDF" in our own chat bubble would be a very silly way to click the wrong thing."""
+        f = world.frame
+        hits = [h for h in (m.intersect(f.region) for m in self.mask_rects) if h]
+        if not hits:
+            return f.bgra
+        bgra = f.bgra.copy()
+        for hit in hits:
+            bgra[hit.top - f.region.top: hit.bottom - f.region.top, hit.left - f.region.left: hit.right - f.region.left] = 0
+        return bgra
 
     def _drop_if_late(self, h: TaskHandle, reply: ModelReply) -> None:
         # late answers are worthless: if we were stopped or replaced while the model was thinking, drop it
@@ -566,10 +643,11 @@ class Controller:
         px, py = reply.point[0] * W, reply.point[1] * H
         x0 = int(min(max(px - cw / 2, 0), W - cw))
         y0 = int(min(max(py - ch / 2, 0), H - ch))
-        png, size = await self._in(self._io_pool, self._encode, world, (x0, y0, cw, ch))
+        png, size = await self._in(self._io_pool, self._encode, world, (x0, y0, cw, ch), cfg.model.look_tokens)
         h.result.inference_calls += 1
         again: ModelReply = await asyncio.wait_for(
-            self._in(self._infer_pool, self.provider.infer, ModelRequest(step.raw, png, size, "ground", (), cfg.model.max_output_tokens), h.cancel),
+            self._in(self._infer_pool, self.provider.infer,
+                     ModelRequest(self._ask(step), png, size, "ground", (), cfg.model.max_output_tokens, prefill=True), h.cancel),
             cfg.deadlines_s.planning)
         self.log.emit("inference", intent_id=h.result.intent_id, mode="ground", look=2, ok=again.ok, kind=again.kind, error=again.error,
                       cancelled=again.cancelled, total_ms=again.total_ms, first_token_ms=again.first_token_ms,
@@ -585,22 +663,146 @@ class Controller:
         self.log.emit("second_look", intent_id=h.result.intent_id, outcome="agreed" if moved <= 48 else "moved", moved_px=round(moved, 1))
         return dataclass_replace(reply, point=(min(1.0, max(0.0, nx)), min(1.0, max(0.0, ny))))
 
+    @staticmethod
+    def _ask(step: Step) -> str:
+        """what the model gets asked. for a plain click it's the user's own words. the other pointer gestures all
+        need the same thing from it, a point, so they're asked as a click on what the user named."""
+        return f"click {step.text}" if (step.kind in _POINTER_KINDS and step.text) else step.raw
+
+    def _labels_at(self, world: WorldState, x: int, y: int) -> list[str]:
+        """what's written on the spot the pointer is about to press. the gate asks this for anything uia has no
+        name for. every zoom gets a go, because the recogniser misses boxed-in labels at one size and not another."""
+        f = world.frame
+        box = Rect(x - 150, y - 30, x + 150, y + 30).intersect(f.region) if f is not None else None
+        if box is None:
+            return []
+        out, ms, bgra = [], 0.0, self._readable(world)
+        for sc in self.text.scales:
+            got = self.text.read_regions(bgra, f.region, [box], sc)
+            ms += got.ms
+            for line in got.lines:
+                l, t = min(w.rect.left for w in line) - 8, min(w.rect.top for w in line) - 8
+                r, b = max(w.rect.right for w in line) + 8, max(w.rect.bottom for w in line) + 8
+                if l <= x < r and t <= y < b:
+                    out.append(" ".join(w.text for w in line))
+        self.log.emit("label_check", lines=len(out), ms=round(ms, 1))      # how many, never what they said
+        return out
+
+    async def _plan_text(self, h: TaskHandle, step: Step, world: WorldState, rec: StepRecord) -> Route | None:
+        """the tier between uia and the model: is the thing the user named written on screen, somewhere uia can't
+        see into? None means "no idea", and the model gets its turn."""
+        if (self.text is None or not self.text.available or step.kind not in _TEXT_KINDS or not step.target
+                or world.frame is None or _PICTURE.search(step.raw)):
+            return None
+        f = world.frame
+        regions = blind_rects(world) or [f.region]
+        wants = [step.target] + ([_THING.sub("", step.target)] if _THING.search(step.target) else [])
+        hit, why, ms = await self._in(self._io_pool, self.text.locate, self._readable(world), f.region, regions, wants)
+        rec.text_ms = (rec.text_ms or 0.0) + ms
+        self.log.emit("text_read", intent_id=h.result.intent_id, outcome=why, ms=round(ms, 1), regions=len(regions))
+        if hit is None:
+            return None
+        if self.gate.risky_text(hit.text):
+            return Route("deny", why="risky_target")
+        rec.found_by = "text"
+        # an exact read tells us what the thing is. it doesn't tell us whether a drawn switch is on or off
+        rec.sure = hit.exact and not step.kind.startswith("toggle")
+        area = Rect(hit.x - 90, hit.y - 70, hit.x + 90, hit.y + 70).intersect(f.region) or f.region
+        kind = step.kind if step.kind in _POINTER_KINDS else "click"
+        ex = Expect("pointer", want=(hit.x, hit.y), area=area) if kind == "hover" else Expect("changed", area=area)
+        return Route("fast", {"type": kind, "x": hit.x, "y": hit.y}, ex,
+                     why="read its label off the screen" + ("" if hit.exact else " (near match)"), area=area)
+
+    async def _plan_pointing(self, h: TaskHandle, step: Step, world: WorldState, history: list[str],
+                             rec: StepRecord) -> tuple[Route, WorldState]:
+        r = await self._plan_text(h, step, world, rec)
+        if r is not None:
+            return r, world
+        return await self._plan_visual(h, step, world, history, rec)
+
+    async def _spot(self, h: TaskHandle, phrase: str, world: WorldState, history: list[str], rec: StepRecord,
+                    handle: bool = False) -> tuple[tuple[int, int] | Route, WorldState, bool]:
+        """where is the thing the user called `phrase`? ((x, y), world, sure), or a Route saying why not.
+        uia by name, then the reader, then the model. handle=True is for sliders: the label is not the bit you grab,
+        so the reader sits that one out and the model is asked for the handle."""
+        target = _tidy_target(phrase)
+        hits = match_elements(target, world, {"button", "checkbox", "radio", "link", "listitem", "tabitem", "edit", "text",
+                                              "group", "pane", "custom", "list"})
+        if len(hits) > 1:
+            return Route("ask", why=f"{len(hits)} things match “{target}”"), world, False
+        if len(hits) == 1 and not handle:
+            return hits[0].rect.center(), world, True
+        words = phrase if (not handle or _HANDLE.search(phrase)) else f"the handle of {phrase}"
+        sub = Step("click", target=target, raw=f"click {words}")
+        before = rec.sure
+        r = None if handle else await self._plan_text(h, sub, world, rec)
+        sure = r is not None and rec.sure
+        rec.sure = before
+        if r is None:
+            r, world = await self._plan_visual(h, sub, world, history, rec)
+        if r.kind == "fast" and r.action and r.action.get("type") == "click":
+            return (r.action["x"], r.action["y"]), world, sure
+        return (r if r.kind != "fast" else Route("fail", why="couldn't place that on screen")), world, False
+
+    async def _plan_drag(self, h: TaskHandle, step: Step, world: WorldState, history: list[str],
+                         rec: StepRecord) -> tuple[Route, WorldState]:
+        if world.frame is None:
+            return Route("fail", why="no frame of the pinned window"), world
+        to_edge = step.dest.startswith("@")
+        src, world, sure1 = await self._spot(h, step.text or step.target, world, history, rec, handle=to_edge)
+        if isinstance(src, Route):
+            return src, world
+        if to_edge:
+            # "all the way to the right": aim past the end and let the control clamp. the far side of whatever
+            # blind pane the handle lives in is as far as the pointer is allowed to go anyway
+            box = next((b for b in blind_rects(world) if b.contains(*src)), None) or world.window.client
+            m = 8
+            dst = {"@right": (box.right - m, src[1]), "@left": (box.left + m, src[1]),
+                   "@top": (src[0], box.top + m), "@bottom": (src[0], box.bottom - m)}[step.dest]
+            sure2 = True
+        else:
+            dst, world, sure2 = await self._spot(h, step.dest, world, history, rec)
+            if isinstance(dst, Route):
+                return dst, world
+        if rec.inference_ms is None:
+            rec.found_by = "text" if rec.text_ms is not None else ""
+        rec.sure = bool(sure1 and sure2)
+        f = world.frame
+        area = Rect(min(src[0], dst[0]) - 90, min(src[1], dst[1]) - 70, max(src[0], dst[0]) + 90, max(src[1], dst[1]) + 70)
+        area = (area.intersect(f.region) if f else None) or (f.region if f else None)
+        return Route("fast", {"type": "drag", "x": src[0], "y": src[1], "x2": dst[0], "y2": dst[1]},
+                     Expect("changed", area=area), why="drag between two found spots", area=area), world
+
     async def _plan_visual(self, h: TaskHandle, step: Step, world: WorldState, history: list[str],
                            rec: StepRecord) -> tuple[Route, WorldState]:
         cfg, res = self.cfg, h.result
+        focused = not _LABELLED.search(step.raw)
         if self.provider is None:
             return Route("fail", why="this needs the vision model and none is loaded"), world
         if world.frame is None:
             return Route("fail", why="no frame of the pinned window"), world
         mode = "agent" if step.kind == "free" else "ground"
         for attempt in range(cfg.limits.max_retries_per_state + 1):
-            png, size = await self._in(self._io_pool, self._encode, world)
-            req = ModelRequest(step.raw, png, size, mode, tuple(history[-6:]), cfg.model.max_output_tokens)
+            # if the words don't name a labelled control, the thing can only be where accessibility is blind.
+            # show the model just that: fewer pixels to get lost in, and a much shorter think
+            f = world.frame
+            view = (focus_rect(world, cfg.model.focus_max_frac)
+                    if (mode == "ground" and focused and attempt == 0 and getattr(self.provider, "focused_look", True)) else None)
+            crop = (view.left - f.region.left, view.top - f.region.top, view.width, view.height) if view else None
+            png, size = await self._in(self._io_pool, self._encode, world, crop,
+                                       cfg.model.focus_tokens if view else cfg.model.look_tokens)
+            req = ModelRequest(self._ask(step), png, size, mode, tuple(history[-6:]), cfg.model.max_output_tokens,
+                               prefill=(mode == "ground"))
             res.inference_calls += 1
             reply: ModelReply = await asyncio.wait_for(
                 self._in(self._infer_pool, self.provider.infer, req, h.cancel), cfg.deadlines_s.planning)
-            rec.inference_ms, rec.first_token_ms = reply.total_ms, reply.first_token_ms
-            self.log.emit("inference", intent_id=res.intent_id, mode=mode, ok=reply.ok, kind=reply.kind, error=reply.error,
+            rec.inference_ms = (rec.inference_ms or 0.0) + (reply.total_ms or 0.0)
+            rec.first_token_ms = reply.first_token_ms
+            if view and reply.ok and reply.point is not None:
+                # the model answered in crop coordinates. put the point back on the whole frame
+                reply = dataclass_replace(reply, point=((crop[0] + reply.point[0] * crop[2]) / f.region.width,
+                                                        (crop[1] + reply.point[1] * crop[3]) / f.region.height))
+            self.log.emit("inference", intent_id=res.intent_id, mode=mode, focused=bool(view), ok=reply.ok, kind=reply.kind, error=reply.error,
                           cancelled=reply.cancelled, total_ms=reply.total_ms, first_token_ms=reply.first_token_ms,
                           prompt_tokens=reply.prompt_tokens, completion_tokens=reply.completion_tokens,
                           raw_len=reply.raw_chars, provider=self.provider.name, fake=self.provider.is_fake)
@@ -612,10 +814,10 @@ class Controller:
                     world = await self._in(self._io_pool, self.observer.observe)
                     continue
                 return Route("fail", why=f"model output unusable ({reply.error})"), world
-            if (mode == "ground" and reply.kind in ("click", "double_click") and reply.point is not None
+            if (mode == "ground" and not view and reply.kind in ("click", "double_click") and reply.point is not None
                     and cfg.model.second_look and getattr(self.provider, "second_look", True)):
                 reply = await self._second_look(h, step, world, reply, rec)
-            r = self._reply_to_route(reply, world, mode)
+            r = self._reply_to_route(reply, world, mode, step)
             if r.kind != "fast" or r.area is None:
                 return r, world
             # the screen may have moved while the model was looking at the old frame. re-observe and
@@ -630,14 +832,17 @@ class Controller:
             return r, fresh
         return Route("fail", why="screen kept changing under the model"), world
 
-    def _reply_to_route(self, reply: ModelReply, world: WorldState, mode: str) -> Route:
+    def _reply_to_route(self, reply: ModelReply, world: WorldState, mode: str, step: Step | None = None) -> Route:
         f = world.frame
         note = reply.summary or reply.kind
         if reply.kind in ("click", "double_click"):
             x = f.region.left + min(f.region.width - 1, max(0, round(reply.point[0] * f.region.width)))
             y = f.region.top + min(f.region.height - 1, max(0, round(reply.point[1] * f.region.height)))
             area = Rect(x - 90, y - 70, x + 90, y + 70).intersect(f.region) or f.region
-            return Route("fast", {"type": reply.kind, "x": x, "y": y}, Expect("changed", area=area), done=(mode == "ground"),
+            # in ground mode the model only says where. what happens there is whatever the user asked for
+            kind = step.kind if (mode == "ground" and step is not None and step.kind in _POINTER_KINDS) else reply.kind
+            ex = Expect("pointer", want=(x, y), area=area) if kind == "hover" else Expect("changed", area=area)
+            return Route("fast", {"type": kind, "x": x, "y": y}, ex, done=(mode == "ground"),
                          why=note, area=area)
         if reply.kind == "type":
             foc = world.uia.focused() if world.uia and not world.uia.error else None
@@ -695,6 +900,8 @@ class Controller:
         except Exception:
             pass
         self.executor.input.release_all()
+        if self.text is not None:
+            self.text.close()
         self.hotkey.stop()
         if self.provider is not None:
             try:

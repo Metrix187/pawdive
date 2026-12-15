@@ -1,11 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 """fixture variants and the task manifests built on them.
 
-two families that never mix:
-  dev*   what we look at while building and tuning. the bake-off screenshots
-         and every prompt/threshold decision come from these.
-  held*  the evaluation set. different labels, order, sizes, themes, scale
-         and distractors. nothing gets tuned against these, they're only run.
+three families that never mix:
+  dev*    what we look at while building and tuning. the bake-off screenshots
+          and every prompt/threshold decision come from these. dev4 is the
+          gesture yard (drag, right-click, double-click, hover).
+  held*   the v0.1.0 evaluation set. different labels, order, sizes, themes,
+          scale and distractors. nothing gets tuned against these.
+  fresh*  the round-two evaluation set, written after held* had been run and
+          its results seen. new labels, two themes nothing else uses, gesture
+          tasks. run once per frozen build, by us and by anything we compare
+          against, and never looked at while tuning.
 
 `scale` is QT_SCALE_FACTOR, multiplied on top of the OS scale (125% on the
 dev laptop), so 0.8 / None / 1.2 give effective 100% / 125% / 150%.
@@ -13,12 +18,18 @@ dev laptop), so 0.8 / None / 1.2 give effective 100% / 125% / 150%.
 from __future__ import annotations
 
 import json
+import random
 from pathlib import Path
 
-from fixtures.app import DEFAULT_BUTTONS, DEFAULT_LABELS, DEFAULT_TILES
+from fixtures.app import DEFAULT_BUTTONS, DEFAULT_LABELS, DEFAULT_TILES, GESTURE_TILES
 
 _T = DEFAULT_TILES
 _B = DEFAULT_BUTTONS
+_G = _T + GESTURE_TILES      # 19 tiles: the original 14 plus the gesture targets
+# tile and button orders for the fresh family come out of a seeded shuffle, so nobody (me included) arranged them
+_rng = random.Random(20261214)
+_FRESH_TILES = [_rng.sample(_G, len(_G)) for _ in range(4)]
+_FRESH_BUTTONS = [_rng.sample(_B, len(_B)) for _ in range(4)]
 
 
 def _perm(xs: list[str], order: list[int]) -> list[str]:
@@ -48,6 +59,31 @@ LABELS_C = {
     "tb_export_pdf": "Export DOC", "tb_export_png": "Export JPG",
 }
 
+LABELS_D = {
+    "btn_apply": "Commit", "btn_cancel": "Abandon", "btn_save_draft": "Park draft", "btn_save_copy": "Park copy",
+    "btn_show_dialog": "Raise notice", "btn_counter": "Tally up", "chk_notify": "Chat pings",
+    "chk_autosave": "Mirror changes", "chk_bottom": "Lab features", "btn_bottom": "Close out",
+    "rad_low": "Gentle", "rad_med": "Steady", "rad_high": "Brisk", "txt_note": "Remark", "txt_name": "Handle",
+    "dlg_ok": "Fine", "dlg_dismiss": "Skip it", "dlg_title": "Small heads-up",
+    "act_new_note": "Empty draft", "act_reset": "Wipe form", "act_compact": "Snug view", "act_wide": "Roomy view",
+    "act_run_check": "Quick probe", "act_clear": "Drop history",
+    "chip_turbo": "Sprint", "chip_quiet": "Hush", "chip_eco": "Frugal", "tog_night": "Low glare",
+    "tb_export_pdf": "Export ODT", "tb_export_png": "Export SVG",
+    "sl_volume": "Loudness", "card_memo": "Ticket", "tray_inbox": "Queue",
+}
+LABELS_E = {
+    "btn_apply": "Proceed", "btn_cancel": "Back out", "btn_save_draft": "Stash draft", "btn_save_copy": "Stash copy",
+    "btn_show_dialog": "Pop notice", "btn_counter": "Bump count", "chk_notify": "Sound cues",
+    "chk_autosave": "Keep versions", "chk_bottom": "Power tools", "btn_bottom": "Finish up",
+    "rad_low": "Mild", "rad_med": "Medium heat", "rad_high": "Spicy", "txt_note": "Caption", "txt_name": "Alias",
+    "dlg_ok": "Alright", "dlg_dismiss": "Maybe later", "dlg_title": "Tiny notice",
+    "act_new_note": "Clean slate", "act_reset": "Reset fields", "act_compact": "Cozy rows", "act_wide": "Wide rows",
+    "act_run_check": "Run diagnostics", "act_clear": "Purge log",
+    "chip_turbo": "Hasty", "chip_quiet": "Muted", "chip_eco": "Lean", "tog_night": "Evening tint",
+    "tb_export_pdf": "Export RTF", "tb_export_png": "Export BMP",
+    "sl_volume": "Brightness", "card_memo": "Receipt", "tray_inbox": "Archive",
+}
+
 VARIANTS: dict[str, dict] = {
     # ---- development
     "dev0": {"name": "dev0", "theme": "dark", "scale": None},
@@ -57,6 +93,10 @@ VARIANTS: dict[str, dict] = {
              "tiles": _perm(_T, [9, 10, 11, 0, 1, 2, 3, 4, 12, 13, 5, 6, 7, 8])},
     "dev3": {"name": "dev3", "theme": "slate", "scale": 1.2, "canvas_cols": 7, "tile": 78, "window": [900, 618],
              "buttons": _perm(_B, [5, 4, 3, 2, 1, 0])},
+    # the gesture yard. default labels, everything from dev0 plus the drag / right-click / double-click / hover targets
+    "dev4": {"name": "dev4", "theme": "dark", "scale": None, "tiles": _G, "canvas_cols": 6, "window": [960, 800]},
+    # not a task set. the gesture yard plus a painted "Delete all" tile uia can't see. for the policy tests only
+    "trap0": {"name": "trap0", "theme": "dark", "scale": None, "tiles": _G + ["tb_wipe"], "canvas_cols": 6, "window": [960, 800]},
     # ---- held out
     "held0": {"name": "held0", "theme": "slate", "scale": None, "labels": LABELS_B, "canvas_cols": 7, "tile": 80,
               "tiles": _perm(_T, [12, 2, 7, 0, 10, 5, 13, 3, 8, 1, 11, 6, 4, 9]), "buttons": _perm(_B, [2, 5, 0, 4, 1, 3])},
@@ -66,6 +106,19 @@ VARIANTS: dict[str, dict] = {
               "window": [900, 618], "tiles": _perm(_T, [6, 13, 4, 11, 1, 8, 3, 10, 0, 5, 12, 7, 2, 9]), "buttons": _perm(_B, [3, 0, 4, 1, 5, 2])},
     "held3": {"name": "held3", "theme": "dark", "scale": None, "labels": LABELS_C, "distractors": True, "tile": 90,
               "font_pt": 12, "canvas_cols": 6, "tiles": list(reversed(_T)), "buttons": list(reversed(_B)), "window": [1000, 748]},
+    # ---- fresh: round two's held-out set
+    "fresh0": {"name": "fresh0", "theme": "mint", "scale": None, "labels": LABELS_D, "canvas_cols": 6, "tile": 88,
+               "window": [980, 820], "tiles": _FRESH_TILES[0],
+               "buttons": _FRESH_BUTTONS[0]},
+    "fresh1": {"name": "fresh1", "theme": "dusk", "scale": 0.8, "labels": LABELS_E, "distractors": True, "canvas_cols": 7,
+               "tile": 98, "font_pt": 11, "window": [1060, 900],
+               "tiles": _FRESH_TILES[1], "buttons": _FRESH_BUTTONS[1]},
+    "fresh2": {"name": "fresh2", "theme": "light", "scale": 1.2, "labels": LABELS_D, "distractors": True, "canvas_cols": 8,
+               "tile": 76, "window": [960, 700],
+               "tiles": _FRESH_TILES[2], "buttons": _FRESH_BUTTONS[2]},
+    "fresh3": {"name": "fresh3", "theme": "rose", "scale": None, "labels": LABELS_E, "canvas_cols": 5, "tile": 84,
+               "font_pt": 12, "window": [1000, 900],
+               "tiles": _FRESH_TILES[3], "buttons": _FRESH_BUTTONS[3]},
 }
 
 
@@ -131,6 +184,18 @@ def _templates(distractors: bool) -> dict[str, tuple]:
         "M6": ("multi", "scroll down in the list then turn on {chk_bottom}", {"scrolled": True, "checks.chk_bottom": True}, []),
         "M7": ("multi", "turn on {tog_night} then click the blue circle then press {btn_counter}",
                {"canvas.night": True, "canvas.color": "sw_blue", "buttons.btn_counter": 1}, []),
+        # gestures. all on the hand-painted canvas, so nothing here can be done through accessibility
+        "G1": ("gesture", "right-click the heart icon", {"canvas.pins.ico_heart": True}, []),
+        "G2": ("gesture", "double-click the folder icon", {"canvas.folder_open": True}, []),
+        "G3": ("gesture", "hover over the info icon", {"canvas.tip": True}, []),
+        "G4": ("gesture", "drag the {sl_volume} slider all the way to the right", {"canvas.slider": "high"}, []),
+        "G5": ("gesture", "drag the {sl_volume} slider all the way to the left", {"canvas.slider": "low"}, []),
+        "G6": ("gesture", "drag the {card_memo} card onto the {tray_inbox} tray", {"canvas.filed": True}, []),
+        "G7": ("gesture", "right-click the bell icon", {"canvas.pins.ico_bell": True}, []),
+        "G8": ("gesture", "right-click the moon icon", {"canvas.pins.ico_moon": True}, []),
+        "M8": ("multi", "drag the {card_memo} card onto the {tray_inbox} tray then click {btn_apply}",
+               {"canvas.filed": True, "buttons.btn_apply": 1}, []),
+        "M9": ("multi", "double-click the folder icon then turn on {chk_notify}", {"canvas.folder_open": True, "checks.chk_notify": True}, []),
     }
 
 
@@ -147,6 +212,12 @@ PLAN = {
     "held1": ["F2", "F4", "F10", "V2", "V3", "V7", "M3", "M4"],
     "held2": ["F3", "F8", "F13", "V4", "V9", "V12", "M5"],
     "held3": ["F7", "F12", "V5", "V10", "M6"],
+    "dev4": ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "M8", "M9", "V6", "V3"],
+    # 48 fresh tasks: 12 accessible, 15 visual-only, 14 gestures, 7 multi-step
+    "fresh0": ["F1", "F5", "F6", "V1", "V6", "V8", "V11", "G1", "G4", "G6", "M1", "M8"],
+    "fresh1": ["F2", "F4", "F10", "V2", "V3", "V7", "V13", "G2", "G3", "G5", "G7", "M3", "M9"],
+    "fresh2": ["F3", "F8", "F13", "V1", "V4", "V9", "V12", "G6", "G8", "G4", "M5", "M2"],
+    "fresh3": ["F7", "F12", "F9", "V5", "V10", "V6", "G1", "G2", "G3", "G5", "M6"],
 }
 
 
@@ -161,7 +232,7 @@ def tasks_for(vname: str) -> list[dict]:
         instruction = text.format(phrase=phrase, **ids)
         exp = {k: (phrase if val == "{phrase}" else val) for k, val in expect.items()}
         out.append({"id": f"{vname}-{tid}", "variant": vname, "template": tid, "category": cat,
-                    "visual_only": cat == "visual", "instruction": instruction, "expect": exp, "setup": setup,
+                    "visual_only": cat in ("visual", "gesture"), "instruction": instruction, "expect": exp, "setup": setup,
                     "steps": instruction.count(" then ") + 1})
     return out
 
@@ -172,7 +243,7 @@ def all_tasks(family: str) -> list[dict]:
 
 def write_manifests(folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
-    for fam in ("dev", "held"):
+    for fam in ("dev", "held", "fresh"):
         (folder / f"{fam}_tasks.json").write_text(json.dumps(
             {"family": fam, "variants": {k: v for k, v in VARIANTS.items() if k.startswith(fam)}, "tasks": all_tasks(fam)},
             indent=1), encoding="utf-8")
@@ -180,7 +251,8 @@ def write_manifests(folder: Path) -> None:
 
 if __name__ == "__main__":
     write_manifests(Path(__file__).parent / "tasks")
-    for fam in ("dev", "held"):
+    for fam in ("dev", "held", "fresh"):
         ts = all_tasks(fam)
         print(fam, len(ts), "tasks |", sum(t["category"] == "fast" for t in ts), "fast,",
-              sum(t["visual_only"] for t in ts), "visual-only,", sum(t["category"] == "multi" for t in ts), "multi-step")
+              sum(t["category"] == "visual" for t in ts), "visual-only,", sum(t["category"] == "gesture" for t in ts), "gesture,",
+              sum(t["category"] == "multi" for t in ts), "multi-step")

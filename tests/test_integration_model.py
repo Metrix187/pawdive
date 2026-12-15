@@ -33,7 +33,7 @@ def test_model_is_real_and_fully_on_the_gpu(provider, cfg):
 
 @pytest.mark.parametrize("text,want", [
     ("click the star icon", {"canvas.icons.ico_star": True}),
-    ("click the Turbo chip", {"canvas.mode": "chip_turbo"}),
+    ("click the moon icon", {"canvas.icons.ico_moon": True}),
     ("click the blue circle", {"canvas.color": "sw_blue"}),
 ])
 def test_visual_only_controls_are_found_by_the_model(mrig, text, want):
@@ -45,13 +45,21 @@ def test_visual_only_controls_are_found_by_the_model(mrig, text, want):
     assert any(s.route == "visual" and s.dispatched for s in res.steps)
 
 
+def test_a_painted_label_never_wakes_the_model_even_when_one_is_loaded(mrig):
+    res, delta = run(mrig, "click the Turbo chip")
+    assert delta == {"canvas.mode": "chip_turbo"}
+    # read off the screen word for word, so this one the agent can stand behind
+    assert res.status == "success" and res.inference_calls == 0
+    assert [s.route for s in res.steps if s.dispatched] == ["text"]
+
+
 def test_mixed_multi_step_uses_the_model_only_where_it_has_to(mrig):
     res, delta = run(mrig, "click the star icon then click Apply")
     assert delta == {"canvas.icons.ico_star": True, "buttons.btn_apply": 1}
     assert res.status == "unconfirmed"      # one model-pointed click in the chain is enough to lower the claim
     routes = [s.route for s in res.steps if s.dispatched]
-    # two model calls for the star (first look + the zoomed second look), none at all for Apply
-    assert routes == ["visual", "fast"] and res.inference_calls == 2
+    # one model call for the star (a focused look at the canvas, D30), none at all for Apply
+    assert routes == ["visual", "fast"] and res.inference_calls == 1
 
 
 def test_stop_during_inference_discards_the_answer(mrig):

@@ -23,6 +23,17 @@ quant = "Q4_K_M"
 license = "apache-2.0"
 converted_locally = false
 
+[models.qwen3vl-2b-q4-lean]
+family = "qwen3vl"
+role = "the q4 baseline with qwen's own 8-bit vision projector. same answers on the dev set, ~360 MiB less vram"
+gguf = "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q4_K_M.gguf"
+mmproj = "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf"
+source_repo = "Qwen/Qwen3-VL-2B-Instruct-GGUF"
+revision = "52d6c8ffea26cc873ac5ad116f8631268d7eb503"
+quant = "Q4_K_M"
+license = "apache-2.0"
+converted_locally = false
+
 [models.qwen3vl-2b-q8]
 family = "qwen3vl"
 role = "official general-purpose baseline, higher precision"

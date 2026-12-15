@@ -36,6 +36,17 @@
    "sha256": "c3d5afbef5287953acd57b4043d2269456e5761a4eaccb3b71b062996970aea5"
   },
   {
+   "group": "qwen3vl-2b",
+   "repo": "Qwen/Qwen3-VL-2B-Instruct-GGUF",
+   "revision": "52d6c8ffea26cc873ac5ad116f8631268d7eb503",
+   "license": "apache-2.0",
+   "file": "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+   "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+   "dest": "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+   "size": 445053216,
+   "sha256": "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82"
+  },
+  {
    "group": "gui-owl-1.5-2b",
    "repo": "mPLUG/GUI-Owl-1.5-2B-Instruct",
    "revision": "528ceaec795bbfbe6103bd79e03db849feadfb24",

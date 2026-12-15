@@ -84,6 +84,51 @@ def _ref(world: WorldState, el: UiaElement) -> dict:
 FUZZY_MIN, FUZZY_MARGIN = 0.78, 0.08
 
 _CLICKABLE = {"button", "checkbox", "radio", "link", "listitem", "tabitem", "menuitem"}
+# for the pointer gestures anything with a name and a place will do: you can hover a label or right-click a field
+_POINTABLE = _CLICKABLE | {"edit", "text", "combobox", "slider", "list", "group", "pane", "custom"}
+_OPAQUE = {"group", "pane", "custom", "other"}
+
+
+def blind_rects(world: WorldState, min_side: int = 64, min_button: int = 12) -> list[Rect]:
+    """the parts of the pinned window accessibility can't tell us anything about: unnamed leaf panes big enough
+    to be hiding a ui (a canvas, a game view, a web page with no a11y tree), and unnamed leaf buttons, the
+    icon-only kind. if the user names something UIA doesn't know, these are the places it can be."""
+    snap, wi = world.uia, world.window
+    if snap is None or snap.error or snap.truncated or wi is None:
+        return []
+    els = [e for e in snap.elements if not e.nonclient and e.rect.width > 0 and e.rect.height > 0]
+    out: list[Rect] = []
+    for e in els:
+        if e.name:
+            continue
+        if e.role in _OPAQUE:
+            need = min_side
+        elif e.role in ("button", "listitem", "tabitem", "link"):
+            need = min_button
+        else:
+            continue
+        r = e.rect.intersect(wi.client)
+        if not r or r.width < need or r.height < need:
+            continue
+        # something else living inside it means uia can see in there after all
+        if any(o is not e and r.contains(*o.rect.center()) and (o.rect.width < r.width or o.rect.height < r.height) for o in els):
+            continue
+        out.append(r)
+    return out
+
+
+def focus_rect(world: WorldState, max_frac: float, pad: int = 6) -> Rect | None:
+    """one box around every blind spot, if that's meaningfully smaller than the window. this is what the model
+    gets shown when the thing we're after can only be in there."""
+    f = world.frame
+    spots = blind_rects(world)
+    if f is None or not spots:
+        return None
+    box = Rect(min(r.left for r in spots) - pad, min(r.top for r in spots) - pad,
+               max(r.right for r in spots) + pad, max(r.bottom for r in spots) + pad).intersect(f.region)
+    if box is None or box.width * box.height > max_frac * f.region.width * f.region.height:
+        return None
+    return box
 
 
 def route(step: Step, world: WorldState, phase: int = 0) -> Route:
@@ -148,6 +193,20 @@ def route(step: Step, world: WorldState, phase: int = 0) -> Route:
         if not hits:
             return Route("visual", why="nothing accessible by that name")
         return Route("fast", {"type": "focus_element", "target": _ref(world, hits[0])}, Expect("focus", hits[0].automation_id), why="uia focus")
+
+    if k in ("double_click", "right_click", "hover"):
+        hits = _find(step, step.target, world, _POINTABLE)
+        if len(hits) > 1:
+            return Route("ask", why=f"{len(hits)} things match “{step.target}”")
+        if not hits:
+            return Route("visual", why="UIA has nothing by that name")
+        x, y = hits[0].rect.center()
+        ex = Expect("pointer", want=(x, y)) if k == "hover" else Expect("changed")
+        return Route("fast", {"type": k, "x": x, "y": y}, ex, why=f"{k.replace('_', ' ')} on uia rect")
+
+    if k == "drag":
+        # needs two places, and the controller is the one that can ask the reader or the model for them
+        return Route("visual", why="a drag has two ends to find")
 
     # click / toggle / select all start by finding the thing
     hits = _find(step, step.target, world, _CLICKABLE)

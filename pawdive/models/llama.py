@@ -21,7 +21,7 @@ import time
 from pathlib import Path
 
 from pawdive.models.base import ModelReply, ModelRequest
-from pawdive.models.templates import build_messages, parse_reply
+from pawdive.models.templates import build_messages, complete_prefilled, parse_reply, prefill_for
 from pawdive.platform.windows import KillOnExitJob
 
 
@@ -35,9 +35,10 @@ class ModelServerError(RuntimeError):
 
 class LlamaServer:
     def __init__(self, exe: Path, model: Path, mmproj: Path, ctx: int = 4096, gpu_layers: str = "all",
-                 image_max_tokens: int | None = None, image_min_tokens: int | None = None, threads: int | None = None):
+                 image_max_tokens: int | None = None, image_min_tokens: int | None = None, threads: int | None = None,
+                 kv_cache_type: str = ""):
         self.exe, self.model, self.mmproj = Path(exe), Path(model), Path(mmproj)
-        self.ctx, self.gpu_layers = ctx, gpu_layers
+        self.ctx, self.gpu_layers, self.kv_cache_type = ctx, gpu_layers, kv_cache_type
         self.image_max_tokens, self.image_min_tokens, self.threads = image_max_tokens, image_min_tokens, threads
         self.host = "127.0.0.1"
         self.port = 0
@@ -74,6 +75,9 @@ class LlamaServer:
             args += ["--image-min-tokens", str(self.image_min_tokens)]
         if self.threads:
             args += ["-t", str(self.threads)]
+        if self.kv_cache_type and self.kv_cache_type != "f16":
+            # a quantised kv cache only exists on the flash-attention path, so ask for that out loud
+            args += ["-fa", "on", "-ctk", self.kv_cache_type, "-ctv", self.kv_cache_type]
         env = dict(os.environ)
         env["LLAMA_API_KEY"] = self.api_key          # env, not argv, so it isn't sitting in the process list
         for k in ("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "LLAMA_ARG_HF_REPO", "LLAMA_ARG_MODEL_URL"):
@@ -204,11 +208,16 @@ class LlamaVisionProvider:
     def infer(self, req: ModelRequest, cancel: threading.Event | None = None) -> ModelReply:
         if not self.server.alive():
             return ModelReply(ok=False, error="model server is not running")
-        body = json.dumps({
+        payload = {
             "messages": build_messages(self.family, req), "stream": True, "temperature": 0.0, "top_p": 1.0,
             "max_tokens": req.max_tokens, "seed": 42, "cache_prompt": True,
             "stream_options": {"include_usage": True},
-        }).encode()
+        }
+        pre = prefill_for(self.family, req)
+        if pre:
+            payload["messages"].append({"role": "assistant", "content": pre[0]})
+            payload.update(max_tokens=16, stop=["]"])
+        body = json.dumps(payload).encode()
         t0 = time.perf_counter()
         first = None
         parts: list[str] = []
@@ -271,6 +280,8 @@ class LlamaVisionProvider:
         if cancel is not None and cancel.is_set():
             return ModelReply(ok=False, cancelled=True, error="cancelled", total_ms=total)
         text = "".join(parts)
+        if pre:
+            text = complete_prefilled(self.family, text)
         rep = parse_reply(self.family, req.mode, text)
         return ModelReply(**{**rep.__dict__, "first_token_ms": (first - t0) * 1000 if first else None, "total_ms": total,
                              "prompt_tokens": usage.get("prompt_tokens"), "completion_tokens": usage.get("completion_tokens")})

@@ -21,6 +21,7 @@ class ModelRequest:
     mode: str = "ground"          # "ground": point at one thing. "agent": pick the next action
     history: tuple[str, ...] = () # short summaries of our own earlier actions
     max_tokens: int = 96
+    prefill: bool = False         # ground mode only: we write the answer's boilerplate, the model fills in the point
 
 
 @dataclass(frozen=True)

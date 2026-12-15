@@ -9,6 +9,7 @@ update check and no cloud model. This file lists what it reads, what it keeps an
 |---|---|---|
 | Pixels of the **pinned window's client area** (plus that window's own menus and popups) | only while a session is armed. Sampling stops on Stop, on End session and on exit | RAM. One current frame and the previous one for change detection. Never written to disk |
 | A PNG of that same area | only when a command needs the vision model | sent to the model server on 127.0.0.1 in this machine's memory, then discarded |
+| Text read off those pixels by Windows' built-in recogniser (`Windows.Media.Ocr`, runs on this machine) | when a command names something accessibility can't see, and when a press is about to land on a control with no accessibility name | RAM, compared against your command and the risky-word list, then dropped. The log gets a count and a duration, never the words |
 | UI Automation data for the pinned window: control names, roles, rectangles, states, and the text in non-password edit fields | while a task runs | RAM, for routing and verification |
 | Microphone audio | only between pressing **Mic** and the end of that utterance (push to talk). Stop closes it | RAM, fed to the on-device recogniser in 100 ms chunks. Never written to disk |
 | What you type into the command box | when you press Send | RAM. See logging below |

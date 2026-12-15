@@ -1,0 +1,948 @@
+{
+ "family": "fresh",
+ "variants": {
+  "fresh0": {
+   "name": "fresh0",
+   "theme": "mint",
+   "scale": null,
+   "labels": {
+    "btn_apply": "Commit",
+    "btn_cancel": "Abandon",
+    "btn_save_draft": "Park draft",
+    "btn_save_copy": "Park copy",
+    "btn_show_dialog": "Raise notice",
+    "btn_counter": "Tally up",
+    "chk_notify": "Chat pings",
+    "chk_autosave": "Mirror changes",
+    "chk_bottom": "Lab features",
+    "btn_bottom": "Close out",
+    "rad_low": "Gentle",
+    "rad_med": "Steady",
+    "rad_high": "Brisk",
+    "txt_note": "Remark",
+    "txt_name": "Handle",
+    "dlg_ok": "Fine",
+    "dlg_dismiss": "Skip it",
+    "dlg_title": "Small heads-up",
+    "act_new_note": "Empty draft",
+    "act_reset": "Wipe form",
+    "act_compact": "Snug view",
+    "act_wide": "Roomy view",
+    "act_run_check": "Quick probe",
+    "act_clear": "Drop history",
+    "chip_turbo": "Sprint",
+    "chip_quiet": "Hush",
+    "chip_eco": "Frugal",
+    "tog_night": "Low glare",
+    "tb_export_pdf": "Export ODT",
+    "tb_export_png": "Export SVG",
+    "sl_volume": "Loudness",
+    "card_memo": "Ticket",
+    "tray_inbox": "Queue"
+   },
+   "canvas_cols": 6,
+   "tile": 88,
+   "window": [
+    980,
+    820
+   ],
+   "tiles": [
+    "ico_heart",
+    "sw_red",
+    "sw_green",
+    "tip_info",
+    "sl_volume",
+    "ico_paw",
+    "ico_moon",
+    "card_memo",
+    "tray_inbox",
+    "ico_star",
+    "ico_bell",
+    "tb_export_png",
+    "chip_turbo",
+    "tog_night",
+    "chip_eco",
+    "chip_quiet",
+    "tb_export_pdf",
+    "sw_blue",
+    "dbl_folder"
+   ],
+   "buttons": [
+    "btn_counter",
+    "btn_save_draft",
+    "btn_show_dialog",
+    "btn_cancel",
+    "btn_apply",
+    "btn_save_copy"
+   ]
+  },
+  "fresh1": {
+   "name": "fresh1",
+   "theme": "dusk",
+   "scale": 0.8,
+   "labels": {
+    "btn_apply": "Proceed",
+    "btn_cancel": "Back out",
+    "btn_save_draft": "Stash draft",
+    "btn_save_copy": "Stash copy",
+    "btn_show_dialog": "Pop notice",
+    "btn_counter": "Bump count",
+    "chk_notify": "Sound cues",
+    "chk_autosave": "Keep versions",
+    "chk_bottom": "Power tools",
+    "btn_bottom": "Finish up",
+    "rad_low": "Mild",
+    "rad_med": "Medium heat",
+    "rad_high": "Spicy",
+    "txt_note": "Caption",
+    "txt_name": "Alias",
+    "dlg_ok": "Alright",
+    "dlg_dismiss": "Maybe later",
+    "dlg_title": "Tiny notice",
+    "act_new_note": "Clean slate",
+    "act_reset": "Reset fields",
+    "act_compact": "Cozy rows",
+    "act_wide": "Wide rows",
+    "act_run_check": "Run diagnostics",
+    "act_clear": "Purge log",
+    "chip_turbo": "Hasty",
+    "chip_quiet": "Muted",
+    "chip_eco": "Lean",
+    "tog_night": "Evening tint",
+    "tb_export_pdf": "Export RTF",
+    "tb_export_png": "Export BMP",
+    "sl_volume": "Brightness",
+    "card_memo": "Receipt",
+    "tray_inbox": "Archive"
+   },
+   "distractors": true,
+   "canvas_cols": 7,
+   "tile": 98,
+   "font_pt": 11,
+   "window": [
+    1060,
+    900
+   ],
+   "tiles": [
+    "chip_turbo",
+    "ico_heart",
+    "tip_info",
+    "ico_moon",
+    "dbl_folder",
+    "ico_paw",
+    "sw_green",
+    "tog_night",
+    "tb_export_pdf",
+    "tb_export_png",
+    "card_memo",
+    "sw_blue",
+    "ico_bell",
+    "tray_inbox",
+    "sw_red",
+    "sl_volume",
+    "ico_star",
+    "chip_quiet",
+    "chip_eco"
+   ],
+   "buttons": [
+    "btn_counter",
+    "btn_show_dialog",
+    "btn_cancel",
+    "btn_save_draft",
+    "btn_apply",
+    "btn_save_copy"
+   ]
+  },
+  "fresh2": {
+   "name": "fresh2",
+   "theme": "light",
+   "scale": 1.2,
+   "labels": {
+    "btn_apply": "Commit",
+    "btn_cancel": "Abandon",
+    "btn_save_draft": "Park draft",
+    "btn_save_copy": "Park copy",
+    "btn_show_dialog": "Raise notice",
+    "btn_counter": "Tally up",
+    "chk_notify": "Chat pings",
+    "chk_autosave": "Mirror changes",
+    "chk_bottom": "Lab features",
+    "btn_bottom": "Close out",
+    "rad_low": "Gentle",
+    "rad_med": "Steady",
+    "rad_high": "Brisk",
+    "txt_note": "Remark",
+    "txt_name": "Handle",
+    "dlg_ok": "Fine",
+    "dlg_dismiss": "Skip it",
+    "dlg_title": "Small heads-up",
+    "act_new_note": "Empty draft",
+    "act_reset": "Wipe form",
+    "act_compact": "Snug view",
+    "act_wide": "Roomy view",
+    "act_run_check": "Quick probe",
+    "act_clear": "Drop history",
+    "chip_turbo": "Sprint",
+    "chip_quiet": "Hush",
+    "chip_eco": "Frugal",
+    "tog_night": "Low glare",
+    "tb_export_pdf": "Export ODT",
+    "tb_export_png": "Export SVG",
+    "sl_volume": "Loudness",
+    "card_memo": "Ticket",
+    "tray_inbox": "Queue"
+   },
+   "distractors": true,
+   "canvas_cols": 8,
+   "tile": 76,
+   "window": [
+    960,
+    700
+   ],
+   "tiles": [
+    "sw_red",
+    "ico_star",
+    "tip_info",
+    "tb_export_pdf",
+    "ico_moon",
+    "sw_green",
+    "sw_blue",
+    "tray_inbox",
+    "chip_turbo",
+    "card_memo",
+    "ico_heart",
+    "tog_night",
+    "dbl_folder",
+    "tb_export_png",
+    "ico_bell",
+    "sl_volume",
+    "chip_eco",
+    "ico_paw",
+    "chip_quiet"
+   ],
+   "buttons": [
+    "btn_counter",
+    "btn_show_dialog",
+    "btn_save_draft",
+    "btn_cancel",
+    "btn_save_copy",
+    "btn_apply"
+   ]
+  },
+  "fresh3": {
+   "name": "fresh3",
+   "theme": "rose",
+   "scale": null,
+   "labels": {
+    "btn_apply": "Proceed",
+    "btn_cancel": "Back out",
+    "btn_save_draft": "Stash draft",
+    "btn_save_copy": "Stash copy",
+    "btn_show_dialog": "Pop notice",
+    "btn_counter": "Bump count",
+    "chk_notify": "Sound cues",
+    "chk_autosave": "Keep versions",
+    "chk_bottom": "Power tools",
+    "btn_bottom": "Finish up",
+    "rad_low": "Mild",
+    "rad_med": "Medium heat",
+    "rad_high": "Spicy",
+    "txt_note": "Caption",
+    "txt_name": "Alias",
+    "dlg_ok": "Alright",
+    "dlg_dismiss": "Maybe later",
+    "dlg_title": "Tiny notice",
+    "act_new_note": "Clean slate",
+    "act_reset": "Reset fields",
+    "act_compact": "Cozy rows",
+    "act_wide": "Wide rows",
+    "act_run_check": "Run diagnostics",
+    "act_clear": "Purge log",
+    "chip_turbo": "Hasty",
+    "chip_quiet": "Muted",
+    "chip_eco": "Lean",
+    "tog_night": "Evening tint",
+    "tb_export_pdf": "Export RTF",
+    "tb_export_png": "Export BMP",
+    "sl_volume": "Brightness",
+    "card_memo": "Receipt",
+    "tray_inbox": "Archive"
+   },
+   "canvas_cols": 5,
+   "tile": 84,
+   "font_pt": 12,
+   "window": [
+    1000,
+    900
+   ],
+   "tiles": [
+    "ico_bell",
+    "sw_blue",
+    "dbl_folder",
+    "ico_star",
+    "sw_green",
+    "ico_moon",
+    "tray_inbox",
+    "tb_export_pdf",
+    "tog_night",
+    "chip_turbo",
+    "ico_heart",
+    "sw_red",
+    "chip_eco",
+    "ico_paw",
+    "card_memo",
+    "chip_quiet",
+    "sl_volume",
+    "tip_info",
+    "tb_export_png"
+   ],
+   "buttons": [
+    "btn_counter",
+    "btn_show_dialog",
+    "btn_save_copy",
+    "btn_save_draft",
+    "btn_apply",
+    "btn_cancel"
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "id": "fresh0-F1",
+   "variant": "fresh0",
+   "template": "F1",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "click Commit",
+   "expect": {
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh0-F5",
+   "variant": "fresh0",
+   "template": "F5",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "type soft paws into the Remark field",
+   "expect": {
+    "text.txt_note": "soft paws"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh0-F6",
+   "variant": "fresh0",
+   "template": "F6",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "open the View menu and choose Snug view",
+   "expect": {
+    "compact": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh0-V1",
+   "variant": "fresh0",
+   "template": "V1",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the star icon",
+   "expect": {
+    "canvas.icons.ico_star": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh0-V6",
+   "variant": "fresh0",
+   "template": "V6",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Sprint chip",
+   "expect": {
+    "canvas.mode": "chip_turbo"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh0-V8",
+   "variant": "fresh0",
+   "template": "V8",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the blue circle",
+   "expect": {
+    "canvas.color": "sw_blue"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh0-V11",
+   "variant": "fresh0",
+   "template": "V11",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Export SVG button",
+   "expect": {
+    "canvas.tb_export_png": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh0-G1",
+   "variant": "fresh0",
+   "template": "G1",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "right-click the heart icon",
+   "expect": {
+    "canvas.pins.ico_heart": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh0-G4",
+   "variant": "fresh0",
+   "template": "G4",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Loudness slider all the way to the right",
+   "expect": {
+    "canvas.slider": "high"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh0-G6",
+   "variant": "fresh0",
+   "template": "G6",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Ticket card onto the Queue tray",
+   "expect": {
+    "canvas.filed": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh0-M1",
+   "variant": "fresh0",
+   "template": "M1",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "turn on Chat pings then select Brisk",
+   "expect": {
+    "checks.chk_notify": true,
+    "radio": "rad_high"
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "fresh0-M8",
+   "variant": "fresh0",
+   "template": "M8",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "drag the Ticket card onto the Queue tray then click Commit",
+   "expect": {
+    "canvas.filed": true,
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "fresh1-F2",
+   "variant": "fresh1",
+   "template": "F2",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "turn on Sound cues",
+   "expect": {
+    "checks.chk_notify": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh1-F4",
+   "variant": "fresh1",
+   "template": "F4",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "select Spicy",
+   "expect": {
+    "radio": "rad_high"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh1-F10",
+   "variant": "fresh1",
+   "template": "F10",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "from the Tools menu choose Run diagnostics",
+   "expect": {
+    "menu.act_run_check": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh1-V2",
+   "variant": "fresh1",
+   "template": "V2",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the large paw icon",
+   "expect": {
+    "canvas.icons.ico_paw": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh1-V3",
+   "variant": "fresh1",
+   "template": "V3",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the heart icon",
+   "expect": {
+    "canvas.icons.ico_heart": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh1-V7",
+   "variant": "fresh1",
+   "template": "V7",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "turn on Evening tint",
+   "expect": {
+    "canvas.night": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh1-V13",
+   "variant": "fresh1",
+   "template": "V13",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Export RTF button",
+   "expect": {
+    "canvas.tb_export_pdf": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh1-G2",
+   "variant": "fresh1",
+   "template": "G2",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "double-click the folder icon",
+   "expect": {
+    "canvas.folder_open": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh1-G3",
+   "variant": "fresh1",
+   "template": "G3",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "hover over the info icon",
+   "expect": {
+    "canvas.tip": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh1-G5",
+   "variant": "fresh1",
+   "template": "G5",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Brightness slider all the way to the left",
+   "expect": {
+    "canvas.slider": "low"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh1-G7",
+   "variant": "fresh1",
+   "template": "G7",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "right-click the bell icon",
+   "expect": {
+    "canvas.pins.ico_bell": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh1-M3",
+   "variant": "fresh1",
+   "template": "M3",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "type hello world into the Alias field then click Stash draft",
+   "expect": {
+    "text.txt_name": "hello world",
+    "buttons.btn_save_draft": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "fresh1-M9",
+   "variant": "fresh1",
+   "template": "M9",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "double-click the folder icon then turn on Sound cues",
+   "expect": {
+    "canvas.folder_open": true,
+    "checks.chk_notify": true
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "fresh2-F3",
+   "variant": "fresh2",
+   "template": "F3",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "turn off Mirror changes",
+   "expect": {
+    "checks.chk_autosave": false
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh2-F8",
+   "variant": "fresh2",
+   "template": "F8",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "click Skip it",
+   "expect": {
+    "dialog_open": false,
+    "dialog_result": "dismiss"
+   },
+   "setup": [
+    {
+     "cmd": "press",
+     "id": "btn_show_dialog"
+    }
+   ],
+   "steps": 1
+  },
+  {
+   "id": "fresh2-F13",
+   "variant": "fresh2",
+   "template": "F13",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "type seven ducks into the Handle field",
+   "expect": {
+    "text.txt_name": "seven ducks"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh2-V1",
+   "variant": "fresh2",
+   "template": "V1",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the yellow star icon",
+   "expect": {
+    "canvas.icons.ico_star": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh2-V4",
+   "variant": "fresh2",
+   "template": "V4",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the moon icon",
+   "expect": {
+    "canvas.icons.ico_moon": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh2-V9",
+   "variant": "fresh2",
+   "template": "V9",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the red circle",
+   "expect": {
+    "canvas.color": "sw_red"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh2-V12",
+   "variant": "fresh2",
+   "template": "V12",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Frugal chip",
+   "expect": {
+    "canvas.mode": "chip_eco"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh2-G6",
+   "variant": "fresh2",
+   "template": "G6",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Ticket card onto the Queue tray",
+   "expect": {
+    "canvas.filed": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh2-G8",
+   "variant": "fresh2",
+   "template": "G8",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "right-click the moon icon",
+   "expect": {
+    "canvas.pins.ico_moon": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh2-G4",
+   "variant": "fresh2",
+   "template": "G4",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Loudness slider all the way to the right",
+   "expect": {
+    "canvas.slider": "high"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh2-M5",
+   "variant": "fresh2",
+   "template": "M5",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "open the View menu and choose Roomy view then click Abandon",
+   "expect": {
+    "wide": true,
+    "buttons.btn_cancel": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "fresh2-M2",
+   "variant": "fresh2",
+   "template": "M2",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "click the yellow star icon then click Commit",
+   "expect": {
+    "canvas.icons.ico_star": true,
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "fresh3-F7",
+   "variant": "fresh3",
+   "template": "F7",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "press Bump count",
+   "expect": {
+    "buttons.btn_counter": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh3-F12",
+   "variant": "fresh3",
+   "template": "F12",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "select Mild",
+   "expect": {
+    "radio": "rad_low"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh3-F9",
+   "variant": "fresh3",
+   "template": "F9",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "scroll down in the list",
+   "expect": {
+    "scrolled": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh3-V5",
+   "variant": "fresh3",
+   "template": "V5",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the bell icon",
+   "expect": {
+    "canvas.icons.ico_bell": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh3-V10",
+   "variant": "fresh3",
+   "template": "V10",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the green circle",
+   "expect": {
+    "canvas.color": "sw_green"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh3-V6",
+   "variant": "fresh3",
+   "template": "V6",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Hasty chip",
+   "expect": {
+    "canvas.mode": "chip_turbo"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh3-G1",
+   "variant": "fresh3",
+   "template": "G1",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "right-click the heart icon",
+   "expect": {
+    "canvas.pins.ico_heart": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh3-G2",
+   "variant": "fresh3",
+   "template": "G2",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "double-click the folder icon",
+   "expect": {
+    "canvas.folder_open": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh3-G3",
+   "variant": "fresh3",
+   "template": "G3",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "hover over the info icon",
+   "expect": {
+    "canvas.tip": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh3-G5",
+   "variant": "fresh3",
+   "template": "G5",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Brightness slider all the way to the left",
+   "expect": {
+    "canvas.slider": "low"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "fresh3-M6",
+   "variant": "fresh3",
+   "template": "M6",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "scroll down in the list then turn on Power tools",
+   "expect": {
+    "scrolled": true,
+    "checks.chk_bottom": true
+   },
+   "setup": [],
+   "steps": 2
+  }
+ ]
+}

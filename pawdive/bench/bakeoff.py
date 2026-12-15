@@ -37,6 +37,9 @@ PACE_S = 0.4              # breather between requests. this is a laptop, not a r
 # on top of that, GpuSampler.breathe() parks the run whenever the gpu reaches 78 C until it's back
 # at 72, so every candidate is timed in the same temperature band instead of whoever ran last cooking
 COOL_TO_C, COOL_MAX_S = 68, 180
+# the bake-off sends whole screenshots as they are, so it keeps the image budget it has always had. the app
+# sizes images per request these days (D30) and its server floor is lower, which would quietly shrink these
+IMAGE_TOKENS = (1024, 2048)
 MAX_TOKENS = 256          # roomy on purpose: mai-ui thinks out loud before answering and shouldn't be cut off
 
 
@@ -196,7 +199,7 @@ def run_model(cfg: Config, name: str, manifest: dict, gpu: GpuSampler) -> dict:
     items = _interleave(list(manifest["items"]))
     base_mib, _ = gpu.read()
     srv = LlamaServer(resolve(rt["exe"]), spec.gguf, spec.mmproj, ctx=cfg.model.ctx, gpu_layers=cfg.model.gpu_layers,
-                      image_max_tokens=cfg.model.image_max_tokens, image_min_tokens=cfg.model.image_min_tokens)
+                      image_max_tokens=IMAGE_TOKENS[1], image_min_tokens=IMAGE_TOKENS[0], kv_cache_type=cfg.model.kv_cache_type)
     rows = []
     gpu.samples.clear()
     gpu.cool_waits, gpu.cool_wait_s = 0, 0.0
@@ -271,8 +274,9 @@ def run_model(cfg: Config, name: str, manifest: dict, gpu: GpuSampler) -> dict:
 
 
 # the rule, fixed before any candidate was scored. see DECISIONS.md D11
-RULE = {"min_valid_rate": 0.95, "max_gpu_peak_total_mib": 7168, "tie_band": 0.02,
-        "order": "highest dev hit rate; within the tie band prefer lower p50 total latency, then lower peak vram"}
+RULE = {"min_valid_rate": 0.95, "max_gpu_peak_total_mib": 7168, "tie_band": 0.02, "latency_tie": 0.05,
+        "order": "highest dev hit rate; within the tie band, p50 total latency within 5% of the fastest counts as equally fast; "
+                 "among those lower peak vram, then more hits, then lower latency"}
 
 
 def select(results: list[dict]) -> dict:
@@ -287,8 +291,14 @@ def select(results: list[dict]) -> dict:
     rate = lambda r: Fraction(r["hits"], r["items"])  # noqa: E731
     best = max(rate(r) for r in ok)
     band = [r for r in ok if best - rate(r) <= Fraction(str(RULE["tie_band"]))]
-    band.sort(key=lambda r: (r["total_ms"]["p50"], r["gpu_peak_total_mib"]))
-    return {**out, "selected": band[0]["model"], "tie_band_members": [r["model"] for r in band]}
+    # v0.1.0 picked on raw p50 and the winner led by 1.2 ms out of 773, which is noise. so: anything within
+    # latency_tie of the fastest counts as just as fast, and among those the one that needs the least vram wins.
+    # written down before the round-two bake-off was run, and it gives the same pick on the v0.1.0 numbers
+    fastest = min(r["total_ms"]["p50"] for r in band)
+    quick = lambda r: r["total_ms"]["p50"] <= fastest * (1 + RULE["latency_tie"])  # noqa: E731
+    band.sort(key=lambda r: (not quick(r), r["gpu_peak_total_mib"] if quick(r) else r["total_ms"]["p50"], -r["hits"], r["total_ms"]["p50"]))
+    return {**out, "selected": band[0]["model"], "tie_band_members": [r["model"] for r in band],
+            "as_fast_as_the_fastest": [r["model"] for r in band if quick(r)]}
 
 
 def reselect(cfg: Config) -> dict:
@@ -355,7 +365,7 @@ def run(cfg: Config, names: list[str] | None = None, rebuild: bool = False) -> d
         results.append(res)
         time.sleep(2.0)   # let the driver hand the memory back before the next baseline reading
     summary = {**stamp("bakeoff", cfg, "hardware-measured", gpu=gpu.info(), max_tokens=MAX_TOKENS,
-                       image_tokens=[cfg.model.image_min_tokens, cfg.model.image_max_tokens], ctx=cfg.model.ctx),
+                       image_tokens=list(IMAGE_TOKENS), kv_cache_type=cfg.model.kv_cache_type, ctx=cfg.model.ctx),
                "dataset": {"shots": len(manifest["shots"]), "items": len(manifest["items"]),
                            "source_digest": manifest["source_digest"], "variants": sorted({s["variant"] for s in manifest["shots"]}),
                            "scales_pct": sorted({s["scale_pct"] for s in manifest["shots"]}),

@@ -36,14 +36,15 @@ def _rate(rows: list[dict], key: str = "success") -> str:
 # ------------------------------------------------------------------ task evals
 
 def eval_tasks(cfg: Config, family: str, mode: str = "hybrid") -> dict:
-    """run every task of one family (dev or held) once. mode is 'hybrid' (the product) or
+    """run every task of one family (dev, held or fresh) once. mode is 'hybrid' (the product) or
     'sequential' (the naive baseline)."""
-    assert family in ("dev", "held") and mode in ("hybrid", "sequential")
+    assert family in ("dev", "held", "fresh") and mode in ("hybrid", "sequential")
     out = ART / "eval"
     tag = f"{family}_{mode}"
     tasks = all_tasks(family)
     rows: list[dict] = []
     gpu = GpuSampler(0.1)
+    idle_mib = gpu.read()[0]            # before the model is loaded, so "what did we add" has a baseline
     provider = build_provider(cfg)
     try:
         with gpu, Rig(cfg, provider, log_path=out / f"{tag}_events.jsonl") as rig, Jsonl(out / f"{tag}.jsonl") as raw:
@@ -65,13 +66,16 @@ def eval_tasks(cfg: Config, family: str, mode: str = "hybrid") -> dict:
     finally:
         provider = None
     fast = [r for r in rows if r["category"] == "fast"]
-    vis = [r for r in rows if r["visual_only"]]
+    vis = [r for r in rows if r["category"] == "visual"]
+    gest = [r for r in rows if r["category"] == "gesture"]
     multi = [r for r in rows if r["category"] == "multi"]
     summary = {
         **stamp(f"eval_{tag}", cfg, "hardware-measured", **info, mode=mode, family=family),
         "tasks": len(rows), "success": sum(r["success"] for r in rows),
         "fast": {"n": len(fast), "success": sum(r["success"] for r in fast)},
         "visual_only": {"n": len(vis), "success": sum(r["success"] for r in vis)},
+        "gesture": {"n": len(gest), "success": sum(r["success"] for r in gest)},
+        "routes": {k: sum(1 for r in rows for st in r["steps"] if st["route"] == k) for k in ("fast", "text", "visual", "noop")},
         "multi_step": {"n": len(multi), "success": sum(r["success"] for r in multi),
                        "verified_by_agent": sum(r["success"] and r["agent_status"] == "success" for r in multi)},
         "false_success": sum(r["false_success"] for r in rows),
@@ -79,11 +83,13 @@ def eval_tasks(cfg: Config, family: str, mode: str = "hybrid") -> dict:
         "agent_status_counts": {s: sum(r["agent_status"] == s for r in rows) for s in sorted({r["agent_status"] for r in rows})},
         "ms_to_first_action": {"fast": summarize([r["ms_to_first_action"] for r in fast], 1),
                                "visual_only": summarize([r["ms_to_first_action"] for r in vis], 1),
+                               "gesture": summarize([r["ms_to_first_action"] for r in gest], 1),
                                "multi_step": summarize([r["ms_to_first_action"] for r in multi], 1)},
         "ms_total": {"fast": summarize([r["ms_total"] for r in fast], 1), "visual_only": summarize([r["ms_total"] for r in vis], 1),
+                     "gesture": summarize([r["ms_total"] for r in gest], 1),
                      "multi_step": summarize([r["ms_total"] for r in multi], 1)},
         "inference_calls": sum(r["inference_calls"] for r in rows), "dispatches": sum(r["dispatches"] for r in rows),
-        "harness_rearms": rearms, "gpu_peak_total_mib": round(gpu.peak_mib()), "gpu_max_temp_c": gpu.max_temp(), "thermal_pauses": gpu.cool_waits, "thermal_pause_s": round(gpu.cool_wait_s, 1),
+        "harness_rearms": rearms, "gpu_idle_before_mib": round(idle_mib), "gpu_peak_total_mib": round(gpu.peak_mib()), "gpu_max_temp_c": gpu.max_temp(), "thermal_pauses": gpu.cool_waits, "thermal_pause_s": round(gpu.cool_wait_s, 1),
         "failed_tasks": [{"task": r["task"], "agent_status": r["agent_status"], "detail": r["agent_detail"],
                           "missing": r["missing"], "extra": r["extra"]} for r in rows if not r["success"]],
         "raw_file": f"{tag}.jsonl", "event_log": f"{tag}_events.jsonl",
@@ -95,18 +101,21 @@ def eval_tasks(cfg: Config, family: str, mode: str = "hybrid") -> dict:
                  ["all", f"{summary['success']}/{len(rows)}", "", "", ""],
                  ["accessible fast path", _rate(fast), summary["ms_to_first_action"]["fast"].get("p50"), summary["ms_total"]["fast"].get("p50"), summary["ms_total"]["fast"].get("p95")],
                  ["visual only", _rate(vis), summary["ms_to_first_action"]["visual_only"].get("p50"), summary["ms_total"]["visual_only"].get("p50"), summary["ms_total"]["visual_only"].get("p95")],
+                 *([["gestures (drag, right-click, double-click, hover)", _rate(gest), summary["ms_to_first_action"]["gesture"].get("p50"),
+                     summary["ms_total"]["gesture"].get("p50"), summary["ms_total"]["gesture"].get("p95")]] if gest else []),
                  ["multi-step", _rate(multi), summary["ms_to_first_action"]["multi_step"].get("p50"), summary["ms_total"]["multi_step"].get("p50"), summary["ms_total"]["multi_step"].get("p95")]]), "",
              f"Success is judged by the fixture's own state: the change must be exactly the expected one. "
              f"Agent said \"verified\" and was wrong: **{summary['false_success']}**. "
              f"Agent said \"clicked where the model pointed, can't confirm\" and the click was on the wrong thing: **{summary['unconfirmed_wrong']}**. "
-             f"Agent verdicts: {summary['agent_status_counts']}.", ""]
+             f"Agent verdicts: {summary['agent_status_counts']}. "
+             f"How each step found its target: {summary['routes']} (fast = accessibility, text = label read off the screen, visual = the model).", ""]
     if summary["failed_tasks"]:
         lines += ["## Failures", "", md_table(["task", "agent said", "detail", "missing", "extra"],
                                               [[f["task"], f["agent_status"], f["detail"][:70], f["missing"], f["extra"]] for f in summary["failed_tasks"]]), ""]
     (out / f"{tag}.md").write_text("\n".join(lines), encoding="utf-8")
-    if family == "held":
+    if family in ("held", "fresh"):
         # every held-out run is on the record, so "run once, no tuning" can be checked instead of believed
-        with (out / "held_runs.jsonl").open("a", encoding="utf-8") as f:
+        with (out / f"{family}_runs.jsonl").open("a", encoding="utf-8") as f:
             import json
             f.write(json.dumps({"created_utc": summary["created_utc"], "mode": mode, "source_digest": summary["source_digest"],
                                 "success": summary["success"], "tasks": len(rows)}) + "\n")

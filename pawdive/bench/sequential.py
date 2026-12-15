@@ -37,9 +37,16 @@ class SequentialRunner:
         region = wi.client.intersect(W.Rect(0, 0, *W.primary_screen_size()))
         fr = grab_region(region)
         buf = io.BytesIO()
-        Image.fromarray(np.ascontiguousarray(fr.rgb)).save(buf, "PNG", compress_level=1)
+        im = Image.fromarray(np.ascontiguousarray(fr.rgb))
+        # the server used to blow small windows up to 1024 image tokens by itself. that floor moved into the
+        # controller (D30), so the baseline does it by hand here and keeps seeing what it always saw
+        want = self.cfg.model.look_tokens * 1024
+        if im.width * im.height < want * 0.97:
+            k = (want / (im.width * im.height)) ** 0.5
+            im = im.resize((max(32, round(im.width * k / 32) * 32), max(32, round(im.height * k / 32) * 32)), Image.BICUBIC)
+        im.save(buf, "PNG", compress_level=1)
         res.inference_calls += 1
-        r = self.ctl.provider.infer(ModelRequest(text, buf.getvalue(), (region.width, region.height), "ground", (),
+        r = self.ctl.provider.infer(ModelRequest(text, buf.getvalue(), im.size, "ground", (),
                                                  self.cfg.model.max_output_tokens))
         rec.inference_ms = (rec.inference_ms or 0) + (r.total_ms or 0)
         if not r.ok or r.point is None:
@@ -83,12 +90,25 @@ class SequentialRunner:
             if foc is None:
                 return False
             return self._act({"type": "type_text", "text": step.text, "target": {"observation_id": world.uia.observation_id, "index": foc.index}}, res, rec)
-        pt = self._ground(step.raw, res, rec)
+        gesture = k in ("right_click", "double_click", "hover", "drag")
+        pt = self._ground(f"click {step.text}" if gesture and step.text else step.raw, res, rec)
         if pt is None:
             return False
         if k == "scroll":
             return self._act({"type": "scroll", "x": pt[0], "y": pt[1], "notches": step.amount}, res, rec)
-        return self._act({"type": "click", "x": pt[0], "y": pt[1]}, res, rec)
+        if k == "drag":
+            # the naive version of a drag: wherever the model points for the thing, to wherever it points for
+            # the destination, or to the edge of the window for "all the way"
+            if step.dest.startswith("@"):
+                cl = W.window_info(self.ctl.pin.hwnd).client
+                to = {"@right": (cl.right - 12, pt[1]), "@left": (cl.left + 12, pt[1]),
+                      "@top": (pt[0], cl.top + 12), "@bottom": (pt[0], cl.bottom - 12)}[step.dest]
+            else:
+                to = self._ground(f"click {step.dest}", res, rec)
+                if to is None:
+                    return False
+            return self._act({"type": "drag", "x": pt[0], "y": pt[1], "x2": to[0], "y2": to[1]}, res, rec)
+        return self._act({"type": k if gesture else "click", "x": pt[0], "y": pt[1]}, res, rec)
 
     def __call__(self, text: str) -> TaskResult:
         self._n += 1

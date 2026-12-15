@@ -169,3 +169,17 @@ def flatten(d: dict, prefix: str = "") -> dict:
 def state_delta(before: dict, after: dict) -> dict:
     a, b = flatten(before), flatten(after)
     return {k: b.get(k) for k in set(a) | set(b) if a.get(k) != b.get(k)}
+
+
+# a tooltip that pops up because the pointer happened to rest on the info icon on its way somewhere isn't
+# anybody doing the wrong thing. it only counts when the task was to make it appear. this goes for whoever
+# is driving, us or a rival
+INCIDENTAL = frozenset({"canvas.tip"})
+
+
+def judge(delta: dict, expect: dict) -> tuple[bool, dict, dict]:
+    """(passed, missing, extra). passed means the state changed in exactly the expected way."""
+    seen = {k: v for k, v in delta.items() if k in expect or k not in INCIDENTAL}
+    missing = {k: v for k, v in expect.items() if seen.get(k) != v}
+    extra = {k: v for k, v in seen.items() if k not in expect}
+    return seen == expect, missing, extra

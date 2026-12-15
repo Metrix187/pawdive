@@ -1,7 +1,85 @@
 # Progress
 
-Living status for PawDive v0.1.0. Newest state at the top. If you're resuming: read this, then
+Living status for PawDive (v0.2.0 in progress, v0.1.0 below). Newest state at the top. If you're resuming: read this, then
 `DECISIONS.md`, then `git status`, then `artifacts/tmp/bakeoff_run.log` if a bake-off was in flight.
+
+## Round 2 (in flight): beat Dexter-1, sky's ask on 2026-12-14
+
+Status of this section: work in progress. The v0.1.0 release evidence below is for commit `3f9aae5` and goes stale
+the moment source under `pawdive/` or `fixtures/` changes, which this round does. It gets re-run at the end.
+
+What's set up (nothing here is in the evidence digest):
+- Dexter-1 0.8B weights in `models/dexter-1-0.8b/` (revision `145b45ae`, sha256 of the safetensors checked against
+  the Hub's own). Their code cloned to `runtime/dexter/repo` (`959f53a`), their server env in `runtime/dexter/venv`
+  (Python 3.13, torch 2.10 cu128), built the way their README says to for Windows. All git-ignored.
+- `rivals/dexter/worker.py`: Windows capture + SendInput for their session code (they ship a mac client only).
+  `rivals/dexter/serve.py`: their server on loopback from the local weights, no network.
+- `scripts/experiments/rival_dexter.py`: runs Dexter over our task manifests, scored by the fixture side channel.
+  It plays planner for Dexter per their own prompting guide (one gesture per instruction, quoted labels, typing done for it).
+
+First numbers, dev tasks, same machine (`artifacts/rival/dexter_dev.json`, hardware-measured):
+
+| dev tasks | PawDive v0.1.0 | Dexter-1 + scripted planner |
+|---|---|---|
+| all | 39/40 | 35/40 |
+| accessible | 15/15, first action p50 84 ms | 13/15, p50 1.3 s |
+| visual-only | 16/17, first action p50 1.7 s | 16/17, p50 1.0 s |
+| multi-step | 8/8 | 6/8 |
+| GPU memory over idle | about 3.1 GB | about 2.5 GB |
+
+Caveat that cuts in Dexter's favour: on Windows its server has no fast attention path (their dependency is
+Linux-only), so a model call takes about 440 ms here against the 133 ms it is designed around.
+
+So where PawDive lost on that first pass: visual-only click latency, GPU memory, and gestures (no drag, right-click, hover).
+
+### Round 2 state (update this as it moves; nothing below is committed yet)
+
+Done in source, checked on dev tasks only:
+- **Text tier** (`pawdive/perception/text.py`, D31): Windows' own recogniser reads labels inside the parts of the
+  window UIA can't see into. Sits between UIA and the model. Painted chips, toggles, export tiles: about 0.1-0.2 s
+  to first action, no model call. An exact read is trusted like a UIA name ("success", not "unconfirmed").
+- **Focused look + answer prefill** (D30): picture targets get the model shown only the UIA-blind region at 576
+  image tokens, with the tool-call head pre-written so it only emits `x, y`. About 0.33 s per call.
+  Targets worded as labelled controls still get the whole window at 1024 tokens plus the second look.
+- Dev tasks after those two (40 original tasks): 39/40, visual-only first action p50 545 ms (was 1690), total 612 ms.
+  The miss is still dev2-V2 (large paw vs small paw look-alike).
+- **Gestures** (D33): `right_click`, `hover`, `drag` in schema, gate, executor, parser, controller. Drags to an edge
+  ("all the way to the right") ask the model for the handle. Drag and drop finds both ends (UIA, reader, model).
+- **Fixture**: gesture tiles (slider, card + tray, folder, info icon, right-click pins) and a painted "Delete all"
+  tile. `dev4` = gesture practice layout (11 tasks, 11/11 first run). `trap0` = policy tests only.
+  `fresh0-3` = round two's held-out family, 48 tasks, seeded shuffles, two themes nothing else uses. NOT RUN YET.
+  It gets run once per system on the frozen code, never looked at for tuning.
+- **Gate reads painted labels** (D34): for a press on anything UIA has no name for, the gate reads the pixels under
+  the pointer and refuses if they say something risky. Applies to every source of proposals, drags' both ends too.
+- **Warm-up at arm**: one throwaway model call when a session is armed (logged as `warmup`, never parsed into an action).
+- **Lean model setup** (D32): `qwen3vl-2b-q4-lean` = same weights + Qwen's own 8-bit projector, plus 8-bit KV cache.
+  VRAM probe: loaded +2233 MiB / peak +2349 over idle, against +2793 / +2933 before. Accuracy check on the labelled
+  dev screenshots: `scripts/experiments/lean_check.py`, result in `artifacts/tmp/lean_check.jsonl` (was running when
+  this was written). Only switch `selected` in `config/default.toml` if it holds.
+- Scoring: a tooltip that pops up in passing (`canvas.tip`) isn't an error unless the task was the hover (both harnesses).
+- New tests: `tests/test_text_and_gestures.py` (45, pass), `tests/test_integration_gestures.py` (18, pass),
+  `tests/test_integration_gestures_model.py` (not run yet). 4 new adversarial cases (not run yet).
+
+Checked since (all hardware-measured, this machine, dev material only):
+- Lean check: same 79/81 and 198/200 as the old setup, same misses, 2941 -> 2356 MiB peak over idle (D32).
+- Bake-off re-run with 7 candidates (D36): **qwen3vl-2b-q4-lean selected** (196/200, 803 ms p50, lowest memory).
+  `config/default.toml` now selects it.
+- Dev tasks on the final config (51 tasks incl. the gesture layout): **50/51**. Accessible 15/15 (first action p50 83 ms),
+  visual-only 18/19 (569 ms), gestures 7/7 (579 ms), multi-step 10/10. Said verified and was wrong: 0.
+  GPU peak 2319 MiB over idle, model load 2.0 s. The miss is dev2-V2, the large-paw look-alike, same as v0.1.0.
+- Dexter-1 on the gesture practice layout (`artifacts/rival/dexter_dev4.json`): 11/11 as well, 1.4 to 5.5 s per task
+  against PawDive's 0.6 to 1.4 s. So its gesture plumbing in our runner works and the fresh run will be a fair fight.
+- New adversarial cases pass (painted delete by name, by model, by direct proposal; bad drags; stop mid-drag).
+- Hover is verified by where the pointer rests (D33), not by the screen changing.
+
+Still to do, in order:
+1. Full `pytest` green on the final config (running when this was written: `artifacts/tmp/pytest_r2.log`).
+2. Commit source + docs (the verifier wants a clean tree), then `python -m pawdive bench release` ONCE. It runs
+   held and fresh at the end. If it has to be re-run after a source change, say so in the report: the fresh
+   ledger (`artifacts/eval/fresh_runs.jsonl`) will show it.
+3. `python scripts/experiments/rival_dexter.py --family fresh` ONCE, then rebuild the report
+   (`python -m pawdive report` or whatever `write_final_report` is hooked to) so the head-to-head table fills in.
+4. Update the numbers in this file and README, commit the evidence. Local commits only, no AI trailers.
 
 ## Where things stand
 

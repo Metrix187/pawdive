@@ -68,13 +68,18 @@ latency numbers are measured from.
   immutable snapshot (role, name, rectangle, state, patterns) with a bounded element count and a
   timeout. Snapshots have ids; an element reference is only valid against the snapshot it came from.
 
+- **Screen text** (`perception/text.py`): `Windows.Media.Ocr` on the parts of the frame UIA has
+  no names for, at two zoom levels. Used to find a painted label the user named, and by the gate
+  to read what a nameless control says before it gets pressed. CPU only, tens of milliseconds.
+
 `Observer.observe()` bundles a frame, a UIA snapshot, the window's identity and the foreground
 window into a `WorldState` with an observation id and a timestamp.
 
 ### Intent parser and router (`core/intents.py`, `core/router.py`)
 
-The parser turns text into steps with a small set of regular rules (click, toggle, select, type,
-scroll, menu, key, focus) and splits chains on "then" / "and". Anything it can't parse with
+The parser turns text into steps with a small set of regular rules (click, double-click,
+right-click, hover, drag, toggle, select, type, scroll, menu, key, focus) and splits chains on
+"then" / "and". Anything it can't parse with
 confidence becomes a single `free` step for the model, whole. It is deliberately not clever.
 
 The router maps a step plus a world state to one of: `fast` (a concrete action built from UIA
@@ -83,6 +88,11 @@ data), `visual` (needs the model), `ask` (ambiguous, ask the user), `noop` (alre
 For spoken commands only, a near-miss on a name is accepted when it is clearly the closest
 (similarity ≥ 0.78 with a margin over the runner-up), because recognisers mishear names.
 Typing never goes to the model: text goes only into an edit field UIA can vouch for.
+
+When UIA has no match, the controller tries the **text tier** before the model: it reads the
+UIA-blind regions (`blind_rects`: unnamed leaf panes and icon-only buttons) and looks for the
+user's words. One exact place wins; two is ambiguous and goes to the model; a risky label is
+refused. Requests that are plainly about a picture ("icon", "circle") skip it (D31).
 
 ### Vision path (`models/`)
 
@@ -101,10 +111,15 @@ Two modes: `ground` (point at one thing, used for visual steps of parsed command
 (pick the next action for a free-form request, with a short history of PawDive's own earlier
 actions).
 
-In `ground` mode a click gets a **second look**: the same instruction is asked again on a crop
-(half the width and height) centred on the first answer, and the zoomed answer is the one used.
-On the dev screenshots this fixed look-alike mix-ups a small model makes at full-window scale
-(196 → 199 of 200 targets, DECISIONS D22). It costs one more inference.
+In `ground` mode there are two kinds of look (D30). If the request doesn't name a labelled
+control and the window has a UIA-blind region, the model is shown only that region, upscaled to
+576 image tokens: a **focused look**, one inference. Otherwise it gets the whole window at 1024
+tokens and a **second look**: the same instruction asked again on a crop (half the width and
+height) centred on the first answer, with the zoomed answer being the one used (D22).
+
+Pointing questions are **prefilled**: the request ends with the start of the assistant's tool
+call already written, so the model only has to produce two numbers. Arming a session sends one
+throwaway pointing question to warm the model up; its answer is logged and dropped.
 
 Before a visual proposal is used, the controller checks the screen area it points at hasn't
 changed since the screenshot the model saw. If it has, the proposal is discarded and it looks again.

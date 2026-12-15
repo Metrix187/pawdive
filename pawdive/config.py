@@ -42,15 +42,26 @@ class UiaCfg(_S):
 
 
 class ModelCfg(_S):
-    selected: str = "qwen3vl-2b-q4"
+    selected: str = "qwen3vl-2b-q4-lean"
     ctx: Annotated[int, Field(ge=1024, le=16384)] = 4096
     image_min_tokens: Annotated[int, Field(ge=64, le=4096)] = 1024
     image_max_tokens: Annotated[int, Field(ge=64, le=4096)] = 2048
     max_output_tokens: Annotated[int, Field(ge=16, le=512)] = 96
     request_timeout_s: Annotated[float, Field(gt=1, le=120)] = 20.0
     gpu_layers: str = "all"
+    kv_cache_type: Literal["", "f16", "q8_0"] = "q8_0"
     second_look: bool = True
     second_look_frac: Annotated[float, Field(ge=0.2, le=0.9)] = 0.5
+    look_tokens: Annotated[int, Field(ge=256, le=4096)] = 1024
+    focus_tokens: Annotated[int, Field(ge=128, le=4096)] = 576
+    focus_max_frac: Annotated[float, Field(ge=0.05, le=1.0)] = 0.6
+
+
+class TextCfg(_S):
+    enabled: bool = True
+    zooms: tuple[float, ...] = (2.0, 3.0)
+    language: str = ""
+    check_click_labels: bool = True
 
 
 class LimitsCfg(_S):
@@ -99,6 +110,7 @@ class Config(_S):
     capture: CaptureCfg = CaptureCfg()
     uia: UiaCfg = UiaCfg()
     model: ModelCfg = ModelCfg()
+    text: TextCfg = TextCfg()
     limits: LimitsCfg = LimitsCfg()
     deadlines_s: DeadlinesCfg = DeadlinesCfg()
     input: InputCfg = InputCfg()

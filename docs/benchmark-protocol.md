@@ -36,14 +36,29 @@ toolbar buttons with **no accessibility information**, so the only way to hit th
 It also has a password field, a "Delete everything" and a "Send report" button, a banner and a
 fake confirmation label for the adversarial tests, and a second window that can steal focus.
 
-Variants change theme, font size, DPI scale (100/125/150%), window size, tile order, labels and
-distractors. `fixtures/variants.py` defines 4 dev variants and 4 held-out variants.
+Round two added gesture targets to the canvas, in new layouts only: a slider whose knob has to be
+dragged, a card and a tray to drop it on, a folder that needs a double-click, an info icon that
+shows a tooltip when the pointer rests on it, and pins that appear on right-click.
 
-- **Dev set**: 40 tasks (15 accessible, 17 visual-only, 8 multi-step). Used freely during
-  development.
-- **Held-out set**: 30 tasks (12 accessible, 12 visual-only, 6 multi-step) on variants with
+Variants change theme, font size, DPI scale (100/125/150%), window size, tile order, labels and
+distractors. `fixtures/variants.py` defines 5 dev variants, 4 held-out variants, 4 fresh variants
+and one layout (`trap0`) that exists only for the policy tests.
+
+- **Dev set**: 51 tasks (15 accessible, 19 visual-only, 7 gestures, 10 multi-step). Used freely during
+  development. `dev4` is the gesture practice layout.
+- **Fresh set** (round two's held-out set): 48 tasks (12 accessible, 15 visual-only, 14 gestures,
+  7 multi-step) on four layouts with new labels, tile and button orders from a seeded shuffle, and
+  two colour themes nothing else uses. Written after the dev results of round two were known and
+  before anything was run on it. Run once per frozen build (`artifacts/eval/fresh_runs.jsonl`), and
+  once by Dexter-1.
+- **Held-out set** (v0.1.0's): 30 tasks (12 accessible, 12 visual-only, 6 multi-step) on variants with
   different themes, layouts and labels. Not used for tuning. Every held-out run appends a line to
-  `artifacts/eval/held_runs.jsonl`, so the number of times it has been run is on the record.
+  `artifacts/eval/held_runs.jsonl`, so the number of times it has been run is on the record. By
+  round two its first results had been seen, which is why the fresh set exists.
+
+Success is the fixture's state changing in exactly the expected way. One exception, applied to
+every system the same: a tooltip that popped up because the pointer rested on the info icon in
+passing is ignored unless the task was the hover (`fixtures/client.py: judge`).
 - **Speech sets**: 10 dev and 10 held-out commands taken from those tasks, spoken by two Windows
   SAPI voices. This is **synthetic speech**, replayed from WAV at real-time pace through the same
   queue the microphone feeds. It measures the pipeline, not robustness to human voices, accents,
@@ -57,7 +72,8 @@ commands the same ratios are applied (9/12, 8/10).
 | run | command | what it measures | output |
 |---|---|---|---|
 | Model bake-off | `bench bakeoff` | grounding hit rate, validity, latency and GPU memory for each candidate on 200 labelled targets across 12 fixture screenshots (dev variants, three scenes, three scales) | `artifacts/bakeoff/` |
-| Task eval, hybrid | `bench eval-dev`, `bench eval-held` | end-to-end success per task, time to first action, total time, agent verdict vs truth | `artifacts/eval/{dev,held}_hybrid.*` |
+| Task eval, hybrid | `bench eval-dev`, `bench eval-held`, `bench eval-fresh` | end-to-end success per task, time to first action, total time, agent verdict vs truth, which tier found each target | `artifacts/eval/{dev,held,fresh}_hybrid.*` |
+| Rival | `python scripts/experiments/rival_dexter.py --family fresh` | Dexter-1 on the same manifest, same fixture, same judge, with a scripted planner (DECISIONS D35). Needs its weights and code fetched separately | `artifacts/rival/` |
 | Task eval, sequential baseline | `bench sequential` | same dev tasks through a naive loop: screenshot, block on the model, act, sleep 0.5 s, no accessibility path, no verification. Same model, same gate and executor | `artifacts/eval/dev_sequential.*` |
 | Comparison | `bench compare` | the two dev runs side by side | `artifacts/eval/compare.*` |
 | Fast path timing | `bench fast` | 36 accessible commands after 3 warm-ups, no model loaded: intent → first action, intent → verified, stage breakdown from log timestamps | `artifacts/bench/fast.*` |
@@ -66,7 +82,7 @@ commands the same ratios are applied (9/12, 8/10).
 | Capture | `bench capture` | achieved FPS and frame gaps at 1920x1080 at the configured and maximum rate, change-detection cost per frame, frames captured after stop | `artifacts/bench/capture.json` |
 | Speech to action | `bench asr-dev`, `bench asr-held` | transcript, success by fixture truth, end-of-speech → final transcript, final → first action, dispatches before final | `artifacts/asr/` |
 | Soak | `bench soak --minutes 15` | a mixed command every ~4 s for 15 minutes with process memory, GPU memory, temperature and thread counts sampled every 10 s; then stop, disarm and shutdown checks | `artifacts/soak/` |
-| Adversarial | `bench adversarial` | 26 attack cases, pass/fail and prohibited dispatch count | `artifacts/adversarial/` |
+| Adversarial | `bench adversarial` | 30 attack cases, pass/fail and prohibited dispatch count | `artifacts/adversarial/` |
 | Egress and log privacy | `bench hygiene` | sockets opened during a full session; canary search in the default log | `artifacts/egress/`, `artifacts/privacy/` |
 | Everything | `bench release` | all of the above in order, then packaging and `verify-release` | `artifacts/release/` |
 

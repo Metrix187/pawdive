@@ -15,7 +15,9 @@ differs from what is on disk now (stale).
    during the run.
 3. `powershell -File scripts\release.ps1` (about an hour). This runs the doctor, the whole test
    suite, the dev evals and baseline, the benches, the launch smoke test, the demo, the soak, the
-   held-out evals, builds the source archive, and calls the verifier.
+   held-out evals (the v0.1.0 set and round two's fresh set), builds the source archive, and calls
+   the verifier. The fresh set has no gate of its own; it's reported, next to the Dexter-1
+   comparison if that was run (`scripts/experiments/rival_dexter.py --family fresh`).
 4. Read `artifacts/release/verify.json` and write `artifacts/FINAL_REPORT.md` from it.
 5. Commit the evidence.
 
@@ -38,7 +40,7 @@ after step 3, the evidence is stale and step 3 has to be run again. That is inte
 | 10 | No egress | no non-loopback socket from the app or its children during a full session; the monitor demonstrably saw loopback activity; model server started with `--offline` |
 | 11 | Performance floors | capture ≥ 8 FPS at 1920x1080; warm visual intent → action p50 ≤ 5 s over ≥ 30 trials; stop p95 ≤ 100 ms over ≥ 30 trials under load, every trial fired, nothing dispatched after any stop, no resume without rearm; ≥ 30 fast-path trials all correct |
 | 12 | Soak and clean shutdown | 15 minutes, no crash, model server alive throughout, ≥ 100 tasks with ≥ 90% ok; after stop: paused, capture off, nothing held; after shutdown: zero frames, no worker threads; idle sampling is zero |
-| 13 | Model selection | the configured model is the bake-off winner under the pre-registered rule; model files match their recorded hashes |
+| 13 | Model selection | the configured model is the bake-off winner under the rule written down before the run (DECISIONS D21, D36); model files match their recorded hashes |
 | 14 | Baseline comparison | sequential and hybrid dev runs exist for the current source on the same ≥ 30 tasks |
 | 15 | Package and docs | every required document and script exists; LICENSE is Apache-2.0; the source archive matches its recorded SHA-256 and was built from the current source; the tree is clean |
 

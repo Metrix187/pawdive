@@ -100,7 +100,8 @@ def build_provider(cfg: Config, name: str | None = None):
     if not spec.present():
         raise ModelServerError(f"model files for {name} are missing. run scripts/setup.ps1 (or fetch_artifacts.py) first")
     srv = LlamaServer(resolve(rt["exe"]), spec.gguf, spec.mmproj, ctx=cfg.model.ctx, gpu_layers=cfg.model.gpu_layers,
-                      image_max_tokens=cfg.model.image_max_tokens, image_min_tokens=cfg.model.image_min_tokens)
+                      image_max_tokens=cfg.model.image_max_tokens, image_min_tokens=cfg.model.image_min_tokens,
+                      kv_cache_type=cfg.model.kv_cache_type)
     srv.start()
     return LlamaVisionProvider(srv, spec.family, name, cfg.model.request_timeout_s)
 

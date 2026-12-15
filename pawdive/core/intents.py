@@ -13,17 +13,18 @@ from dataclasses import dataclass, replace
 
 _VERBS = ("click", "press", "tap", "hit", "push", "turn", "enable", "disable", "check", "uncheck", "tick", "untick",
           "toggle", "select", "choose", "pick", "set", "type", "enter", "write", "focus", "scroll", "open", "dismiss",
-          "close", "switch")
+          "close", "switch", "drag", "hover", "double", "right", "point")
 _SPLIT = re.compile(r"\s*(?:[;.]\s+|,?\s+(?:and\s+)?then\s+|,?\s+and\s+(?=(?:" + "|".join(_VERBS) + r")\b))", re.I)
-_KIND_WORDS = r"(?:button|icon|check\s?box|option|chip|tile|field|box|input|radio|setting|toggle|switch|control|menu item|item|tab)"
+_KIND_WORDS = r"(?:button|icon|check\s?box|option|chip|tile|field|box|input|radio|setting|toggle|switch|control|menu item|item|tab|slider|knob)"
 _NUM = {"one": 1, "once": 1, "two": 2, "twice": 2, "three": 3, "four": 4, "five": 5, "a bit": 1, "a little": 1}
 
 
 @dataclass(frozen=True)
 class Step:
-    kind: str            # click toggle_on toggle_off toggle select type focus scroll menu key free
+    kind: str            # click double_click right_click hover drag toggle_on toggle_off toggle select type focus scroll menu key free
     target: str = ""
-    text: str = ""
+    text: str = ""       # what to type. for the pointer gestures: the target as the user said it, kind words and all
+    dest: str = ""       # drag only. where it goes: the user's words for the drop target, or "@left" "@right" "@top" "@bottom"
     amount: int = 0      # wheel notches, negative = down
     menu: str = ""
     raw: str = ""        # the user's own words for this step, untouched
@@ -135,6 +136,47 @@ def _dismiss(m, raw):
     return Step("click", target="dismiss", raw=raw)
 
 
+@_rule(r"^double[- ]?(?:click|tap)\s+(?:on\s+)?(?P<target>.+)$")
+def _double(m, raw):
+    return Step("double_click", target=_tidy_target(m["target"]), text=m["target"].strip(), raw=raw)
+
+
+@_rule(r"^(?:right[- ]?click|secondary[- ]click|context[- ]click)\s+(?:on\s+)?(?P<target>.+)$")
+def _right(m, raw):
+    return Step("right_click", target=_tidy_target(m["target"]), text=m["target"].strip(), raw=raw)
+
+
+@_rule(r"^open\s+the\s+(?:context|right[- ]click)\s+menu\s+(?:for|of|on)\s+(?P<target>.+)$")
+def _right2(m, raw):
+    return Step("right_click", target=_tidy_target(m["target"]), text=m["target"].strip(), raw=raw)
+
+
+@_rule(r"^(?:hover|mouse|point)\s+(?:over|on|at)\s+(?P<target>.+)$")
+def _hover(m, raw):
+    return Step("hover", target=_tidy_target(m["target"]), text=m["target"].strip(), raw=raw)
+
+
+@_rule(r"^(?:move|put|rest)\s+the\s+(?:mouse|pointer|cursor)\s+(?:over|on|onto|to)\s+(?P<target>.+)$")
+def _hover2(m, raw):
+    return Step("hover", target=_tidy_target(m["target"]), text=m["target"].strip(), raw=raw)
+
+
+_EDGE = {"left": "@left", "right": "@right", "top": "@top", "bottom": "@bottom", "up": "@top", "down": "@bottom",
+         "start": "@left", "beginning": "@left", "end": "@right", "minimum": "@left", "min": "@left", "maximum": "@right", "max": "@right"}
+
+
+# "drag the volume slider all the way to the right", "drag the knob to the left end", "slide brightness to max"
+@_rule(r"^(?:drag|slide|pull|move)\s+(?P<src>.+?)\s+(?:all\s+the\s+way\s+)?(?:(?:to|towards?)\s+)?(?:the\s+|its\s+)?(?:far\s+)?"
+       r"(?P<dir>left|right|top|bottom|up|down|start|beginning|end|minimum|min|maximum|max)(?:[- ]?(?:most|hand))?(?:\s+(?:end|edge|side))?$")
+def _drag_edge(m, raw):
+    return Step("drag", target=_tidy_target(m["src"]), text=m["src"].strip(), dest=_EDGE[m["dir"].lower()], raw=raw)
+
+
+@_rule(r"^(?:drag|move|pull)\s+(?P<src>.+?)\s+(?:and\s+drop\s+it\s+)?(?:on\s?to|into|onto|over\s+to|on\s+top\s+of|to|on|in)\s+(?P<dst>.+)$")
+def _drag(m, raw):
+    return Step("drag", target=_tidy_target(m["src"]), text=m["src"].strip(), dest=m["dst"].strip(), raw=raw)
+
+
 @_rule(r"^(?:click|press|tap|hit|push)\s+(?:on\s+)?(?P<target>.+)$")
 def _click(m, raw):
     return Step("click", target=_tidy_target(m["target"]), raw=raw)
@@ -150,7 +192,8 @@ def normalise(text: str) -> str:
 
 
 _VERBS = ("open", "click", "select", "choose", "pick", "press", "type", "enter", "write", "scroll", "turn", "switch", "enable",
-          "disable", "check", "uncheck", "tick", "untick", "toggle", "set", "focus", "dismiss", "close", "tap", "hit", "push")
+          "disable", "check", "uncheck", "tick", "untick", "toggle", "set", "focus", "dismiss", "close", "tap", "hit", "push",
+          "drag", "hover", "slide", "move")
 _INFLECTED = re.compile(r"^(?P<w>[a-z]+)(?=\s|$)", re.I)
 
 

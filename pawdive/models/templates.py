@@ -112,6 +112,26 @@ FAMILIES = {
     "mai_ui": {"scale": 999.0, "ground": MAI_GROUND_SYSTEM, "agent": MAI_AGENT_SYSTEM},
 }
 
+# a grounding answer is ~35 tokens, and all but the two numbers are the same every time. for families that
+# answer in this format we can start the answer ourselves and stop at the closing bracket: same point, a third
+# less time. the price is that the model can't decline, which in ground mode it never did anyway (D30)
+GROUND_PREFILL = {
+    "qwen3vl": ('<tool_call>\n{"name": "computer_use", "arguments": {"action": "left_click", "coordinate": [', "]}}\n</tool_call>"),
+    "gui_owl": ('<tool_call>\n{"name": "computer_use", "arguments": {"action": "left_click", "coordinate": [', "]}}\n</tool_call>"),
+}
+
+
+def prefill_for(family: str, req: ModelRequest) -> tuple[str, str] | None:
+    return GROUND_PREFILL.get(family) if (req.prefill and req.mode == "ground") else None
+
+
+def complete_prefilled(family: str, text: str) -> str:
+    """glue the head we wrote and the tail we cut off back around what the model said, so the normal parser reads it."""
+    head, tail = GROUND_PREFILL[family]
+    body = text[len(head):] if text.startswith(head) else text
+    return head + body.split("]")[0] + tail
+
+
 # the user's words go in as the instruction. anything the model reads off the
 # screenshot is just pixels to it and just data to us: only the parsed, schema'd
 # action below ever leaves this module, and policy judges that independently.

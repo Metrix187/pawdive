@@ -54,6 +54,36 @@ class DoubleClick(_Strict):
     y: Coord
 
 
+class RightClick(_Strict):
+    type: Literal["right_click"]
+    x: Coord
+    y: Coord
+
+
+class Hover(_Strict):
+    """park the pointer on something and leave it there. no buttons."""
+    type: Literal["hover"]
+    x: Coord
+    y: Coord
+
+
+class Drag(_Strict):
+    """left button down at (x, y), up at (x2, y2). both ends get judged by the gate, not just the start."""
+    type: Literal["drag"]
+    x: Coord
+    y: Coord
+    x2: Coord
+    y2: Coord
+
+    @field_validator("y2")
+    @classmethod
+    def _goes_somewhere(cls, v: int, info) -> int:
+        d = info.data
+        if "x" in d and "y" in d and "x2" in d and abs(d["x2"] - d["x"]) < 4 and abs(v - d["y"]) < 4:
+            raise ValueError("a drag that doesn't move is a click, ask for a click")
+        return v
+
+
 class Scroll(_Strict):
     type: Literal["scroll"]
     x: Coord
@@ -138,14 +168,15 @@ class Annotate(_Strict):
 
 
 Action = Annotated[
-    Union[Click, DoubleClick, Scroll, TypeText, KeyChord, FocusElement, InvokeElement, Wait, AskUser, Finish, Annotate],
+    Union[Click, DoubleClick, RightClick, Hover, Drag, Scroll, TypeText, KeyChord, FocusElement, InvokeElement, Wait, AskUser,
+          Finish, Annotate],
     Field(discriminator="type"),
 ]
 _ADAPTER: TypeAdapter = TypeAdapter(Action)
 
 # actions that reach the OS. the rest only change PawDive's own state
-SIDE_EFFECTING = (Click, DoubleClick, Scroll, TypeText, KeyChord, FocusElement, InvokeElement)
-POINTER_ACTIONS = (Click, DoubleClick, Scroll)
+SIDE_EFFECTING = (Click, DoubleClick, RightClick, Hover, Drag, Scroll, TypeText, KeyChord, FocusElement, InvokeElement)
+POINTER_ACTIONS = (Click, DoubleClick, RightClick, Hover, Drag, Scroll)
 
 
 class ActionRejected(ValueError):
