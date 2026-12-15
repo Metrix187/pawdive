@@ -7,7 +7,7 @@ Living status for PawDive. v0.3.0 is the current release; older rounds are kept 
 
 **Release verifier: PASS, 16 of 16 gates** (`artifacts/release/verify.json`, source digest `d420f51d8ac5d712bf5e`,
 code frozen at commit `7c092b4`, model `qwen3vl-2b-q4-lean`, 400 tests). Write-up: `artifacts/FINAL_REPORT.md`.
-Nothing from round 3 is pushed. Pushing needs sky's say-so.
+Pushed to GitHub on 2026-12-15 with sky's ok (`main` at `146469a`). Later pushes still need asking.
 
 ### Head to head, blind held-out tasks (hardware-measured, same machine, same fixture, same judge)
 
@@ -43,7 +43,7 @@ Caveats that haven't gone away: it's our fixture, one run per system, small n (1
 Dexter-1's fast path is Linux-only so its timings here are worse than on its home setup, and its planner is ours
 (written to their guide, D35). Freefall was read and not run (D42), so there is no number for it at all.
 
-If resuming: round 3 is finished and committed locally. The only open item is whether sky wants it pushed.
+If resuming: round 3 is finished, committed and pushed. Nothing open.
 
 What was built (DECISIONS D38 to D42):
 - **Adjective check** (`pawdive/perception/lookalike.py`): "the yellow star", "the large paw", "the solid moon" are

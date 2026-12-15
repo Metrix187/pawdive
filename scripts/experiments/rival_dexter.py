@@ -118,6 +118,8 @@ def plan(instruction: str, variant: str) -> list[dict]:
 class Dexter:
     """the server and the worker, both in dexter's own venv, both tied to our lifetime"""
 
+    WORKER = "worker.py"
+
     def __init__(self, port: int = 8765, log_dir: Path = ART / "tmp"):
         log_dir.mkdir(parents=True, exist_ok=True)
         self.job = W.KillOnExitJob()
@@ -135,7 +137,7 @@ class Dexter:
                 raise TimeoutError("dexter server never came up")
             time.sleep(0.5)
         self.load_s = round(time.monotonic() - t0, 1)
-        self.worker = subprocess.Popen([str(PY), str(ROOT / "rivals" / "dexter" / "worker.py"), "--url", f"ws://127.0.0.1:{port}/ws"],
+        self.worker = subprocess.Popen([str(PY), str(ROOT / "rivals" / "dexter" / self.WORKER), "--url", f"ws://127.0.0.1:{port}/ws"],
                                        cwd=str(DEXTER), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.worker_log,
                                        text=True, encoding="utf-8", bufsize=1)
         self.job.add(self.worker)
