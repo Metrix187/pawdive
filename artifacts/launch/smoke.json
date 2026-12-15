@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "kind": "launch_smoke",
- "pawdive": "0.1.0",
- "created_utc": "2026-12-15T01:18:26Z",
+ "pawdive": "0.2.0",
+ "created_utc": "2026-12-15T06:28:22Z",
  "git": {
-  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
-  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
-  "dirty": false
+  "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
+  "tree": "535119b5e639a54cc25e556243758a07b310e9cd",
+  "dirty": true
  },
- "source_digest": "48e3429ea719f71314ba",
- "config_digest": "d42b912fc9483f42",
+ "source_digest": "cc1eb0deca3d4521a7d4",
+ "config_digest": "557ee020dcc51011",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
- "provider": "qwen3vl-2b-q4",
+ "provider": "qwen3vl-2b-q4-lean",
  "is_fake": false,
  "command": "python -m pawdive run --fixture --quit-after 30",
  "exit_code": 0,
- "seconds": 34.9,
+ "seconds": 34.7,
  "saw": {
   "boot": true,
   "hotkey_registered": true,
   "overlay_shown": true,
   "overlay_excluded_from_capture": true,
   "model_loaded": true,
-  "model_load_ms": 2369,
+  "model_load_ms": 1918,
   "shutdown": true
  },
  "stderr_tail": ""

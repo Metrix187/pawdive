@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "kind": "environment",
- "pawdive": "0.1.0",
- "created_utc": "2026-12-15T01:05:09Z",
+ "pawdive": "0.2.0",
+ "created_utc": "2026-12-15T06:16:03Z",
  "git": {
-  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
-  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
-  "dirty": false
+  "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
+  "tree": "535119b5e639a54cc25e556243758a07b310e9cd",
+  "dirty": true
  },
- "source_digest": "48e3429ea719f71314ba",
- "config_digest": "d42b912fc9483f42",
+ "source_digest": "cc1eb0deca3d4521a7d4",
+ "config_digest": "557ee020dcc51011",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
@@ -40,7 +40,7 @@
   },
   "power": {
    "on_ac": true,
-   "battery_pct": 90
+   "battery_pct": 100
   },
   "cpu": {
    "name": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
@@ -48,13 +48,13 @@
    "threads": 16
   },
   "ram_gib": 63.7,
-  "disk_free_gib": 99.0,
+  "disk_free_gib": 87.8,
   "gpu": {
    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
    "driver": "621.14",
    "total_mib": 8188,
-   "used_mib_at_start": 2056,
-   "temp_c": 56
+   "used_mib_at_start": 2005,
+   "temp_c": 57
   },
   "stop_hotkey": {
    "spec": "ctrl+alt+esc",
@@ -66,7 +66,7 @@
   },
   "asr": {
    "name": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder)",
-   "load_ms": 1735
+   "load_ms": 1744
   },
   "runtime": {
    "name": "llama.cpp",
@@ -77,10 +77,11 @@
    ]
   },
   "model": {
-   "selected": "qwen3vl-2b-q4",
+   "selected": "qwen3vl-2b-q4-lean",
    "present": true,
    "available": [
     "qwen3vl-2b-q4",
+    "qwen3vl-2b-q4-lean",
     "qwen3vl-2b-q8",
     "gui-owl-1.5-2b-q4",
     "gui-owl-1.5-2b-q8",
@@ -95,10 +96,10 @@
      "sha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae"
     },
     "mmproj": {
-     "path": "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf",
+     "path": "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
      "present": true,
-     "size": 819394848,
-     "sha256": "c3d5afbef5287953acd57b4043d2269456e5761a4eaccb3b71b062996970aea5"
+     "size": 445053216,
+     "sha256": "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82"
     }
    },
    "source_repo": "Qwen/Qwen3-VL-2B-Instruct-GGUF",
@@ -108,9 +109,9 @@
    "converted_locally": false
   },
   "inference_probe": {
-   "provider": "qwen3vl-2b-q4",
+   "provider": "qwen3vl-2b-q4-lean",
    "is_fake": false,
-   "load_ms": 2205,
+   "load_ms": 1706,
    "gpu_offload": {
     "cuda_device_seen": true,
     "layers": [
@@ -118,17 +119,17 @@
      29
     ]
    },
-   "gpu_mib_before": 2054,
-   "gpu_mib_loaded": 4958,
-   "gpu_delta_mib": 2905,
-   "first_request_ms": 847,
-   "second_request_ms": 253,
-   "prompt_tokens": 1467,
+   "gpu_mib_before": 2004,
+   "gpu_mib_loaded": 4263,
+   "gpu_delta_mib": 2259,
+   "first_request_ms": 484,
+   "second_request_ms": 233,
+   "prompt_tokens": 674,
    "completion_tokens": 35,
    "reply_kind": "click",
    "predicted_px": [
-    484,
-    278
+    474,
+    281
    ],
    "expected_box": [
     420,
@@ -181,19 +182,19 @@
    "check": "memory",
    "ok": true,
    "required": true,
-   "detail": "63.7 GiB RAM, 99.0 GiB free disk"
+   "detail": "63.7 GiB RAM, 87.8 GiB free disk"
   },
   {
    "check": "nvidia gpu",
    "ok": true,
    "required": true,
-   "detail": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, driver 621.14, 2056 MiB in use"
+   "detail": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, driver 621.14, 2005 MiB in use"
   },
   {
    "check": "screen capture api",
    "ok": true,
    "required": true,
-   "detail": "64x64 probe in 12.2 ms"
+   "detail": "64x64 probe in 11.9 ms"
   },
   {
    "check": "global stop hotkey registers",
@@ -217,7 +218,7 @@
    "check": "speech model loads",
    "ok": true,
    "required": true,
-   "detail": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder), 1735 ms"
+   "detail": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder), 1744 ms"
   },
   {
    "check": "llama.cpp runtime present",
@@ -235,13 +236,13 @@
    "check": "selected model files present",
    "ok": true,
    "required": true,
-   "detail": "qwen3vl-2b-q4"
+   "detail": "qwen3vl-2b-q4-lean"
   },
   {
    "check": "real CUDA image inference",
    "ok": true,
    "required": true,
-   "detail": "29/29 layers on CUDA, +2905 MiB VRAM, answer [484, 278] inside the target, 847 ms"
+   "detail": "29/29 layers on CUDA, +2259 MiB VRAM, answer [474, 281] inside the target, 484 ms"
   }
  ],
  "ok": true,

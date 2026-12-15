@@ -8,7 +8,7 @@
   "exe_sha256": "51c54d87c7daa1a74fb5a4704ff1ce0b8f11f964f49e41b8df97e7c8e337e68c"
  },
  "models": {
-  "qwen3vl-2b-q4": {
+  "qwen3vl-2b-q4-lean": {
    "family": "qwen3vl",
    "source_repo": "Qwen/Qwen3-VL-2B-Instruct-GGUF",
    "revision": "52d6c8ffea26cc873ac5ad116f8631268d7eb503",
@@ -24,10 +24,10 @@
      "sha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae"
     },
     "mmproj": {
-     "path": "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf",
+     "path": "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
      "present": true,
-     "size": 819394848,
-     "sha256": "c3d5afbef5287953acd57b4043d2269456e5761a4eaccb3b71b062996970aea5"
+     "size": 445053216,
+     "sha256": "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82"
     }
    }
   }
@@ -42,6 +42,11 @@
    "size": 819394848,
    "mtime_ns": 1797284980736985800,
    "sha256": "c3d5afbef5287953acd57b4043d2269456e5761a4eaccb3b71b062996970aea5"
+  },
+  "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf": {
+   "size": 445053216,
+   "mtime_ns": 1797306803600047200,
+   "sha256": "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82"
   },
   "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q8_0.gguf": {
    "size": 1834427424,

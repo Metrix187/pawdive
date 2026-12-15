@@ -1,6 +1,6 @@
 {
  "dataset_created": "2026-12-14T22:27:55Z",
- "llama_py": "f68301c07c416db9",
+ "llama_py": "5189c6a9acf40ad4",
  "result": {
   "model": "gui-owl-1.5-2b-q8",
   "family": "gui_owl",
@@ -12,13 +12,13 @@
   "gguf_mib": 1749,
   "mmproj_mib": 781,
   "items": 200,
-  "hits": 197,
-  "hit_rate": 0.985,
+  "hits": 196,
+  "hit_rate": 0.98,
   "valid": 200,
   "valid_rate": 1.0,
   "hit_rate_by_group": {
    "button": 1.0,
-   "checkbox": 1.0,
+   "checkbox": 0.9167,
    "chip": 1.0,
    "dialog": 1.0,
    "icon": 0.925,
@@ -31,28 +31,28 @@
    "toggle": 1.0
   },
   "hit_rate_by_variant": {
-   "dev0": 1.0,
+   "dev0": 0.98,
    "dev1": 1.0,
    "dev2": 0.94,
    "dev3": 1.0
   },
   "first_token_ms": {
    "n": 200,
-   "min": 472.1,
-   "p50": 539.0,
-   "p90": 588.5,
-   "p95": 603.1,
-   "max": 929.7,
-   "mean": 545.8
+   "min": 469.2,
+   "p50": 579.9,
+   "p90": 818.3,
+   "p95": 882.9,
+   "max": 960.4,
+   "mean": 650.4
   },
   "total_ms": {
    "n": 200,
-   "min": 794.7,
-   "p50": 868.5,
-   "p90": 921.5,
-   "p95": 932.5,
-   "max": 1327.3,
-   "mean": 876.1
+   "min": 784.4,
+   "p50": 905.7,
+   "p90": 1158.4,
+   "p95": 1260.6,
+   "max": 1337.0,
+   "mean": 983.8
   },
   "completion_tokens": {
    "n": 200,
@@ -65,24 +65,24 @@
   },
   "prompt_tokens_p50": 1540,
   "warmup_total_ms": [
-   1076.9,
-   390.5
+   1087.7,
+   402.6
   ],
   "same_screen_repeat_total_ms": [
-   360.8,
-   392.0,
-   365.9,
-   375.8,
-   385.1
+   359.5,
+   387.0,
+   356.5,
+   365.2,
+   375.8
   ],
-  "load_ms": 3090,
-  "gpu_baseline_mib": 2022,
-  "gpu_after_load_mib": 5506,
-  "gpu_peak_total_mib": 5642,
-  "gpu_model_delta_mib": 3620,
-  "gpu_max_temp_c": 89,
-  "thermal_pauses": 8,
-  "thermal_pause_s": 16.0,
+  "load_ms": 2970,
+  "gpu_baseline_mib": 2047,
+  "gpu_after_load_mib": 5327,
+  "gpu_peak_total_mib": 5476,
+  "gpu_model_delta_mib": 3430,
+  "gpu_max_temp_c": 82,
+  "thermal_pauses": 97,
+  "thermal_pause_s": 194.0,
   "raw_file": "raw_gui-owl-1.5-2b-q8.jsonl"
  }
 }

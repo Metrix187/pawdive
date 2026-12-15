@@ -183,6 +183,8 @@ Things that cut against it and can't be fixed from here: their fast attention pa
 
 Things that cut against PawDive: the fixture is PawDive's own, and its accessible controls play to a UIA fast path Dexter has no equivalent of. The visual-only and gesture slices are the like-for-like part. The fresh family (`fresh0-3`) was written after the dev results were known but before either system saw it, and each system gets one run on it.
 
+How it came out on the fresh family, each system run once on the frozen build: PawDive 45/48, Dexter-1 43/48. Dexter-1 took the visual-only slice 15 to 14 (a yellow star with a second star next to it), PawDive took gestures 13 to 12 and the accessible controls 12 to 10, multi-step was 6 each. Counting only the slices where both have to look at pixels, it's 27 each. PawDive got to its first action in a bit over half the time on those and more than ten times sooner on accessible controls. Per model call the two are level here (476 and 478 ms), which says the speed gap is about how many calls a task needs, not how fast a call is. Tables: `artifacts/FINAL_REPORT.md`.
+
 ## D36. Bake-off, round two: a seventh candidate and a less twitchy tie-break
 The selected model has to be the bake-off's pick (release gate 13), so the lean setup from D32 went in as a candidate, `qwen3vl-2b-q4-lean`, and all seven were measured again on the same 200 labelled targets. All of them, because the server adapter changed (prefill, cache type) and a finished candidate is only reused if it ran on the same adapter code.
 

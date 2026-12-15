@@ -1,0 +1,958 @@
+{
+ "schema": 1,
+ "kind": "rival_dexter_eval",
+ "pawdive": "0.1.0",
+ "created_utc": "2026-12-15T04:21:54Z",
+ "git": {
+  "commit": "ed709c2b84439ec84a9a1cfaa9fc64b776fe1e53",
+  "tree": "515ef542d16f306b9c98d30debdb6b83eed26a1f",
+  "dirty": true
+ },
+ "source_digest": "4b86f3e4b218e9933784",
+ "config_digest": null,
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "family": "dev",
+ "manifest": "dev",
+ "rival": {
+  "model": "SteelmanLabs/Dexter-1-0.8B",
+  "revision": "145b45ae6225c1623f0da38c93705b7cb0a6a4c6",
+  "code": "Steelman-Labs/dexter@959f53a",
+  "client": "rivals/dexter/worker.py (their session code, our capture and SendInput)",
+  "planner": "scripted, see plan() in this file"
+ },
+ "summary": {
+  "all": {
+   "n": 11,
+   "success": 11,
+   "first_action_ms": {
+    "n": 11,
+    "min": 505.4,
+    "p50": 1193.0,
+    "p90": 1887.1,
+    "p95": 3234.5,
+    "max": 3234.5,
+    "mean": 1368.1
+   },
+   "total_ms": {
+    "n": 11,
+    "min": 1411.8,
+    "p50": 2768.3,
+    "p90": 4803.1,
+    "p95": 5501.7,
+    "max": 5501.7,
+    "mean": 2944.4
+   }
+  },
+  "accessible": {
+   "n": 0,
+   "success": 0,
+   "first_action_ms": {
+    "n": 0
+   },
+   "total_ms": {
+    "n": 0
+   }
+  },
+  "visual_only": {
+   "n": 2,
+   "success": 2,
+   "first_action_ms": {
+    "n": 2,
+    "min": 1255.2,
+    "p50": 1255.2,
+    "p90": 1304.5,
+    "p95": 1304.5,
+    "max": 1304.5,
+    "mean": 1279.8
+   },
+   "total_ms": {
+    "n": 2,
+    "min": 1617.4,
+    "p50": 1617.4,
+    "p90": 1668.2,
+    "p95": 1668.2,
+    "max": 1668.2,
+    "mean": 1642.8
+   }
+  },
+  "gesture": {
+   "n": 7,
+   "success": 7,
+   "first_action_ms": {
+    "n": 7,
+    "min": 1059.0,
+    "p50": 1193.0,
+    "p90": 3234.5,
+    "p95": 3234.5,
+    "max": 3234.5,
+    "mean": 1630.3
+   },
+   "total_ms": {
+    "n": 7,
+    "min": 1411.8,
+    "p50": 2768.3,
+    "p90": 5501.7,
+    "p95": 5501.7,
+    "max": 5501.7,
+    "mean": 2901.0
+   }
+  },
+  "multi_step": {
+   "n": 2,
+   "success": 2,
+   "first_action_ms": {
+    "n": 2,
+    "min": 505.4,
+    "p50": 505.4,
+    "p90": 571.9,
+    "p95": 571.9,
+    "max": 571.9,
+    "mean": 538.6
+   },
+   "total_ms": {
+    "n": 2,
+    "min": 3992.2,
+    "p50": 3992.2,
+    "p90": 4803.1,
+    "p95": 4803.1,
+    "max": 4803.1,
+    "mean": 4397.6
+   }
+  },
+  "blocked_presses": 0,
+  "timed_out_tasks": 0,
+  "model_call_ms_p50_per_action": {
+   "n": 13,
+   "min": 477.3,
+   "p50": 506.6,
+   "p90": 576.8,
+   "p95": 588.3,
+   "max": 588.3,
+   "mean": 517.1
+  },
+  "gpu": {
+   "idle_before_mib": 2068,
+   "peak_used_mib": 4537,
+   "peak_temp_c": 73,
+   "thermal_pauses": 0,
+   "thermal_pause_s": 0.0
+  },
+  "load_s": 21.1,
+  "ready_s": 23.4
+ },
+ "rows": [
+  {
+   "task": "dev4-G1",
+   "variant": "dev4",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "right-click the heart icon",
+   "success": true,
+   "missing": {},
+   "extra": {},
+   "ms_to_first_action": 1193.0,
+   "ms_total": 1551.2,
+   "blocked_presses": 0,
+   "timed_out": false,
+   "steps": [
+    {
+     "do": "pointer",
+     "instruction": "Right-click the heart icon",
+     "how": "released",
+     "seconds": 1.25,
+     "error": null,
+     "wall_ms": 1250.2,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 20,
+     "grab_ms_mean": 11.97,
+     "model_calls": 1,
+     "model_ms_p50": 507.6,
+     "model_ms_max": 507.6,
+     "last_status": "none",
+     "trace": {
+      "commands": 2,
+      "first_move_ms": 1184.9,
+      "first_press_ms": 1193.0,
+      "first_release_ms": 1222.0,
+      "first_scroll_ms": null,
+      "presses": [
+       {
+        "button": "right",
+        "x": 375,
+        "y": 491,
+        "ms": 1193.0,
+        "blocked": false,
+        "up": {
+         "x": 375,
+         "y": 491,
+         "ms": 1222.0
+        }
+       }
+      ],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 107.78682665335315,
+      "start": [
+       278,
+       538
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "dev4-G2",
+   "variant": "dev4",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "double-click the folder icon",
+   "success": true,
+   "missing": {},
+   "extra": {},
+   "ms_to_first_action": 1168.5,
+   "ms_total": 2303.8,
+   "blocked_presses": 0,
+   "timed_out": false,
+   "steps": [
+    {
+     "do": "pointer",
+     "instruction": "Double-click the folder icon",
+     "how": "complete",
+     "seconds": 2.0,
+     "error": null,
+     "wall_ms": 2003.0,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 60,
+     "grab_ms_mean": 11.55,
+     "model_calls": 3,
+     "model_ms_p50": 506.2,
+     "model_ms_max": 522.6,
+     "last_status": "complete",
+     "trace": {
+      "commands": 12,
+      "first_move_ms": 534.3,
+      "first_press_ms": 1168.5,
+      "first_release_ms": 1200.9,
+      "first_scroll_ms": null,
+      "presses": [
+       {
+        "button": "left",
+        "x": 135,
+        "y": 797,
+        "ms": 1168.6,
+        "blocked": false,
+        "up": {
+         "x": 135,
+         "y": 797,
+         "ms": 1200.9
+        }
+       },
+       {
+        "button": "left",
+        "x": 135,
+        "y": 797,
+        "ms": 1234.3,
+        "blocked": false,
+        "up": {
+         "x": 135,
+         "y": 797,
+         "ms": 1269.2
+        }
+       }
+      ],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 634.6469724219758,
+      "start": [
+       750,
+       940
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "dev4-G3",
+   "variant": "dev4",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "hover over the info icon",
+   "success": true,
+   "missing": {},
+   "extra": {},
+   "ms_to_first_action": 3234.5,
+   "ms_total": 3535.4,
+   "blocked_presses": 0,
+   "timed_out": false,
+   "steps": [
+    {
+     "do": "pointer",
+     "instruction": "Hover over the info icon",
+     "how": "complete",
+     "seconds": 3.23,
+     "error": null,
+     "wall_ms": 3234.5,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 97,
+     "grab_ms_mean": 11.72,
+     "model_calls": 5,
+     "model_ms_p50": 506.6,
+     "model_ms_max": 541.4,
+     "last_status": "complete",
+     "trace": {
+      "commands": 20,
+      "first_move_ms": 534.8,
+      "first_press_ms": null,
+      "first_release_ms": null,
+      "first_scroll_ms": null,
+      "presses": [],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 310.1241578183597,
+      "start": [
+       558,
+       829
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "dev4-G4",
+   "variant": "dev4",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Volume slider all the way to the right",
+   "success": true,
+   "missing": {},
+   "extra": {},
+   "ms_to_first_action": 1887.1,
+   "ms_total": 5501.7,
+   "blocked_presses": 0,
+   "timed_out": false,
+   "steps": [
+    {
+     "do": "pointer",
+     "instruction": "Drag the \"Volume\" slider all the way to the right",
+     "how": "released",
+     "seconds": 5.2,
+     "error": null,
+     "wall_ms": 5201.1,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 156,
+     "grab_ms_mean": 12.1,
+     "model_calls": 8,
+     "model_ms_p50": 542.4,
+     "model_ms_max": 562.9,
+     "last_status": "none",
+     "trace": {
+      "commands": 30,
+      "first_move_ms": 567.5,
+      "first_press_ms": 1887.1,
+      "first_release_ms": 5168.6,
+      "first_scroll_ms": null,
+      "presses": [
+       {
+        "button": "left",
+        "x": 436,
+        "y": 701,
+        "ms": 1887.2,
+        "blocked": false,
+        "up": {
+         "x": 739,
+         "y": 690,
+         "ms": 5168.6
+        }
+       }
+      ],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 1090.1592537992901,
+      "start": [
+       1125,
+       329
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "dev4-G5",
+   "variant": "dev4",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Volume slider all the way to the left",
+   "success": true,
+   "missing": {},
+   "extra": {},
+   "ms_to_first_action": 1168.7,
+   "ms_total": 2768.3,
+   "blocked_presses": 0,
+   "timed_out": false,
+   "steps": [
+    {
+     "do": "pointer",
+     "instruction": "Drag the \"Volume\" slider all the way to the left",
+     "how": "released",
+     "seconds": 2.47,
+     "error": null,
+     "wall_ms": 2467.7,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 74,
+     "grab_ms_mean": 11.86,
+     "model_calls": 4,
+     "model_ms_p50": 505.3,
+     "model_ms_max": 544.0,
+     "last_status": "none",
+     "trace": {
+      "commands": 14,
+      "first_move_ms": 500.3,
+      "first_press_ms": 1168.7,
+      "first_release_ms": 2435.4,
+      "first_scroll_ms": null,
+      "presses": [
+       {
+        "button": "left",
+        "x": 437,
+        "y": 703,
+        "ms": 1168.7,
+        "blocked": false,
+        "up": {
+         "x": 170,
+         "y": 715,
+         "ms": 2435.4
+        }
+       }
+      ],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 701.5700820108289,
+      "start": [
+       871,
+       695
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "dev4-G6",
+   "variant": "dev4",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Memo card onto the Inbox tray",
+   "success": true,
+   "missing": {},
+   "extra": {},
+   "ms_to_first_action": 1701.3,
+   "ms_total": 3235.0,
+   "blocked_presses": 0,
+   "timed_out": false,
+   "steps": [
+    {
+     "do": "pointer",
+     "instruction": "Drag the \"Memo\" card onto the \"Inbox\" tray",
+     "how": "released",
+     "seconds": 2.93,
+     "error": null,
+     "wall_ms": 2934.6,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 87,
+     "grab_ms_mean": 12.87,
+     "model_calls": 5,
+     "model_ms_p50": 477.3,
+     "model_ms_max": 499.6,
+     "last_status": "none",
+     "trace": {
+      "commands": 18,
+      "first_move_ms": 536.7,
+      "first_press_ms": 1701.3,
+      "first_release_ms": 2902.5,
+      "first_scroll_ms": null,
+      "presses": [
+       {
+        "button": "left",
+        "x": 623,
+        "y": 688,
+        "ms": 1701.3,
+        "blocked": false,
+        "up": {
+         "x": 737,
+         "y": 691,
+         "ms": 2902.5
+        }
+       }
+      ],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 638.4372137970673,
+      "start": [
+       851,
+       218
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "dev4-G7",
+   "variant": "dev4",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "right-click the bell icon",
+   "success": true,
+   "missing": {},
+   "extra": {},
+   "ms_to_first_action": 1059.0,
+   "ms_total": 1411.8,
+   "blocked_presses": 0,
+   "timed_out": false,
+   "steps": [
+    {
+     "do": "pointer",
+     "instruction": "Right-click the bell icon",
+     "how": "released",
+     "seconds": 1.11,
+     "error": null,
+     "wall_ms": 1111.2,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 33,
+     "grab_ms_mean": 14.47,
+     "model_calls": 2,
+     "model_ms_p50": 481.4,
+     "model_ms_max": 481.4,
+     "last_status": "none",
+     "trace": {
+      "commands": 6,
+      "first_move_ms": 467.9,
+      "first_press_ms": 1059.0,
+      "first_release_ms": 1084.0,
+      "first_scroll_ms": null,
+      "presses": [
+       {
+        "button": "right",
+        "x": 620,
+        "y": 489,
+        "ms": 1059.0,
+        "blocked": false,
+        "up": {
+         "x": 620,
+         "y": 489,
+         "ms": 1084.0
+        }
+       }
+      ],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 443.404111145098,
+      "start": [
+       932,
+       174
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "dev4-M8",
+   "variant": "dev4",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "drag the Memo card onto the Inbox tray then click Apply",
+   "success": true,
+   "missing": {},
+   "extra": {},
+   "ms_to_first_action": 505.4,
+   "ms_total": 4803.1,
+   "blocked_presses": 0,
+   "timed_out": false,
+   "steps": [
+    {
+     "do": "pointer",
+     "instruction": "Drag the \"Memo\" card onto the \"Inbox\" tray",
+     "how": "released",
+     "seconds": 1.8,
+     "error": null,
+     "wall_ms": 1801.2,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 54,
+     "grab_ms_mean": 13.72,
+     "model_calls": 3,
+     "model_ms_p50": 493.0,
+     "model_ms_max": 515.0,
+     "last_status": "none",
+     "trace": {
+      "commands": 10,
+      "first_move_ms": 504.5,
+      "first_press_ms": 505.4,
+      "first_release_ms": 1768.5,
+      "first_scroll_ms": null,
+      "presses": [
+       {
+        "button": "left",
+        "x": 622,
+        "y": 687,
+        "ms": 505.4,
+        "blocked": false,
+        "up": {
+         "x": 738,
+         "y": 690,
+         "ms": 1768.5
+        }
+       }
+      ],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 254.71544731698287,
+      "start": [
+       614,
+       549
+      ]
+     }
+    },
+    {
+     "do": "pointer",
+     "instruction": "Click the \"Apply\" button",
+     "how": "released",
+     "seconds": 2.4,
+     "error": null,
+     "wall_ms": 2400.2,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 72,
+     "grab_ms_mean": 11.87,
+     "model_calls": 4,
+     "model_ms_p50": 488.2,
+     "model_ms_max": 488.7,
+     "last_status": "none",
+     "trace": {
+      "commands": 14,
+      "first_move_ms": 534.9,
+      "first_press_ms": 2336.3,
+      "first_release_ms": 2368.7,
+      "first_scroll_ms": null,
+      "presses": [
+       {
+        "button": "left",
+        "x": 99,
+        "y": 122,
+        "ms": 2336.3,
+        "blocked": false,
+        "up": {
+         "x": 99,
+         "y": 122,
+         "ms": 2368.7
+        }
+       }
+      ],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 861.7246770282,
+      "start": [
+       738,
+       690
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "dev4-M9",
+   "variant": "dev4",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "double-click the folder icon then turn on Enable notifications",
+   "success": true,
+   "missing": {},
+   "extra": {},
+   "ms_to_first_action": 571.9,
+   "ms_total": 3992.2,
+   "blocked_presses": 0,
+   "timed_out": false,
+   "steps": [
+    {
+     "do": "pointer",
+     "instruction": "Double-click the folder icon",
+     "how": "complete",
+     "seconds": 1.37,
+     "error": null,
+     "wall_ms": 1372.4,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 40,
+     "grab_ms_mean": 13.05,
+     "model_calls": 2,
+     "model_ms_p50": 528.8,
+     "model_ms_max": 528.8,
+     "last_status": "complete",
+     "trace": {
+      "commands": 8,
+      "first_move_ms": 567.7,
+      "first_press_ms": 571.9,
+      "first_release_ms": 602.3,
+      "first_scroll_ms": null,
+      "presses": [
+       {
+        "button": "left",
+        "x": 130,
+        "y": 792,
+        "ms": 571.9,
+        "blocked": false,
+        "up": {
+         "x": 130,
+         "y": 792,
+         "ms": 602.3
+        }
+       },
+       {
+        "button": "left",
+        "x": 130,
+        "y": 792,
+        "ms": 635.0,
+        "blocked": false,
+        "up": {
+         "x": 130,
+         "y": 792,
+         "ms": 670.2
+        }
+       }
+      ],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 293.7836627197648,
+      "start": [
+       344,
+       594
+      ]
+     }
+    },
+    {
+     "do": "pointer",
+     "instruction": "Click the \"Enable notifications\" checkbox",
+     "how": "released",
+     "seconds": 2.02,
+     "error": null,
+     "wall_ms": 2018.0,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 58,
+     "grab_ms_mean": 13.37,
+     "model_calls": 3,
+     "model_ms_p50": 521.0,
+     "model_ms_max": 557.9,
+     "last_status": "none",
+     "trace": {
+      "commands": 10,
+      "first_move_ms": 686.6,
+      "first_press_ms": 1958.3,
+      "first_release_ms": 1989.3,
+      "first_scroll_ms": null,
+      "presses": [
+       {
+        "button": "left",
+        "x": 76,
+        "y": 163,
+        "ms": 1958.3,
+        "blocked": false,
+        "up": {
+         "x": 76,
+         "y": 163,
+         "ms": 1989.3
+        }
+       }
+      ],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 632.0926178000121,
+      "start": [
+       132,
+       791
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "dev4-V6",
+   "variant": "dev4",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Turbo chip",
+   "success": true,
+   "missing": {},
+   "extra": {},
+   "ms_to_first_action": 1255.2,
+   "ms_total": 1617.4,
+   "blocked_presses": 0,
+   "timed_out": false,
+   "steps": [
+    {
+     "do": "pointer",
+     "instruction": "Click the \"Turbo\" chip",
+     "how": "released",
+     "seconds": 1.32,
+     "error": null,
+     "wall_ms": 1316.7,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 38,
+     "grab_ms_mean": 12.55,
+     "model_calls": 2,
+     "model_ms_p50": 588.3,
+     "model_ms_max": 588.3,
+     "last_status": "none",
+     "trace": {
+      "commands": 6,
+      "first_move_ms": 534.1,
+      "first_press_ms": 1255.2,
+      "first_release_ms": 1289.4,
+      "first_scroll_ms": null,
+      "presses": [
+       {
+        "button": "left",
+        "x": 748,
+        "y": 490,
+        "ms": 1255.2,
+        "blocked": false,
+        "up": {
+         "x": 748,
+         "y": 490,
+         "ms": 1289.4
+        }
+       }
+      ],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 398.94458051471116,
+      "start": [
+       1127,
+       606
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "dev4-V3",
+   "variant": "dev4",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the heart icon",
+   "success": true,
+   "missing": {},
+   "extra": {},
+   "ms_to_first_action": 1304.5,
+   "ms_total": 1668.2,
+   "blocked_presses": 0,
+   "timed_out": false,
+   "steps": [
+    {
+     "do": "pointer",
+     "instruction": "Click the heart icon",
+     "how": "released",
+     "seconds": 1.37,
+     "error": null,
+     "wall_ms": 1367.6,
+     "capture": [
+      41,
+      52,
+      1218,
+      962
+     ],
+     "frames": 40,
+     "grab_ms_mean": 13.43,
+     "model_calls": 2,
+     "model_ms_p50": 576.8,
+     "model_ms_max": 576.8,
+     "last_status": "none",
+     "trace": {
+      "commands": 6,
+      "first_move_ms": 616.2,
+      "first_press_ms": 1304.5,
+      "first_release_ms": 1338.0,
+      "first_scroll_ms": null,
+      "presses": [
+       {
+        "button": "left",
+        "x": 377,
+        "y": 491,
+        "ms": 1304.5,
+        "blocked": false,
+        "up": {
+         "x": 377,
+         "y": 491,
+         "ms": 1338.0
+        }
+       }
+      ],
+      "scroll_ticks": 0,
+      "blocked_presses": 0,
+      "path_px": 506.5154679752965,
+      "start": [
+       660,
+       911
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

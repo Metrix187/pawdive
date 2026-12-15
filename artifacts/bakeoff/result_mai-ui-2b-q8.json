@@ -1,6 +1,6 @@
 {
  "dataset_created": "2026-12-14T22:27:55Z",
- "llama_py": "f68301c07c416db9",
+ "llama_py": "5189c6a9acf40ad4",
  "result": {
   "model": "mai-ui-2b-q8",
   "family": "mai_ui",
@@ -38,21 +38,21 @@
   },
   "first_token_ms": {
    "n": 200,
-   "min": 472.9,
-   "p50": 539.7,
-   "p90": 587.0,
-   "p95": 719.3,
-   "max": 932.1,
-   "mean": 550.9
+   "min": 474.2,
+   "p50": 681.5,
+   "p90": 809.0,
+   "p95": 855.3,
+   "max": 963.5,
+   "mean": 663.2
   },
   "total_ms": {
    "n": 200,
-   "min": 905.0,
-   "p50": 1012.3,
-   "p90": 1083.1,
-   "p95": 1220.2,
-   "max": 1512.7,
-   "mean": 1024.6
+   "min": 893.9,
+   "p50": 1147.7,
+   "p90": 1284.6,
+   "p95": 1409.4,
+   "max": 1512.0,
+   "mean": 1138.7
   },
   "completion_tokens": {
    "n": 200,
@@ -65,24 +65,24 @@
   },
   "prompt_tokens_p50": 1298,
   "warmup_total_ms": [
-   1242.6,
-   539.7
+   1235.3,
+   521.4
   ],
   "same_screen_repeat_total_ms": [
-   517.3,
-   1010.2,
-   1004.8,
-   1068.9,
-   1041.1
+   502.0,
+   992.8,
+   982.2,
+   1019.4,
+   993.7
   ],
-  "load_ms": 3070,
-  "gpu_baseline_mib": 2015,
-  "gpu_after_load_mib": 5498,
-  "gpu_peak_total_mib": 5643,
-  "gpu_model_delta_mib": 3628,
-  "gpu_max_temp_c": 89,
-  "thermal_pauses": 12,
-  "thermal_pause_s": 30.0,
+  "load_ms": 2929,
+  "gpu_baseline_mib": 2046,
+  "gpu_after_load_mib": 5331,
+  "gpu_peak_total_mib": 5473,
+  "gpu_model_delta_mib": 3427,
+  "gpu_max_temp_c": 82,
+  "thermal_pauses": 109,
+  "thermal_pause_s": 218.0,
   "raw_file": "raw_mai-ui-2b-q8.jsonl"
  }
 }

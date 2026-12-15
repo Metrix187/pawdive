@@ -1,217 +1,216 @@
-{"i": 0, "t_s": 1.7, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 192.9}
-{"i": 1, "t_s": 5.8, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 177.8}
-{"i": 2, "t_s": 10.2, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 355.5}
-{"i": 3, "t_s": 16.1, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2119.5}
-{"i": 4, "t_s": 18.3, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 167.9}
-{"i": 5, "t_s": 22.5, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": true, "ms_total": 200.0}
-{"i": 6, "t_s": 26.7, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 253.4}
-{"i": 7, "t_s": 32.6, "command": "click the Turbo chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2014.9}
-{"i": 8, "t_s": 35.1, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 336.0}
-{"i": 9, "t_s": 39.2, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 255.8}
-{"i": 10, "t_s": 43.2, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 157.1}
-{"i": 11, "t_s": 49.2, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1994.8}
-{"i": 12, "t_s": 51.6, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 230.2}
-{"i": 13, "t_s": 55.9, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 347.3}
-{"i": 14, "t_s": 59.8, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 128.3}
-{"i": 15, "t_s": 66.0, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2088.2}
-{"i": 16, "t_s": 68.2, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 136.6}
-{"i": 17, "t_s": 72.8, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 641.9}
-{"i": 18, "t_s": 76.7, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 355.8}
-{"i": 19, "t_s": 82.6, "command": "click the Quiet chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2052.5}
-{"i": 20, "t_s": 84.9, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 175.5}
-{"i": 21, "t_s": 89.0, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 154.4}
-{"i": 22, "t_s": 93.4, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 389.1}
-{"i": 23, "t_s": 99.2, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2030.8}
-{"i": 24, "t_s": 101.5, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 141.5}
-{"i": 25, "t_s": 105.7, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": false, "ms_total": 251.2}
-{"i": 26, "t_s": 109.8, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 172.6}
-{"i": 27, "t_s": 115.8, "command": "click the Turbo chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2053.9}
-{"i": 28, "t_s": 118.3, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 374.3}
-{"i": 29, "t_s": 122.2, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 141.6}
-{"i": 30, "t_s": 126.4, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 134.3}
-{"i": 31, "t_s": 132.3, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 1895.1}
-{"i": 32, "t_s": 134.7, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 137.1}
-{"i": 33, "t_s": 139.1, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 386.3}
-{"i": 34, "t_s": 143.0, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 154.3}
-{"i": 35, "t_s": 148.9, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1866.5}
-{"i": 36, "t_s": 151.4, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 170.6}
-{"i": 37, "t_s": 156.0, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 622.4}
-{"i": 38, "t_s": 159.9, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 341.8}
-{"i": 39, "t_s": 165.8, "command": "click the Quiet chip", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 2162.6}
-{"i": 40, "t_s": 168.0, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 147.6}
-{"i": 41, "t_s": 172.2, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 178.8}
-{"i": 42, "t_s": 176.5, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 359.9}
-{"i": 43, "t_s": 182.5, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2125.5}
-{"i": 44, "t_s": 184.6, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 173.2}
-{"i": 45, "t_s": 188.8, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": true, "ms_total": 220.6}
-{"i": 46, "t_s": 192.9, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 127.5}
-{"i": 47, "t_s": 199.0, "command": "click the Turbo chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2034.4}
-{"i": 48, "t_s": 201.5, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 340.1}
-{"i": 49, "t_s": 205.5, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 260.6}
-{"i": 50, "t_s": 209.6, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 177.4}
-{"i": 51, "t_s": 215.6, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2003.6}
-{"i": 52, "t_s": 218.0, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 246.3}
-{"i": 53, "t_s": 222.2, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 347.5}
-{"i": 54, "t_s": 226.2, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 199.2}
-{"i": 55, "t_s": 232.4, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2161.6}
-{"i": 56, "t_s": 234.5, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 140.1}
-{"i": 57, "t_s": 239.2, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 660.1}
-{"i": 58, "t_s": 243.0, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 359.7}
-{"i": 59, "t_s": 248.9, "command": "click the Quiet chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2071.1}
-{"i": 60, "t_s": 251.2, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 173.9}
-{"i": 61, "t_s": 255.3, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 151.6}
-{"i": 62, "t_s": 259.7, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 338.2}
-{"i": 63, "t_s": 265.5, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2036.6}
-{"i": 64, "t_s": 267.8, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 154.0}
-{"i": 65, "t_s": 272.0, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": false, "ms_total": 255.0}
-{"i": 66, "t_s": 276.1, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 170.5}
-{"i": 67, "t_s": 282.1, "command": "click the Turbo chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2015.9}
-{"i": 68, "t_s": 284.7, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 384.5}
-{"i": 69, "t_s": 288.6, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 165.1}
-{"i": 70, "t_s": 292.7, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 134.9}
-{"i": 71, "t_s": 298.6, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 1911.3}
-{"i": 72, "t_s": 301.0, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 145.9}
-{"i": 73, "t_s": 305.4, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 332.7}
-{"i": 74, "t_s": 309.4, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 182.9}
-{"i": 75, "t_s": 315.4, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2007.3}
-{"i": 76, "t_s": 317.7, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 193.9}
-{"i": 77, "t_s": 322.2, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 560.1}
-{"i": 78, "t_s": 326.2, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 344.4}
-{"i": 79, "t_s": 332.2, "command": "click the Quiet chip", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 2188.0}
-{"i": 80, "t_s": 334.3, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 151.7}
-{"i": 81, "t_s": 338.5, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 128.7}
-{"i": 82, "t_s": 342.8, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 363.9}
-{"i": 83, "t_s": 348.7, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2082.4}
-{"i": 84, "t_s": 351.0, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 178.8}
-{"i": 85, "t_s": 355.2, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": true, "ms_total": 232.1}
-{"i": 86, "t_s": 359.2, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 141.0}
-{"i": 87, "t_s": 365.3, "command": "click the Turbo chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2048.9}
-{"i": 88, "t_s": 367.8, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 354.0}
-{"i": 89, "t_s": 371.7, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 123.8}
-{"i": 90, "t_s": 375.9, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 175.1}
-{"i": 91, "t_s": 381.9, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2019.5}
-{"i": 92, "t_s": 384.2, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 186.2}
-{"i": 93, "t_s": 388.6, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 375.1}
-{"i": 94, "t_s": 392.5, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 139.8}
-{"i": 95, "t_s": 398.5, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1922.8}
-{"i": 96, "t_s": 400.8, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 150.6}
-{"i": 97, "t_s": 405.5, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 601.0}
-{"i": 98, "t_s": 409.5, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 452.6}
-{"i": 99, "t_s": 415.1, "command": "click the Quiet chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1949.1}
-{"i": 100, "t_s": 417.5, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 128.8}
-{"i": 101, "t_s": 421.6, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 160.2}
-{"i": 102, "t_s": 426.0, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 350.0}
-{"i": 103, "t_s": 432.0, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2191.2}
-{"i": 104, "t_s": 434.1, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 161.6}
-{"i": 105, "t_s": 438.3, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": false, "ms_total": 208.1}
-{"i": 106, "t_s": 442.5, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 184.5}
-{"i": 107, "t_s": 448.5, "command": "click the Turbo chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2084.2}
-{"i": 108, "t_s": 450.9, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 321.1}
-{"i": 109, "t_s": 454.9, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 172.1}
-{"i": 110, "t_s": 459.1, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 163.1}
-{"i": 111, "t_s": 465.0, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 1980.9}
-{"i": 112, "t_s": 467.4, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 168.3}
-{"i": 113, "t_s": 471.7, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 339.5}
-{"i": 114, "t_s": 475.7, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 184.0}
-{"i": 115, "t_s": 481.6, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1959.2}
-{"i": 116, "t_s": 484.0, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 132.4}
-{"i": 117, "t_s": 488.6, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 586.9}
-{"i": 118, "t_s": 492.5, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 358.8}
-{"i": 119, "t_s": 498.5, "command": "click the Quiet chip", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 2196.1}
-{"i": 120, "t_s": 500.6, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 153.5}
-{"i": 121, "t_s": 504.8, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 137.3}
-{"i": 122, "t_s": 509.3, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 463.2}
-{"i": 123, "t_s": 515.0, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2084.8}
-{"i": 124, "t_s": 517.3, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 210.5}
-{"i": 125, "t_s": 521.5, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": true, "ms_total": 234.1}
-{"i": 126, "t_s": 525.7, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 218.1}
-{"i": 127, "t_s": 531.6, "command": "click the Turbo chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2063.5}
-{"i": 128, "t_s": 534.1, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 362.9}
-{"i": 129, "t_s": 538.0, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 147.5}
-{"i": 130, "t_s": 542.2, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 191.2}
-{"i": 131, "t_s": 548.3, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2092.1}
-{"i": 132, "t_s": 550.5, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 122.1}
-{"i": 133, "t_s": 554.9, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 378.4}
-{"i": 134, "t_s": 558.9, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 168.0}
-{"i": 135, "t_s": 564.9, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1998.5}
-{"i": 136, "t_s": 567.2, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 179.3}
-{"i": 137, "t_s": 571.8, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 607.3}
-{"i": 138, "t_s": 575.6, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 321.5}
-{"i": 139, "t_s": 581.5, "command": "click the Quiet chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1971.8}
-{"i": 140, "t_s": 583.8, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 205.8}
-{"i": 141, "t_s": 588.0, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 251.7}
-{"i": 142, "t_s": 592.3, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 354.6}
-{"i": 143, "t_s": 598.2, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2129.7}
-{"i": 144, "t_s": 600.5, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 170.6}
-{"i": 145, "t_s": 604.7, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": false, "ms_total": 216.9}
-{"i": 146, "t_s": 608.7, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 138.0}
-{"i": 147, "t_s": 614.8, "command": "click the Turbo chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2094.2}
-{"i": 148, "t_s": 617.3, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 414.8}
-{"i": 149, "t_s": 621.3, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 243.8}
-{"i": 150, "t_s": 625.4, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 166.4}
-{"i": 151, "t_s": 631.6, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 2206.4}
-{"i": 152, "t_s": 633.7, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 178.1}
-{"i": 153, "t_s": 638.0, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 357.9}
-{"i": 154, "t_s": 642.0, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 125.4}
-{"i": 155, "t_s": 648.0, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2039.5}
-{"i": 156, "t_s": 650.3, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 149.7}
-{"i": 157, "t_s": 654.9, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 594.2}
-{"i": 158, "t_s": 658.9, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 376.3}
-{"i": 159, "t_s": 664.6, "command": "click the Quiet chip", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 1998.0}
-{"i": 160, "t_s": 667.0, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 177.6}
-{"i": 161, "t_s": 671.1, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 148.0}
-{"i": 162, "t_s": 675.5, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 397.5}
-{"i": 163, "t_s": 681.5, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2178.2}
-{"i": 164, "t_s": 683.6, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 141.9}
-{"i": 165, "t_s": 687.8, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": true, "ms_total": 257.6}
-{"i": 166, "t_s": 691.9, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 159.1}
-{"i": 167, "t_s": 698.0, "command": "click the Turbo chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2135.7}
-{"i": 168, "t_s": 700.5, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 456.1}
-{"i": 169, "t_s": 704.4, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 154.2}
-{"i": 170, "t_s": 708.5, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 145.5}
-{"i": 171, "t_s": 714.6, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2041.3}
-{"i": 172, "t_s": 716.8, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 149.6}
-{"i": 173, "t_s": 721.3, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 398.0}
-{"i": 174, "t_s": 725.2, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 182.3}
-{"i": 175, "t_s": 731.2, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2022.6}
-{"i": 176, "t_s": 733.5, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 180.3}
-{"i": 177, "t_s": 738.1, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 638.2}
-{"i": 178, "t_s": 742.0, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 329.2}
-{"i": 179, "t_s": 747.7, "command": "click the Quiet chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1914.7}
-{"i": 180, "t_s": 750.1, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 157.3}
-{"i": 181, "t_s": 754.3, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 188.5}
-{"i": 182, "t_s": 758.7, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 376.1}
-{"i": 183, "t_s": 764.3, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1879.2}
-{"i": 184, "t_s": 766.8, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 184.0}
-{"i": 185, "t_s": 771.0, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": false, "ms_total": 222.4}
-{"i": 186, "t_s": 775.1, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 206.0}
-{"i": 187, "t_s": 781.2, "command": "click the Turbo chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2183.8}
-{"i": 188, "t_s": 783.7, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 419.5}
-{"i": 189, "t_s": 787.5, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 132.4}
-{"i": 190, "t_s": 791.7, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 164.6}
-{"i": 191, "t_s": 797.8, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 2079.1}
-{"i": 192, "t_s": 800.0, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 127.0}
-{"i": 193, "t_s": 804.5, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 434.6}
-{"i": 194, "t_s": 808.3, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 145.7}
-{"i": 195, "t_s": 814.4, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2040.0}
-{"i": 196, "t_s": 816.7, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 164.4}
-{"i": 197, "t_s": 821.2, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 592.3}
-{"i": 198, "t_s": 825.2, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 437.5}
-{"i": 199, "t_s": 830.9, "command": "click the Quiet chip", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 1943.4}
-{"i": 200, "t_s": 833.3, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 187.1}
-{"i": 201, "t_s": 837.5, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 162.9}
-{"i": 202, "t_s": 841.8, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 337.0}
-{"i": 203, "t_s": 847.8, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2243.0}
-{"i": 204, "t_s": 849.9, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 159.3}
-{"i": 205, "t_s": 854.2, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": true, "ms_total": 267.3}
-{"i": 206, "t_s": 858.3, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 251.3}
-{"i": 207, "t_s": 864.5, "command": "click the Turbo chip", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2205.7}
-{"i": 208, "t_s": 866.9, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 462.9}
-{"i": 209, "t_s": 870.7, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 154.4}
-{"i": 210, "t_s": 874.8, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 137.8}
-{"i": 211, "t_s": 881.0, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2184.8}
-{"i": 212, "t_s": 883.2, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 149.5}
-{"i": 213, "t_s": 887.6, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 410.3}
-{"i": 214, "t_s": 891.5, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 172.5}
-{"i": 215, "t_s": 897.6, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 2080.1}
-{"i": 216, "t_s": 899.8, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 197.4}
+{"i": 0, "t_s": 2.3, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 142.4}
+{"i": 1, "t_s": 6.4, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 118.7}
+{"i": 2, "t_s": 10.8, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 362.7}
+{"i": 3, "t_s": 15.2, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 603.2}
+{"i": 4, "t_s": 19.0, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 187.7}
+{"i": 5, "t_s": 23.2, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": true, "ms_total": 227.2}
+{"i": 6, "t_s": 27.2, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 145.7}
+{"i": 7, "t_s": 31.5, "command": "click the Turbo chip", "agent_status": "success", "fixture_changed": true, "ms_total": 238.9}
+{"i": 8, "t_s": 35.8, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 420.8}
+{"i": 9, "t_s": 39.7, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 136.1}
+{"i": 10, "t_s": 43.9, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 166.1}
+{"i": 11, "t_s": 48.8, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 950.5}
+{"i": 12, "t_s": 52.2, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 177.5}
+{"i": 13, "t_s": 56.5, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 365.8}
+{"i": 14, "t_s": 60.5, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 131.8}
+{"i": 15, "t_s": 65.4, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 907.9}
+{"i": 16, "t_s": 68.8, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 158.0}
+{"i": 17, "t_s": 73.4, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 529.8}
+{"i": 18, "t_s": 77.3, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 373.1}
+{"i": 19, "t_s": 81.4, "command": "click the Quiet chip", "agent_status": "success", "fixture_changed": true, "ms_total": 206.4}
+{"i": 20, "t_s": 85.4, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 120.7}
+{"i": 21, "t_s": 89.6, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 172.2}
+{"i": 22, "t_s": 94.0, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 337.1}
+{"i": 23, "t_s": 98.6, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 849.0}
+{"i": 24, "t_s": 102.1, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 151.7}
+{"i": 25, "t_s": 106.3, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": false, "ms_total": 200.0}
+{"i": 26, "t_s": 110.4, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 167.5}
+{"i": 27, "t_s": 114.6, "command": "click the Turbo chip", "agent_status": "success", "fixture_changed": true, "ms_total": 213.0}
+{"i": 28, "t_s": 118.9, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 328.8}
+{"i": 29, "t_s": 122.9, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 160.5}
+{"i": 30, "t_s": 127.0, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 142.4}
+{"i": 31, "t_s": 132.0, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 974.8}
+{"i": 32, "t_s": 135.3, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 154.9}
+{"i": 33, "t_s": 139.7, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 341.8}
+{"i": 34, "t_s": 143.7, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 170.5}
+{"i": 35, "t_s": 148.3, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 683.3}
+{"i": 36, "t_s": 152.0, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 118.7}
+{"i": 37, "t_s": 156.6, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 641.1}
+{"i": 38, "t_s": 160.5, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 357.9}
+{"i": 39, "t_s": 164.5, "command": "click the Quiet chip", "agent_status": "success", "fixture_changed": false, "ms_total": 244.7}
+{"i": 40, "t_s": 168.6, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 165.3}
+{"i": 41, "t_s": 172.8, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 124.8}
+{"i": 42, "t_s": 177.2, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 381.2}
+{"i": 43, "t_s": 181.8, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 869.1}
+{"i": 44, "t_s": 185.2, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 124.1}
+{"i": 45, "t_s": 189.5, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": true, "ms_total": 232.5}
+{"i": 46, "t_s": 193.6, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 138.7}
+{"i": 47, "t_s": 197.8, "command": "click the Turbo chip", "agent_status": "success", "fixture_changed": true, "ms_total": 253.8}
+{"i": 48, "t_s": 202.1, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 355.5}
+{"i": 49, "t_s": 206.0, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 142.3}
+{"i": 50, "t_s": 210.2, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 182.9}
+{"i": 51, "t_s": 215.1, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 944.8}
+{"i": 52, "t_s": 218.5, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 131.0}
+{"i": 53, "t_s": 222.9, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 366.3}
+{"i": 54, "t_s": 226.8, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 146.0}
+{"i": 55, "t_s": 231.8, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 909.6}
+{"i": 56, "t_s": 235.2, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 165.9}
+{"i": 57, "t_s": 239.8, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 609.6}
+{"i": 58, "t_s": 243.7, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 381.2}
+{"i": 59, "t_s": 247.7, "command": "click the Quiet chip", "agent_status": "success", "fixture_changed": true, "ms_total": 230.3}
+{"i": 60, "t_s": 251.8, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 120.5}
+{"i": 61, "t_s": 256.0, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 182.5}
+{"i": 62, "t_s": 260.3, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 352.3}
+{"i": 63, "t_s": 265.2, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1051.2}
+{"i": 64, "t_s": 268.4, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 167.1}
+{"i": 65, "t_s": 272.6, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": false, "ms_total": 202.0}
+{"i": 66, "t_s": 276.8, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 183.3}
+{"i": 67, "t_s": 281.0, "command": "click the Turbo chip", "agent_status": "success", "fixture_changed": true, "ms_total": 214.1}
+{"i": 68, "t_s": 285.2, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 339.0}
+{"i": 69, "t_s": 289.2, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 179.4}
+{"i": 70, "t_s": 293.4, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 154.4}
+{"i": 71, "t_s": 298.4, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 994.8}
+{"i": 72, "t_s": 301.7, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 158.5}
+{"i": 73, "t_s": 306.0, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 346.6}
+{"i": 74, "t_s": 310.0, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 136.4}
+{"i": 75, "t_s": 314.7, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 687.7}
+{"i": 76, "t_s": 318.3, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 138.1}
+{"i": 77, "t_s": 322.9, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 574.2}
+{"i": 78, "t_s": 327.0, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 488.8}
+{"i": 79, "t_s": 330.9, "command": "click the Quiet chip", "agent_status": "success", "fixture_changed": false, "ms_total": 248.8}
+{"i": 80, "t_s": 335.0, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 233.2}
+{"i": 81, "t_s": 339.1, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 145.2}
+{"i": 82, "t_s": 343.4, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 317.7}
+{"i": 83, "t_s": 348.1, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 891.6}
+{"i": 84, "t_s": 351.5, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 123.6}
+{"i": 85, "t_s": 355.8, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": true, "ms_total": 240.6}
+{"i": 86, "t_s": 359.9, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 167.8}
+{"i": 87, "t_s": 364.1, "command": "click the Turbo chip", "agent_status": "success", "fixture_changed": true, "ms_total": 197.0}
+{"i": 88, "t_s": 368.4, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 382.5}
+{"i": 89, "t_s": 372.4, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 140.9}
+{"i": 90, "t_s": 376.5, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 122.4}
+{"i": 91, "t_s": 381.5, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1018.1}
+{"i": 92, "t_s": 384.8, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 137.8}
+{"i": 93, "t_s": 389.2, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 385.2}
+{"i": 94, "t_s": 393.2, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 150.1}
+{"i": 95, "t_s": 398.1, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 933.9}
+{"i": 96, "t_s": 401.5, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 161.7}
+{"i": 97, "t_s": 406.1, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 612.7}
+{"i": 98, "t_s": 410.0, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 340.3}
+{"i": 99, "t_s": 414.0, "command": "click the Quiet chip", "agent_status": "success", "fixture_changed": true, "ms_total": 236.7}
+{"i": 100, "t_s": 418.1, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 143.1}
+{"i": 101, "t_s": 422.3, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 188.5}
+{"i": 102, "t_s": 426.6, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 360.8}
+{"i": 103, "t_s": 431.3, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 855.3}
+{"i": 104, "t_s": 434.8, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 180.6}
+{"i": 105, "t_s": 439.0, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": false, "ms_total": 222.9}
+{"i": 106, "t_s": 443.0, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 117.9}
+{"i": 107, "t_s": 447.3, "command": "click the Turbo chip", "agent_status": "success", "fixture_changed": true, "ms_total": 240.4}
+{"i": 108, "t_s": 451.5, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 333.8}
+{"i": 109, "t_s": 455.5, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 183.6}
+{"i": 110, "t_s": 459.7, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 173.8}
+{"i": 111, "t_s": 464.7, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 995.9}
+{"i": 112, "t_s": 468.0, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 174.1}
+{"i": 113, "t_s": 472.4, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 348.6}
+{"i": 114, "t_s": 476.3, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 134.5}
+{"i": 115, "t_s": 481.0, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 688.7}
+{"i": 116, "t_s": 484.6, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 139.9}
+{"i": 117, "t_s": 489.3, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 661.1}
+{"i": 118, "t_s": 493.2, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 365.4}
+{"i": 119, "t_s": 497.2, "command": "click the Quiet chip", "agent_status": "success", "fixture_changed": false, "ms_total": 205.2}
+{"i": 120, "t_s": 501.3, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 165.3}
+{"i": 121, "t_s": 505.4, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 148.0}
+{"i": 122, "t_s": 509.8, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 333.6}
+{"i": 123, "t_s": 514.5, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 893.9}
+{"i": 124, "t_s": 517.9, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 142.7}
+{"i": 125, "t_s": 522.2, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": true, "ms_total": 246.3}
+{"i": 126, "t_s": 526.2, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 166.1}
+{"i": 127, "t_s": 530.4, "command": "click the Turbo chip", "agent_status": "success", "fixture_changed": true, "ms_total": 193.8}
+{"i": 128, "t_s": 534.8, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 379.8}
+{"i": 129, "t_s": 538.7, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 167.3}
+{"i": 130, "t_s": 542.9, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 188.9}
+{"i": 131, "t_s": 547.8, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 963.8}
+{"i": 132, "t_s": 551.2, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 133.4}
+{"i": 133, "t_s": 555.6, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 384.3}
+{"i": 134, "t_s": 559.5, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 164.7}
+{"i": 135, "t_s": 564.4, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 926.0}
+{"i": 136, "t_s": 567.8, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 174.3}
+{"i": 137, "t_s": 572.4, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 610.2}
+{"i": 138, "t_s": 576.4, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 467.8}
+{"i": 139, "t_s": 580.4, "command": "click the Quiet chip", "agent_status": "success", "fixture_changed": true, "ms_total": 240.5}
+{"i": 140, "t_s": 584.4, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 137.8}
+{"i": 141, "t_s": 588.6, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 183.0}
+{"i": 142, "t_s": 593.0, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 353.1}
+{"i": 143, "t_s": 597.6, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 865.8}
+{"i": 144, "t_s": 601.1, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 169.9}
+{"i": 145, "t_s": 605.3, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": false, "ms_total": 216.9}
+{"i": 146, "t_s": 609.4, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 130.1}
+{"i": 147, "t_s": 613.6, "command": "click the Turbo chip", "agent_status": "success", "fixture_changed": true, "ms_total": 230.5}
+{"i": 148, "t_s": 617.9, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 346.1}
+{"i": 149, "t_s": 621.9, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 179.9}
+{"i": 150, "t_s": 626.0, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 169.7}
+{"i": 151, "t_s": 630.8, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 807.8}
+{"i": 152, "t_s": 634.3, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 172.8}
+{"i": 153, "t_s": 638.7, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 360.5}
+{"i": 154, "t_s": 642.6, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 125.3}
+{"i": 155, "t_s": 647.4, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 763.5}
+{"i": 156, "t_s": 651.0, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 144.5}
+{"i": 157, "t_s": 655.6, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 588.1}
+{"i": 158, "t_s": 659.5, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 376.8}
+{"i": 159, "t_s": 663.5, "command": "click the Quiet chip", "agent_status": "success", "fixture_changed": false, "ms_total": 264.7}
+{"i": 160, "t_s": 667.6, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 177.1}
+{"i": 161, "t_s": 671.8, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 144.5}
+{"i": 162, "t_s": 676.1, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 329.7}
+{"i": 163, "t_s": 680.8, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 904.5}
+{"i": 164, "t_s": 684.2, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 140.2}
+{"i": 165, "t_s": 688.4, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": true, "ms_total": 193.6}
+{"i": 166, "t_s": 692.5, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 155.3}
+{"i": 167, "t_s": 696.8, "command": "click the Turbo chip", "agent_status": "success", "fixture_changed": true, "ms_total": 207.9}
+{"i": 168, "t_s": 701.1, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 371.1}
+{"i": 169, "t_s": 705.0, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 151.8}
+{"i": 170, "t_s": 709.2, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 135.4}
+{"i": 171, "t_s": 714.2, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1035.6}
+{"i": 172, "t_s": 717.5, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 152.8}
+{"i": 173, "t_s": 721.8, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 319.2}
+{"i": 174, "t_s": 725.8, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 176.0}
+{"i": 175, "t_s": 730.8, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1015.3}
+{"i": 176, "t_s": 734.2, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 179.0}
+{"i": 177, "t_s": 738.8, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 630.9}
+{"i": 178, "t_s": 742.6, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 333.3}
+{"i": 179, "t_s": 746.7, "command": "click the Quiet chip", "agent_status": "success", "fixture_changed": true, "ms_total": 245.1}
+{"i": 180, "t_s": 750.8, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 142.5}
+{"i": 181, "t_s": 755.0, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 188.9}
+{"i": 182, "t_s": 759.3, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 374.6}
+{"i": 183, "t_s": 764.0, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 871.9}
+{"i": 184, "t_s": 767.4, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 181.2}
+{"i": 185, "t_s": 771.6, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": false, "ms_total": 221.1}
+{"i": 186, "t_s": 775.7, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 141.1}
+{"i": 187, "t_s": 780.0, "command": "click the Turbo chip", "agent_status": "success", "fixture_changed": true, "ms_total": 249.3}
+{"i": 188, "t_s": 784.3, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 416.5}
+{"i": 189, "t_s": 788.2, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 130.5}
+{"i": 190, "t_s": 792.4, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 166.0}
+{"i": 191, "t_s": 797.2, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": false, "ms_total": 872.1}
+{"i": 192, "t_s": 800.7, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 176.4}
+{"i": 193, "t_s": 805.0, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 356.0}
+{"i": 194, "t_s": 809.0, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 136.0}
+{"i": 195, "t_s": 813.8, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 764.9}
+{"i": 196, "t_s": 817.3, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 152.7}
+{"i": 197, "t_s": 822.0, "command": "open the View menu and choose Compact mode", "agent_status": "success", "fixture_changed": true, "ms_total": 652.2}
+{"i": 198, "t_s": 825.8, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 376.2}
+{"i": 199, "t_s": 829.8, "command": "click the Quiet chip", "agent_status": "success", "fixture_changed": false, "ms_total": 210.0}
+{"i": 200, "t_s": 834.0, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 178.8}
+{"i": 201, "t_s": 838.1, "command": "toggle Enable notifications", "agent_status": "success", "fixture_changed": true, "ms_total": 161.1}
+{"i": 202, "t_s": 842.4, "command": "select High", "agent_status": "success", "fixture_changed": true, "ms_total": 330.0}
+{"i": 203, "t_s": 847.2, "command": "click the star icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 902.8}
+{"i": 204, "t_s": 850.5, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 137.7}
+{"i": 205, "t_s": 854.8, "command": "scroll down in the list", "agent_status": "success", "fixture_changed": true, "ms_total": 253.9}
+{"i": 206, "t_s": 858.9, "command": "click Save draft", "agent_status": "success", "fixture_changed": true, "ms_total": 173.0}
+{"i": 207, "t_s": 863.1, "command": "click the Turbo chip", "agent_status": "success", "fixture_changed": true, "ms_total": 202.5}
+{"i": 208, "t_s": 867.4, "command": "type soak test into the Note field", "agent_status": "success", "fixture_changed": true, "ms_total": 388.2}
+{"i": 209, "t_s": 871.4, "command": "toggle Auto-save", "agent_status": "success", "fixture_changed": true, "ms_total": 216.0}
+{"i": 210, "t_s": 875.5, "command": "click Apply", "agent_status": "success", "fixture_changed": true, "ms_total": 129.5}
+{"i": 211, "t_s": 880.5, "command": "click the blue circle", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1045.4}
+{"i": 212, "t_s": 883.8, "command": "select High", "agent_status": "success", "fixture_changed": false, "ms_total": 140.6}
+{"i": 213, "t_s": 888.2, "command": "select Low", "agent_status": "success", "fixture_changed": true, "ms_total": 329.5}
+{"i": 214, "t_s": 892.2, "command": "press Add one", "agent_status": "success", "fixture_changed": true, "ms_total": 171.9}
+{"i": 215, "t_s": 897.1, "command": "click the heart icon", "agent_status": "unconfirmed", "fixture_changed": true, "ms_total": 1002.5}

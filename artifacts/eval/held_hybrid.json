@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "kind": "eval_held_hybrid",
- "pawdive": "0.1.0",
- "created_utc": "2026-12-15T01:34:56Z",
+ "pawdive": "0.2.0",
+ "created_utc": "2026-12-15T06:44:26Z",
  "git": {
-  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
-  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
-  "dirty": false
+  "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
+  "tree": "535119b5e639a54cc25e556243758a07b310e9cd",
+  "dirty": true
  },
- "source_digest": "48e3429ea719f71314ba",
- "config_digest": "d42b912fc9483f42",
+ "source_digest": "cc1eb0deca3d4521a7d4",
+ "config_digest": "557ee020dcc51011",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
- "provider": "qwen3vl-2b-q4",
+ "provider": "qwen3vl-2b-q4-lean",
  "is_fake": false,
- "load_ms": 2272,
+ "load_ms": 1654,
  "gpu_offload": {
   "cuda_device_seen": true,
   "layers": [
@@ -35,6 +35,16 @@
   "n": 12,
   "success": 11
  },
+ "gesture": {
+  "n": 0,
+  "success": 0
+ },
+ "routes": {
+  "fast": 27,
+  "text": 1,
+  "visual": 14,
+  "noop": 0
+ },
  "multi_step": {
   "n": 6,
   "success": 6,
@@ -49,73 +59,80 @@
  "ms_to_first_action": {
   "fast": {
    "n": 12,
-   "min": 73.0,
-   "p50": 82.4,
-   "p90": 129.4,
-   "p95": 130.9,
-   "max": 130.9,
-   "mean": 97.3
+   "min": 68.1,
+   "p50": 75.1,
+   "p90": 93.1,
+   "p95": 104.8,
+   "max": 104.8,
+   "mean": 82.6
   },
   "visual_only": {
    "n": 12,
-   "min": 1606.0,
-   "p50": 1690.0,
-   "p90": 1951.2,
-   "p95": 1990.2,
-   "max": 1990.2,
-   "mean": 1772.2
+   "min": 132.7,
+   "p50": 635.7,
+   "p90": 825.0,
+   "p95": 1434.6,
+   "max": 1434.6,
+   "mean": 684.3
+  },
+  "gesture": {
+   "n": 0
   },
   "multi_step": {
    "n": 6,
-   "min": 71.9,
-   "p50": 85.8,
-   "p90": 1853.4,
-   "p95": 1853.4,
-   "max": 1853.4,
-   "mean": 670.4
+   "min": 82.7,
+   "p50": 85.3,
+   "p90": 895.0,
+   "p95": 895.0,
+   "max": 895.0,
+   "mean": 318.6
   }
  },
  "ms_total": {
   "fast": {
    "n": 12,
-   "min": 141.8,
-   "p50": 237.0,
-   "p90": 538.0,
-   "p95": 615.3,
-   "max": 615.3,
-   "mean": 325.3
+   "min": 133.2,
+   "p50": 221.4,
+   "p90": 618.2,
+   "p95": 621.0,
+   "max": 621.0,
+   "mean": 304.4
   },
   "visual_only": {
    "n": 12,
-   "min": 1670.0,
-   "p50": 1806.8,
-   "p90": 2085.4,
-   "p95": 2115.4,
-   "max": 2115.4,
-   "mean": 1885.0
+   "min": 220.5,
+   "p50": 753.3,
+   "p90": 942.6,
+   "p95": 1544.9,
+   "max": 1544.9,
+   "mean": 798.3
+  },
+  "gesture": {
+   "n": 0
   },
   "multi_step": {
    "n": 6,
-   "min": 471.6,
-   "p50": 660.8,
-   "p90": 3647.4,
-   "p95": 3647.4,
-   "max": 3647.4,
-   "mean": 1393.1
+   "min": 350.1,
+   "p50": 622.1,
+   "p90": 1605.3,
+   "p95": 1605.3,
+   "max": 1605.3,
+   "mean": 790.4
   }
  },
- "inference_calls": 30,
+ "inference_calls": 15,
  "dispatches": 42,
  "harness_rearms": 0,
- "gpu_peak_total_mib": 4967,
- "gpu_max_temp_c": 78,
- "thermal_pauses": 2,
- "thermal_pause_s": 4.0,
+ "gpu_idle_before_mib": 2043,
+ "gpu_peak_total_mib": 4390,
+ "gpu_max_temp_c": 72,
+ "thermal_pauses": 0,
+ "thermal_pause_s": 0.0,
  "failed_tasks": [
   {
    "task": "held1-V2",
    "agent_status": "unconfirmed",
-   "detail": "done. the screen changed where the model pointed, which shows the click did something, not that it hit the right thing",
+   "detail": "done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing",
    "missing": {
     "canvas.icons.ico_paw": true
    },

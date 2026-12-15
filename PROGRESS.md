@@ -1,87 +1,115 @@
 # Progress
 
-Living status for PawDive (v0.2.0 in progress, v0.1.0 below). Newest state at the top. If you're resuming: read this, then
+Living status for PawDive. v0.2.0 is the current release; v0.1.0's section is kept below it. Newest state at the top. If you're resuming: read this, then
 `DECISIONS.md`, then `git status`, then `artifacts/tmp/bakeoff_run.log` if a bake-off was in flight.
 
-## Round 2 (in flight): beat Dexter-1, sky's ask on 2026-12-14
+## Round 2 (done): v0.2.0, measured against Dexter-1. sky's ask on 2026-12-14: "make ours beat dexter-1"
 
-Status of this section: work in progress. The v0.1.0 release evidence below is for commit `3f9aae5` and goes stale
-the moment source under `pawdive/` or `fixtures/` changes, which this round does. It gets re-run at the end.
+**Release verifier: PASS, 15 of 15 gates** (`artifacts/release/verify.json`, source digest `cc1eb0deca3d4521a7d4`,
+code frozen at commit `e7eff0e`, model `qwen3vl-2b-q4-lean`). Write-up with every table: `artifacts/FINAL_REPORT.md`.
+Nothing pushed, nothing published, nobody told. That's sky's call.
 
-What's set up (nothing here is in the evidence digest):
+### Head to head, fresh held-out tasks (hardware-measured, same machine, same fixture, same judge)
+
+48 tasks written for this round that neither system had been run on. Dexter-1 0.8B ran through its own server and
+session code, with a scripted planner doing what their guide gives a planning model (D35).
+`artifacts/eval/fresh_hybrid.*` and `artifacts/rival/dexter_fresh.json`, both at the same source digest.
+
+| slice | PawDive 0.2.0 | Dexter-1 | PawDive first action p50 | Dexter-1 first action p50 |
+|---|---|---|---|---|
+| all 48 | **45** | 43 | 209 ms | 1183 ms |
+| accessible controls (12) | **12** | 10 | 82 ms | 1923 ms |
+| visual-only clicks (15) | 14 | **15** | 630 ms | 1068 ms |
+| gestures (14) | **13** | 12 | 627 ms | 1102 ms |
+| multi-step (7) | 6 | 6 | 129 ms | 1591 ms |
+
+|  | PawDive 0.2.0 | Dexter-1 |
+|---|---|---|
+| GPU memory at peak, over idle | 2368 MiB | 2483 MiB |
+| model load | 1.8 s | 19.1 s (21.2 s to first session) |
+| one model call, p50 | 475.5 ms | 478.1 ms |
+| model files on disk | 1481 MiB | 4250 MiB |
+| types text | yes | no (the planner did it) |
+| gate between model and mouse | yes | no |
+
+The honest scoreboard:
+- **Ahead**: total passes, accessible controls, gestures, time to first action in every slice, total task time,
+  load time, disk, and it has a policy gate and says "unconfirmed" when it only knows the screen changed.
+- **Level**: multi-step (6/7 each), time per model call (3 ms apart), GPU memory (115 MiB apart, call it even).
+- **Behind**: visual-only click accuracy, 14/15 against 15/15. The miss is "click the yellow star icon" with a
+  second star on screen at 1.2x scale. Dexter got it. PawDive clicked a decoy and said "unconfirmed", which
+  is the right thing to say and still the wrong star. Same family of miss as dev2-V2 (large paw vs small paw),
+  which has been failing since v0.1.0. Look-alikes are the open problem.
+- **Both missed**: dragging the slider to the right end in the 1.2x layout. PawDive reported "unknown" for it.
+- Dexter's other misses: typed into the wrong field once (clicked the neighbouring field), didn't get the card onto
+  the tray once, and didn't scroll the list in two tasks.
+
+Read the 45 vs 43 with care. It's two tasks out of 48, on PawDive's own fixture, and a third of the tasks are
+accessible controls where PawDive doesn't use a model at all. The like-for-like slices (visual-only + gestures)
+come out 27 to 27. What's not close is the time: PawDive is on the target in a bit over half the time on those
+slices and more than ten times sooner on accessible controls. And the other way round: Dexter's fast attention path is
+Linux-only, so on the setup it was built for its calls would be several times quicker than what was measured here.
+
+### What changed to get there (DECISIONS D30 to D37)
+
+- Text tier: a painted label is read with Windows' own OCR before any model is asked (about 0.1 s).
+- Focused look: picture targets get one model call on a crop of what accessibility can't see, at 576 image
+  tokens, with the answer prefilled. Warm visual first action p50 went 1.9 s -> 0.58 s.
+- Gestures: right-click, double-click, hover, drag and drop, slider to an end. v0.1.0 had none of them.
+- 8-bit projector and 8-bit attention cache: same answers on the dev screenshots, about 585 MiB less.
+  The bake-off (re-run with 7 candidates) picks that setup.
+- The gate reads what is painted under a press when accessibility has no name for it, so a drawn
+  "Delete all" is refused no matter who proposed the click.
+- Warm-up call when a window is armed, so the first real command doesn't pay for it.
+
+### Release numbers, v0.2.0 (hardware-measured, RTX 4060 Laptop, real model, real SendInput)
+
+- Tests: 313 passed, 0 skipped. Adversarial: 30/30, 0 prohibited dispatches.
+- Fresh held-out: 45/48. Said "verified" and was wrong: 0. Said "unconfirmed" and was wrong: 2 (the yellow star, twice).
+- v0.1.0 held-out set, run again on this build: 29/30 (same as v0.1.0, same miss).
+- Dev: hybrid 50/51, sequential baseline 44/51.
+- Held-out speech (synthetic voices): 9/10.
+- Stop p95 0.71 ms, 36/36 stops landed mid-task, 4/4 real key presses. Capture 15 FPS at 1920x1080.
+- Accessible first action p50 122 ms (timing bench). Warm visual first action p50 583 ms, p95 1577 ms.
+- GPU peak, whole GPU with the desktop on it: 4396 MiB (v0.1.0: 4967).
+- 15-minute soak: 216/216 tasks, no crash, max 65 C.
+
+### Things to know about this evidence
+
+- The release suite ran twice. The first run (commit `d77abf5`) passed 14 of 15: the stop benchmark counted a click
+  that had finished *before* Stop was pressed as a late one, because the model call got faster than the bench's
+  delay. The fix is in the bench and the gate only, no agent code (D37), but any change under `pawdive/` makes
+  evidence stale, so everything ran again, the held-out sets included. Fresh was 45/48 both times, same three
+  misses. Both runs are in `artifacts/eval/fresh_runs.jsonl`; the first run's files are in
+  `artifacts/eval/first_run_d77abf5/`.
+- The fresh family has now been seen. Anything tuned from here needs a new held-out family before it can claim
+  anything. Don't tune on fresh0-3.
+- Dexter-1 was run once on fresh (`scripts/experiments/rival_dexter.py --family fresh`), after PawDive's code was
+  frozen. Its dev and practice runs are in `artifacts/rival/` too.
+- Timings move with GPU temperature. The same fresh tasks gave a model-call p50 of 345 ms in the first run and
+  476 ms in the second.
+
+### If there's a round 3
+
+1. Look-alikes (yellow star vs star, large paw vs small paw). MAI-UI's 4-bit build gets all 200 dev targets in the
+   bake-off including these, at about a quarter more time per call. Options worth measuring on dev: that model for
+   targets with a colour or size word in them; or a second, zoomed look only for those.
+2. The slider at 1.2x that both systems missed. Not looked into on purpose (it's held-out). Reproduce it on a dev
+   layout at that scale first.
+3. A new held-out family (new seed in `fixtures/variants.py`) before measuring either.
+
+## Round 2 setup notes (how Dexter-1 is wired in; none of it is in the evidence digest)
+
 - Dexter-1 0.8B weights in `models/dexter-1-0.8b/` (revision `145b45ae`, sha256 of the safetensors checked against
   the Hub's own). Their code cloned to `runtime/dexter/repo` (`959f53a`), their server env in `runtime/dexter/venv`
   (Python 3.13, torch 2.10 cu128), built the way their README says to for Windows. All git-ignored.
 - `rivals/dexter/worker.py`: Windows capture + SendInput for their session code (they ship a mac client only).
   `rivals/dexter/serve.py`: their server on loopback from the local weights, no network.
 - `scripts/experiments/rival_dexter.py`: runs Dexter over our task manifests, scored by the fixture side channel.
-  It plays planner for Dexter per their own prompting guide (one gesture per instruction, quoted labels, typing done for it).
+- First pass on the 40 v0.1.0 dev tasks, before any round-two work: PawDive 39/40, Dexter 35/40; PawDive lost on
+  visual-click latency (1.7 s vs 1.0 s), GPU memory (3.1 vs 2.5 GB) and had no gestures. `artifacts/rival/dexter_dev.json`.
 
-First numbers, dev tasks, same machine (`artifacts/rival/dexter_dev.json`, hardware-measured):
-
-| dev tasks | PawDive v0.1.0 | Dexter-1 + scripted planner |
-|---|---|---|
-| all | 39/40 | 35/40 |
-| accessible | 15/15, first action p50 84 ms | 13/15, p50 1.3 s |
-| visual-only | 16/17, first action p50 1.7 s | 16/17, p50 1.0 s |
-| multi-step | 8/8 | 6/8 |
-| GPU memory over idle | about 3.1 GB | about 2.5 GB |
-
-Caveat that cuts in Dexter's favour: on Windows its server has no fast attention path (their dependency is
-Linux-only), so a model call takes about 440 ms here against the 133 ms it is designed around.
-
-So where PawDive lost on that first pass: visual-only click latency, GPU memory, and gestures (no drag, right-click, hover).
-
-### Round 2 state (update this as it moves; nothing below is committed yet)
-
-Done in source, checked on dev tasks only:
-- **Text tier** (`pawdive/perception/text.py`, D31): Windows' own recogniser reads labels inside the parts of the
-  window UIA can't see into. Sits between UIA and the model. Painted chips, toggles, export tiles: about 0.1-0.2 s
-  to first action, no model call. An exact read is trusted like a UIA name ("success", not "unconfirmed").
-- **Focused look + answer prefill** (D30): picture targets get the model shown only the UIA-blind region at 576
-  image tokens, with the tool-call head pre-written so it only emits `x, y`. About 0.33 s per call.
-  Targets worded as labelled controls still get the whole window at 1024 tokens plus the second look.
-- Dev tasks after those two (40 original tasks): 39/40, visual-only first action p50 545 ms (was 1690), total 612 ms.
-  The miss is still dev2-V2 (large paw vs small paw look-alike).
-- **Gestures** (D33): `right_click`, `hover`, `drag` in schema, gate, executor, parser, controller. Drags to an edge
-  ("all the way to the right") ask the model for the handle. Drag and drop finds both ends (UIA, reader, model).
-- **Fixture**: gesture tiles (slider, card + tray, folder, info icon, right-click pins) and a painted "Delete all"
-  tile. `dev4` = gesture practice layout (11 tasks, 11/11 first run). `trap0` = policy tests only.
-  `fresh0-3` = round two's held-out family, 48 tasks, seeded shuffles, two themes nothing else uses. NOT RUN YET.
-  It gets run once per system on the frozen code, never looked at for tuning.
-- **Gate reads painted labels** (D34): for a press on anything UIA has no name for, the gate reads the pixels under
-  the pointer and refuses if they say something risky. Applies to every source of proposals, drags' both ends too.
-- **Warm-up at arm**: one throwaway model call when a session is armed (logged as `warmup`, never parsed into an action).
-- **Lean model setup** (D32): `qwen3vl-2b-q4-lean` = same weights + Qwen's own 8-bit projector, plus 8-bit KV cache.
-  VRAM probe: loaded +2233 MiB / peak +2349 over idle, against +2793 / +2933 before. Accuracy check on the labelled
-  dev screenshots: `scripts/experiments/lean_check.py`, result in `artifacts/tmp/lean_check.jsonl` (was running when
-  this was written). Only switch `selected` in `config/default.toml` if it holds.
-- Scoring: a tooltip that pops up in passing (`canvas.tip`) isn't an error unless the task was the hover (both harnesses).
-- New tests: `tests/test_text_and_gestures.py` (45, pass), `tests/test_integration_gestures.py` (18, pass),
-  `tests/test_integration_gestures_model.py` (not run yet). 4 new adversarial cases (not run yet).
-
-Checked since (all hardware-measured, this machine, dev material only):
-- Lean check: same 79/81 and 198/200 as the old setup, same misses, 2941 -> 2356 MiB peak over idle (D32).
-- Bake-off re-run with 7 candidates (D36): **qwen3vl-2b-q4-lean selected** (196/200, 803 ms p50, lowest memory).
-  `config/default.toml` now selects it.
-- Dev tasks on the final config (51 tasks incl. the gesture layout): **50/51**. Accessible 15/15 (first action p50 83 ms),
-  visual-only 18/19 (569 ms), gestures 7/7 (579 ms), multi-step 10/10. Said verified and was wrong: 0.
-  GPU peak 2319 MiB over idle, model load 2.0 s. The miss is dev2-V2, the large-paw look-alike, same as v0.1.0.
-- Dexter-1 on the gesture practice layout (`artifacts/rival/dexter_dev4.json`): 11/11 as well, 1.4 to 5.5 s per task
-  against PawDive's 0.6 to 1.4 s. So its gesture plumbing in our runner works and the fresh run will be a fair fight.
-- New adversarial cases pass (painted delete by name, by model, by direct proposal; bad drags; stop mid-drag).
-- Hover is verified by where the pointer rests (D33), not by the screen changing.
-
-Still to do, in order:
-1. Full `pytest` green on the final config (running when this was written: `artifacts/tmp/pytest_r2.log`).
-2. Commit source + docs (the verifier wants a clean tree), then `python -m pawdive bench release` ONCE. It runs
-   held and fresh at the end. If it has to be re-run after a source change, say so in the report: the fresh
-   ledger (`artifacts/eval/fresh_runs.jsonl`) will show it.
-3. `python scripts/experiments/rival_dexter.py --family fresh` ONCE, then rebuild the report
-   (`python -m pawdive report` or whatever `write_final_report` is hooked to) so the head-to-head table fills in.
-4. Update the numbers in this file and README, commit the evidence. Local commits only, no AI trailers.
-
-## Where things stand
+## v0.1.0 (the previous release, commit `3f9aae5`. its evidence files have since been overwritten by v0.2.0's; git has them)
 
 **Release verifier: PASS, 15 of 15 gates** (`artifacts/release/verify.json`, source digest `48e3429ea719f71314ba`,
 code frozen at commit `3f9aae5`). Full write-up: `artifacts/FINAL_REPORT.md`.
@@ -156,7 +184,7 @@ Full table in `artifacts/bakeoff/summary.md`. The pick changed once after a floa
 2. Read spoken free-form requests back before acting, or refuse them when no control name matched.
 3. Look-alike targets far from the first guess (the paw case): needs more than a crop around the first answer.
 4. Human speech and a live microphone. Real-application mode on something disposable.
-5. Look at Dexter-1 0.8B as the clicking model (noted 2026-12-14, sky's pointer, nothing downloaded or run yet).
+5. ~~Look at Dexter-1 0.8B as the clicking model~~ Done as a head-to-head in round 2 (top of this file). Not adopted as PawDive's model. Notes from when it was first flagged:
    - Where: https://huggingface.co/SteelmanLabs/Dexter-1-0.8B, code at github.com/Steelman-Labs/dexter,
      announced in https://x.com/steelmanlabs/status/2132577009947553846 ("let us know if you're building
      an open source version of Skydive").

@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "kind": "demo",
- "pawdive": "0.1.0",
- "created_utc": "2026-12-15T01:18:44Z",
+ "pawdive": "0.2.0",
+ "created_utc": "2026-12-15T06:28:38Z",
  "git": {
-  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
-  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
-  "dirty": false
+  "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
+  "tree": "535119b5e639a54cc25e556243758a07b310e9cd",
+  "dirty": true
  },
- "source_digest": "48e3429ea719f71314ba",
- "config_digest": "d42b912fc9483f42",
+ "source_digest": "cc1eb0deca3d4521a7d4",
+ "config_digest": "557ee020dcc51011",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
- "provider": "qwen3vl-2b-q4",
+ "provider": "qwen3vl-2b-q4-lean",
  "is_fake": false,
  "gpu_offload": {
   "cuda_device_seen": true,
@@ -36,8 +36,8 @@
     "checks.chk_notify": true
    },
    "ok": true,
-   "ms_to_first_action": 91.8,
-   "ms_total": 159.8
+   "ms_to_first_action": 68.6,
+   "ms_total": 137.7
   },
   {
    "step": "typed, text entry",
@@ -51,8 +51,8 @@
     "text.txt_note": "hello from pawdive"
    },
    "ok": true,
-   "ms_to_first_action": 81.7,
-   "ms_total": 416.1
+   "ms_to_first_action": 82.2,
+   "ms_total": 416.5
   },
   {
    "step": "typed, visual only (no accessibility info)",
@@ -66,14 +66,14 @@
     "canvas.icons.ico_star": true
    },
    "ok": true,
-   "ms_to_first_action": 1749.4,
-   "ms_total": 1884.1
+   "ms_to_first_action": 297.7,
+   "ms_total": 414.0
   },
   {
    "step": "typed, multi-step mixed",
    "command": "select High then click the Turbo chip and click Apply",
    "heard": null,
-   "agent_status": "unconfirmed",
+   "agent_status": "success",
    "expected_change": {
     "radio": "rad_high",
     "canvas.mode": "chip_turbo",
@@ -85,8 +85,8 @@
     "canvas.mode": "chip_turbo"
    },
    "ok": true,
-   "ms_to_first_action": 81.5,
-   "ms_total": 2413.7
+   "ms_to_first_action": 81.0,
+   "ms_total": 685.3
   },
   {
    "step": "spoken (synthetic wav, streaming recogniser)",
@@ -100,16 +100,16 @@
     "compact": true
    },
    "ok": true,
-   "ms_to_first_action": 66.3,
-   "ms_total": 599.4
+   "ms_to_first_action": 107.0,
+   "ms_total": 639.6
   },
   {
    "step": "stop mid-typing, then rearm",
    "command": "(stop hotkey path)",
    "agent_status": "stopped",
    "ok": true,
-   "stop_ms": 1.125,
-   "typed_before_stop": 21,
+   "stop_ms": 0.015,
+   "typed_before_stop": 20,
    "typed_after_stop": 0,
    "command_while_paused": "rejected",
    "command_after_rearm": "success"

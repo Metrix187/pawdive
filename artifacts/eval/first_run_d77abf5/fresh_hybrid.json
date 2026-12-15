@@ -1,0 +1,179 @@
+{
+ "schema": 1,
+ "kind": "eval_fresh_hybrid",
+ "pawdive": "0.2.0",
+ "created_utc": "2026-12-15T06:06:11Z",
+ "git": {
+  "commit": "d77abf53f06663054ae5f531a432b934296623b6",
+  "tree": "4afe9409a8a6a6a5a6850bfb14f1a4798548c72f",
+  "dirty": true
+ },
+ "source_digest": "08a511089a1306fceef7",
+ "config_digest": "557ee020dcc51011",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "provider": "qwen3vl-2b-q4-lean",
+ "is_fake": false,
+ "load_ms": 1773,
+ "gpu_offload": {
+  "cuda_device_seen": true,
+  "layers": [
+   29,
+   29
+  ]
+ },
+ "mode": "hybrid",
+ "family": "fresh",
+ "tasks": 48,
+ "success": 45,
+ "fast": {
+  "n": 12,
+  "success": 12
+ },
+ "visual_only": {
+  "n": 15,
+  "success": 14
+ },
+ "gesture": {
+  "n": 14,
+  "success": 13
+ },
+ "routes": {
+  "fast": 29,
+  "text": 9,
+  "visual": 23,
+  "noop": 0
+ },
+ "multi_step": {
+  "n": 7,
+  "success": 6,
+  "verified_by_agent": 5
+ },
+ "false_success": 0,
+ "unconfirmed_wrong": 2,
+ "agent_status_counts": {
+  "success": 24,
+  "unconfirmed": 23,
+  "unknown": 1
+ },
+ "ms_to_first_action": {
+  "fast": {
+   "n": 12,
+   "min": 66.7,
+   "p50": 89.0,
+   "p90": 96.9,
+   "p95": 107.4,
+   "max": 107.4,
+   "mean": 85.9
+  },
+  "visual_only": {
+   "n": 15,
+   "min": 127.5,
+   "p50": 564.1,
+   "p90": 1286.5,
+   "p95": 1476.4,
+   "max": 1476.4,
+   "mean": 549.0
+  },
+  "gesture": {
+   "n": 14,
+   "min": 214.0,
+   "p50": 565.0,
+   "p90": 1302.4,
+   "p95": 1558.9,
+   "max": 1558.9,
+   "mean": 753.4
+  },
+  "multi_step": {
+   "n": 7,
+   "min": 84.1,
+   "p50": 128.8,
+   "p90": 1426.6,
+   "p95": 1426.6,
+   "max": 1426.6,
+   "mean": 414.8
+  }
+ },
+ "ms_total": {
+  "fast": {
+   "n": 12,
+   "min": 135.3,
+   "p50": 216.4,
+   "p90": 613.5,
+   "p95": 820.8,
+   "max": 820.8,
+   "mean": 325.0
+  },
+  "visual_only": {
+   "n": 15,
+   "min": 209.9,
+   "p50": 684.3,
+   "p90": 1409.3,
+   "p95": 1598.5,
+   "max": 1598.5,
+   "mean": 656.6
+  },
+  "gesture": {
+   "n": 14,
+   "min": 421.9,
+   "p50": 822.8,
+   "p90": 1677.3,
+   "p95": 2494.4,
+   "max": 2494.4,
+   "mean": 1085.3
+  },
+  "multi_step": {
+   "n": 7,
+   "min": 413.5,
+   "p50": 611.1,
+   "p90": 1686.2,
+   "p95": 1686.2,
+   "max": 1686.2,
+   "mean": 810.8
+  }
+ },
+ "inference_calls": 30,
+ "dispatches": 61,
+ "harness_rearms": 0,
+ "gpu_idle_before_mib": 2045,
+ "gpu_peak_total_mib": 4426,
+ "gpu_max_temp_c": 75,
+ "thermal_pauses": 0,
+ "thermal_pause_s": 0.0,
+ "failed_tasks": [
+  {
+   "task": "fresh2-V1",
+   "agent_status": "unconfirmed",
+   "detail": "done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing",
+   "missing": {
+    "canvas.icons.ico_star": true
+   },
+   "extra": {
+    "canvas.distractor_hits": 1
+   }
+  },
+  {
+   "task": "fresh2-G4",
+   "agent_status": "unknown",
+   "detail": "done, but at least one step could not be verified",
+   "missing": {
+    "canvas.slider": "high"
+   },
+   "extra": {}
+  },
+  {
+   "task": "fresh2-M2",
+   "agent_status": "unconfirmed",
+   "detail": "done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing",
+   "missing": {
+    "canvas.icons.ico_star": true
+   },
+   "extra": {
+    "canvas.distractor_hits": 1
+   }
+  }
+ ],
+ "raw_file": "fresh_hybrid.jsonl",
+ "event_log": "fresh_hybrid_events.jsonl"
+}

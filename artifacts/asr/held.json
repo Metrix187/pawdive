@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "kind": "asr_held",
- "pawdive": "0.1.0",
- "created_utc": "2026-12-15T01:35:50Z",
+ "pawdive": "0.2.0",
+ "created_utc": "2026-12-15T06:46:30Z",
  "git": {
-  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
-  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
-  "dirty": false
+  "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
+  "tree": "535119b5e639a54cc25e556243758a07b310e9cd",
+  "dirty": true
  },
- "source_digest": "48e3429ea719f71314ba",
- "config_digest": "d42b912fc9483f42",
+ "source_digest": "cc1eb0deca3d4521a7d4",
+ "config_digest": "557ee020dcc51011",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
- "provider": "qwen3vl-2b-q4",
+ "provider": "qwen3vl-2b-q4-lean",
  "is_fake": false,
- "load_ms": 2276,
+ "load_ms": 1865,
  "gpu_offload": {
   "cuda_device_seen": true,
   "layers": [
@@ -24,7 +24,7 @@
   ]
  },
  "asr": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder)",
- "asr_load_ms": 1927,
+ "asr_load_ms": 1768,
  "endpoint_silence_s": 0.6,
  "audio": "SYNTHETIC speech from the Windows SAPI voices, replayed from wav at real-time pace. not a human, not a live mic.",
  "family": "held",
@@ -36,21 +36,21 @@
  "unconfirmed_wrong": 1,
  "speech_end_to_final_ms": {
   "n": 10,
-  "min": 1041.2,
-  "p50": 1116.4,
-  "p90": 1252.5,
-  "p95": 1507.1,
-  "max": 1507.1,
-  "mean": 1170.7
+  "min": 1040.0,
+  "p50": 1119.1,
+  "p90": 1251.2,
+  "p95": 1504.3,
+  "max": 1504.3,
+  "mean": 1170.2
  },
  "final_to_first_action_ms": {
   "n": 10,
-  "min": 83.4,
-  "p50": 153.1,
-  "p90": 2024.6,
-  "p95": 2072.9,
-  "max": 2072.9,
-  "mean": 1063.6
+  "min": 80.3,
+  "p50": 145.4,
+  "p90": 877.3,
+  "p95": 882.3,
+  "max": 882.3,
+  "mean": 472.1
  },
  "failed": [
   {
@@ -58,7 +58,7 @@
    "said": "click Confirm",
    "heard": "clicked and firm",
    "agent": "unconfirmed",
-   "detail": "done. the screen changed where the model pointed, which shows the click did something, not that it hit the right thing"
+   "detail": "done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing"
   }
  ],
  "raw_file": "held.jsonl",

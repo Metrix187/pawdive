@@ -1,6 +1,6 @@
 {
  "dataset_created": "2026-12-14T22:27:55Z",
- "llama_py": "f68301c07c416db9",
+ "llama_py": "5189c6a9acf40ad4",
  "result": {
   "model": "qwen3vl-2b-q8",
   "family": "qwen3vl",
@@ -38,21 +38,21 @@
   },
   "first_token_ms": {
    "n": 200,
-   "min": 472.7,
-   "p50": 537.8,
-   "p90": 584.2,
-   "p95": 590.0,
-   "max": 809.6,
-   "mean": 544.1
+   "min": 468.4,
+   "p50": 581.5,
+   "p90": 836.0,
+   "p95": 902.2,
+   "max": 934.1,
+   "mean": 646.3
   },
   "total_ms": {
    "n": 200,
-   "min": 789.3,
-   "p50": 867.6,
-   "p90": 918.4,
-   "p95": 926.3,
-   "max": 1165.5,
-   "mean": 874.5
+   "min": 776.4,
+   "p50": 910.6,
+   "p90": 1183.9,
+   "p95": 1270.8,
+   "max": 1319.6,
+   "mean": 980.3
   },
   "completion_tokens": {
    "n": 200,
@@ -65,24 +65,24 @@
   },
   "prompt_tokens_p50": 1540,
   "warmup_total_ms": [
-   1114.4,
-   389.4
+   1069.7,
+   357.6
   ],
   "same_screen_repeat_total_ms": [
-   381.9,
-   387.7,
-   366.2,
-   387.3,
-   393.1
+   355.8,
+   379.4,
+   371.0,
+   389.7,
+   389.7
   ],
-  "load_ms": 2918,
-  "gpu_baseline_mib": 2020,
-  "gpu_after_load_mib": 5506,
-  "gpu_peak_total_mib": 5645,
-  "gpu_model_delta_mib": 3625,
-  "gpu_max_temp_c": 89,
-  "thermal_pauses": 8,
-  "thermal_pause_s": 16.0,
+  "load_ms": 2967,
+  "gpu_baseline_mib": 2061,
+  "gpu_after_load_mib": 5353,
+  "gpu_peak_total_mib": 5485,
+  "gpu_model_delta_mib": 3424,
+  "gpu_max_temp_c": 81,
+  "thermal_pauses": 93,
+  "thermal_pause_s": 186.1,
   "raw_file": "raw_qwen3vl-2b-q8.jsonl"
  }
 }

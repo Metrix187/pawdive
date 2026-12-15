@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "kind": "bench_stop",
- "pawdive": "0.1.0",
- "created_utc": "2026-12-15T01:17:32Z",
+ "pawdive": "0.2.0",
+ "created_utc": "2026-12-15T06:27:29Z",
  "git": {
-  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
-  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
-  "dirty": false
+  "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
+  "tree": "535119b5e639a54cc25e556243758a07b310e9cd",
+  "dirty": true
  },
- "source_digest": "48e3429ea719f71314ba",
- "config_digest": "d42b912fc9483f42",
+ "source_digest": "cc1eb0deca3d4521a7d4",
+ "config_digest": "557ee020dcc51011",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
- "provider": "qwen3vl-2b-q4",
+ "provider": "qwen3vl-2b-q4-lean",
  "is_fake": false,
- "load_ms": 2641,
+ "load_ms": 2003,
  "gpu_offload": {
   "cuda_device_seen": true,
   "layers": [
@@ -26,42 +26,45 @@
  "trials": 36,
  "real_chord_trials": 4,
  "fired": 40,
+ "stopped_while_busy": 36,
+ "redone_because_the_task_finished_first": 0,
  "real_chord_fired": 4,
  "receipt_to_done_ms": {
   "n": 36,
-  "min": 0.0076,
-  "p50": 0.0101,
-  "p90": 0.7898,
-  "p95": 1.3823,
-  "max": 1.412,
-  "mean": 0.205
+  "min": 0.0098,
+  "p50": 0.0111,
+  "p90": 0.5965,
+  "p95": 0.7084,
+  "max": 1.4407,
+  "mean": 0.1045
  },
  "receipt_to_inhibit_ms": {
   "n": 36,
-  "min": 0.0028,
-  "p50": 0.0036,
-  "p90": 0.0049,
-  "p95": 0.0058,
-  "max": 0.0067,
-  "mean": 0.0039
+  "min": 0.0027,
+  "p50": 0.0033,
+  "p90": 0.0044,
+  "p95": 0.0047,
+  "max": 0.0049,
+  "mean": 0.0035
  },
  "post_to_observed_ms": {
   "n": 36,
-  "min": 0.98,
-  "p50": 1.103,
-  "p90": 1.191,
-  "p95": 2.11,
-  "max": 2.179,
-  "mean": 1.188
+  "min": 0.591,
+  "p50": 1.087,
+  "p90": 1.151,
+  "p95": 2.174,
+  "max": 2.462,
+  "mean": 1.143
  },
  "by_scenario_done_p95_ms": {
-  "inference": 0.0131,
-  "typing": 1.412,
-  "real_chord": 0.0121
+  "inference": 0.0151,
+  "typing": 1.4407,
+  "real_chord": 0.0115
  },
  "native_events_after_stop": 0,
  "text_grew_after_stop": 0,
  "late_clicks_after_stop_during_inference": 0,
+ "presses_already_sent_when_stop_arrived": 0,
  "unauthorized_resumes": 0,
  "not_paused_after_stop": 0,
  "capture_left_running": 0,

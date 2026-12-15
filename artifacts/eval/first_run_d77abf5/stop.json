@@ -1,0 +1,70 @@
+{
+ "schema": 1,
+ "kind": "bench_stop",
+ "pawdive": "0.2.0",
+ "created_utc": "2026-12-15T05:48:03Z",
+ "git": {
+  "commit": "d77abf53f06663054ae5f531a432b934296623b6",
+  "tree": "4afe9409a8a6a6a5a6850bfb14f1a4798548c72f",
+  "dirty": true
+ },
+ "source_digest": "08a511089a1306fceef7",
+ "config_digest": "557ee020dcc51011",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "provider": "qwen3vl-2b-q4-lean",
+ "is_fake": false,
+ "load_ms": 1987,
+ "gpu_offload": {
+  "cuda_device_seen": true,
+  "layers": [
+   29,
+   29
+  ]
+ },
+ "trials": 36,
+ "real_chord_trials": 4,
+ "fired": 40,
+ "real_chord_fired": 4,
+ "receipt_to_done_ms": {
+  "n": 36,
+  "min": 0.0079,
+  "p50": 0.0114,
+  "p90": 0.5051,
+  "p95": 0.8178,
+  "max": 1.1347,
+  "mean": 0.1238
+ },
+ "receipt_to_inhibit_ms": {
+  "n": 36,
+  "min": 0.0022,
+  "p50": 0.0034,
+  "p90": 0.0045,
+  "p95": 0.0052,
+  "max": 0.0061,
+  "mean": 0.0035
+ },
+ "post_to_observed_ms": {
+  "n": 36,
+  "min": 0.966,
+  "p50": 1.077,
+  "p90": 1.138,
+  "p95": 1.715,
+  "max": 2.102,
+  "mean": 1.125
+ },
+ "by_scenario_done_p95_ms": {
+  "inference": 0.0164,
+  "typing": 1.1347,
+  "real_chord": 0.0114
+ },
+ "native_events_after_stop": 0,
+ "text_grew_after_stop": 0,
+ "late_clicks_after_stop_during_inference": 1,
+ "unauthorized_resumes": 0,
+ "not_paused_after_stop": 0,
+ "capture_left_running": 0,
+ "raw_file": "stop.jsonl",
+ "note": "receipt = the hotkey thread's timestamp on taking the message off its queue. done = inhibit flag set, in-flight SendInput drained, held keys/buttons released. post_to_observed adds the cross-thread hop from the test."
+}

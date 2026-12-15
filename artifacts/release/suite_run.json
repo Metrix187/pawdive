@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "kind": "release_suite",
- "pawdive": "0.1.0",
- "created_utc": "2026-12-15T01:35:51Z",
+ "pawdive": "0.2.0",
+ "created_utc": "2026-12-15T06:46:31Z",
  "git": {
-  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
-  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
-  "dirty": false
+  "commit": "e7eff0e524ddfc7a89ef0c962469edefbb171e83",
+  "tree": "535119b5e639a54cc25e556243758a07b310e9cd",
+  "dirty": true
  },
- "source_digest": "48e3429ea719f71314ba",
- "config_digest": "d42b912fc9483f42",
+ "source_digest": "cc1eb0deca3d4521a7d4",
+ "config_digest": "557ee020dcc51011",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
@@ -17,27 +17,27 @@
   {
    "step": "model file hashes",
    "status": "ok",
-   "seconds": 9.3
+   "seconds": 9.8
   },
   {
    "step": "doctor",
    "status": "ok",
-   "seconds": 6.9
+   "seconds": 6.1
   },
   {
    "step": "tests (unit, integration, adversarial, egress, privacy)",
    "status": "ok",
-   "seconds": 154.9
+   "seconds": 207.5
   },
   {
    "step": "eval dev (hybrid)",
    "status": "ok",
-   "seconds": 95.8
+   "seconds": 69.1
   },
   {
    "step": "eval dev (sequential baseline)",
    "status": "ok",
-   "seconds": 144.5
+   "seconds": 175.9
   },
   {
    "step": "compare",
@@ -47,52 +47,57 @@
   {
    "step": "speech dev",
    "status": "ok",
-   "seconds": 55.8
+   "seconds": 49.4
   },
   {
    "step": "fast path timing",
    "status": "ok",
-   "seconds": 20.8
+   "seconds": 20.4
   },
   {
    "step": "visual timing",
    "status": "ok",
-   "seconds": 166.2
+   "seconds": 60.4
   },
   {
    "step": "stop under load",
    "status": "ok",
-   "seconds": 104.8
+   "seconds": 102.2
   },
   {
    "step": "capture",
    "status": "ok",
-   "seconds": 18.5
+   "seconds": 18.6
   },
   {
    "step": "launch smoke",
    "status": "ok",
-   "seconds": 34.9
+   "seconds": 34.7
   },
   {
    "step": "demo",
    "status": "ok",
-   "seconds": 18.6
+   "seconds": 15.4
   },
   {
    "step": "soak (15 min)",
    "status": "ok",
-   "seconds": 908.3
+   "seconds": 904.4
   },
   {
    "step": "eval held-out (hybrid)",
    "status": "ok",
-   "seconds": 63.7
+   "seconds": 44.2
+  },
+  {
+   "step": "eval fresh held-out (hybrid)",
+   "status": "ok",
+   "seconds": 75.4
   },
   {
    "step": "speech held-out",
    "status": "ok",
-   "seconds": 54.0
+   "seconds": 48.8
   },
   {
    "step": "package",
