@@ -2,10 +2,10 @@
  "schema": 1,
  "kind": "verify_release",
  "pawdive": "0.1.0",
- "verified_utc": "2026-12-15T01:35:54Z",
+ "verified_utc": "2026-12-15T01:37:55Z",
  "git": {
-  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
-  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
+  "commit": "bb6dbde64a6fa15ccadd085c9a9ae9be0650db16",
+  "tree": "b92ef50d3f85d3d1165f30645bf631f26f915728",
   "dirty": false
  },
  "source_digest": "48e3429ea719f71314ba",
