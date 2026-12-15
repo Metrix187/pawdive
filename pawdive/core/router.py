@@ -204,6 +204,16 @@ def route(step: Step, world: WorldState, phase: int = 0) -> Route:
         ex = Expect("pointer", want=(x, y)) if k == "hover" else Expect("changed")
         return Route("fast", {"type": k, "x": x, "y": y}, ex, why=f"{k.replace('_', ' ')} on uia rect")
 
+    if k == "show":
+        hits = _find(step, step.target, world, _POINTABLE | {"menuitem"})
+        if len(hits) > 1:
+            return Route("ask", why=f"{len(hits)} things match “{step.target}”")
+        if not hits:
+            return Route("visual", why="UIA has nothing by that name")
+        r = hits[0].rect
+        return Route("fast", {"type": "annotate", "x": r.left, "y": r.top, "w": max(1, r.width), "h": max(1, r.height)},
+                     Expect("none"), why="accessibility knows where that is")
+
     if k == "drag":
         # needs two places, and the controller is the one that can ask the reader or the model for them
         return Route("visual", why="a drag has two ends to find")

@@ -124,6 +124,31 @@ throwaway pointing question to warm the model up; its answer is logged and dropp
 Before a visual proposal is used, the controller checks the screen area it points at hasn't
 changed since the screenshot the model saw. If it has, the proposal is discarded and it looks again.
 
+### Adjective check (`perception/lookalike.py`)
+
+A 2B model is good at "which thing is a star" and noticeably worse at "which of these two stars
+is the yellow one". So when the command carries a word that can be checked against pixels (a
+colour, big/small, solid/hollow) and the model answers with a click, the answer gets a second
+opinion from plain image arithmetic on the same frame the model saw (D38):
+
+1. cut the shape under the model's point out of its background (ink = pixels unlike the local
+   background; ink within a few pixels of other ink is one shape, so a paw's five pads count once);
+2. find its twins: other shapes on screen with the same silhouette, holes filled so an outline
+   and a filled copy still match. Two comparisons, because they fail on different things: both
+   squeezed into a 20x20 box, and the bigger one redrawn at the smaller one's size (small icons
+   aren't shrunk big icons, their gaps smear shut);
+3. if the model's shape contradicts the words (a blue heart for "the red heart") and exactly one
+   roughly-alike shape fits them, the click moves there. If the model's shape may be right and
+   the question is only size, it takes a dead ringer of the same colour that is clearly (1.3x)
+   bigger or smaller to take the click away.
+
+It only ever moves a click between shapes that look alike, and the bar is higher for overriding
+an answer that could be right than for replacing one that can't be. No adjective, no twins, two
+twins that both fit, or nothing to cut out: the model's point stands. It costs about 50 ms on a
+full window and the log records the outcome, the time and how many twins there were, never the
+words. Where the thresholds come from: `scripts/experiments/shape_pairs.py` and
+`lookalike_sweep.py` (drawn shapes, nothing from the fixture).
+
 ### Gate, executor, verifier (`policy/gate.py`, `core/executor.py`, `core/verify.py`)
 
 Described in detail in [SECURITY.md](../SECURITY.md). The gate returns allow, deny or confirm. The
@@ -146,6 +171,22 @@ command supersedes the running one. Each task has a wall-clock budget, a step bu
 deadlines and a no-progress detector for the free-form loop. It emits UI events to subscribers
 and structured events to the log.
 
+**Three kinds of task that send nothing.** A *show* step ("show me X", "where is X") is routed
+like a click, then turned into a display-only annotation; the overlay draws a ring for four
+seconds, amber if only the model vouches for the spot. A *dry run* does everything up to and
+including the gate for each step, emits a `would` event with the spot, and stops there; a step
+whose follow-up depends on it having happened (typing after focusing a field) says so instead of
+guessing. And a task whose confirmation the user turns down ends as `declined`.
+
+### MCP server (`mcp.py`)
+
+`python -m pawdive mcp` runs the normal app and hands the process's real stdin/stdout to a small
+JSON-RPC server (stdout is re-pointed at stderr for everything else first, so a stray print can't
+corrupt the protocol). Line-delimited JSON-RPC 2.0, four methods (`initialize`, `ping`,
+`tools/list`, `tools/call`), four tools. Tool calls that wait on a task run on their own thread so
+`pawdive_stop` can always get in. Requests enter through `Controller.submit(text, "mcp")`, which
+is the only door there is. When the client hangs up, the app exits.
+
 ### Voice (`voice/`)
 
 Audio sources (microphone via `sounddevice`, or a WAV replayed at real-time pace for tests) push
@@ -160,7 +201,7 @@ leaves `LISTENING`.
 A frameless always-on-top Qt tool window. Controller and voice events arrive through a queued
 signal so all widget work stays on the UI thread. It holds the single approval token. It and the
 click highlight ring are excluded from capture (`SetWindowDisplayAffinity`), with the mask
-rectangle as a fallback. Keyboard: Enter sends, Esc stops, Alt+A arms, Alt+M toggles the mic.
+rectangle as a fallback. Keyboard: Enter sends, Esc stops, Alt+A arms, Alt+M toggles the mic, Alt+D toggles dry run.
 
 ### Event log (`core/log.py`)
 

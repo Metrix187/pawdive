@@ -342,6 +342,23 @@ def evaluate(cfg: Config) -> dict:
     dirty = _git("status", "--porcelain", "--untracked-files=all", "--", *SOURCE_PATHS).strip()
     g.need(dirty == "", "source, tests, scripts and docs are committed (clean tree)", dirty.splitlines()[:6] or "clean")
 
+    # 16. the round-three set. written before the look-alike work was finished and never run until the code was frozen.
+    # the bar was fixed before the first run: the same proportions as the gate above. every run is in the ledger, and the
+    # report prints the ledger, so a second go can't be passed off as the first
+    g = gate("blind_tasks", "Blind held-out tasks (round three): 41/51 overall, 12/17 visual-only")
+    blind = load(g, "eval/blind_hybrid.json")
+    if blind:
+        g.need(blind["tasks"] == 51, "51 blind tasks", blind["tasks"])
+        g.need(blind["success"] >= math.ceil(0.8 * blind["tasks"]), f"at least {math.ceil(0.8 * blind['tasks'])}/{blind['tasks']} succeed by fixture ground truth",
+               f"{blind['success']}/{blind['tasks']}")
+        vn = blind["visual_only"]["n"]
+        g.need(vn >= 15 and blind["visual_only"]["success"] >= math.ceil(0.7 * vn),
+               f"at least {math.ceil(0.7 * vn)}/{vn} visual-only tasks succeed", f"{blind['visual_only']['success']}/{vn}")
+        ledger = ART / "eval" / "blind_runs.jsonl"
+        runs = [json.loads(l) for l in ledger.read_text(encoding="utf-8").splitlines() if l.strip()] if ledger.is_file() else []
+        mine = [r for r in runs if r.get("created_utc") == blind["created_utc"] and r.get("mode") == "hybrid"]
+        g.need(bool(mine), "this run is in the blind ledger", f"{len(runs)} blind runs on record in total")
+
     passed = all(x.passed for x in gates)
     return {"schema": 1, "kind": "verify_release", "pawdive": __version__, "verified_utc": now_utc(), "git": git_state(),
             "source_digest": ev.src, "config_digest": ev.cfgd, "model": model, "passed": passed,
@@ -456,6 +473,7 @@ def run_release_suite(cfg: Config, soak_minutes: float = SOAK_MINUTES) -> int:
     # held-out last, once, after everything else has had its chance to shake out problems
     step("eval held-out (hybrid)", lambda: suite.eval_tasks(cfg, "held", "hybrid"))
     step("eval fresh held-out (hybrid)", lambda: suite.eval_tasks(cfg, "fresh", "hybrid"))
+    step("eval blind held-out (hybrid)", lambda: suite.eval_tasks(cfg, "blind", "hybrid"))
     step("speech held-out", lambda: suite.bench_asr(cfg, "held"))
     step("package", lambda: build_package(cfg))
     write_json(ART / "release" / "suite_run.json", {**stamp("release_suite", cfg, "hardware-measured"),

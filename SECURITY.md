@@ -5,7 +5,7 @@ should. This file says what stands between that decision and your desktop, and w
 
 ## Status
 
-v0.2.0 is a developer preview, same as v0.1.0 was. It was built, tested and measured against the bundled fixture
+v0.3.0 is a developer preview, same as the two before it. It was built, tested and measured against the bundled fixture
 window only. Real-application mode exists, is off by default, takes two separate opt-ins, and
 was **not** security-evaluated. Treat it accordingly.
 
@@ -19,6 +19,7 @@ was **not** security-evaluated. Treat it accordingly.
 | The vision model's output | **no**. It read the untrusted screen. It is treated as a suggestion in a strict schema |
 | UI Automation data (names, roles, rectangles) | as evidence about what is under the pointer, yes. As permission, no |
 | Other windows and processes | not in scope for input: PawDive refuses to act if one of them is in the way |
+| An MCP client (another agent on the other end of `python -m pawdive mcp`) | **partly**. It may ask for things, the way the command box can. It may not start, rearm, approve, see the screen, or interrupt you. In a real app nothing it asks for happens without your OK |
 
 ## What is enforced, and where
 
@@ -52,6 +53,21 @@ moment. In order:
 6. Confirmation: in app mode, a click on something UI Automation can't identify needs a one-time
    approval for exactly that action and target. So does every drag, since a drag can move or
    reorder things and the gate can't tell which.
+
+**Another agent gets a request line, not the controls** (`pawdive/mcp.py`). The MCP server has four
+tools and no others: status, do, show, stop. A request from it is parsed by the same grammar and
+judged by the same gate as a typed command, with three extra limits. It is refused outright
+unless a session is armed and idle, so it can neither wake PawDive up after a stop nor cut across
+a command of yours. In app mode every side-effecting action it leads to needs the same one-time
+overlay approval an unidentified click does. And nothing read off the screen is sent back: the
+client learns outcomes and reason codes. Stop is the one thing it can do at any time, because a
+stop is always safe. A client is very likely a model that has been reading untrusted text of its
+own, which is why it is given this little.
+
+**Dry run and "show me" don't dispatch.** A dry-run task goes through routing, the model and the
+gate, then stops at the point where input would be sent; the session-wide switch can be turned on
+for a task but not off by one. A "show me" step ends in a display-only annotation, which the
+executor has no code path to turn into input.
 
 **Approvals can't be forged from the screen.** An approval is granted only with a random token
 that is handed out once, to the overlay, when it is constructed. Text in a window, or in model

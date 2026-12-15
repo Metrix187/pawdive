@@ -77,7 +77,8 @@ def find_app_window(title_part: str) -> WindowPin | None:
 
 
 def run_app(cfg: Config, fixture: bool = True, variant: str = "dev0", app_title: str | None = None, allow_app: bool = False,
-            no_model: bool = False, no_voice: bool = False, quit_after_s: float | None = None) -> int:
+            no_model: bool = False, no_voice: bool = False, quit_after_s: float | None = None, dry_run: bool = False,
+            mcp_streams: tuple | None = None) -> int:
     from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QApplication
 
@@ -92,6 +93,7 @@ def run_app(cfg: Config, fixture: bool = True, variant: str = "dev0", app_title:
     log = EventLog(resolve(cfg.privacy.log_dir) / f"session-{time.strftime('%Y%m%d-%H%M%S')}.jsonl",
                    keep_content=cfg.privacy.log_text_content)
     ctl = Controller(cfg, None, log)
+    ctl.dry_run = dry_run
     fx: FixtureApp | None = None
     voice = None
     ov = None
@@ -134,6 +136,13 @@ def run_app(cfg: Config, fixture: bool = True, variant: str = "dev0", app_title:
             ov.bridge.event.connect(lambda k, d: ov.set_model_label(d["label"]) if k == "model" else None)
             threading.Thread(target=load, name="pawdive-model-load", daemon=True).start()
 
+        if mcp_streams is not None:
+            # another agent on the other end of a pipe. the overlay stays: it's where the person starts the session,
+            # says yes or no, and stops things. when the client hangs up, so do we
+            from pawdive.mcp import McpServer
+            ov.bridge.event.connect(lambda k, d: app.quit() if k == "mcp_closed" else None)
+            McpServer(ctl, mcp_streams[0], mcp_streams[1], on_close=lambda: ov.bridge.event.emit("mcp_closed", {})).start()
+            ov._hint("an MCP client is connected. it can ask for things; starting, approving and rearming stay with you")
         if quit_after_s:
             QTimer.singleShot(int(quit_after_s * 1000), app.quit)
         rc = app.exec()

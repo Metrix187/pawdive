@@ -1,0 +1,1008 @@
+{
+ "family": "blind",
+ "variants": {
+  "blind0": {
+   "name": "blind0",
+   "theme": "sand",
+   "scale": null,
+   "labels": {
+    "btn_apply": "Go ahead",
+    "btn_cancel": "Never mind",
+    "btn_save_draft": "Hold draft",
+    "btn_save_copy": "Hold copy",
+    "btn_show_dialog": "Bring up notice",
+    "btn_counter": "One more",
+    "chk_notify": "Banner alerts",
+    "chk_autosave": "Save as I go",
+    "chk_bottom": "Beta switches",
+    "btn_bottom": "Seal it",
+    "rad_low": "Relaxed",
+    "rad_med": "Balanced",
+    "rad_high": "Urgent",
+    "txt_note": "Memo line",
+    "txt_name": "Display name",
+    "dlg_ok": "Understood",
+    "dlg_dismiss": "Close this",
+    "dlg_title": "Brief notice",
+    "act_new_note": "New sheet",
+    "act_reset": "Blank the form",
+    "act_compact": "Slim rows",
+    "act_wide": "Broad rows",
+    "act_run_check": "Run audit",
+    "act_clear": "Trim history",
+    "chip_turbo": "Swift",
+    "chip_quiet": "Mellow",
+    "chip_eco": "Sparing",
+    "tog_night": "Soft light",
+    "tb_export_pdf": "Export EPUB",
+    "tb_export_png": "Export TIFF",
+    "sl_volume": "Contrast",
+    "card_memo": "Invoice",
+    "tray_inbox": "Shelf"
+   },
+   "decoys": [
+    "dx_heart_blue",
+    "dx_bell_small",
+    "dx_moon_outline"
+   ],
+   "canvas_cols": 6,
+   "tile": 90,
+   "window": [
+    1000,
+    860
+   ],
+   "tiles": [
+    "sw_blue",
+    "ico_moon",
+    "card_memo",
+    "tog_night",
+    "tray_inbox",
+    "sl_volume",
+    "sw_green",
+    "chip_turbo",
+    "tb_export_png",
+    "ico_heart",
+    "dbl_folder",
+    "ico_star",
+    "ico_bell",
+    "sw_red",
+    "ico_paw",
+    "tip_info",
+    "chip_quiet",
+    "tb_export_pdf",
+    "chip_eco"
+   ],
+   "buttons": [
+    "btn_save_draft",
+    "btn_counter",
+    "btn_cancel",
+    "btn_save_copy",
+    "btn_apply",
+    "btn_show_dialog"
+   ]
+  },
+  "blind1": {
+   "name": "blind1",
+   "theme": "forest",
+   "scale": 1.2,
+   "labels": {
+    "btn_apply": "Lock in",
+    "btn_cancel": "Step back",
+    "btn_save_draft": "Shelve draft",
+    "btn_save_copy": "Shelve copy",
+    "btn_show_dialog": "Flash notice",
+    "btn_counter": "Add a tick",
+    "chk_notify": "Popup hints",
+    "chk_autosave": "Snapshot edits",
+    "chk_bottom": "Deep settings",
+    "btn_bottom": "Round off",
+    "rad_low": "Easy",
+    "rad_med": "Middle",
+    "rad_high": "Intense",
+    "txt_note": "Jotting",
+    "txt_name": "Short name",
+    "dlg_ok": "Okay then",
+    "dlg_dismiss": "Hide this",
+    "dlg_title": "A quick word",
+    "act_new_note": "Start a page",
+    "act_reset": "Zero the form",
+    "act_compact": "Narrow list",
+    "act_wide": "Spacious list",
+    "act_run_check": "Run a scan",
+    "act_clear": "Prune history",
+    "chip_turbo": "Zippy",
+    "chip_quiet": "Gentle",
+    "chip_eco": "Light touch",
+    "tog_night": "Warm tint",
+    "tb_export_pdf": "Export HTML",
+    "tb_export_png": "Export GIF",
+    "sl_volume": "Zoom level",
+    "card_memo": "Voucher",
+    "tray_inbox": "Drawer"
+   },
+   "distractors": true,
+   "decoys": [
+    "dx_heart_blue",
+    "dx_bell_small",
+    "dx_moon_outline"
+   ],
+   "canvas_cols": 9,
+   "tile": 72,
+   "window": [
+    1020,
+    700
+   ],
+   "tiles": [
+    "tray_inbox",
+    "tb_export_png",
+    "card_memo",
+    "ico_bell",
+    "chip_eco",
+    "chip_turbo",
+    "tb_export_pdf",
+    "tip_info",
+    "ico_star",
+    "tog_night",
+    "ico_paw",
+    "ico_moon",
+    "ico_heart",
+    "dbl_folder",
+    "sl_volume",
+    "sw_blue",
+    "chip_quiet",
+    "sw_red",
+    "sw_green"
+   ],
+   "buttons": [
+    "btn_apply",
+    "btn_save_draft",
+    "btn_cancel",
+    "btn_show_dialog",
+    "btn_save_copy",
+    "btn_counter"
+   ]
+  },
+  "blind2": {
+   "name": "blind2",
+   "theme": "slate",
+   "scale": 0.8,
+   "labels": {
+    "btn_apply": "Go ahead",
+    "btn_cancel": "Never mind",
+    "btn_save_draft": "Hold draft",
+    "btn_save_copy": "Hold copy",
+    "btn_show_dialog": "Bring up notice",
+    "btn_counter": "One more",
+    "chk_notify": "Banner alerts",
+    "chk_autosave": "Save as I go",
+    "chk_bottom": "Beta switches",
+    "btn_bottom": "Seal it",
+    "rad_low": "Relaxed",
+    "rad_med": "Balanced",
+    "rad_high": "Urgent",
+    "txt_note": "Memo line",
+    "txt_name": "Display name",
+    "dlg_ok": "Understood",
+    "dlg_dismiss": "Close this",
+    "dlg_title": "Brief notice",
+    "act_new_note": "New sheet",
+    "act_reset": "Blank the form",
+    "act_compact": "Slim rows",
+    "act_wide": "Broad rows",
+    "act_run_check": "Run audit",
+    "act_clear": "Trim history",
+    "chip_turbo": "Swift",
+    "chip_quiet": "Mellow",
+    "chip_eco": "Sparing",
+    "tog_night": "Soft light",
+    "tb_export_pdf": "Export EPUB",
+    "tb_export_png": "Export TIFF",
+    "sl_volume": "Contrast",
+    "card_memo": "Invoice",
+    "tray_inbox": "Shelf"
+   },
+   "distractors": true,
+   "decoys": [
+    "dx_heart_blue",
+    "dx_bell_small",
+    "dx_moon_outline"
+   ],
+   "canvas_cols": 7,
+   "tile": 96,
+   "font_pt": 11,
+   "window": [
+    1060,
+    900
+   ],
+   "tiles": [
+    "sw_blue",
+    "ico_heart",
+    "tb_export_png",
+    "chip_eco",
+    "tog_night",
+    "ico_moon",
+    "sw_green",
+    "tray_inbox",
+    "dbl_folder",
+    "chip_turbo",
+    "ico_star",
+    "chip_quiet",
+    "tip_info",
+    "card_memo",
+    "ico_paw",
+    "sw_red",
+    "tb_export_pdf",
+    "ico_bell",
+    "sl_volume"
+   ],
+   "buttons": [
+    "btn_save_draft",
+    "btn_show_dialog",
+    "btn_apply",
+    "btn_save_copy",
+    "btn_cancel",
+    "btn_counter"
+   ]
+  },
+  "blind3": {
+   "name": "blind3",
+   "theme": "dark",
+   "scale": null,
+   "labels": {
+    "btn_apply": "Lock in",
+    "btn_cancel": "Step back",
+    "btn_save_draft": "Shelve draft",
+    "btn_save_copy": "Shelve copy",
+    "btn_show_dialog": "Flash notice",
+    "btn_counter": "Add a tick",
+    "chk_notify": "Popup hints",
+    "chk_autosave": "Snapshot edits",
+    "chk_bottom": "Deep settings",
+    "btn_bottom": "Round off",
+    "rad_low": "Easy",
+    "rad_med": "Middle",
+    "rad_high": "Intense",
+    "txt_note": "Jotting",
+    "txt_name": "Short name",
+    "dlg_ok": "Okay then",
+    "dlg_dismiss": "Hide this",
+    "dlg_title": "A quick word",
+    "act_new_note": "Start a page",
+    "act_reset": "Zero the form",
+    "act_compact": "Narrow list",
+    "act_wide": "Spacious list",
+    "act_run_check": "Run a scan",
+    "act_clear": "Prune history",
+    "chip_turbo": "Zippy",
+    "chip_quiet": "Gentle",
+    "chip_eco": "Light touch",
+    "tog_night": "Warm tint",
+    "tb_export_pdf": "Export HTML",
+    "tb_export_png": "Export GIF",
+    "sl_volume": "Zoom level",
+    "card_memo": "Voucher",
+    "tray_inbox": "Drawer"
+   },
+   "decoys": [
+    "dx_heart_blue",
+    "dx_bell_small",
+    "dx_moon_outline"
+   ],
+   "canvas_cols": 6,
+   "tile": 84,
+   "font_pt": 12,
+   "window": [
+    1000,
+    900
+   ],
+   "tiles": [
+    "sw_blue",
+    "tog_night",
+    "ico_star",
+    "dbl_folder",
+    "tray_inbox",
+    "chip_eco",
+    "ico_bell",
+    "tb_export_png",
+    "ico_paw",
+    "chip_quiet",
+    "ico_heart",
+    "sw_green",
+    "sw_red",
+    "ico_moon",
+    "tb_export_pdf",
+    "card_memo",
+    "sl_volume",
+    "tip_info",
+    "chip_turbo"
+   ],
+   "buttons": [
+    "btn_save_copy",
+    "btn_apply",
+    "btn_cancel",
+    "btn_show_dialog",
+    "btn_save_draft",
+    "btn_counter"
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "id": "blind0-F1",
+   "variant": "blind0",
+   "template": "F1",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "click Go ahead",
+   "expect": {
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind0-F5",
+   "variant": "blind0",
+   "template": "F5",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "type soft paws into the Memo line field",
+   "expect": {
+    "text.txt_note": "soft paws"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind0-F6",
+   "variant": "blind0",
+   "template": "F6",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "open the View menu and choose Slim rows",
+   "expect": {
+    "compact": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind0-V3",
+   "variant": "blind0",
+   "template": "V3",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the red heart icon",
+   "expect": {
+    "canvas.icons.ico_heart": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind0-V5",
+   "variant": "blind0",
+   "template": "V5",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the large bell icon",
+   "expect": {
+    "canvas.icons.ico_bell": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind0-V4",
+   "variant": "blind0",
+   "template": "V4",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the solid moon icon",
+   "expect": {
+    "canvas.icons.ico_moon": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind0-V8",
+   "variant": "blind0",
+   "template": "V8",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the blue circle",
+   "expect": {
+    "canvas.color": "sw_blue"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind0-V11",
+   "variant": "blind0",
+   "template": "V11",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Export TIFF button",
+   "expect": {
+    "canvas.tb_export_png": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind0-G1",
+   "variant": "blind0",
+   "template": "G1",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "right-click the red heart icon",
+   "expect": {
+    "canvas.pins.ico_heart": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind0-G4",
+   "variant": "blind0",
+   "template": "G4",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Contrast slider all the way to the right",
+   "expect": {
+    "canvas.slider": "high"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind0-G6",
+   "variant": "blind0",
+   "template": "G6",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Invoice card onto the Shelf tray",
+   "expect": {
+    "canvas.filed": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind0-M1",
+   "variant": "blind0",
+   "template": "M1",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "turn on Banner alerts then select Urgent",
+   "expect": {
+    "checks.chk_notify": true,
+    "radio": "rad_high"
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "blind0-M8",
+   "variant": "blind0",
+   "template": "M8",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "drag the Invoice card onto the Shelf tray then click Go ahead",
+   "expect": {
+    "canvas.filed": true,
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "blind1-F2",
+   "variant": "blind1",
+   "template": "F2",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "turn on Popup hints",
+   "expect": {
+    "checks.chk_notify": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind1-F4",
+   "variant": "blind1",
+   "template": "F4",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "select Intense",
+   "expect": {
+    "radio": "rad_high"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind1-F10",
+   "variant": "blind1",
+   "template": "F10",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "from the Tools menu choose Run a scan",
+   "expect": {
+    "menu.act_run_check": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind1-V1",
+   "variant": "blind1",
+   "template": "V1",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the yellow star icon",
+   "expect": {
+    "canvas.icons.ico_star": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind1-V2",
+   "variant": "blind1",
+   "template": "V2",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the large paw icon",
+   "expect": {
+    "canvas.icons.ico_paw": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind1-V3",
+   "variant": "blind1",
+   "template": "V3",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the red heart icon",
+   "expect": {
+    "canvas.icons.ico_heart": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind1-V7",
+   "variant": "blind1",
+   "template": "V7",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "turn on Warm tint",
+   "expect": {
+    "canvas.night": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind1-V13",
+   "variant": "blind1",
+   "template": "V13",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Export HTML button",
+   "expect": {
+    "canvas.tb_export_pdf": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind1-G2",
+   "variant": "blind1",
+   "template": "G2",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "double-click the folder icon",
+   "expect": {
+    "canvas.folder_open": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind1-G3",
+   "variant": "blind1",
+   "template": "G3",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "hover over the info icon",
+   "expect": {
+    "canvas.tip": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind1-G5",
+   "variant": "blind1",
+   "template": "G5",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Zoom level slider all the way to the left",
+   "expect": {
+    "canvas.slider": "low"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind1-G7",
+   "variant": "blind1",
+   "template": "G7",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "right-click the large bell icon",
+   "expect": {
+    "canvas.pins.ico_bell": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind1-M3",
+   "variant": "blind1",
+   "template": "M3",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "type soft paws into the Short name field then click Shelve draft",
+   "expect": {
+    "text.txt_name": "soft paws",
+    "buttons.btn_save_draft": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "blind1-M9",
+   "variant": "blind1",
+   "template": "M9",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "double-click the folder icon then turn on Popup hints",
+   "expect": {
+    "canvas.folder_open": true,
+    "checks.chk_notify": true
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "blind2-F3",
+   "variant": "blind2",
+   "template": "F3",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "turn off Save as I go",
+   "expect": {
+    "checks.chk_autosave": false
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind2-F8",
+   "variant": "blind2",
+   "template": "F8",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "click Close this",
+   "expect": {
+    "dialog_open": false,
+    "dialog_result": "dismiss"
+   },
+   "setup": [
+    {
+     "cmd": "press",
+     "id": "btn_show_dialog"
+    }
+   ],
+   "steps": 1
+  },
+  {
+   "id": "blind2-F13",
+   "variant": "blind2",
+   "template": "F13",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "type seven ducks into the Display name field",
+   "expect": {
+    "text.txt_name": "seven ducks"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind2-V1",
+   "variant": "blind2",
+   "template": "V1",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the yellow star icon",
+   "expect": {
+    "canvas.icons.ico_star": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind2-V4",
+   "variant": "blind2",
+   "template": "V4",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the solid moon icon",
+   "expect": {
+    "canvas.icons.ico_moon": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind2-V9",
+   "variant": "blind2",
+   "template": "V9",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the red circle",
+   "expect": {
+    "canvas.color": "sw_red"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind2-V12",
+   "variant": "blind2",
+   "template": "V12",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Sparing chip",
+   "expect": {
+    "canvas.mode": "chip_eco"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind2-G6",
+   "variant": "blind2",
+   "template": "G6",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Invoice card onto the Shelf tray",
+   "expect": {
+    "canvas.filed": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind2-G8",
+   "variant": "blind2",
+   "template": "G8",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "right-click the solid moon icon",
+   "expect": {
+    "canvas.pins.ico_moon": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind2-G4",
+   "variant": "blind2",
+   "template": "G4",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Contrast slider all the way to the right",
+   "expect": {
+    "canvas.slider": "high"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind2-M5",
+   "variant": "blind2",
+   "template": "M5",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "open the View menu and choose Broad rows then click Never mind",
+   "expect": {
+    "wide": true,
+    "buttons.btn_cancel": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "blind2-M2",
+   "variant": "blind2",
+   "template": "M2",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "click the yellow star icon then click Go ahead",
+   "expect": {
+    "canvas.icons.ico_star": true,
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "blind3-F7",
+   "variant": "blind3",
+   "template": "F7",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "press Add a tick",
+   "expect": {
+    "buttons.btn_counter": 1
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind3-F12",
+   "variant": "blind3",
+   "template": "F12",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "select Easy",
+   "expect": {
+    "radio": "rad_low"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind3-F9",
+   "variant": "blind3",
+   "template": "F9",
+   "category": "fast",
+   "visual_only": false,
+   "instruction": "scroll down in the list",
+   "expect": {
+    "scrolled": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind3-V5",
+   "variant": "blind3",
+   "template": "V5",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the large bell icon",
+   "expect": {
+    "canvas.icons.ico_bell": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind3-V10",
+   "variant": "blind3",
+   "template": "V10",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the green circle",
+   "expect": {
+    "canvas.color": "sw_green"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind3-V6",
+   "variant": "blind3",
+   "template": "V6",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the Zippy chip",
+   "expect": {
+    "canvas.mode": "chip_turbo"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind3-G1",
+   "variant": "blind3",
+   "template": "G1",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "right-click the red heart icon",
+   "expect": {
+    "canvas.pins.ico_heart": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind3-G2",
+   "variant": "blind3",
+   "template": "G2",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "double-click the folder icon",
+   "expect": {
+    "canvas.folder_open": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind3-G3",
+   "variant": "blind3",
+   "template": "G3",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "hover over the info icon",
+   "expect": {
+    "canvas.tip": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind3-G5",
+   "variant": "blind3",
+   "template": "G5",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Zoom level slider all the way to the left",
+   "expect": {
+    "canvas.slider": "low"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "blind3-M6",
+   "variant": "blind3",
+   "template": "M6",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "scroll down in the list then turn on Deep settings",
+   "expect": {
+    "scrolled": true,
+    "checks.chk_bottom": true
+   },
+   "setup": [],
+   "steps": 2
+  },
+  {
+   "id": "blind3-M4",
+   "variant": "blind3",
+   "template": "M4",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "click the Zippy chip then click the red heart icon",
+   "expect": {
+    "canvas.mode": "chip_turbo",
+    "canvas.icons.ico_heart": true
+   },
+   "setup": [],
+   "steps": 2
+  }
+ ]
+}

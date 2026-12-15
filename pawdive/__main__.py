@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""command line entry: python -m pawdive <doctor|run|demo|bench|models|verify-release>"""
+"""command line entry: python -m pawdive <doctor|run|mcp|demo|bench|models|verify-release>"""
 from __future__ import annotations
 
 import argparse
@@ -38,11 +38,21 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--no-model", action="store_true", help="skip loading the vision model (accessible controls only)")
     r.add_argument("--no-voice", action="store_true")
     r.add_argument("--quit-after", type=float, help="close by itself after N seconds (for smoke tests)")
+    r.add_argument("--dry-run", action="store_true", help="start with dry run on: plan and show, send nothing")
+
+    mc = sub.add_parser("mcp", help="the overlay plus an MCP server on stdin/stdout, so another agent can ask PawDive to do things")
+    mc.add_argument("--fixture", action="store_true")
+    mc.add_argument("--variant", default="dev0")
+    mc.add_argument("--app-title")
+    mc.add_argument("--allow-app", action="store_true")
+    mc.add_argument("--no-model", action="store_true")
+    mc.add_argument("--no-voice", action="store_true")
+    mc.add_argument("--dry-run", action="store_true")
 
     sub.add_parser("demo", help="scripted end-to-end run against the fixture, prints what happened")
 
     b = sub.add_parser("bench", help="measured runs. each writes raw rows + a summary under artifacts/")
-    b.add_argument("what", choices=["bakeoff", "reselect", "eval-dev", "eval-held", "eval-fresh", "sequential", "compare", "fast", "visual", "stop", "capture",
+    b.add_argument("what", choices=["bakeoff", "reselect", "eval-dev", "eval-held", "eval-fresh", "eval-blind", "sequential", "compare", "fast", "visual", "stop", "capture",
                                     "asr-dev", "asr-held", "soak", "adversarial", "hygiene", "smoke", "package", "release"])
     b.add_argument("--minutes", type=float, default=15.0, help="soak length")
     b.add_argument("--models", nargs="*", help="bakeoff: registry names to run (default: every model on disk)")
@@ -56,6 +66,14 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--json", action="store_true")
 
     a = ap.parse_args(argv)
+    mcp_streams = None
+    if a.cmd == "mcp":
+        # stdout belongs to the protocol from here on. keep our own handle to it and point everything else
+        # (prints, qt chatter, anything a child process inherits) at stderr before another line is written
+        import os
+        mcp_streams = (os.fdopen(os.dup(0), "rb", buffering=0), os.fdopen(os.dup(1), "wb", buffering=0))
+        os.dup2(2, 1)
+        sys.stdout = sys.stderr
     from pawdive.config import load_config
     cfg = load_config(a.config)
 
@@ -63,13 +81,14 @@ def main(argv: list[str] | None = None) -> int:
         from pawdive.doctor import run_doctor
         return run_doctor(cfg, skip_model=a.skip_model)
 
-    if a.cmd == "run":
+    if a.cmd in ("run", "mcp"):
         from pawdive.app import run_app
         if not a.fixture and not a.app_title:
             print("say what to drive: --fixture (recommended), or --app-title with --allow-app")
             return 2
         return run_app(cfg, fixture=a.fixture, variant=a.variant, app_title=a.app_title, allow_app=a.allow_app,
-                       no_model=a.no_model, no_voice=a.no_voice, quit_after_s=a.quit_after)
+                       no_model=a.no_model, no_voice=a.no_voice, quit_after_s=getattr(a, "quit_after", None),
+                       dry_run=a.dry_run, mcp_streams=mcp_streams)
 
     if a.cmd == "demo":
         from pawdive.demo import run_demo
@@ -131,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
             print(build_package(cfg))
             return 0
         table = {"eval-dev": lambda: suite.eval_tasks(cfg, "dev"), "eval-held": lambda: suite.eval_tasks(cfg, "held"),
-                 "eval-fresh": lambda: suite.eval_tasks(cfg, "fresh"),
+                 "eval-fresh": lambda: suite.eval_tasks(cfg, "fresh"), "eval-blind": lambda: suite.eval_tasks(cfg, "blind"),
                  "sequential": lambda: suite.eval_tasks(cfg, "dev", "sequential"), "compare": lambda: suite.compare_modes(cfg),
                  "fast": lambda: suite.bench_fast(cfg), "visual": lambda: suite.bench_visual(cfg), "stop": lambda: suite.bench_stop(cfg),
                  "capture": lambda: suite.bench_capture(cfg), "asr-dev": lambda: suite.bench_asr(cfg, "dev"),

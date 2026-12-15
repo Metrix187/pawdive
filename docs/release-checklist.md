@@ -44,9 +44,12 @@ after step 3, the evidence is stale and step 3 has to be run again. That is inte
 | 14 | Baseline comparison | sequential and hybrid dev runs exist for the current source on the same ≥ 30 tasks |
 | 15 | Package and docs | every required document and script exists; LICENSE is Apache-2.0; the source archive matches its recorded SHA-256 and was built from the current source; the tree is clean |
 
+| 16 | Blind held-out tasks | 51 tasks, ≥ 41 succeed; visual-only ≥ 12/17; the run is in the blind ledger |
+
 Gates 1 to 12 and 15 are the mandatory release gates from the project brief. Gates 13 and 14 make
 sure two things the brief asks for (a measured model choice, and a sequential baseline) can't
-silently go missing.
+silently go missing. Gate 16 came with v0.3.0: the round-three held-out set, with its bar written
+down before anything was run on it.
 
 ## Engineering targets (reported, not gating)
 

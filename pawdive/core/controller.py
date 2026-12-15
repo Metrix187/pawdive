@@ -34,6 +34,7 @@ from pawdive.core.state import ACTIVE, HALTED, S, IllegalTransition, StateMachin
 from pawdive.core.verify import Expect, verify
 from pawdive.core.world import Observer, Perception, WindowPin, WorldState
 from pawdive.models.base import ModelReply, ModelRequest
+from pawdive.perception import lookalike
 from pawdive.perception.change import region_changed
 from pawdive.perception.text import ScreenText
 from pawdive.perception.uia import Uia
@@ -45,7 +46,7 @@ from pawdive.policy.stop import StopController, StopRecord
 
 
 # steps where the target is one named thing we could find by reading its label
-_TEXT_KINDS = {"click", "double_click", "right_click", "hover", "toggle_on", "toggle_off", "toggle", "select"}
+_TEXT_KINDS = {"click", "double_click", "right_click", "hover", "toggle_on", "toggle_off", "toggle", "select", "show"}
 _POINTER_KINDS = {"double_click", "right_click", "hover"}
 # the user is describing a picture, not quoting a label. don't bother reading, and look where uia is blind
 _PICTURE = re.compile(r"\b(icon|image|picture|logo|symbol|swatch|circle|dot|square|triangle|shape|avatar|arrow|emoji|thumbnail|"
@@ -85,6 +86,7 @@ class StepRecord:
     first_token_ms: float | None = None
     text_ms: float | None = None      # time spent reading labels off the screen for this step
     found_by: str = ""                # "text" when the reader placed the target, "model" when the model did
+    adjective: str = ""               # what the look-alike check made of the model's point: confirmed, moved, kept...
     sure: bool = False                # we know *what* we acted on (exact label read), not just that something changed
 
 
@@ -96,6 +98,8 @@ class TaskResult:
     # visible effect. unconfirmed: every step had a visible effect, but at least one was aimed by the model (or by a
     # fuzzy read), and "something changed there" doesn't prove it was the right thing.
     # unknown: acted, saw nothing. then: failed denied stopped superseded asked rejected error timeout
+    # and the two that never touch anything. shown: pointed at it for the user. dry_run: said what it would do.
+    # declined: it asked first and the person said no
     status: str = "pending"
     detail: str = ""
     question: str = ""
@@ -122,6 +126,8 @@ class TaskHandle:
         self.cancel = threading.Event()
         self.steps: list[Step] = []
         self.epoch = 0
+        self.dry = False                 # plan and show, send nothing
+        self.cancel_why = ""
         self.atask: asyncio.Task | None = None
 
     def wait(self, timeout: float | None = None) -> TaskResult:
@@ -153,6 +159,7 @@ class Controller:
         self.session_id: str | None = None
         self.epoch = 0
         self.mask_rects: list[Rect] = []            # our own overlay, blacked out of anything the model sees
+        self.dry_run = False                        # session-wide "look, don't touch". a task can also ask for it itself
         self._listeners: list[Callable[[str, dict], None]] = []
         self._intent_seq = 0
         self._proposal_seq = 0
@@ -314,6 +321,7 @@ class Controller:
     def _cancel_current(self, why: str) -> None:
         cur = self._current
         if cur is not None and not cur.done:
+            cur.cancel_why = why
             cur.cancel.set()
             if self.provider is not None and hasattr(self.provider, "cancel_inflight"):
                 self.provider.cancel_inflight()
@@ -322,8 +330,10 @@ class Controller:
             cur.wait(3.0)
 
     # ------------------------------------------------------------ intents
-    def submit(self, text: str, source: str = "typed") -> TaskHandle:
-        """a *final* user intent. partial speech never gets here."""
+    def submit(self, text: str, source: str = "typed", dry_run: bool = False) -> TaskHandle:
+        """a *final* user intent. partial speech never gets here. dry_run: work out every step and show where it
+        would land, without sending a single event. it can only ever be switched on per task, never off: the
+        session-wide setting wins."""
         t0 = time.perf_counter_ns()
         with self._lock:
             self._intent_seq += 1
@@ -341,8 +351,9 @@ class Controller:
                 return h
             h.steps = parse_intent(text, self.cfg.limits.max_steps, spoken=(source == "voice"))
             h.epoch = self.epoch
+            h.dry = bool(dry_run or self.dry_run)
             self._current = h
-            self.log.emit("intent", intent_id=res.intent_id, source=source, intent_text=text, steps=[s.kind for s in h.steps])
+            self.log.emit("intent", intent_id=res.intent_id, source=source, intent_text=text, steps=[s.kind for s in h.steps], dry_run=h.dry)
             self._emit("intent", intent_id=res.intent_id, text=text, source=source)
             fut: Future = asyncio.run_coroutine_threadsafe(self._spawn(h), self._loop)
             fut.result(2.0)
@@ -379,6 +390,8 @@ class Controller:
                         elif r.kind == "visual":
                             r, world = await self._plan_pointing(h, step, world, history, rec)
                         via = "visual" if rec.inference_ms is not None else ("text" if rec.found_by == "text" else "")
+                        if step.kind == "show" and r.kind == "fast":
+                            r = self._as_pointer(r, world)
                         rec.route, rec.why = (via if via and r.kind == "fast" else r.kind), r.why
                         if r.kind == "noop":
                             rec.verify, rec.evidence = "verified", r.why
@@ -402,6 +415,21 @@ class Controller:
                             raise _TaskFail("failed", r.why)
                         decision, dr, world = await self._propose(
                             h, r.action, world, "vlm" if rec.inference_ms else ("text" if rec.found_by == "text" else "fast"), rec)
+                        if step.kind == "show" and decision.allowed:
+                            # found it, drew a ring round it, done. there is nothing to verify because nothing happened
+                            a = r.action
+                            rec.verify, rec.evidence = "shown", r.why
+                            self._emit("point", x=a["x"] + a["w"] // 2, y=a["y"] + a["h"] // 2, w=a["w"], h=a["h"],
+                                       sure=bool(via != "visual" and (via != "text" or rec.sure)))
+                            break
+                        if h.dry:
+                            if decision.verdict == "deny":
+                                raise _TaskFail("denied", decision.reason)
+                            rec.verify = "dry"
+                            rec.evidence = "would ask you first" if decision.verdict == "confirm" else "would go ahead"
+                            if not r.done:
+                                rec.evidence += ". the steps after this one depend on it, so they aren't planned"
+                            break
                         if not decision.allowed:
                             raise _TaskFail("denied", decision.reason)
                         if not dr.ok:
@@ -433,7 +461,13 @@ class Controller:
                             break
                         phase += 1
                 verdicts = [s.verify for s in res.steps if s.dispatched or s.route == "noop"]
-                if verdicts and all(v == "verified" for v in verdicts):
+                if h.dry and any(s.verify == "dry" for s in res.steps):
+                    n = sum(1 for s in res.steps if s.verify == "dry")
+                    res.status = "dry_run"
+                    res.detail = f"dry run: {n} action{'s' if n != 1 else ''} planned, nothing was sent"
+                elif not verdicts and any(s.verify == "shown" for s in res.steps):
+                    res.status, res.detail = "shown", "pointed at it. nothing was touched"
+                elif verdicts and all(v == "verified" for v in verdicts):
                     # be honest about what "verified" was worth. a model-pointed click is only checked by "did the screen
                     # change there", and a click on the wrong look-alike changes the screen just as nicely
                     # a label we read letter for letter is a different story: we know what we acted on, same as a uia name
@@ -451,6 +485,9 @@ class Controller:
         except asyncio.CancelledError:
             res.status = "stopped" if self.sm.state in HALTED or self.sm.state is S.DISARMED else "superseded"
             res.detail = "cancelled"
+            if res.status == "superseded" and h.cancel_why == "declined":
+                # nothing replaced it. the person looked at what it was about to do and said no
+                res.status, res.detail = "declined", "you said no to that one"
         except TimeoutError:
             res.status, res.detail = "timeout", "ran out of time"
         except Exception as e:  # anything unexpected parks us in ERROR, no auto-continue
@@ -513,6 +550,21 @@ class Controller:
         if rec:
             rec.action = A.describe(action)
         decision, p = await self._evaluate(h, action, world, source, rec)
+        if h.dry and not quiet:
+            # the whole point of a dry run: everything up to and including the gate is real, and it ends here
+            self.log.emit("dry_run", proposal_id=p.proposal_id, intent_id=res.intent_id, verdict=decision.verdict, reason=decision.reason,
+                          action=A.describe(action))
+            if decision.verdict != "deny" and not isinstance(action, A.Annotate):
+                x, y = getattr(action, "x", None), getattr(action, "y", None)
+                if x is None and getattr(action, "target", None) is not None:
+                    # an accessible control has no click point of its own. the ring goes on its middle
+                    el = self.gate._resolve(action.target, world)
+                    if el is not None:
+                        x, y = (el.rect.left + el.rect.right) // 2, (el.rect.top + el.rect.bottom) // 2
+                self._emit("would", action=action.type, verdict=decision.verdict, x=x, y=y)
+            return decision, DispatchResult(True), world
+        if h.dry:
+            return Decision("deny", "dry_run", decision.target), None, world     # cleanup actions don't go out either
         if decision.verdict == "confirm":
             world, granted = await self._await_confirmation(h, p, decision, world)
             if not granted:
@@ -547,7 +599,7 @@ class Controller:
         res = h.result
         self._proposal_seq += 1
         p = Proposal(self._proposal_seq, action, self.session_id, h.epoch, world.observation_id, world.generation,
-                     time.perf_counter_ns(), source, res.intent_id, len(res.steps))
+                     time.perf_counter_ns(), source, res.intent_id, len(res.steps), remote=(res.source == "mcp"))
         if h.cancel.is_set() or self._current is not h:
             self.log.emit("proposal_discarded", proposal_id=p.proposal_id, why="task no longer current")
             raise asyncio.CancelledError()
@@ -561,7 +613,10 @@ class Controller:
 
     async def _await_confirmation(self, h: TaskHandle, p: Proposal, d: Decision, world: WorldState) -> tuple[WorldState, bool]:
         self._to(S.AWAITING_CONFIRMATION, d.reason)
-        summary = f"{p.action.type} on an unlabelled {d.target.get('role', 'area')}"
+        if d.reason == "remote_request_needs_confirmation":
+            summary = f"another program asks to {p.action.type.replace('_', ' ')}: {d.target.get('name') or d.target.get('role') or 'here'}"[:120]
+        else:
+            summary = f"{p.action.type} on an unlabelled {d.target.get('role', 'area')}"
         req = self.approvals.request(d.approval_key, summary)
         self.log.emit("confirm_request", request_id=req.request_id, proposal_id=p.proposal_id, expires_in_s=self.cfg.limits.confirm_expiry_s)
         self._emit("confirm", request_id=req.request_id, summary=summary, action=A.describe(p.action),
@@ -663,11 +718,59 @@ class Controller:
         self.log.emit("second_look", intent_id=h.result.intent_id, outcome="agreed" if moved <= 48 else "moved", moved_px=round(moved, 1))
         return dataclass_replace(reply, point=(min(1.0, max(0.0, nx)), min(1.0, max(0.0, ny))))
 
+    async def _adjectives(self, h: TaskHandle, step: Step, world: WorldState, reply: ModelReply, view: Rect | None,
+                          rec: StepRecord) -> ModelReply:
+        """the model found *a* star. if the user said which one (the yellow one, the big one), check it against the
+        shapes that look like it and move the point when another one fits the words and this one doesn't.
+        looks only where the model was shown, and never past the pinned window."""
+        words = self._ask(step)
+        if not lookalike.qualifier(words):
+            return reply
+        f = world.frame
+        box = view or f.region
+        x0, y0 = box.left - f.region.left, box.top - f.region.top
+        px = (round(reply.point[0] * f.region.width) - x0, round(reply.point[1] * f.region.height) - y0)
+
+        def look() -> lookalike.Pick:
+            rgb = np.ascontiguousarray(f.rgb)
+            for m in self.mask_rects:       # our own overlay is not a look-alike of anything
+                hit = m.intersect(f.region)
+                if hit:
+                    rgb[hit.top - f.region.top: hit.bottom - f.region.top, hit.left - f.region.left: hit.right - f.region.left] = 0
+            return lookalike.pick(rgb[y0:y0 + box.height, x0:x0 + box.width], px, words)
+
+        try:
+            got = await self._in(self._io_pool, look)
+        except Exception as e:      # a check that falls over must not take the click down with it
+            self.log.emit("lookalike", intent_id=h.result.intent_id, outcome="error", error=type(e).__name__)
+            return reply
+        rec.adjective = got.outcome
+        self.log.emit("lookalike", intent_id=h.result.intent_id, outcome=got.outcome, ms=round(got.ms, 1), twins=got.candidates)
+        if got.outcome != "moved":
+            return reply
+        return dataclass_replace(reply, point=(min(1.0, max(0.0, (got.point[0] + x0) / f.region.width)),
+                                                min(1.0, max(0.0, (got.point[1] + y0) / f.region.height))))
+
+    @staticmethod
+    def _as_pointer(r: Route, world: WorldState) -> Route:
+        """a "show me" step went looking the same way a click would. turn what came back into a box to draw."""
+        a = r.action or {}
+        if a.get("type") == "annotate":
+            return r
+        if "x" not in a or "y" not in a:
+            return Route("fail", why="found no single spot to point at")
+        half = 26
+        box = Rect(a["x"] - half, a["y"] - half, a["x"] + half, a["y"] + half)
+        if world.frame is not None:
+            box = box.intersect(world.frame.region) or box
+        return Route("fast", {"type": "annotate", "x": box.left, "y": box.top, "w": max(1, box.width), "h": max(1, box.height)},
+                     Expect("none"), why=r.why, area=r.area)
+
     @staticmethod
     def _ask(step: Step) -> str:
         """what the model gets asked. for a plain click it's the user's own words. the other pointer gestures all
         need the same thing from it, a point, so they're asked as a click on what the user named."""
-        return f"click {step.text}" if (step.kind in _POINTER_KINDS and step.text) else step.raw
+        return f"click {step.text}" if (step.kind in _POINTER_KINDS | {"show"} and step.text) else step.raw
 
     def _labels_at(self, world: WorldState, x: int, y: int) -> list[str]:
         """what's written on the spot the pointer is about to press. the gate asks this for anything uia has no
@@ -817,6 +920,8 @@ class Controller:
             if (mode == "ground" and not view and reply.kind in ("click", "double_click") and reply.point is not None
                     and cfg.model.second_look and getattr(self.provider, "second_look", True)):
                 reply = await self._second_look(h, step, world, reply, rec)
+            if mode == "ground" and cfg.model.adjective_check and reply.kind in ("click", "double_click") and reply.point is not None:
+                reply = await self._adjectives(h, step, world, reply, view, rec)
             r = self._reply_to_route(reply, world, mode, step)
             if r.kind != "fast" or r.area is None:
                 return r, world

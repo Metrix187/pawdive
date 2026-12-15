@@ -55,6 +55,7 @@ class ModelCfg(_S):
     look_tokens: Annotated[int, Field(ge=256, le=4096)] = 1024
     focus_tokens: Annotated[int, Field(ge=128, le=4096)] = 576
     focus_max_frac: Annotated[float, Field(ge=0.05, le=1.0)] = 0.6
+    adjective_check: bool = True
 
 
 class TextCfg(_S):

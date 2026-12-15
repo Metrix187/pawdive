@@ -109,6 +109,39 @@
     960,
     800
    ]
+  },
+  "dev5": {
+   "name": "dev5",
+   "theme": "rose",
+   "scale": 1.2,
+   "distractors": true,
+   "tiles": [
+    "ico_paw",
+    "ico_star",
+    "ico_heart",
+    "ico_moon",
+    "ico_bell",
+    "chip_turbo",
+    "chip_quiet",
+    "chip_eco",
+    "tog_night",
+    "sw_red",
+    "sw_green",
+    "sw_blue",
+    "tb_export_pdf",
+    "tb_export_png",
+    "sl_volume",
+    "card_memo",
+    "tray_inbox",
+    "dbl_folder",
+    "tip_info"
+   ],
+   "canvas_cols": 8,
+   "tile": 76,
+   "window": [
+    960,
+    700
+   ]
   }
  },
  "tasks": [
@@ -791,6 +824,150 @@
    },
    "setup": [],
    "steps": 1
+  },
+  {
+   "id": "dev5-V1",
+   "variant": "dev5",
+   "template": "V1",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the yellow star icon",
+   "expect": {
+    "canvas.icons.ico_star": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev5-V2",
+   "variant": "dev5",
+   "template": "V2",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the large paw icon",
+   "expect": {
+    "canvas.icons.ico_paw": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev5-V14",
+   "variant": "dev5",
+   "template": "V14",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the solid star icon",
+   "expect": {
+    "canvas.icons.ico_star": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev5-V15",
+   "variant": "dev5",
+   "template": "V15",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the big paw icon",
+   "expect": {
+    "canvas.icons.ico_paw": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev5-V3",
+   "variant": "dev5",
+   "template": "V3",
+   "category": "visual",
+   "visual_only": true,
+   "instruction": "click the heart icon",
+   "expect": {
+    "canvas.icons.ico_heart": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev5-G1",
+   "variant": "dev5",
+   "template": "G1",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "right-click the heart icon",
+   "expect": {
+    "canvas.pins.ico_heart": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev5-G3",
+   "variant": "dev5",
+   "template": "G3",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "hover over the info icon",
+   "expect": {
+    "canvas.tip": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev5-G4",
+   "variant": "dev5",
+   "template": "G4",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Volume slider all the way to the right",
+   "expect": {
+    "canvas.slider": "high"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev5-G5",
+   "variant": "dev5",
+   "template": "G5",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Volume slider all the way to the left",
+   "expect": {
+    "canvas.slider": "low"
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev5-G6",
+   "variant": "dev5",
+   "template": "G6",
+   "category": "gesture",
+   "visual_only": true,
+   "instruction": "drag the Memo card onto the Inbox tray",
+   "expect": {
+    "canvas.filed": true
+   },
+   "setup": [],
+   "steps": 1
+  },
+  {
+   "id": "dev5-M2",
+   "variant": "dev5",
+   "template": "M2",
+   "category": "multi",
+   "visual_only": false,
+   "instruction": "click the yellow star icon then click Apply",
+   "expect": {
+    "canvas.icons.ico_star": true,
+    "buttons.btn_apply": 1
+   },
+   "setup": [],
+   "steps": 2
   }
  ]
 }

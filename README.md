@@ -5,7 +5,7 @@ spoken command, looks at **one window you picked**, and acts on it with real mou
 input. A vision model running on your own GPU finds the things accessibility APIs can't name.
 One hotkey stops everything.
 
-**v0.2.0 is still a developer preview.** It is built and measured against a bundled test window
+**v0.3.0 is still a developer preview.** It is built and measured against a bundled test window
 ("the fixture"). Pointing it at real applications is possible but experimental, off by default,
 and not something this release makes any promises about. Read [SECURITY.md](SECURITY.md) first.
 
@@ -23,6 +23,17 @@ other assistant product or vendor.
   (a painted "Export PDF" button), Windows' built-in text recogniser reads it, in about a tenth
   of a second, still no model. Only pictures ("click the star icon") go to the local vision
   model, which is shown just the part of the window accessibility can't see into.
+- **Adjectives get checked against the pixels.** "The yellow star", "the large paw", "the solid
+  moon": if the model points at a star and there's a twin of it on screen that fits the words
+  better, the press goes to the twin. Plain image arithmetic, about 50 ms, no second model call.
+- **Show me.** "show me the Export PDF button", "where is the yellow star": same search, but it
+  draws a ring round the thing and touches nothing.
+- **Dry run.** A switch on the overlay (or `--dry-run`). Commands are worked out all the way
+  through the policy gate, a ring shows where each would land, and nothing is sent.
+- **Other agents can ask it to do things.** `python -m pawdive mcp` is an MCP server on
+  stdin/stdout with four tools: status, do, show, stop. A client gets told what happened. It never
+  gets the screen, it can't start, rearm or approve anything, and in a real app every action it
+  asks for is put to you first.
 - **Gestures**: click, double-click, right-click, hover, drag and drop, drag a slider to an end,
   scroll, type, key presses.
 - **Every action passes a policy gate** that the model has no say in: right window, right
@@ -45,7 +56,7 @@ other assistant product or vendor.
 ## What it doesn't do
 
 No real-app guarantees, no clipboard, no shell, no browser automation, no multi-monitor, no
-installer, no wake word, no memory between sessions. No "set the slider to 40%", only all the
+installer, no wake word, no memory between sessions, no always-listening mode, no macOS or Linux. No "set the slider to 40%", only all the
 way to an end. No middle button, no modifier-clicks, no freehand paths. Multi-step free-form
 planning by the model exists but is basic. The speech tests use synthetic voices.
 
@@ -104,6 +115,9 @@ press **Start session**, then type something:
 - `type hello into the Note field`
 - `click the star icon` (needs the model: the icon tiles are painted, with no accessibility info)
 - `open the View menu and choose Compact mode`
+- `show me the Cancel button` (a ring appears on it, nothing is pressed)
+
+Press **Dry run** first if you'd rather watch what it would do than have it done.
 
 Press **Mic**, say a command, and it runs when you stop talking. Press `Ctrl+Alt+Esc` whenever
 you like.
@@ -120,12 +134,32 @@ fixture's own state:
 | command | what it does |
 |---|---|
 | `python -m pawdive doctor` | checks OS, session, display, GPU, hotkey, capture, speech model, and runs one real image through the model on CUDA. Writes `artifacts/environment.json` |
-| `python -m pawdive run --fixture [--variant dev2] [--no-model] [--no-voice]` | the overlay, against the fixture |
+| `python -m pawdive run --fixture [--variant dev2] [--no-model] [--no-voice] [--dry-run]` | the overlay, against the fixture |
+| `python -m pawdive mcp --fixture [--dry-run]` | the same overlay, plus an MCP server on stdin/stdout for another agent to drive. See below |
 | `python -m pawdive demo` | scripted end-to-end run |
-| `python -m pawdive bench <name>` | one measured run: `fast`, `visual`, `stop`, `capture`, `eval-dev`, `sequential`, `compare`, `asr-dev`, `soak`, `adversarial`, `hygiene`, `smoke`, `package`, `bakeoff`, `reselect`, `release` |
+| `python -m pawdive bench <name>` | one measured run: `fast`, `visual`, `stop`, `capture`, `eval-dev`, `eval-held`, `eval-fresh`, `eval-blind`, `sequential`, `compare`, `asr-dev`, `soak`, `adversarial`, `hygiene`, `smoke`, `package`, `bakeoff`, `reselect`, `release` |
 | `python -m pawdive models [--hash]` | registry entries and what's on disk |
 | `python -m pawdive verify-release` | reads the evidence in `artifacts/` and passes or fails each release gate |
 | `python -m pawdive report` | writes `artifacts/FINAL_REPORT.md` from that evidence. The verdict is whatever `verify-release` said |
+
+### From another agent (MCP)
+
+Point an MCP client at this command (stdio transport, run from the project folder):
+
+```powershell
+.venv\Scripts\python.exe -m pawdive mcp --fixture
+```
+
+The overlay comes up as usual and **you** start the session. From then on the client has four
+tools: `pawdive_status`, `pawdive_do` (plain words, same grammar as the command box, optional
+`dry_run`), `pawdive_show` and `pawdive_stop`. What it gets back is a status and, per step, how
+the target was found, what the gate said and whether the result was verified.
+
+What it can't do is the point. There is no tool that returns the screen, control names, or
+anything the model read. There is no tool to start a session, rearm after a stop, or approve a
+confirmation. A request is refused while you have a command of your own running. Every request
+goes through the same policy gate as a typed one, and outside the fixture each action a client
+asks for needs your OK in the overlay first.
 
 ### Real applications (experimental)
 
@@ -154,14 +188,15 @@ typed text / final transcript
 
 - `pawdive/core` state machine, controller, intent parser, router, executor, verifier, event log
 - `pawdive/policy` action schema, policy gate, stop controller
-- `pawdive/perception` capture, change detection, UI Automation, screen text
+- `pawdive/perception` capture, change detection, UI Automation, screen text, the adjective check
+- `pawdive/mcp.py` the MCP server
 - `pawdive/models` provider interface, llama.cpp server adapter, per-family prompt templates
 - `pawdive/voice` streaming ASR, audio sources, push-to-talk pipeline
 - `pawdive/ui` the overlay
 - `pawdive/platform` Win32: input, windows, hotkey, job objects
 - `pawdive/bench` evals, benchmarks, adversarial suite, egress and log checks
-- `fixtures/` the test window, its layout variants and the dev / held-out / fresh task sets
-- `rivals/`, `scripts/experiments/` the Dexter-1 head-to-head and the experiments behind round two's decisions.
+- `fixtures/` the test window, its layout variants and the dev / held-out / fresh / blind task sets
+- `rivals/`, `scripts/experiments/` the Dexter-1 head-to-head and the experiments behind round two's and three's decisions.
   Not part of the app, not in the evidence digest
 
 ## Evidence

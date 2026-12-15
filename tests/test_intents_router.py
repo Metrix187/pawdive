@@ -191,3 +191,18 @@ def test_spoken_fix_leaves_other_words_alone():
     steps = parse_intent("click the closed button", spoken=True)
     assert steps[0].kind == "click" and steps[0].target.startswith("closed")
     assert parse_intent("this is fine", spoken=True)[0].kind == "free"
+
+
+@pytest.mark.parametrize("text,target", [
+    ("show me the yellow star icon", "yellow star"), ("where is the Apply button", "Apply"), ("find Export PDF", "Export PDF"),
+    ("show me where the Save copy button is", "Save copy"), ("highlight the bell icon", "bell"), ("where's the heart icon?", "heart"),
+    ("locate the Note field", "Note"), ("point out the Cancel button", "Cancel"),
+])
+def test_asking_where_something_is_never_parses_as_pressing_it(text, target):
+    steps = parse_intent(text)
+    assert [s.kind for s in steps] == ["show"] and steps[0].target == target
+
+
+def test_show_and_do_can_share_a_sentence():
+    assert [(s.kind, s.target) for s in parse_intent("click Apply then show me the moon icon")] == [("click", "Apply"), ("show", "moon")]
+    assert [s.kind for s in parse_intent("hover over the info icon")] == ["hover"]          # "point at" still means the pointer

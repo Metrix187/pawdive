@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 from fixtures.client import state_delta
-from fixtures.variants import PLAN, all_tasks
+from fixtures.variants import FAMILIES, HELD_OUT, PLAN, all_tasks
 from pawdive.bench.common import ART, Jsonl, md_table, stamp, summarize, write_json
 from pawdive.bench.harness import Rig
 from pawdive.config import Config
@@ -36,9 +36,9 @@ def _rate(rows: list[dict], key: str = "success") -> str:
 # ------------------------------------------------------------------ task evals
 
 def eval_tasks(cfg: Config, family: str, mode: str = "hybrid") -> dict:
-    """run every task of one family (dev, held or fresh) once. mode is 'hybrid' (the product) or
+    """run every task of one family (dev, held, fresh or blind) once. mode is 'hybrid' (the product) or
     'sequential' (the naive baseline)."""
-    assert family in ("dev", "held", "fresh") and mode in ("hybrid", "sequential")
+    assert family in FAMILIES and mode in ("hybrid", "sequential")
     out = ART / "eval"
     tag = f"{family}_{mode}"
     tasks = all_tasks(family)
@@ -113,7 +113,7 @@ def eval_tasks(cfg: Config, family: str, mode: str = "hybrid") -> dict:
         lines += ["## Failures", "", md_table(["task", "agent said", "detail", "missing", "extra"],
                                               [[f["task"], f["agent_status"], f["detail"][:70], f["missing"], f["extra"]] for f in summary["failed_tasks"]]), ""]
     (out / f"{tag}.md").write_text("\n".join(lines), encoding="utf-8")
-    if family in ("held", "fresh"):
+    if family in HELD_OUT:
         # every held-out run is on the record, so "run once, no tuning" can be checked instead of believed
         with (out / f"{family}_runs.jsonl").open("a", encoding="utf-8") as f:
             import json

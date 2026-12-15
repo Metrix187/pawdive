@@ -41,16 +41,29 @@ dragged, a card and a tray to drop it on, a folder that needs a double-click, an
 shows a tooltip when the pointer rests on it, and pins that appear on right-click.
 
 Variants change theme, font size, DPI scale (100/125/150%), window size, tile order, labels and
-distractors. `fixtures/variants.py` defines 5 dev variants, 4 held-out variants, 4 fresh variants
-and one layout (`trap0`) that exists only for the policy tests.
+distractors. `fixtures/variants.py` defines 6 dev variants, 4 held-out variants, 4 fresh variants,
+4 blind variants and one layout (`trap0`) that exists only for the policy tests.
 
-- **Dev set**: 51 tasks (15 accessible, 19 visual-only, 7 gestures, 10 multi-step). Used freely during
-  development. `dev4` is the gesture practice layout.
+Round three added look-alike decoys: next to the yellow star, the large paw and the red heart
+there can be an outlined star, a small paw, a blue heart, a small bell and a hollow moon. The
+first two existed before; the last three appear only in the blind layouts.
+
+- **Dev set**: 62 tasks (15 accessible, 24 visual-only, 12 gestures, 11 multi-step). Used freely during
+  development. `dev4` is the gesture practice layout and `dev5` the look-alike practice layout
+  (150% scale, both old decoys).
+- **Blind set** (round three's held-out set): 51 tasks (12 accessible, 17 visual-only, 14 gestures,
+  8 multi-step) on four layouts with their own labels, seeded tile and button orders, two themes
+  nothing else uses, and the three new decoys. Written while the adjective check was still being
+  built, and not run through any model, PawDive's or anyone's, until the code was frozen: the
+  only thing done with it beforehand was a geometry check that every tile fits on the screen.
+  Every run appends to `artifacts/eval/blind_runs.jsonl`. Release gate 16 is set on it, with the
+  bar (80% overall, 70% visual-only) fixed before the first run.
 - **Fresh set** (round two's held-out set): 48 tasks (12 accessible, 15 visual-only, 14 gestures,
   7 multi-step) on four layouts with new labels, tile and button orders from a seeded shuffle, and
   two colour themes nothing else uses. Written after the dev results of round two were known and
   before anything was run on it. Run once per frozen build (`artifacts/eval/fresh_runs.jsonl`), and
-  once by Dexter-1.
+  once by Dexter-1. Its round-two look-alike miss is what round three set out to fix, so from
+  v0.3.0 on it is a seen set: still run, no longer the one to quote.
 - **Held-out set** (v0.1.0's): 30 tasks (12 accessible, 12 visual-only, 6 multi-step) on variants with
   different themes, layouts and labels. Not used for tuning. Every held-out run appends a line to
   `artifacts/eval/held_runs.jsonl`, so the number of times it has been run is on the record. By

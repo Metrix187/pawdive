@@ -3,6 +3,34 @@
 Living status for PawDive. v0.2.0 is the current release; v0.1.0's section is kept below it. Newest state at the top. If you're resuming: read this, then
 `DECISIONS.md`, then `git status`, then `artifacts/tmp/bakeoff_run.log` if a bake-off was in flight.
 
+## Round 3 (IN PROGRESS): v0.3.0. sky's ask on 2026-12-15: "we need to make sure ours is da best best"
+
+<!-- R3-STATUS -->
+State right now: code written and dev-verified, docs written, version bumped. NOT yet done: freeze commit, the
+release run (`python -m pawdive bench release`, about 40 min), Dexter-1 on the blind and fresh sets
+(`scripts/experiments/rival_dexter.py --family blind`, then `--family fresh`), `verify-release`, `report`,
+evidence commit. Nothing from round 3 is pushed. Pushing needs sky's say-so.
+
+If resuming: `git status` first. If the tree is dirty under `pawdive/`, the freeze commit hasn't happened. The blind
+family must not be run on anything until it has. Check `artifacts/eval/blind_runs.jsonl`: if it exists, blind has
+been run and no agent code may change after that without saying so in the report.
+<!-- /R3-STATUS -->
+
+What was built (DECISIONS D38 to D42):
+- **Adjective check** (`pawdive/perception/lookalike.py`): "the yellow star", "the large paw", "the solid moon" are
+  checked against pixels and the click moves to the twin that fits. Dev, real model: 36/36 with it, 18/36 without,
+  about 53 ms. Hardened on drawn shapes after sky asked for picture clicks to be a win: sweep 1002/1008 with no
+  right answer ever moved, 0 of 26,320 stranger pairs matched (`scripts/experiments/lookalike_sweep.py`,
+  `shape_pairs.py`, synthetic).
+- **Show me**: "show me X" / "where is X" finds it the way a click would and draws a ring. Sends nothing.
+- **Dry run**: overlay switch, `--dry-run`, or per MCP request. Real routing, real gate, no input.
+- **MCP server** (`python -m pawdive mcp`): status, do, show, stop. No screen content goes back, no arm / rearm /
+  approve, won't interrupt the person, and in a real app every action it asks for needs an overlay OK.
+- **Blind held-out family**: 51 tasks, four new layouts, three new decoys, and release gate 16 on it.
+- A declined confirmation now reports "declined" instead of "superseded".
+
+Freefall (the repo sky asked about) was read and not run. Why: D42. No measured claim is made about it.
+
 ## Round 2 (done): v0.2.0, measured against Dexter-1. sky's ask on 2026-12-14: "make ours beat dexter-1"
 
 **Release verifier: PASS, 15 of 15 gates** (`artifacts/release/verify.json`, source digest `cc1eb0deca3d4521a7d4`,

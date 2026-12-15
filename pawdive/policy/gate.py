@@ -43,6 +43,7 @@ class Proposal:
     source: str            # "fast" | "text" | "vlm" | "direct"
     intent_id: int = 0
     step_index: int = 0
+    remote: bool = False   # the task came in from another program (mcp), not from the person at the overlay
 
 
 @dataclass(frozen=True)
@@ -138,6 +139,7 @@ class Gate:
         self.pin: WindowPin | None = None
         self.app_opt_in = False        # set per session, by the user, for one specific window
         self.confirm_unidentified = True
+        self.confirm_remote = True
         # callable(world, x, y) -> the lines of text drawn on that spot. the controller plugs the screen reader in
         # here. None means nobody can read pixels on this machine and unnamed targets are judged on uia alone
         self.label_reader = None
@@ -146,6 +148,8 @@ class Gate:
     def bind_session(self, session_id: str, pin: WindowPin, app_opt_in: bool) -> None:
         self.session_id, self.pin, self.app_opt_in = session_id, pin, app_opt_in
         self.confirm_unidentified = pin.mode != "fixture"
+        # in a real app, another program asking is never enough on its own. the person okays each action
+        self.confirm_remote = pin.mode != "fixture"
         self._steps.clear()
         self._recent.clear()
         self.approvals.clear()
@@ -328,10 +332,11 @@ class Gate:
                 return deny("risky_target", **target)
 
         # 6. confirmation, bound to this exact action + target
-        if needs_confirm:
+        remote = p.remote and self.confirm_remote
+        if needs_confirm or remote:
             key = self.approval_key(p, target)
             if not self.approvals.consume(key):
-                return Decision("confirm", "unidentified_target_needs_confirmation", target, key)
+                return Decision("confirm", "unidentified_target_needs_confirmation" if needs_confirm else "remote_request_needs_confirmation", target, key)
 
         self._recent.append(now)
         self._steps[p.intent_id] = self._steps.get(p.intent_id, 0) + 1

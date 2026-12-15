@@ -39,6 +39,9 @@ kv_cache_type = "q8_0"         # 8-bit attention cache. ~200 MiB less vram at th
 # answer and go with the zoomed one. costs one more inference (about 0.7 s here), fixes look-alike mix-ups (D22)
 second_look = true
 second_look_frac = 0.5
+# "the yellow star", "the large paw": when the words carry a colour, a size or filled/hollow, check the shape the
+# model pointed at against its look-alikes and let the adjective choose. pixel arithmetic, no extra model call (D38)
+adjective_check = true
 
 [text]
 # read labels off the screen with windows' built-in recogniser before waking the model. on-device, no gpu (D31)

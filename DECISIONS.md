@@ -226,3 +226,73 @@ So the check was wrong, in a way that only shows when the app gets faster. The f
 After the fix: 36 of 36 stops mid-task, none redone, nothing after any stop.
 
 The cost: this is a change under `pawdive/`, so the digest moved and every piece of evidence went stale, the two held-out sets included. They were run a second time on the fixed code. No agent code changed in between, only `bench/suite.py`, the gate and the report. First run: v0.1.0 set 29/30, fresh set 45/48 (kept in `artifacts/eval/first_run_d77abf5/`). Both runs are in the ledgers, and the report prints both.
+
+## D38. Look-alikes: let the adjective pick, with pixels
+Round two's one measured loss to Dexter-1 was "click the yellow star icon" with an outlined star also on screen. The model found a star. It didn't much care which. Same family as dev2's "large paw vs small paw", failing since v0.1.0.
+
+Options looked at:
+- a bigger or different model. MAI-UI got 200/200 on the bake-off screenshots but is a quarter slower per call, and nothing says it's better at this particular thing;
+- ask the model a second time with the adjective stressed. Another ~0.5 s, and it's the same model with the same blind spot;
+- check the adjective against the pixels ourselves. Colour, size and filled-or-hollow are things arithmetic is good at and a 2B model is bad at.
+
+Went with the last one, `pawdive/perception/lookalike.py`. It cuts out the shape the model pointed at, finds shapes with the same silhouette, and moves the click only if the pointed-at one doesn't fit the words and exactly one twin does (or, for size words, one same-coloured twin is clearly, 1.3x, bigger or smaller). Anything else and the model's answer stands. It can't invent a target: it only moves between things that look alike.
+
+Things that went wrong on the way, all found on dev screenshots:
+- grouping an icon's parts by bounding boxes glued tile borders to their icons and then to each other. Parts are now joined by how close their ink is (within 8 px), and a thin frame around another shape is dropped;
+- circles, bells and paw toes all "matched" at a 0.70 silhouette overlap. Raised to 0.78 (and later split into two tiers, below), and size comparisons need the same ink colour.
+
+Measured on dev only (hardware-measured, real model, `scripts/experiments/adjective_check.py`, 12 tasks x 3 runs): **36/36 with the check, 18/36 without**. The 18 it rescues are the look-alike tasks on dev2 and dev5. The check itself: p50 about 53 ms, max about 100 ms. Offline on 12 dev screenshots, 600 clicks that were already right: none moved.
+
+Then sky asked for picture clicks to be a win, not a draw, so the check got tested somewhere other than our own fixture before the freeze. Two experiments on drawn shapes (synthetic, nothing read from any fixture layout):
+- `scripts/experiments/lookalike_sweep.py`: seven made-up themes, four scales, six look-alike cases, each tried from the wrong twin and from the right one. First run: 84 of 1008 wrong, and 42 of those were the bad kind, a **correct** "large bell" dragged onto a bigger plain circle. A bell and a circle overlapped 0.77 to 0.86 at the old 0.78 threshold.
+- `scripts/experiments/shape_pairs.py`: thirteen kinds of shape at seven sizes, every pair scored. About 26,000 pairs of strangers and 3,700 pairs of twins.
+
+What changed because of them:
+- two tiers. Overriding a shape that might be right (the size case) needs a dead ringer. Replacing a shape the words rule out (wrong colour, wrong fill) only needs a rough likeness, because that click was lost anyway;
+- a second way of comparing for small shapes: redraw the big one at the small one's size and cut it out the same way. A 20 px paw's toes run into its pad, and no amount of squeezing a 44 px paw into the same box reproduces that;
+- a shape's box is set by its solid ink, not the antialiasing fringe;
+- "red" starts at hue 338 instead of 345. Crimson is red. The fixture's own heart sat 0.7 degrees inside the old range, which is no margin at all.
+
+After: sweep 1002/1008 with **zero** right answers moved (the six left are an 18 px paw on two low-contrast themes, left alone, not mis-moved). Pairs: 0 of 26,320 strangers pass, 92.9% of twins do. Dev real-model numbers above are from after these changes. The cost of the stricter rule is recall on shapes under about 20 px: small outlined stars and moons often don't count as twins any more, and then the model's answer just stands.
+
+What it is not: general. It needs flat shapes on a flat background, which is what icons are. A photo, a gradient, two twins that both fit: it stays out of it. It also means "the yellow star" now depends on a hue table (`_HUES`) that has opinions about where orange stops.
+
+It has a switch, `[model] adjective_check`, on by default.
+
+## D39. A third held-out family, and a gate on it
+The fresh family did its job in round two and is now spent: its look-alike miss is the reason D38 exists. Nothing was tuned on its tasks, but a set whose failures chose the next feature isn't blind.
+
+So `blind`: 51 tasks on four new layouts (two new themes, new labels, new shuffles, three new decoys: a blue heart, a small bell, a hollow moon). The decoys matter. If blind only had the outlined star and the small paw, it would be testing the two cases the check was built on.
+
+Rules kept: the manifest was written while the check was still half-built; the only thing run on it before the freeze was a geometry check (do the tiles fit on screen at each scale), no model of any kind; every run goes in `artifacts/eval/blind_runs.jsonl`.
+
+New release gate 16, bar written before the first run: at least 80% overall (41/51) and 70% of visual-only (12/17), same proportions as gate 7. I considered also failing the gate if the ledger ever shows two different source digests, and left it out: round two needed a second run for a bug in a benchmark, not in the agent (D37), and a gate that can never pass again after that helps nobody. The report prints the whole ledger instead.
+
+Not rebuilt: the bake-off's 200 labelled screenshots. They come from dev0 to dev4 as they were, and the model choice doesn't depend on dev5.
+
+## D40. "Show me" and dry run
+Both are ways to use the thing without it touching anything. Freefall has a guide mode and a dry-run mode and they're good ideas, so the ideas are here. No code or wording was taken.
+
+- **Show me** is a step kind, not a mode: "show me X", "where is X", "find X". It goes down the exact road a click on X would (accessibility, then text, then the model plus the adjective check), and at the end the click is swapped for an `annotate` action, which the executor can't dispatch. The overlay draws a ring for four seconds, amber when only the model vouches for the spot. Making it a step means "show me the Cancel button then click Apply" works.
+- **Dry run** is a switch (overlay button, `--dry-run`, or per request over MCP). Each step is routed, looked up, and judged by the gate for real, then stops where input would start, and a ring shows where it would have landed. A step that needs the one before it to have happened says so: "type hello into the Note field" in a dry run plans the focus click and reports that the typing wasn't planned, because the field never got focus. A deny is still a deny. A task can turn dry run on for itself but never off when the session has it on.
+
+A turned-down confirmation used to end as "superseded", which was wrong and only showed once another program was waiting on the answer. It's "declined" now.
+
+## D41. An MCP server that gives away nearly nothing
+The request was parity with tools that let other agents drive them. The risk is obvious: the other agent is usually a cloud model, and "nothing leaves the machine" is the first line of the README.
+
+So the server (`pawdive/mcp.py`, `python -m pawdive mcp`) has four tools and a short list of things it will never have:
+- `pawdive_status`, `pawdive_do(text, dry_run?)`, `pawdive_show(what)`, `pawdive_stop`;
+- **no observe tool**. Nothing returns pixels, control names, window titles, model output or coordinates. A client learns a status, a count of actions, timings, and per step how the target was found and what the gate said. When PawDive needs to ask "which Save did you mean", the question goes on the overlay and the client is told to ask the person;
+- no arm, rearm or approve. Those stay with the person at the overlay. A stop from a client pauses PawDive like any stop, and the client can't undo it;
+- a request is refused while the person's own command is running, instead of superseding it;
+- in app mode, every side-effecting action that came from a client needs a one-time overlay approval (`remote_request_needs_confirmation`). In the fixture it doesn't, because the fixture is a toy and the tests have to run.
+
+Stdio only, hand-rolled JSON-RPC, no SDK: four methods didn't justify a dependency, and no dependency means no new supply chain. stdout is handed to the server and re-pointed at stderr for everything else before any other code runs.
+
+What this doesn't solve: a client can still ask for something daft that the gate allows. The gate is what it always was. The client just can't see, can't approve, and can't start.
+
+## D42. Freefall was read, not run
+sky asked whether PawDive beats https://github.com/walidboulanouar/freefall. Its README was read (a day-old macOS menu-bar agent with a Swift app, a Python brain and Rust clients; cloud models by default; dry-run, background, drive and guide modes; an MCP server; Dexter-1 as an optional pointer). It publishes no accuracy or latency numbers.
+
+It was not run, so there is no measured comparison, and nothing in the report claims one. Reasons: its normal configuration needs a paid cloud model, which this project doesn't use; its own README says its Windows client has never run on real Windows; and running a day-old stranger's agent with input permissions on this machine is not a risk worth taking for a table row. What can be said without running it is a feature and design comparison, and that's all PROGRESS.md says.

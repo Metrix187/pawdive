@@ -315,6 +315,41 @@ def test_mic_button_runs_a_spoken_command_and_shows_what_it_heard(ui):
     assert wait(lambda: not ui.voice.listening and "mic: off" in ui.ov.lbl_sense.text(), 4000)   # push to talk: one utterance, then the mic closes
 
 
+def test_dry_run_button_shows_the_plan_and_presses_nothing(ui):
+    ready(ui)
+    would, before = [], ui.fx.state()
+    ui.ov.bridge.event.connect(lambda k, d: would.append(d) if k == "would" else None)
+    click(ui.ov.btn_dry)
+    assert ui.ctl.dry_run is True and "nothing is sent" in ui.ov.lbl_hint.text()
+    QTest.keyClicks(ui.ov.txt_command, "click Apply")
+    QTest.keyClick(ui.ov.txt_command, Qt.Key_Return)
+    assert wait(lambda: ui.ov.lbl_action.text().startswith("dry run:"), 6000)
+    assert would and ui.ov.highlight.color == "#7fe0a0" and ui.ov.highlight.isVisible()
+    l, t, r, b = ui.fx.element_rect("btn_apply")
+    assert l <= would[-1]["x"] < r and t <= would[-1]["y"] < b
+    pump(300)
+    assert state_delta(before, ui.fx.state()) == {}
+    click(ui.ov.btn_dry)
+    assert ui.ctl.dry_run is False
+    QTest.keyClicks(ui.ov.txt_command, "click Apply")
+    QTest.keyClick(ui.ov.txt_command, Qt.Key_Return)
+    assert wait(lambda: state_delta(before, ui.fx.state()) == {"buttons.btn_apply": 1}, 6000)
+
+
+def test_show_me_draws_a_ring_and_leaves_it_alone(ui):
+    ready(ui)
+    pts, before = [], ui.fx.state()
+    ui.ov.bridge.event.connect(lambda k, d: pts.append(d) if k == "point" else None)
+    QTest.keyClicks(ui.ov.txt_command, "show me the Cancel button")
+    QTest.keyClick(ui.ov.txt_command, Qt.Key_Return)
+    assert wait(lambda: ui.ov.lbl_action.text().startswith("there it is"), 6000)
+    assert len(pts) == 1 and ui.ov.highlight.isVisible() and ui.ov.highlight.capture_excluded
+    l, t, r, b = ui.fx.element_rect("btn_cancel")
+    assert l <= pts[0]["x"] < r and t <= pts[0]["y"] < b
+    pump(300)
+    assert state_delta(before, ui.fx.state()) == {}
+
+
 def test_end_session_disarms(ui):
     ready(ui)
     click(ui.ov.btn_arm)

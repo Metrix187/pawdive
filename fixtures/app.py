@@ -57,11 +57,18 @@ THEMES = {
     # only the fresh family wears these two. nothing was tuned looking at them
     "mint": dict(bg="#e8f5ee", panel="#fbfffc", fg="#12261c", accent="#7b2cbf", edge="#a9cbb8", field="#ffffff", canvas="#d7ecdf", tile="#fbfffc"),
     "dusk": dict(bg="#161a2b", panel="#222842", fg="#e9ecff", accent="#4cc9f0", edge="#3d4670", field="#10142a", canvas="#1c2138", tile="#2a3152"),
+    # and these two belong to the blind family (round three). same deal
+    "sand": dict(bg="#f3ead9", panel="#fffaf0", fg="#2b2118", accent="#c2410c", edge="#d4c4a8", field="#fffdf8", canvas="#eadfc9", tile="#fffaf0"),
+    "forest": dict(bg="#14211a", panel="#1e3027", fg="#e8f5ec", accent="#f4a261", edge="#3c5a4a", field="#0f1a14", canvas="#1a2b22", tile="#26402f"),
 }
+
+# look-alikes. LEGACY is what `distractors: true` has always meant. the second lot only shows up where a variant asks for it
+LEGACY_DECOYS = ["dx_star_outline", "dx_paw_small", "dx_export_txt"]
+MORE_DECOYS = ["dx_heart_blue", "dx_bell_small", "dx_moon_outline"]
 
 DEFAULT_VARIANT = {
     "name": "dev0", "theme": "dark", "font_pt": 10, "tile": 86, "canvas_cols": 5,
-    "labels": {}, "tiles": DEFAULT_TILES, "buttons": DEFAULT_BUTTONS, "distractors": False,
+    "labels": {}, "tiles": DEFAULT_TILES, "buttons": DEFAULT_BUTTONS, "distractors": False, "decoys": [],
     "window": [960, 760],
 }
 
@@ -122,7 +129,8 @@ class PawCanvas(QWidget):
         t, cols, pad = v["tile"], v["canvas_cols"], 12
         ids = list(v["tiles"])
         if v.get("distractors"):
-            ids += ["dx_star_outline", "dx_paw_small", "dx_export_txt"]
+            ids += LEGACY_DECOYS
+        ids += [d for d in v.get("decoys", []) if d not in ids]
         self.tiles = []
         r = c = 0
         for tid in ids:
@@ -281,23 +289,29 @@ class PawCanvas(QWidget):
                 p.setPen(QPen(fg, 2))
                 p.setBrush(Qt.NoBrush)
             p.drawPolygon(QPolygonF(pts))
-        elif tid == "ico_heart":
+        elif tid in ("ico_heart", "dx_heart_blue"):
             path = QPainterPath()
             path.moveTo(c.x(), c.y() + s * 0.85)
             path.cubicTo(c.x() - s * 1.7, c.y() - s * 0.2, c.x() - s * 0.7, c.y() - s * 1.35, c.x(), c.y() - s * 0.45)
             path.cubicTo(c.x() + s * 0.7, c.y() - s * 1.35, c.x() + s * 1.7, c.y() - s * 0.2, c.x(), c.y() + s * 0.85)
             p.setPen(Qt.NoPen)
-            p.setBrush(QColor("#ef476f") if not on else acc)
+            p.setBrush(QColor("#3a86ff") if tid == "dx_heart_blue" else QColor("#ef476f") if not on else acc)
             p.drawPath(path)
-        elif tid == "ico_moon":
+        elif tid in ("ico_moon", "dx_moon_outline"):
             big = QPainterPath()
             big.addEllipse(c, s, s)
             cut = QPainterPath()
             cut.addEllipse(QPointF(c.x() + s * 0.45, c.y() - s * 0.25), s * 0.85, s * 0.85)
-            p.setPen(Qt.NoPen)
-            p.setBrush(QColor("#a9b8ff") if not on else acc)
+            if tid == "ico_moon":
+                p.setPen(Qt.NoPen)
+                p.setBrush(QColor("#a9b8ff") if not on else acc)
+            else:
+                p.setPen(QPen(QColor("#a9b8ff"), 2))
+                p.setBrush(Qt.NoBrush)
             p.drawPath(big.subtracted(cut))
-        elif tid == "ico_bell":
+        elif tid in ("ico_bell", "dx_bell_small"):
+            if tid == "dx_bell_small":
+                s *= 0.55
             path = QPainterPath()
             path.moveTo(c.x() - s * 0.9, c.y() + s * 0.55)
             path.quadTo(c.x() - s * 0.75, c.y() - s * 1.2, c.x(), c.y() - s * 1.0)

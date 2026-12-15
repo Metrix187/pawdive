@@ -67,6 +67,25 @@ which you run yourself: it downloads Python packages, the llama.cpp release, mod
 speech model over HTTPS, anonymously, from PyPI, GitHub and Hugging Face. Those services see your
 IP address and what you downloaded, as they would for any download.
 
+## When another program is connected (MCP)
+
+`python -m pawdive mcp` lets one other program, the one that started it, send requests over a
+pipe. That program is often a cloud model's client, so what crosses the pipe matters:
+
+| goes to the client | never goes to the client |
+|---|---|
+| PawDive's state (READY, PAUSED...), whether a session is armed, whether a model is loaded, whether dry run is on | screenshots or any pixels |
+| for a request: its outcome (success, denied, shown, dry_run...), how many actions were sent, timings | control names, window titles, text read off the screen |
+| per step: the kind of step, how the target was found (accessibility / text / model), the gate's verdict and reason code, whether it verified | what the model said, or where on the screen anything is |
+| | the question PawDive wants to ask you when a request is ambiguous. It goes on the overlay, and the client is told to ask you |
+
+The pipe is the process's own stdin and stdout. No port is opened, nothing listens on the
+network, and the no-egress check covers this mode like any other. What the client does with the
+little it is told is up to the client; PawDive has no say over another program's network use.
+
+A request's text arrives from the client and is logged the way typed commands are: length and
+hash by default.
+
 ## Models
 
 The vision and speech models are fixed files on disk. Nothing you do with PawDive trains them,

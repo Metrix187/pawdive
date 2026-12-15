@@ -13,7 +13,7 @@ from dataclasses import dataclass, replace
 
 _VERBS = ("click", "press", "tap", "hit", "push", "turn", "enable", "disable", "check", "uncheck", "tick", "untick",
           "toggle", "select", "choose", "pick", "set", "type", "enter", "write", "focus", "scroll", "open", "dismiss",
-          "close", "switch", "drag", "hover", "double", "right", "point")
+          "close", "switch", "drag", "hover", "double", "right", "point", "show", "find", "highlight")
 _SPLIT = re.compile(r"\s*(?:[;.]\s+|,?\s+(?:and\s+)?then\s+|,?\s+and\s+(?=(?:" + "|".join(_VERBS) + r")\b))", re.I)
 _KIND_WORDS = r"(?:button|icon|check\s?box|option|chip|tile|field|box|input|radio|setting|toggle|switch|control|menu item|item|tab|slider|knob)"
 _NUM = {"one": 1, "once": 1, "two": 2, "twice": 2, "three": 3, "four": 4, "five": 5, "a bit": 1, "a little": 1}
@@ -21,7 +21,7 @@ _NUM = {"one": 1, "once": 1, "two": 2, "twice": 2, "three": 3, "four": 4, "five"
 
 @dataclass(frozen=True)
 class Step:
-    kind: str            # click double_click right_click hover drag toggle_on toggle_off toggle select type focus scroll menu key free
+    kind: str            # click double_click right_click hover drag toggle_on toggle_off toggle select type focus scroll menu key show free
     target: str = ""
     text: str = ""       # what to type. for the pointer gestures: the target as the user said it, kind words and all
     dest: str = ""       # drag only. where it goes: the user's words for the drop target, or "@left" "@right" "@top" "@bottom"
@@ -175,6 +175,12 @@ def _drag_edge(m, raw):
 @_rule(r"^(?:drag|move|pull)\s+(?P<src>.+?)\s+(?:and\s+drop\s+it\s+)?(?:on\s?to|into|onto|over\s+to|on\s+top\s+of|to|on|in)\s+(?P<dst>.+)$")
 def _drag(m, raw):
     return Step("drag", target=_tidy_target(m["src"]), text=m["src"].strip(), dest=m["dst"].strip(), raw=raw)
+
+
+# "show me the export button", "where is the yellow star", "find the Apply button". pointing, never pressing
+@_rule(r"^(?:show\s+me|show|where\s+is|where's|where\s+are|find|locate|highlight|point\s+out)\s+(?:where\s+)?(?P<target>.+?)(?:\s+(?:is|are))?$")
+def _show(m, raw):
+    return Step("show", target=_tidy_target(m["target"]), text=m["target"].strip(), raw=raw)
 
 
 @_rule(r"^(?:click|press|tap|hit|push)\s+(?:on\s+)?(?P<target>.+)$")

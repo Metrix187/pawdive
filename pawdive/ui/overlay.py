@@ -97,8 +97,10 @@ class Highlight(QWidget):
         self._timer.setSingleShot(True)
         self._timer.timeout.connect(self.hide)
         self.capture_excluded = False
+        self.color = PINK
 
-    def flash(self, x_phys: int, y_phys: int, ms: int = 700) -> None:
+    def flash(self, x_phys: int, y_phys: int, ms: int = 700, color: str = PINK) -> None:
+        self.color = color
         dpr = self.screen().devicePixelRatio() if self.screen() else 1.0
         self.move(round(x_phys / dpr) - self.width() // 2, round(y_phys / dpr) - self.height() // 2)
         self.show()
@@ -109,7 +111,7 @@ class Highlight(QWidget):
     def paintEvent(self, _):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
-        p.setPen(QPen(QColor(PINK), 3))
+        p.setPen(QPen(QColor(self.color), 3))
         p.drawEllipse(QRectF(5, 5, self.width() - 10, self.height() - 10))
         p.setPen(QPen(QColor(255, 255, 255, 200), 1))
         p.drawEllipse(QRectF(9, 9, self.width() - 18, self.height() - 18))
@@ -143,6 +145,7 @@ class Overlay(QWidget):
         QShortcut(QKeySequence(Qt.Key_Escape), self, activated=self.on_stop)
         QShortcut(QKeySequence("Alt+M"), self, activated=self.on_mic)
         QShortcut(QKeySequence("Alt+A"), self, activated=self.on_arm)
+        QShortcut(QKeySequence("Alt+D"), self, activated=lambda: self.btn_dry.click())
         self._refresh()
 
     # ------------------------------------------------------------ layout
@@ -199,6 +202,11 @@ class Overlay(QWidget):
         self.btn_mic = self._btn("btn_mic", "Mic", self.on_mic, "Alt+M. push to talk: press, speak, press again")
         row.addWidget(self.btn_arm, 2)
         row.addWidget(self.btn_mic, 1)
+        # look, don't touch. everything gets worked out and shown, nothing gets sent
+        self.btn_dry = self._btn("btn_dry", "Dry run", self.on_dry, "Alt+D. plan and show where it would act, send nothing")
+        self.btn_dry.setCheckable(True)
+        self.btn_dry.setChecked(self.ctl.dry_run)
+        row.addWidget(self.btn_dry, 1)
         root.addLayout(row)
 
         self.lbl_transcript = self._lbl("lbl_transcript", "", muted=True)
@@ -344,6 +352,11 @@ class Overlay(QWidget):
             self.voice.start_listening()
         self._refresh()
 
+    def on_dry(self) -> None:
+        self.ctl.dry_run = self.btn_dry.isChecked()
+        self.ctl.log.emit("dry_run_set", on=self.ctl.dry_run)
+        self._hint("dry run is on: commands are planned and shown, nothing is sent" if self.ctl.dry_run else "")
+
     def on_approve(self) -> None:
         if self._confirm_id:
             self.ctl.grant(self._confirm_id, self._token)
@@ -383,6 +396,15 @@ class Overlay(QWidget):
         elif kind == "highlight":
             if d.get("x") is not None and d.get("y") is not None:
                 self.highlight.flash(int(d["x"]), int(d["y"]))
+        elif kind == "point":
+            # "show me": a ring that stays put long enough to find with your eyes. amber when the model is only fairly sure
+            if d.get("x") is not None and d.get("y") is not None:
+                self.highlight.flash(int(d["x"]), int(d["y"]), 4000, PINK if d.get("sure") else WARN)
+        elif kind == "would":
+            if d.get("x") is not None and d.get("y") is not None:
+                self.highlight.flash(int(d["x"]), int(d["y"]), 2500, OK_GREEN)
+            ask = " (after asking you)" if d.get("verdict") == "confirm" else ""
+            self.lbl_action.setText(f"dry run: would {str(d.get('action', '?')).replace('_', ' ')}{ask}")
         elif kind == "action":
             a = d.get("action") or {}
             mark = {"verified": "✓ verified", "failed": "✗ not verified", "unknown": "? unverified"}.get(d.get("verify"), d.get("verify", ""))
@@ -402,7 +424,8 @@ class Overlay(QWidget):
             st = d.get("status")
             msg = {"success": "done ✓", "unknown": "done, couldn't verify", "unconfirmed": "clicked where the model pointed (can't confirm it was the right thing)", "denied": "refused by policy", "asked": "need more info",
                    "stopped": "stopped", "failed": "couldn't do that", "superseded": "replaced by newer command",
-                   "rejected": "not accepted", "error": "error", "timeout": "timed out"}.get(st, st)
+                   "rejected": "not accepted", "error": "error", "timeout": "timed out",
+                   "shown": "there it is", "dry_run": "dry run", "declined": "left alone"}.get(st, st)
             detail = d.get("question") or d.get("detail") or ""
             self.lbl_action.setText(f"{msg}{': ' + detail if detail and st not in ('success', 'unconfirmed') else ''}"[:200])
             fa, tot = d.get("ms_to_first_action"), d.get("ms_total")

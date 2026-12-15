@@ -115,7 +115,7 @@ def build(cfg: Config) -> str:
     env = _load("environment.json")
     bake = _load("bakeoff/summary.json")
     held, dev, seq = _load("eval/held_hybrid.json"), _load("eval/dev_hybrid.json"), _load("eval/dev_sequential.json")
-    fresh = _load("eval/fresh_hybrid.json")
+    fresh, blind = _load("eval/fresh_hybrid.json"), _load("eval/blind_hybrid.json")
     fast, vis, stop, cap = _load("bench/fast.json"), _load("bench/visual.json"), _load("bench/stop.json"), _load("bench/capture.json")
     asr_d, asr_h = _load("asr/dev.json"), _load("asr/held.json")
     soak, adv = _load("soak/soak.json"), _load("adversarial/results.json")
@@ -180,10 +180,19 @@ def build(cfg: Config) -> str:
                 _num(_g(d, "ms_to_first_action.fast.p50"), " ms")]
     w(md_table(["set", "success", "accessible", "visual-only", "gestures", "multi-step", "said verified, was wrong", "said unconfirmed, was wrong",
                 "first action p50, visual", "first action p50, accessible"],
-               [task_row("fresh held-out (round two), hybrid", fresh), task_row("held-out (v0.1.0 set), hybrid", held),
+               [task_row("blind held-out (round three), hybrid", blind), task_row("fresh held-out (round two), hybrid", fresh),
+                task_row("held-out (v0.1.0 set), hybrid", held),
                 task_row("dev, hybrid", dev), task_row("dev, sequential baseline", seq)]))
-    w(f"\nHow steps found their targets in the fresh run: {_g(fresh, 'routes')} "
+    w(f"\nHow steps found their targets in the blind run: {_g(blind, 'routes')} "
       "(fast = accessibility, text = a label read off the screen, visual = the model).")
+    w(f"\nThe blind family is round three's test. Its layouts, themes, labels and decoys were written before the look-alike work was "
+      f"finished, and nothing ran on it, not even a model, until the code was frozen. Every run of it on record "
+      f"(`artifacts/eval/blind_runs.jsonl`): {_ledger('blind')}.")
+    bfail = _g(blind, "failed_tasks", [])
+    if bfail:
+        w("\nBlind failures: " + "; ".join(f"`{t.get('task')}` ({str(t.get('detail') or t.get('agent_status'))[:70]})" if isinstance(t, dict) else f"`{t}`" for t in bfail))
+    w("\nThe fresh family is not a blind test any more: its look-alike misses in round two are the reason the adjective check exists "
+      "(DECISIONS D38). Nothing was tuned on its tasks, but it had been seen, so its row is here for continuity and the blind row is the one to trust.")
     w(f"\nThe fresh family was written for round two. Every run of it on record (`artifacts/eval/fresh_runs.jsonl`): {_ledger('fresh')}. "
       f"The v0.1.0 held-out set (`held_runs.jsonl`): {_ledger('held')}.")
     if _held_runs("fresh") > 1:
@@ -201,12 +210,16 @@ def build(cfg: Config) -> str:
     if failed:
         w("\nHeld-out failures: " + "; ".join(f"`{t.get('id')}` ({str(t.get('why') or t.get('status'))[:70]})" if isinstance(t, dict) else f"`{t}`" for t in failed))
 
-    # ---- the head-to-head. only printed if the rival was actually run on this machine
-    rival = _load("rival/dexter_fresh.json")
-    if rival and fresh:
-        mine, theirs = _rows("eval/fresh_hybrid.jsonl"), _rows("rival/dexter_fresh.json")
-        w("\n## Against Dexter-1 on the same tasks (hardware-measured, this machine)\n")
-        w(f"Same {len(theirs)} fresh tasks, same fixture, same judge. Dexter-1 0.8B (`{_g(rival, 'rival.revision')[:8]}`, code `{_g(rival, 'rival.code')}`) "
+    # ---- the head-to-head. only printed for a family the rival was actually run on, on this machine
+    shown = 0
+    for fam, fresh in (("blind", blind), ("fresh", fresh)):
+        rival = _load(f"rival/dexter_{fam}.json")
+        if not (rival and fresh):
+            continue
+        shown += 1
+        mine, theirs = _rows(f"eval/{fam}_hybrid.jsonl"), _rows(f"rival/dexter_{fam}.json")
+        w(f"\n## Against Dexter-1 on the same {fam} tasks (hardware-measured, this machine)\n")
+        w(f"Same {len(theirs)} {fam} tasks, same fixture, same judge. Dexter-1 0.8B (`{_g(rival, 'rival.revision')[:8]}`, code `{_g(rival, 'rival.code')}`) "
           "ran through its own server and session code with a scripted planner playing the part their guide gives to a planning model: "
           "one gesture per instruction, labels quoted, typing done for it. Details and caveats: DECISIONS.md D35.\n")
         cats = [("all", None), ("accessible controls", "fast"), ("visual-only clicks", "visual"),
@@ -229,7 +242,8 @@ def build(cfg: Config) -> str:
         ]))
         w(f"\nTimings are over the tasks each system passed. Dexter-1's rows were made at source digest `{_g(rival, 'source_digest')}`, "
           f"PawDive's at `{_g(fresh, 'source_digest')}`; if those differ, the fixture changed between the two runs and the comparison is off.")
-        w("\nThings this table can't settle: Dexter-1's fast attention path is Linux-only, so each of its model calls takes several times longer "
+    if shown:
+        w("\nThings these tables can't settle: Dexter-1's fast attention path is Linux-only, so each of its model calls takes several times longer "
           "here than on the setup it was built for. The fixture is PawDive's, and its accessible controls play to an accessibility fast path "
           "Dexter-1 has no equivalent of. The visual-only and gesture rows are the like-for-like part.")
 

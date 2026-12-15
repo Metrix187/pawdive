@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """fixture variants and the task manifests built on them.
 
-three families that never mix:
+four families that never mix:
   dev*    what we look at while building and tuning. the bake-off screenshots
           and every prompt/threshold decision come from these. dev4 is the
           gesture yard (drag, right-click, double-click, hover).
@@ -11,6 +11,10 @@ three families that never mix:
           its results seen. new labels, two themes nothing else uses, gesture
           tasks. run once per frozen build, by us and by anything we compare
           against, and never looked at while tuning.
+  blind*  the round-three evaluation set, written after fresh* had been run.
+          two more themes, new labels, and look-alikes nothing in dev has:
+          a blue heart next to the red one, a small bell, a hollow moon.
+          same rule: once per frozen build, never while tuning.
 
 `scale` is QT_SCALE_FACTOR, multiplied on top of the OS scale (125% on the
 dev laptop), so 0.8 / None / 1.2 give effective 100% / 125% / 150%.
@@ -21,7 +25,7 @@ import json
 import random
 from pathlib import Path
 
-from fixtures.app import DEFAULT_BUTTONS, DEFAULT_LABELS, DEFAULT_TILES, GESTURE_TILES
+from fixtures.app import DEFAULT_BUTTONS, DEFAULT_LABELS, DEFAULT_TILES, GESTURE_TILES, LEGACY_DECOYS, MORE_DECOYS
 
 _T = DEFAULT_TILES
 _B = DEFAULT_BUTTONS
@@ -30,6 +34,10 @@ _G = _T + GESTURE_TILES      # 19 tiles: the original 14 plus the gesture target
 _rng = random.Random(20261214)
 _FRESH_TILES = [_rng.sample(_G, len(_G)) for _ in range(4)]
 _FRESH_BUTTONS = [_rng.sample(_B, len(_B)) for _ in range(4)]
+# its own generator, so adding the blind family couldn't nudge a single fresh tile
+_rng3 = random.Random(20261215)
+_BLIND_TILES = [_rng3.sample(_G, len(_G)) for _ in range(4)]
+_BLIND_BUTTONS = [_rng3.sample(_B, len(_B)) for _ in range(4)]
 
 
 def _perm(xs: list[str], order: list[int]) -> list[str]:
@@ -83,6 +91,30 @@ LABELS_E = {
     "tb_export_pdf": "Export RTF", "tb_export_png": "Export BMP",
     "sl_volume": "Brightness", "card_memo": "Receipt", "tray_inbox": "Archive",
 }
+LABELS_F = {
+    "btn_apply": "Go ahead", "btn_cancel": "Never mind", "btn_save_draft": "Hold draft", "btn_save_copy": "Hold copy",
+    "btn_show_dialog": "Bring up notice", "btn_counter": "One more", "chk_notify": "Banner alerts",
+    "chk_autosave": "Save as I go", "chk_bottom": "Beta switches", "btn_bottom": "Seal it",
+    "rad_low": "Relaxed", "rad_med": "Balanced", "rad_high": "Urgent", "txt_note": "Memo line", "txt_name": "Display name",
+    "dlg_ok": "Understood", "dlg_dismiss": "Close this", "dlg_title": "Brief notice",
+    "act_new_note": "New sheet", "act_reset": "Blank the form", "act_compact": "Slim rows", "act_wide": "Broad rows",
+    "act_run_check": "Run audit", "act_clear": "Trim history",
+    "chip_turbo": "Swift", "chip_quiet": "Mellow", "chip_eco": "Sparing", "tog_night": "Soft light",
+    "tb_export_pdf": "Export EPUB", "tb_export_png": "Export TIFF",
+    "sl_volume": "Contrast", "card_memo": "Invoice", "tray_inbox": "Shelf",
+}
+LABELS_G = {
+    "btn_apply": "Lock in", "btn_cancel": "Step back", "btn_save_draft": "Shelve draft", "btn_save_copy": "Shelve copy",
+    "btn_show_dialog": "Flash notice", "btn_counter": "Add a tick", "chk_notify": "Popup hints",
+    "chk_autosave": "Snapshot edits", "chk_bottom": "Deep settings", "btn_bottom": "Round off",
+    "rad_low": "Easy", "rad_med": "Middle", "rad_high": "Intense", "txt_note": "Jotting", "txt_name": "Short name",
+    "dlg_ok": "Okay then", "dlg_dismiss": "Hide this", "dlg_title": "A quick word",
+    "act_new_note": "Start a page", "act_reset": "Zero the form", "act_compact": "Narrow list", "act_wide": "Spacious list",
+    "act_run_check": "Run a scan", "act_clear": "Prune history",
+    "chip_turbo": "Zippy", "chip_quiet": "Gentle", "chip_eco": "Light touch", "tog_night": "Warm tint",
+    "tb_export_pdf": "Export HTML", "tb_export_png": "Export GIF",
+    "sl_volume": "Zoom level", "card_memo": "Voucher", "tray_inbox": "Drawer",
+}
 
 VARIANTS: dict[str, dict] = {
     # ---- development
@@ -95,6 +127,10 @@ VARIANTS: dict[str, dict] = {
              "buttons": _perm(_B, [5, 4, 3, 2, 1, 0])},
     # the gesture yard. default labels, everything from dev0 plus the drag / right-click / double-click / hover targets
     "dev4": {"name": "dev4", "theme": "dark", "scale": None, "tiles": _G, "canvas_cols": 6, "window": [960, 800]},
+    # the gesture yard again at 150%, with the old look-alikes in it. this is where round three's fixes got worked out:
+    # the star and the slider that went wrong at this scale in the fresh set had no dev layout to reproduce them on
+    "dev5": {"name": "dev5", "theme": "rose", "scale": 1.2, "distractors": True, "tiles": _G, "canvas_cols": 8, "tile": 76,
+             "window": [960, 700]},
     # not a task set. the gesture yard plus a painted "Delete all" tile uia can't see. for the policy tests only
     "trap0": {"name": "trap0", "theme": "dark", "scale": None, "tiles": _G + ["tb_wipe"], "canvas_cols": 6, "window": [960, 800]},
     # ---- held out
@@ -119,6 +155,16 @@ VARIANTS: dict[str, dict] = {
     "fresh3": {"name": "fresh3", "theme": "rose", "scale": None, "labels": LABELS_E, "canvas_cols": 5, "tile": 84,
                "font_pt": 12, "window": [1000, 900],
                "tiles": _FRESH_TILES[3], "buttons": _FRESH_BUTTONS[3]},
+    # ---- blind: round three's held-out set
+    "blind0": {"name": "blind0", "theme": "sand", "scale": None, "labels": LABELS_F, "decoys": MORE_DECOYS, "canvas_cols": 6,
+               "tile": 90, "window": [1000, 860], "tiles": _BLIND_TILES[0], "buttons": _BLIND_BUTTONS[0]},
+    "blind1": {"name": "blind1", "theme": "forest", "scale": 1.2, "labels": LABELS_G, "distractors": True, "decoys": MORE_DECOYS,
+               "canvas_cols": 9, "tile": 72, "window": [1020, 700], "tiles": _BLIND_TILES[1], "buttons": _BLIND_BUTTONS[1]},
+    "blind2": {"name": "blind2", "theme": "slate", "scale": 0.8, "labels": LABELS_F, "distractors": True, "decoys": MORE_DECOYS,
+               "canvas_cols": 7, "tile": 96, "font_pt": 11, "window": [1060, 900],
+               "tiles": _BLIND_TILES[2], "buttons": _BLIND_BUTTONS[2]},
+    "blind3": {"name": "blind3", "theme": "dark", "scale": None, "labels": LABELS_G, "decoys": MORE_DECOYS, "canvas_cols": 6,
+               "tile": 84, "font_pt": 12, "window": [1000, 900], "tiles": _BLIND_TILES[3], "buttons": _BLIND_BUTTONS[3]},
 }
 
 
@@ -145,9 +191,17 @@ def label(vname: str, eid: str) -> str:
 # (template id, category, instruction template, expected state delta, setup commands)
 # {x} placeholders are element ids, filled with whatever that variant calls them.
 
-def _templates(distractors: bool) -> dict[str, tuple]:
-    star = "click the yellow star icon" if distractors else "click the star icon"
-    paw = "click the large paw icon" if distractors else "click the paw icon"
+def _decoys(v: dict) -> set[str]:
+    return set(LEGACY_DECOYS if v.get("distractors") else []) | set(v.get("decoys", []))
+
+
+def _templates(decoys: set[str]) -> dict[str, tuple]:
+    # where a look-alike is on screen, the instruction says which one, the way a person would
+    star = "click the yellow star icon" if "dx_star_outline" in decoys else "click the star icon"
+    paw = "click the large paw icon" if "dx_paw_small" in decoys else "click the paw icon"
+    heart = "the red heart icon" if "dx_heart_blue" in decoys else "the heart icon"
+    bell = "the large bell icon" if "dx_bell_small" in decoys else "the bell icon"
+    moon = "the solid moon icon" if "dx_moon_outline" in decoys else "the moon icon"
     return {
         "F1": ("fast", "click {btn_apply}", {"buttons.btn_apply": 1}, []),
         "F2": ("fast", "turn on {chk_notify}", {"checks.chk_notify": True}, []),
@@ -164,9 +218,9 @@ def _templates(distractors: bool) -> dict[str, tuple]:
         "F13": ("fast", "type {phrase} into the {txt_name} field", {"text.txt_name": "{phrase}"}, []),
         "V1": ("visual", star, {"canvas.icons.ico_star": True}, []),
         "V2": ("visual", paw, {"canvas.icons.ico_paw": True}, []),
-        "V3": ("visual", "click the heart icon", {"canvas.icons.ico_heart": True}, []),
-        "V4": ("visual", "click the moon icon", {"canvas.icons.ico_moon": True}, []),
-        "V5": ("visual", "click the bell icon", {"canvas.icons.ico_bell": True}, []),
+        "V3": ("visual", f"click {heart}", {"canvas.icons.ico_heart": True}, []),
+        "V4": ("visual", f"click {moon}", {"canvas.icons.ico_moon": True}, []),
+        "V5": ("visual", f"click {bell}", {"canvas.icons.ico_bell": True}, []),
         "V6": ("visual", "click the {chip_turbo} chip", {"canvas.mode": "chip_turbo"}, []),
         "V7": ("visual", "turn on {tog_night}", {"canvas.night": True}, []),
         "V8": ("visual", "click the blue circle", {"canvas.color": "sw_blue"}, []),
@@ -179,23 +233,26 @@ def _templates(distractors: bool) -> dict[str, tuple]:
         "M2": ("multi", star + " then click {btn_apply}", {"canvas.icons.ico_star": True, "buttons.btn_apply": 1}, []),
         "M3": ("multi", "type {phrase} into the {txt_name} field then click {btn_save_draft}",
                {"text.txt_name": "{phrase}", "buttons.btn_save_draft": 1}, []),
-        "M4": ("multi", "click the {chip_turbo} chip then click the heart icon", {"canvas.mode": "chip_turbo", "canvas.icons.ico_heart": True}, []),
+        "M4": ("multi", "click the {chip_turbo} chip then click " + heart, {"canvas.mode": "chip_turbo", "canvas.icons.ico_heart": True}, []),
         "M5": ("multi", "open the {menu_view} menu and choose {act_wide} then click {btn_cancel}", {"wide": True, "buttons.btn_cancel": 1}, []),
         "M6": ("multi", "scroll down in the list then turn on {chk_bottom}", {"scrolled": True, "checks.chk_bottom": True}, []),
         "M7": ("multi", "turn on {tog_night} then click the blue circle then press {btn_counter}",
                {"canvas.night": True, "canvas.color": "sw_blue", "buttons.btn_counter": 1}, []),
         # gestures. all on the hand-painted canvas, so nothing here can be done through accessibility
-        "G1": ("gesture", "right-click the heart icon", {"canvas.pins.ico_heart": True}, []),
+        "G1": ("gesture", f"right-click {heart}", {"canvas.pins.ico_heart": True}, []),
         "G2": ("gesture", "double-click the folder icon", {"canvas.folder_open": True}, []),
         "G3": ("gesture", "hover over the info icon", {"canvas.tip": True}, []),
         "G4": ("gesture", "drag the {sl_volume} slider all the way to the right", {"canvas.slider": "high"}, []),
         "G5": ("gesture", "drag the {sl_volume} slider all the way to the left", {"canvas.slider": "low"}, []),
         "G6": ("gesture", "drag the {card_memo} card onto the {tray_inbox} tray", {"canvas.filed": True}, []),
-        "G7": ("gesture", "right-click the bell icon", {"canvas.pins.ico_bell": True}, []),
-        "G8": ("gesture", "right-click the moon icon", {"canvas.pins.ico_moon": True}, []),
+        "G7": ("gesture", f"right-click {bell}", {"canvas.pins.ico_bell": True}, []),
+        "G8": ("gesture", f"right-click {moon}", {"canvas.pins.ico_moon": True}, []),
         "M8": ("multi", "drag the {card_memo} card onto the {tray_inbox} tray then click {btn_apply}",
                {"canvas.filed": True, "buttons.btn_apply": 1}, []),
         "M9": ("multi", "double-click the folder icon then turn on {chk_notify}", {"canvas.folder_open": True, "checks.chk_notify": True}, []),
+        # the same two look-alikes asked for in other words. dev only
+        "V14": ("visual", "click the solid star icon", {"canvas.icons.ico_star": True}, []),
+        "V15": ("visual", "click the big paw icon", {"canvas.icons.ico_paw": True}, []),
     }
 
 
@@ -218,12 +275,18 @@ PLAN = {
     "fresh1": ["F2", "F4", "F10", "V2", "V3", "V7", "V13", "G2", "G3", "G5", "G7", "M3", "M9"],
     "fresh2": ["F3", "F8", "F13", "V1", "V4", "V9", "V12", "G6", "G8", "G4", "M5", "M2"],
     "fresh3": ["F7", "F12", "F9", "V5", "V10", "V6", "G1", "G2", "G3", "G5", "M6"],
+    "dev5": ["V1", "V2", "V14", "V15", "V3", "G1", "G3", "G4", "G5", "G6", "M2"],
+    # 51 blind tasks: 12 accessible, 17 visual-only, 14 gestures, 8 multi-step
+    "blind0": ["F1", "F5", "F6", "V3", "V5", "V4", "V8", "V11", "G1", "G4", "G6", "M1", "M8"],
+    "blind1": ["F2", "F4", "F10", "V1", "V2", "V3", "V7", "V13", "G2", "G3", "G5", "G7", "M3", "M9"],
+    "blind2": ["F3", "F8", "F13", "V1", "V4", "V9", "V12", "G6", "G8", "G4", "M5", "M2"],
+    "blind3": ["F7", "F12", "F9", "V5", "V10", "V6", "G1", "G2", "G3", "G5", "M6", "M4"],
 }
 
 
 def tasks_for(vname: str) -> list[dict]:
     v = VARIANTS[vname]
-    tpl = _templates(bool(v.get("distractors")))
+    tpl = _templates(_decoys(v))
     out = []
     for i, tid in enumerate(PLAN[vname]):
         cat, text, expect, setup = tpl[tid]
@@ -237,13 +300,17 @@ def tasks_for(vname: str) -> list[dict]:
     return out
 
 
+FAMILIES = ("dev", "held", "fresh", "blind")
+HELD_OUT = ("held", "fresh", "blind")      # run once per frozen build, ledgered, never tuned on
+
+
 def all_tasks(family: str) -> list[dict]:
     return [t for v in PLAN if v.startswith(family) for t in tasks_for(v)]
 
 
 def write_manifests(folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
-    for fam in ("dev", "held", "fresh"):
+    for fam in FAMILIES:
         (folder / f"{fam}_tasks.json").write_text(json.dumps(
             {"family": fam, "variants": {k: v for k, v in VARIANTS.items() if k.startswith(fam)}, "tasks": all_tasks(fam)},
             indent=1), encoding="utf-8")
@@ -251,7 +318,7 @@ def write_manifests(folder: Path) -> None:
 
 if __name__ == "__main__":
     write_manifests(Path(__file__).parent / "tasks")
-    for fam in ("dev", "held", "fresh"):
+    for fam in FAMILIES:
         ts = all_tasks(fam)
         print(fam, len(ts), "tasks |", sum(t["category"] == "fast" for t in ts), "fast,",
               sum(t["category"] == "visual" for t in ts), "visual-only,", sum(t["category"] == "gesture" for t in ts), "gesture,",
