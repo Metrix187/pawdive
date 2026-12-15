@@ -1,0 +1,82 @@
+{
+ "runtime": {
+  "name": "llama.cpp",
+  "build": "b13269",
+  "exe": "runtime/llama.cpp-b13269/llama-server.exe",
+  "quantize_exe": "runtime/llama.cpp-b13269/llama-quantize.exe",
+  "convert_script": "runtime/llama.cpp-b13269-src/convert_hf_to_gguf.py",
+  "exe_sha256": "51c54d87c7daa1a74fb5a4704ff1ce0b8f11f964f49e41b8df97e7c8e337e68c"
+ },
+ "models": {
+  "qwen3vl-2b-q4": {
+   "family": "qwen3vl",
+   "source_repo": "Qwen/Qwen3-VL-2B-Instruct-GGUF",
+   "revision": "52d6c8ffea26cc873ac5ad116f8631268d7eb503",
+   "quant": "Q4_K_M",
+   "license": "apache-2.0",
+   "converted_locally": false,
+   "present": true,
+   "files": {
+    "gguf": {
+     "path": "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+     "present": true,
+     "size": 1107409952,
+     "sha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae"
+    },
+    "mmproj": {
+     "path": "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf",
+     "present": true,
+     "size": 819394848,
+     "sha256": "c3d5afbef5287953acd57b4043d2269456e5761a4eaccb3b71b062996970aea5"
+    }
+   }
+  }
+ },
+ "files": {
+  "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q4_K_M.gguf": {
+   "size": 1107409952,
+   "mtime_ns": 1797284570645589100,
+   "sha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae"
+  },
+  "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf": {
+   "size": 819394848,
+   "mtime_ns": 1797284980736985800,
+   "sha256": "c3d5afbef5287953acd57b4043d2269456e5761a4eaccb3b71b062996970aea5"
+  },
+  "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q8_0.gguf": {
+   "size": 1834427424,
+   "mtime_ns": 1797285570973635500,
+   "sha256": "1e8db19207c8ce0733ddd78c2eff8a9e22c27c82f4443df94c25792ed8fe04f2"
+  },
+  "models/gguf/gui-owl-1.5-2b/GUI-Owl-1.5-2B-Instruct-Q4_K_M.gguf": {
+   "size": 1107410112,
+   "mtime_ns": 1797287095990058100,
+   "sha256": "f51762c6fe3c907f6d75dbe4e24cf302e1b401f08efe11faed68aa33c7cbc502"
+  },
+  "models/gguf/gui-owl-1.5-2b/mmproj-GUI-Owl-1.5-2B-Instruct-F16.gguf": {
+   "size": 819394848,
+   "mtime_ns": 1797287078476012200,
+   "sha256": "0ea6cc9ab2379fe4c89e7d2494752be29cbfd56bb91568a39857fc42507b9c54"
+  },
+  "models/gguf/gui-owl-1.5-2b/GUI-Owl-1.5-2B-Instruct-Q8_0.gguf": {
+   "size": 1834427584,
+   "mtime_ns": 1797287103136127900,
+   "sha256": "3f1ac1aab27c4aeba507c8cb8dc270021e64e53376b192322a35c93e094cd6fe"
+  },
+  "models/gguf/mai-ui-2b/MAI-UI-2B-Q4_K_M.gguf": {
+   "size": 1107410048,
+   "mtime_ns": 1797287168001432500,
+   "sha256": "5bf8578cf2bebb5dde7569a07dea68cfd4e16dbe797786b922eb07d205f9bd21"
+  },
+  "models/gguf/mai-ui-2b/mmproj-MAI-UI-2B-F16.gguf": {
+   "size": 819394848,
+   "mtime_ns": 1797287147934045300,
+   "sha256": "959716914ed7a2aea57e8a0d54b1c99bf52d04a3b9ac3293d9d4c4fbfba63496"
+  },
+  "models/gguf/mai-ui-2b/MAI-UI-2B-Q8_0.gguf": {
+   "size": 1834427520,
+   "mtime_ns": 1797287176633148400,
+   "sha256": "cc0c0e986052eca665dda531a21f9fb680f277aa993afd841aa0c74a2470fbac"
+  }
+ }
+}

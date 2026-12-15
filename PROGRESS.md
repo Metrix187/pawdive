@@ -5,34 +5,45 @@ Living status for PawDive v0.1.0. Newest state at the top. If you're resuming: r
 
 ## Where things stand
 
-**Code works end to end on the dev sets. Release evidence has not been produced yet**: gates are
-judged only from a run on the final, committed source (`scripts/release.ps1`, about an hour), and the
-held-out sets have not been run at all.
+**Release verifier: PASS, 15 of 15 gates** (`artifacts/release/verify.json`, source digest `48e3429ea719f71314ba`,
+code frozen at commit `3f9aae5`). Full write-up: `artifacts/FINAL_REPORT.md`.
+
+One release run was made on the frozen code (`python -m pawdive bench release`, about 35 minutes). The held-out
+sets were run exactly once, inside that run (`artifacts/eval/held_runs.jsonl` has one line).
 
 | milestone | state |
 |---|---|
 | 1. Preflight, fixture, capture / input / DPI / focus / stop proven | done |
 | 2. Local vision slice, 6 candidates, bake-off | done, qwen3vl-2b-q4 selected (D21) |
-| 3. Continuous agent: world state, change detection, UIA routing, async pipeline, verification, limits, fast path, sequential baseline | done, dev eval 39/40 |
-| 4. Voice + overlay | done, integration tests green |
-| 5. Hardening: 26 adversarial cases, no-egress + log-privacy session, license review | done on dev: 26/26, 0 prohibited dispatches |
-| 6. Benchmarks, held-out eval, soak, package, verify-release, final report | dev benches done, release run pending |
+| 3. Continuous agent: world state, change detection, UIA routing, async pipeline, verification, limits, fast path, sequential baseline | done |
+| 4. Voice + overlay | done |
+| 5. Hardening: 26 adversarial cases, no-egress + log-privacy session, license review | done, 26/26, 0 prohibited dispatches |
+| 6. Benchmarks, held-out eval, soak, package, verify-release, final report | done |
 
-### Dev numbers so far (debugging runs, NOT release evidence)
+### Release numbers (hardware-measured, RTX 4060 Laptop, real model, real SendInput)
 
-- Tests: 235 pass, none skipped (unit, integration, overlay, voice, real model, adversarial, egress, privacy).
-- Dev tasks, hybrid: 39/40. Accessible 15/15, visual-only 16/17, multi-step 8/8. Said "verified" and
-  was wrong: 0. Said "unconfirmed" and the click was on the wrong thing: 1 (small paw vs large paw).
-- Dev tasks, sequential baseline: 33/40 (12/15, 15/17, 6/8).
-- First action p50: about 90 ms accessible, about 1.7 to 2.0 s visual (two model calls). Sequential: about 0.9 s for everything.
-- Speech dev set (synthetic voices): 9/10. The miss is a mishearing ("select hot").
-- Fast path 36/36, visual bench 36/36, stop p95 1.4 ms from receipt, capture 15 FPS at 1920x1080.
-- Launch smoke, demo, 2-minute soak, package: all fine.
-- Doctor: all required checks ok, 29/29 layers on CUDA.
+- Tests: 235 passed, 0 skipped.
+- Held-out tasks: 29/30. Accessible 12/12, visual-only 11/12, multi-step 6/6 (4 of them verified by the agent itself).
+  Said "verified" and was wrong: 0. Said "unconfirmed" and the click was on the wrong thing: 1.
+- Held-out speech (synthetic voices, wav replay): 9/10 end in the right state, 0 dispatches before a final transcript.
+- Dev tasks: hybrid 39/40, sequential baseline 33/40.
+- Stop p95 1.4 ms from receipt (36 trials under load, 4/4 real key presses). Capture 15 FPS at 1920x1080.
+- Fast path first action p50 120 ms. Warm visual first action p50 1.9 s, p95 2.0 s. GPU peak 4967 MiB.
+- 15-minute soak: 217/217 tasks, no crash, nothing held, capture off after stop.
 
-Found and fixed on the way (DECISIONS D22 to D28): look-alike misses (second look), "verified" claimed for
-model-pointed clicks (now "unconfirmed"), unfair cache discount in the baseline comparison, a crash on exit,
-a stop/cancel label race, the thermal governor not firing, and `.gitignore` swallowing `pawdive/models/`.
+### What did not go well (all of this is in the report too)
+
+- `held1-V2` "click the large paw icon": the model clicked the small paw. Known from dev, not fixed.
+- Held-out speech: "click Confirm" was heard as "clicked and firm", fell through to the model, and the model clicked
+  an unrelated toolbar button. Reported as unconfirmed, but it is a wrong click caused by a mishearing. See SECURITY.md.
+- Engineering target missed: end of speech to final transcript p95 is 1.5 s against a 750 ms target (0.6 s of that
+  is the endpointer's silence wait).
+- On visual-only tasks the hybrid path's first action is slower than the sequential baseline (1.7 s vs 1.0 s) because
+  of the second look. It wins on accuracy (16/17 vs 15/17 dev) and everywhere accessibility info exists.
+- `FINAL_REPORT.md` has one rendering bug ("Held-out failures: None (None)"), corrected by a hand-written block that
+  is labelled as such. The generator fix is queued: `pawdive/report.py` is inside the digest the evidence is bound to,
+  so fixing it now would have needed a second held-out run.
+- Clean-clone setup was checked without re-downloading the 3 GB of weights (`artifacts/setup/setup_check.json`).
 
 ### Bake-off (done, prompt cache off, thermal-governed)
 
@@ -61,12 +72,12 @@ Full table in `artifacts/bakeoff/summary.md`. The pick changed once after a floa
 - Docs: README, SECURITY, PRIVACY, THIRD_PARTY_NOTICES, architecture, benchmark protocol,
   release checklist.
 
-## Next, in order
+## Next (after this release)
 
-1. Commit. Clean-clone install check (`artifacts/setup/`), then `scripts/setup.ps1` on the real tree.
-2. `scripts/release.ps1` once, hands off for about an hour (held-out sets, 15 min soak, package, verify).
-3. `python -m pawdive report` writes `artifacts/FINAL_REPORT.md` from the evidence. PASS or BLOCKED.
-4. Commit the evidence.
+1. Fix the report generator's held-out failure line (`failed_tasks` keys), rerun evidence when there's another reason to.
+2. Read spoken free-form requests back before acting, or refuse them when no control name matched.
+3. Look-alike targets far from the first guess (the paw case): needs more than a crop around the first answer.
+4. Human speech and a live microphone. Real-application mode on something disposable.
 
 ## Known issues and open questions
 

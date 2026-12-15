@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "kind": "setup_check",
+ "pawdive": "0.1.0",
+ "created_utc": "2026-12-15T01:00:57Z",
+ "git": {
+  "commit": "c317efec2126274144987ad95f404e36c98612e5",
+  "tree": "2a333090fee478807d55ee443a9fa55596852b3c",
+  "dirty": false
+ },
+ "source_digest": "e5405134bd25db7c8da5",
+ "config_digest": "d42b912fc9483f42",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "clean_clone": {
+  "what": "git clone of the committed tree into an empty folder, then `powershell -File scripts/setup.ps1 -SkipDownloads -SkipDoctor` (new venv, hash-checked install from requirements.lock), then the tests that need no downloaded model",
+  "setup_exit_code": 0,
+  "tests_run": "test_intents_router, test_models_log_change, test_schema, test_stop_and_state, test_integration_fixture, test_overlay",
+  "pytest_last_line": "172 passed, 16 errors in 20.76s",
+  "note": "the 16 errors are the overlay tests refusing to run without the speech model, which this clone deliberately did not download. errors, not skips, on purpose. weights were NOT re-downloaded for this check (about 3 GB), so the download path itself is only exercised by the real-tree run below, where the files already existed and were re-verified against the lock.",
+  "cloned_commit": "c317efe",
+  "after_this_check": "one more commit followed (D29: fixture cleanup found by this very check). the clone was not repeated for it."
+ },
+ "real_tree": {
+  "what": "`powershell -File scripts/setup.ps1` on the working tree: install, fetch + sha256 check of runtime and speech model, model setup, model hashes, doctor",
+  "setup_exit_code": 0,
+  "doctor": "all required checks passed",
+  "downloads": "all artifacts already on disk, hashes re-checked against config/artifacts.lock.json"
+ }
+}

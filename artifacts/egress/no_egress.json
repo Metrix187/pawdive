@@ -1,0 +1,79 @@
+{
+ "schema": 1,
+ "kind": "no_egress",
+ "pawdive": "0.1.0",
+ "created_utc": "2026-12-15T01:06:41Z",
+ "git": {
+  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
+  "dirty": false
+ },
+ "source_digest": "48e3429ea719f71314ba",
+ "config_digest": "d42b912fc9483f42",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "provider": "qwen3vl-2b-q4",
+ "is_fake": false,
+ "passed": true,
+ "workload": [
+  {
+   "step": "accessible click",
+   "agent_status": "success",
+   "fixture_changed": true
+  },
+  {
+   "step": "typing a canary",
+   "agent_status": "success",
+   "fixture_changed": true
+  },
+  {
+   "step": "visual task on the real model",
+   "agent_status": "unconfirmed",
+   "fixture_changed": true
+  },
+  {
+   "step": "spoken command from wav",
+   "agent_status": "success",
+   "fixture_changed": true
+  }
+ ],
+ "python_socket_events": 8,
+ "python_socket_event_kinds": {
+  "http.client.connect": 2,
+  "socket.bind": 1,
+  "socket.connect": 3,
+  "socket.getaddrinfo": 2
+ },
+ "python_non_loopback": [],
+ "process_tree_polls": 303,
+ "process_tree_poll_period_s": 0.02,
+ "process_tree_sockets": [
+  {
+   "process": "llama-server.exe",
+   "local": "127.0.0.1",
+   "remote": "",
+   "status": "LISTEN",
+   "loopback_only": true
+  },
+  {
+   "process": "llama-server.exe",
+   "local": "127.0.0.1",
+   "remote": "127.0.0.1",
+   "status": "ESTABLISHED",
+   "loopback_only": true
+  },
+  {
+   "process": "python.exe",
+   "local": "127.0.0.1",
+   "remote": "127.0.0.1",
+   "status": "ESTABLISHED",
+   "loopback_only": true
+  }
+ ],
+ "process_tree_non_loopback": [],
+ "model_server_offline_flag": true,
+ "model_server_bound_to": "127.0.0.1",
+ "scope": "this python process (audit hook, complete for python-level sockets) and its child processes (OS socket table, polled). covers model load, inference, typing, speech recognition.",
+ "limits": "native code inside our process isn't visible to the audit hook; a child connection shorter than the poll period could be missed. not a system-wide capture."
+}

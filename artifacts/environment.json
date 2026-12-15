@@ -1,0 +1,249 @@
+{
+ "schema": 1,
+ "kind": "environment",
+ "pawdive": "0.1.0",
+ "created_utc": "2026-12-15T01:05:09Z",
+ "git": {
+  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
+  "dirty": false
+ },
+ "source_digest": "48e3429ea719f71314ba",
+ "config_digest": "d42b912fc9483f42",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "environment": {
+  "os": {
+   "system": "Windows",
+   "release": "11",
+   "build": 26320,
+   "version": "10.0.26320"
+  },
+  "python": {
+   "version": "3.12.11",
+   "in_project_venv": true
+  },
+  "session": {
+   "session_id": 1,
+   "input_desktop_ok": true,
+   "elevated": false
+  },
+  "display": {
+   "primary_px": [
+    1920,
+    1080
+   ],
+   "monitors": 1,
+   "system_dpi": 120,
+   "scale_pct": 125
+  },
+  "power": {
+   "on_ac": true,
+   "battery_pct": 90
+  },
+  "cpu": {
+   "name": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+   "cores": 10,
+   "threads": 16
+  },
+  "ram_gib": 63.7,
+  "disk_free_gib": 99.0,
+  "gpu": {
+   "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+   "driver": "621.14",
+   "total_mib": 8188,
+   "used_mib_at_start": 2056,
+   "temp_c": 56
+  },
+  "stop_hotkey": {
+   "spec": "ctrl+alt+esc",
+   "registered": true,
+   "error": null
+  },
+  "audio": {
+   "input_devices": 18
+  },
+  "asr": {
+   "name": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder)",
+   "load_ms": 1735
+  },
+  "runtime": {
+   "name": "llama.cpp",
+   "build": "b13269",
+   "present": true,
+   "devices": [
+    "CUDA0: NVIDIA GeForce RTX 4060 Laptop GPU (8187 MiB, 7106 MiB free)"
+   ]
+  },
+  "model": {
+   "selected": "qwen3vl-2b-q4",
+   "present": true,
+   "available": [
+    "qwen3vl-2b-q4",
+    "qwen3vl-2b-q8",
+    "gui-owl-1.5-2b-q4",
+    "gui-owl-1.5-2b-q8",
+    "mai-ui-2b-q4",
+    "mai-ui-2b-q8"
+   ],
+   "files": {
+    "gguf": {
+     "path": "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+     "present": true,
+     "size": 1107409952,
+     "sha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae"
+    },
+    "mmproj": {
+     "path": "models/hf/Qwen__Qwen3-VL-2B-Instruct-GGUF/mmproj-Qwen3VL-2B-Instruct-F16.gguf",
+     "present": true,
+     "size": 819394848,
+     "sha256": "c3d5afbef5287953acd57b4043d2269456e5761a4eaccb3b71b062996970aea5"
+    }
+   },
+   "source_repo": "Qwen/Qwen3-VL-2B-Instruct-GGUF",
+   "revision": "52d6c8ffea26cc873ac5ad116f8631268d7eb503",
+   "quant": "Q4_K_M",
+   "license": "apache-2.0",
+   "converted_locally": false
+  },
+  "inference_probe": {
+   "provider": "qwen3vl-2b-q4",
+   "is_fake": false,
+   "load_ms": 2205,
+   "gpu_offload": {
+    "cuda_device_seen": true,
+    "layers": [
+     29,
+     29
+    ]
+   },
+   "gpu_mib_before": 2054,
+   "gpu_mib_loaded": 4958,
+   "gpu_delta_mib": 2905,
+   "first_request_ms": 847,
+   "second_request_ms": 253,
+   "prompt_tokens": 1467,
+   "completion_tokens": 35,
+   "reply_kind": "click",
+   "predicted_px": [
+    484,
+    278
+   ],
+   "expected_box": [
+    420,
+    250,
+    560,
+    310
+   ],
+   "hit": true,
+   "image": "generated 640x400 test card, not a screen capture"
+  }
+ },
+ "checks": [
+  {
+   "check": "windows 11",
+   "ok": true,
+   "required": true,
+   "detail": "build 26320"
+  },
+  {
+   "check": "python in project venv",
+   "ok": true,
+   "required": true,
+   "detail": "3.12.11"
+  },
+  {
+   "check": "interactive desktop session",
+   "ok": true,
+   "required": true,
+   "detail": "session 1"
+  },
+  {
+   "check": "not running elevated",
+   "ok": true,
+   "required": true,
+   "detail": "standard user token"
+  },
+  {
+   "check": "display",
+   "ok": true,
+   "required": true,
+   "detail": "1920x1080 at 125%, 1 monitor(s)"
+  },
+  {
+   "check": "on AC power",
+   "ok": true,
+   "required": false,
+   "detail": "plugged in"
+  },
+  {
+   "check": "memory",
+   "ok": true,
+   "required": true,
+   "detail": "63.7 GiB RAM, 99.0 GiB free disk"
+  },
+  {
+   "check": "nvidia gpu",
+   "ok": true,
+   "required": true,
+   "detail": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, driver 621.14, 2056 MiB in use"
+  },
+  {
+   "check": "screen capture api",
+   "ok": true,
+   "required": true,
+   "detail": "64x64 probe in 12.2 ms"
+  },
+  {
+   "check": "global stop hotkey registers",
+   "ok": true,
+   "required": true,
+   "detail": "ctrl+alt+esc"
+  },
+  {
+   "check": "ui automation",
+   "ok": true,
+   "required": true,
+   "detail": "IUIAutomation client created"
+  },
+  {
+   "check": "microphone present",
+   "ok": true,
+   "required": false,
+   "detail": "18 input device(s)"
+  },
+  {
+   "check": "speech model loads",
+   "ok": true,
+   "required": true,
+   "detail": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder), 1735 ms"
+  },
+  {
+   "check": "llama.cpp runtime present",
+   "ok": true,
+   "required": true,
+   "detail": "llama.cpp b13269"
+  },
+  {
+   "check": "runtime sees a CUDA device",
+   "ok": true,
+   "required": true,
+   "detail": "CUDA0: NVIDIA GeForce RTX 4060 Laptop GPU (8187 MiB, 7106 MiB free)"
+  },
+  {
+   "check": "selected model files present",
+   "ok": true,
+   "required": true,
+   "detail": "qwen3vl-2b-q4"
+  },
+  {
+   "check": "real CUDA image inference",
+   "ok": true,
+   "required": true,
+   "detail": "29/29 layers on CUDA, +2905 MiB VRAM, answer [484, 278] inside the target, 847 ms"
+  }
+ ],
+ "ok": true,
+ "failed": []
+}

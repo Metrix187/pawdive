@@ -1,0 +1,129 @@
+{
+ "schema": 1,
+ "kind": "eval_held_hybrid",
+ "pawdive": "0.1.0",
+ "created_utc": "2026-12-15T01:34:56Z",
+ "git": {
+  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
+  "dirty": false
+ },
+ "source_digest": "48e3429ea719f71314ba",
+ "config_digest": "d42b912fc9483f42",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "provider": "qwen3vl-2b-q4",
+ "is_fake": false,
+ "load_ms": 2272,
+ "gpu_offload": {
+  "cuda_device_seen": true,
+  "layers": [
+   29,
+   29
+  ]
+ },
+ "mode": "hybrid",
+ "family": "held",
+ "tasks": 30,
+ "success": 29,
+ "fast": {
+  "n": 12,
+  "success": 12
+ },
+ "visual_only": {
+  "n": 12,
+  "success": 11
+ },
+ "multi_step": {
+  "n": 6,
+  "success": 6,
+  "verified_by_agent": 4
+ },
+ "false_success": 0,
+ "unconfirmed_wrong": 1,
+ "agent_status_counts": {
+  "success": 16,
+  "unconfirmed": 14
+ },
+ "ms_to_first_action": {
+  "fast": {
+   "n": 12,
+   "min": 73.0,
+   "p50": 82.4,
+   "p90": 129.4,
+   "p95": 130.9,
+   "max": 130.9,
+   "mean": 97.3
+  },
+  "visual_only": {
+   "n": 12,
+   "min": 1606.0,
+   "p50": 1690.0,
+   "p90": 1951.2,
+   "p95": 1990.2,
+   "max": 1990.2,
+   "mean": 1772.2
+  },
+  "multi_step": {
+   "n": 6,
+   "min": 71.9,
+   "p50": 85.8,
+   "p90": 1853.4,
+   "p95": 1853.4,
+   "max": 1853.4,
+   "mean": 670.4
+  }
+ },
+ "ms_total": {
+  "fast": {
+   "n": 12,
+   "min": 141.8,
+   "p50": 237.0,
+   "p90": 538.0,
+   "p95": 615.3,
+   "max": 615.3,
+   "mean": 325.3
+  },
+  "visual_only": {
+   "n": 12,
+   "min": 1670.0,
+   "p50": 1806.8,
+   "p90": 2085.4,
+   "p95": 2115.4,
+   "max": 2115.4,
+   "mean": 1885.0
+  },
+  "multi_step": {
+   "n": 6,
+   "min": 471.6,
+   "p50": 660.8,
+   "p90": 3647.4,
+   "p95": 3647.4,
+   "max": 3647.4,
+   "mean": 1393.1
+  }
+ },
+ "inference_calls": 30,
+ "dispatches": 42,
+ "harness_rearms": 0,
+ "gpu_peak_total_mib": 4967,
+ "gpu_max_temp_c": 78,
+ "thermal_pauses": 2,
+ "thermal_pause_s": 4.0,
+ "failed_tasks": [
+  {
+   "task": "held1-V2",
+   "agent_status": "unconfirmed",
+   "detail": "done. the screen changed where the model pointed, which shows the click did something, not that it hit the right thing",
+   "missing": {
+    "canvas.icons.ico_paw": true
+   },
+   "extra": {
+    "canvas.distractor_hits": 1
+   }
+  }
+ ],
+ "raw_file": "held_hybrid.jsonl",
+ "event_log": "held_hybrid_events.jsonl"
+}

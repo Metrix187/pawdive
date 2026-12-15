@@ -1,0 +1,66 @@
+{
+ "schema": 1,
+ "kind": "asr_dev",
+ "pawdive": "0.1.0",
+ "created_utc": "2026-12-15T01:12:41Z",
+ "git": {
+  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
+  "dirty": false
+ },
+ "source_digest": "48e3429ea719f71314ba",
+ "config_digest": "d42b912fc9483f42",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "provider": "qwen3vl-2b-q4",
+ "is_fake": false,
+ "load_ms": 2346,
+ "gpu_offload": {
+  "cuda_device_seen": true,
+  "layers": [
+   29,
+   29
+  ]
+ },
+ "asr": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder)",
+ "asr_load_ms": 1814,
+ "endpoint_silence_s": 0.6,
+ "audio": "SYNTHETIC speech from the Windows SAPI voices, replayed from wav at real-time pace. not a human, not a live mic.",
+ "family": "dev",
+ "commands": 10,
+ "success": 9,
+ "transcript_exact": 6,
+ "dispatches_before_final": 0,
+ "false_success": 0,
+ "unconfirmed_wrong": 1,
+ "speech_end_to_final_ms": {
+  "n": 10,
+  "min": 1075.7,
+  "p50": 1250.1,
+  "p90": 1428.5,
+  "p95": 1492.6,
+  "max": 1492.6,
+  "mean": 1287.5
+ },
+ "final_to_first_action_ms": {
+  "n": 10,
+  "min": 76.4,
+  "p50": 1959.0,
+  "p90": 2024.9,
+  "p95": 2092.8,
+  "max": 2092.8,
+  "mean": 1251.7
+ },
+ "failed": [
+  {
+   "task": "speech-dev1-F4",
+   "said": "select High",
+   "heard": "select hot",
+   "agent": "unconfirmed",
+   "detail": "done. the screen changed where the model pointed, which shows the click did something, not that it hit the right thing"
+  }
+ ],
+ "raw_file": "dev.jsonl",
+ "note": "speech_end_to_final includes the endpointer's required trailing silence; final_to_first_action is everything after that."
+}

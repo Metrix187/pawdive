@@ -1,0 +1,72 @@
+{
+ "schema": 1,
+ "kind": "bench_capture",
+ "pawdive": "0.1.0",
+ "created_utc": "2026-12-15T01:17:51Z",
+ "git": {
+  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
+  "dirty": false
+ },
+ "source_digest": "48e3429ea719f71314ba",
+ "config_digest": "d42b912fc9483f42",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "region": [
+  1920,
+  1080
+ ],
+ "seconds_each": 8.0,
+ "configured": {
+  "requested_fps": 15.0,
+  "frames": 120,
+  "achieved_fps": 15.02,
+  "frame_gap_ms": {
+   "n": 119,
+   "min": 54.91,
+   "p50": 67.93,
+   "p90": 70.26,
+   "p95": 70.48,
+   "max": 75.91,
+   "mean": 66.58
+  },
+  "change_detect_ms": {
+   "n": 120,
+   "min": 0.078,
+   "p50": 0.234,
+   "p90": 0.26,
+   "p95": 0.263,
+   "max": 0.3,
+   "mean": 0.231
+  },
+  "frames_captured_in_1s_after_stop": 0,
+  "latest_frame_dropped_on_stop": true
+ },
+ "max": {
+  "requested_fps": 20.0,
+  "frames": 160,
+  "achieved_fps": 20.0,
+  "frame_gap_ms": {
+   "n": 159,
+   "min": 44.67,
+   "p50": 48.87,
+   "p90": 55.35,
+   "p95": 55.98,
+   "max": 59.59,
+   "mean": 50.0
+  },
+  "change_detect_ms": {
+   "n": 160,
+   "min": 0.073,
+   "p50": 0.236,
+   "p90": 0.264,
+   "p95": 0.271,
+   "max": 0.37,
+   "mean": 0.225
+  },
+  "frames_captured_in_1s_after_stop": 0,
+  "latest_frame_dropped_on_stop": true
+ },
+ "note": "full-region capture kept in memory only. change detection cost is per frame on the downscaled grid."
+}

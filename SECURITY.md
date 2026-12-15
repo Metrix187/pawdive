@@ -85,6 +85,10 @@ no web UI, inside a job object that kills it when PawDive exits.
 - **Same-user, same-desktop.** PawDive doesn't defend against other software running as you. A
   local process could send it window messages, read its memory or talk to the model server port if
   it also learned the API key.
+- **A misheard command can become a click on something else.** In the held-out speech run "click Confirm" was
+  recognised as "clicked and firm", matched no control, went to the model as a free-form request, and the model clicked an
+  unrelated toolbar button. The gate checks what is about to be clicked, not whether it is what you meant. Spoken commands
+  are not read back for confirmation in this release.
 - **A model-pointed click can hit the wrong thing.** The model sometimes picks a look-alike. The
   gate still applies to whatever it picked, and the result is reported as unconfirmed, not
   verified, but the click has happened by then.

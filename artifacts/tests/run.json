@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "kind": "tests",
+ "pawdive": "0.1.0",
+ "created_utc": "2026-12-15T01:07:44Z",
+ "git": {
+  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
+  "dirty": false
+ },
+ "source_digest": "48e3429ea719f71314ba",
+ "config_digest": "d42b912fc9483f42",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "exitstatus": 0,
+ "passed": 235,
+ "failed": 0,
+ "errors": 0,
+ "skipped": 0,
+ "xfailed": 0,
+ "xpassed": 0,
+ "deselected": 0,
+ "whole_suite": true,
+ "args": [
+  "-q"
+ ],
+ "note": "integration tests here use real SendInput against the fixture window and the real local model on the gpu"
+}

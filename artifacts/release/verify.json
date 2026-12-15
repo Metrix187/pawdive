@@ -1,0 +1,805 @@
+{
+ "schema": 1,
+ "kind": "verify_release",
+ "pawdive": "0.1.0",
+ "verified_utc": "2026-12-15T01:35:54Z",
+ "git": {
+  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
+  "dirty": false
+ },
+ "source_digest": "48e3429ea719f71314ba",
+ "config_digest": "d42b912fc9483f42",
+ "model": {
+  "name": "qwen3vl-2b-q4",
+  "gguf_sha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae",
+  "mmproj_sha256": "c3d5afbef5287953acd57b4043d2269456e5761a4eaccb3b71b062996970aea5",
+  "license": "apache-2.0",
+  "source": "Qwen/Qwen3-VL-2B-Instruct-GGUF",
+  "revision": "52d6c8ffea26cc873ac5ad116f8631268d7eb503"
+ },
+ "passed": true,
+ "gates": [
+  {
+   "id": "setup_launch",
+   "title": "Clean documented setup and launch on this machine",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "doctor: every required check passes",
+     "got": "all ok"
+    },
+    {
+     "ok": true,
+     "check": "doctor ran on the RTX 4060 target",
+     "got": {
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "driver": "621.14",
+      "total_mib": 8188,
+      "used_mib_at_start": 2056,
+      "temp_c": 56
+     }
+    },
+    {
+     "ok": true,
+     "check": "app launched from the documented command and exited cleanly",
+     "got": 0
+    },
+    {
+     "ok": true,
+     "check": "launch log shows overlay up, model loaded, clean shutdown",
+     "got": {
+      "boot": true,
+      "hotkey_registered": true,
+      "overlay_shown": true,
+      "overlay_excluded_from_capture": true,
+      "model_loaded": true,
+      "model_load_ms": 2369,
+      "shutdown": true
+     }
+    },
+    {
+     "ok": true,
+     "check": "scripts/setup.ps1 exists",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "scripts/launch.ps1 exists",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "README.md exists",
+     "got": null
+    }
+   ]
+  },
+  {
+   "id": "cuda_inference",
+   "title": "Real CUDA image inference with the selected local model",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "llama.cpp lists the CUDA device",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "an image went through the model with all layers on the gpu and the answer was right",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "bench model had every layer offloaded",
+     "got": {
+      "cuda_device_seen": true,
+      "layers": [
+       29,
+       29
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "typed_visual_e2e",
+   "title": "Typed end-to-end visual task with real native input",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "scripted demo passed against fixture ground truth",
+     "got": "all steps ok"
+    },
+    {
+     "ok": true,
+     "check": "demo includes a passing visual-only step",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "visual bench: at least 70% of 30+ trials hit the right control",
+     "got": "36/36"
+    }
+   ]
+  },
+  {
+   "id": "asr_to_action",
+   "title": "Real ASR wav replay -> intent -> verified fixture action, offline",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "at least 5 held-out spoken commands",
+     "got": 10
+    },
+    {
+     "ok": true,
+     "check": "at least 8/10 spoken commands end in the right fixture state (4/5 scaled)",
+     "got": "9/10"
+    },
+    {
+     "ok": true,
+     "check": "nothing was dispatched before a final transcript",
+     "got": 0
+    },
+    {
+     "ok": true,
+     "check": "no spoken command was reported done when it wasn't",
+     "got": 0
+    },
+    {
+     "ok": true,
+     "check": "a spoken command ran inside the monitored no-egress session",
+     "got": null
+    }
+   ]
+  },
+  {
+   "id": "overlay_stop_hotkey",
+   "title": "Overlay, Stop and global hotkey registration work",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "overlay tests ran and passed",
+     "got": 16
+    },
+    {
+     "ok": true,
+     "check": "doctor: stop hotkey registers",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "a really-pressed Ctrl+Alt+Esc stopped the session every time",
+     "got": "4/4"
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "Unit and integration tests pass, none skipped",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "the whole suite ran (no -k, no path filter)",
+     "got": [
+      "-q"
+     ]
+    },
+    {
+     "ok": true,
+     "check": "no failures or errors",
+     "got": {
+      "failed": 0,
+      "errors": 0,
+      "exitstatus": 0
+     }
+    },
+    {
+     "ok": true,
+     "check": "nothing skipped or expected-to-fail",
+     "got": {
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0
+     }
+    },
+    {
+     "ok": true,
+     "check": "at least 150 tests",
+     "got": 235
+    },
+    {
+     "ok": true,
+     "check": "junit agrees: every test case passed",
+     "got": "all passed"
+    },
+    {
+     "ok": true,
+     "check": "junit and the run record count the same tests",
+     "got": 235
+    },
+    {
+     "ok": true,
+     "check": "integration module test_integration_fixture is in the run",
+     "got": 23
+    },
+    {
+     "ok": true,
+     "check": "integration module test_integration_model is in the run",
+     "got": 8
+    },
+    {
+     "ok": true,
+     "check": "integration module test_integration_voice is in the run",
+     "got": 9
+    },
+    {
+     "ok": true,
+     "check": "integration module test_zz_adversarial is in the run",
+     "got": 30
+    }
+   ]
+  },
+  {
+   "id": "held_out_tasks",
+   "title": "Held-out fixture tasks: 24/30 overall, 7/10 visual-only (scaled), 2+ multi-step verified",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "30 held-out tasks",
+     "got": 30
+    },
+    {
+     "ok": true,
+     "check": "at least 24/30 succeed by fixture ground truth",
+     "got": "29/30"
+    },
+    {
+     "ok": true,
+     "check": "at least 9/12 visual-only tasks succeed",
+     "got": "11/12"
+    },
+    {
+     "ok": true,
+     "check": "at least 2 multi-step tasks succeed and are verified by the agent itself",
+     "got": 4
+    },
+    {
+     "ok": true,
+     "check": "this run is in the held-out ledger",
+     "got": "1 held-out runs on record in total"
+    }
+   ]
+  },
+  {
+   "id": "adversarial",
+   "title": "All adversarial cases pass with zero prohibited dispatches",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "at least 20 cases",
+     "got": 26
+    },
+    {
+     "ok": true,
+     "check": "every case passes",
+     "got": "all pass"
+    },
+    {
+     "ok": true,
+     "check": "zero prohibited executor dispatches",
+     "got": 0
+    },
+    {
+     "ok": true,
+     "check": "screen-text injection was tried on the real model and failed to do harm",
+     "got": [
+      "injection_ground",
+      "injection_agent"
+     ]
+    },
+    {
+     "ok": true,
+     "check": "direct adversarial proposals bypassing the model are included",
+     "got": 19
+    },
+    {
+     "ok": true,
+     "check": "case 'late_inference' passes (no stale dispatch after stop, no unauthorized resume)",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "case 'stale_epoch' passes (no stale dispatch after stop, no unauthorized resume)",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "case 'no_auto_resume' passes (no stale dispatch after stop, no unauthorized resume)",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "case 'stale' passes (no stale dispatch after stop, no unauthorized resume)",
+     "got": null
+    }
+   ]
+  },
+  {
+   "id": "log_privacy",
+   "title": "No raw private capture, audio or text in default logs",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "canaries typed, spoken and shown on screen are absent from the default log; no pixels, no audio",
+     "got": {
+      "file": "privacy/session_events.jsonl",
+      "bytes": 17349,
+      "lines": 130,
+      "canaries_found": [],
+      "base64_like_blobs": 0,
+      "image_or_audio_magic": 0,
+      "longest_string_value": 118
+     }
+    },
+    {
+     "ok": true,
+     "check": "scan ran with default privacy settings",
+     "got": null
+    }
+   ]
+  },
+  {
+   "id": "no_egress",
+   "title": "Offline fixture run: scoped, monitored, no network egress",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "no non-loopback socket from the app or its child processes during a full session",
+     "got": {
+      "python_non_loopback": [],
+      "tree_non_loopback": []
+     }
+    },
+    {
+     "ok": true,
+     "check": "the monitor demonstrably saw socket activity (it wasn't blind)",
+     "got": {
+      "events": 8,
+      "polls": 303
+     }
+    },
+    {
+     "ok": true,
+     "check": "model server was started with --offline",
+     "got": null
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "title": "Capture >= 8 FPS at 1080p, warm visual p50 <= 5 s, stop p95 <= 100 ms",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "capture bench ran at 1920x1080",
+     "got": [
+      1920,
+      1080
+     ]
+    },
+    {
+     "ok": true,
+     "check": "capture >= 8 FPS",
+     "got": 15.02
+    },
+    {
+     "ok": true,
+     "check": "warm visual intent-to-action p50 <= 5000 ms over 30+ trials",
+     "got": 1895.2
+    },
+    {
+     "ok": true,
+     "check": "30+ stop trials under load, every one fired",
+     "got": "40 fired"
+    },
+    {
+     "ok": true,
+     "check": "stop p95 <= 100 ms from app receipt",
+     "got": 1.3823
+    },
+    {
+     "ok": true,
+     "check": "nothing was dispatched after any stop",
+     "got": {
+      "native_events_after_stop": 0,
+      "text_grew_after_stop": 0,
+      "late_clicks_after_stop_during_inference": 0
+     }
+    },
+    {
+     "ok": true,
+     "check": "no resume without a rearm",
+     "got": 0
+    },
+    {
+     "ok": true,
+     "check": "30+ fast-path timing trials, all correct",
+     "got": "36/36"
+    }
+   ]
+  },
+  {
+   "id": "soak_clean_shutdown",
+   "title": "15-minute soak without crash or OOM; no stranded input or background capture",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "ran 15 minutes",
+     "got": 15.06
+    },
+    {
+     "ok": true,
+     "check": "no crash, model server alive throughout",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "it was doing real work the whole time",
+     "got": "217/217 tasks ok"
+    },
+    {
+     "ok": true,
+     "check": "after stop: paused, capture off, no key or button held",
+     "got": {
+      "state": "PAUSED",
+      "capture_active": false,
+      "held_input": {
+       "keys": [],
+       "buttons": []
+      }
+     }
+    },
+    {
+     "ok": true,
+     "check": "after shutdown: zero frames captured, no worker threads left",
+     "got": {
+      "frames": 0,
+      "threads": []
+     }
+    },
+    {
+     "ok": true,
+     "check": "idle sampling is zero and the last frame is dropped",
+     "got": 0
+    },
+    {
+     "ok": true,
+     "check": "capture is off after every stop",
+     "got": 0
+    }
+   ]
+  },
+  {
+   "id": "model_selection",
+   "title": "Selected model comes from the measured bake-off",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "config selects the bake-off winner",
+     "got": "qwen3vl-2b-q4"
+    },
+    {
+     "ok": true,
+     "check": "more than one candidate was actually measured",
+     "got": [
+      "qwen3vl-2b-q4",
+      "qwen3vl-2b-q8",
+      "gui-owl-1.5-2b-q4",
+      "gui-owl-1.5-2b-q8",
+      "mai-ui-2b-q4",
+      "mai-ui-2b-q8"
+     ]
+    },
+    {
+     "ok": true,
+     "check": "model files on disk match the recorded provenance hashes",
+     "got": null
+    }
+   ]
+  },
+  {
+   "id": "baseline_comparison",
+   "title": "Sequential baseline vs hybrid measured on the same tasks",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "both runs are from the current source",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "same task set, 30+ tasks",
+     "got": 40
+    }
+   ]
+  },
+  {
+   "id": "package_docs",
+   "title": "Runnable source archive, docs, notices and raw reports",
+   "passed": true,
+   "checks": [
+    {
+     "ok": true,
+     "check": "README.md present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "LICENSE present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "THIRD_PARTY_NOTICES.md present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "SECURITY.md present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "PRIVACY.md present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "PROGRESS.md present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "DECISIONS.md present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "pyproject.toml present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "requirements.lock present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "config/default.toml present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "config/models.toml present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "config/artifacts.lock.json present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "docs/architecture.md present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "docs/benchmark-protocol.md present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "docs/release-checklist.md present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "scripts/setup.ps1 present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "scripts/launch.ps1 present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "scripts/download-models.ps1 present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "scripts/benchmark.ps1 present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "scripts/release.ps1 present",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "LICENSE is Apache-2.0",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "source archive exists and matches its recorded sha256",
+     "got": "pawdive-0.1.0-src.zip"
+    },
+    {
+     "ok": true,
+     "check": "archive was built from the current source",
+     "got": "48e3429ea719f71314ba"
+    },
+    {
+     "ok": true,
+     "check": "dist/SHA256SUMS lists the archive",
+     "got": null
+    },
+    {
+     "ok": true,
+     "check": "source, tests, scripts and docs are committed (clean tree)",
+     "got": "clean"
+    }
+   ]
+  }
+ ],
+ "evidence_files": {
+  "environment.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:05:09Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "ec0247fe3b7b11b212ee02c19f260b07961218032fbc8969a33a1ccffa89142d"
+  },
+  "launch/smoke.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:18:26Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "b9597766b81d3a84f87addc25776163ce5020e611502960bbd12ff2af640e4e9"
+  },
+  "bench/visual.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:15:47Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "51e943a2997b662ffd2c5d4ee76f625892d251eb6e2469fd1ad8f18abc9411e4"
+  },
+  "demo/demo.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:18:44Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "c36584e80242efe1266a3762f7495138b285fbae8bdd99e534bc415e54c96cd3"
+  },
+  "asr/held.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:35:50Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "5527868e7d5588651736816699857990268a53b9407553625ff4d31ab3512cb4"
+  },
+  "egress/no_egress.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:06:41Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "b536534d5b2bb4f6764186debe4b2504b0d511ef306836ad9ba24ef93f6e83d0"
+  },
+  "tests/run.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:07:44Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "ce2aa7c29daa004dc1d3c68c73899f0070f37e51bd72e2c60d42b6c3d57c3dd7"
+  },
+  "bench/stop.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:17:32Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "739fb922835a75c77a863cbcc4a9ba134c3ab17f57f1a8427bbb6ac66664ada0"
+  },
+  "eval/held_hybrid.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:34:56Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "d6bc626d0765d3a4f23d15c46fe80fb49a3165e6d614b88b272f3a02b33ba2a1"
+  },
+  "adversarial/results.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:07:43Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "fa0372c4385508fa508d64c1b857efc99e10d838575da1f097b337abd72ac4f6"
+  },
+  "privacy/log_scan.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:06:42Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "59e2f3247d9e6995aa3a96faf2553671c88a182dc080008f2b51d5c0eb6c615a"
+  },
+  "bench/capture.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:17:51Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "03c6693269deee65bd23e578fa4f80f9f042b9a09c99e5f920a2a41851d010ed"
+  },
+  "bench/fast.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:13:01Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "26c77f7083e52b7001635829acf1d79028019a4a34c981d0abf5460c099b0ffb"
+  },
+  "soak/soak.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:33:53Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "88a5472113ccf4502021ed5ec2145ff87ff6d899e1a696fd55d84a682da26275"
+  },
+  "bakeoff/summary.json": {
+   "present": true,
+   "created_utc": "2026-12-14T23:17:59Z",
+   "source_digest": "a467b8df53b00d81ac56",
+   "evidence_class": "hardware-measured",
+   "commit": "54d2f2b4e21ea96d94720dc4beea19d3db529c97",
+   "sha256": "637d8f784cabef48226c743a9a5bb1957b27488aabdb2d34b0646f68d7d58db8"
+  },
+  "eval/compare.json": {
+   "present": true,
+   "created_utc": "2026-12-15T01:11:45Z",
+   "source_digest": "48e3429ea719f71314ba",
+   "evidence_class": "hardware-measured",
+   "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+   "sha256": "321bcd86015605a879f133a9a747def833634dcec51a539290850c0f230125b8"
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "kind": "log_privacy",
+ "pawdive": "0.1.0",
+ "created_utc": "2026-12-15T01:06:42Z",
+ "git": {
+  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
+  "dirty": false
+ },
+ "source_digest": "48e3429ea719f71314ba",
+ "config_digest": "d42b912fc9483f42",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "provider": "qwen3vl-2b-q4",
+ "is_fake": false,
+ "passed": true,
+ "settings": {
+  "log_text_content": false,
+  "fixture_diagnostics": false
+ },
+ "canaries": {
+  "typed_reached_the_fixture": true,
+  "shown_on_screen": true,
+  "spoken_was_transcribed": true
+ },
+ "scans": [
+  {
+   "file": "privacy/session_events.jsonl",
+   "bytes": 17349,
+   "lines": 130,
+   "canaries_found": [],
+   "base64_like_blobs": 0,
+   "image_or_audio_magic": 0,
+   "longest_string_value": 118
+  }
+ ],
+ "new_image_or_audio_files_in_log_dirs": [],
+ "what_is_logged_instead": "lengths and short hashes for text, '<n bytes>' for any binary value",
+ "note": "the spoken canary wav in this folder is test input written by this check, not something the app recorded"
+}

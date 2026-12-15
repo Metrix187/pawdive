@@ -1,0 +1,120 @@
+{
+ "schema": 1,
+ "kind": "demo",
+ "pawdive": "0.1.0",
+ "created_utc": "2026-12-15T01:18:44Z",
+ "git": {
+  "commit": "3f9aae52f1686dfd95338033aa88bf32537b3617",
+  "tree": "45c0e3d3a3db6a8ed7d6d5aee6a06b98095d1416",
+  "dirty": false
+ },
+ "source_digest": "48e3429ea719f71314ba",
+ "config_digest": "d42b912fc9483f42",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "provider": "qwen3vl-2b-q4",
+ "is_fake": false,
+ "gpu_offload": {
+  "cuda_device_seen": true,
+  "layers": [
+   29,
+   29
+  ]
+ },
+ "passed": true,
+ "steps": [
+  {
+   "step": "typed, accessible fast path",
+   "command": "turn on Enable notifications",
+   "heard": null,
+   "agent_status": "success",
+   "expected_change": {
+    "checks.chk_notify": true
+   },
+   "actual_change": {
+    "checks.chk_notify": true
+   },
+   "ok": true,
+   "ms_to_first_action": 91.8,
+   "ms_total": 159.8
+  },
+  {
+   "step": "typed, text entry",
+   "command": "type hello from pawdive into the Note field",
+   "heard": null,
+   "agent_status": "success",
+   "expected_change": {
+    "text.txt_note": "hello from pawdive"
+   },
+   "actual_change": {
+    "text.txt_note": "hello from pawdive"
+   },
+   "ok": true,
+   "ms_to_first_action": 81.7,
+   "ms_total": 416.1
+  },
+  {
+   "step": "typed, visual only (no accessibility info)",
+   "command": "click the star icon",
+   "heard": null,
+   "agent_status": "unconfirmed",
+   "expected_change": {
+    "canvas.icons.ico_star": true
+   },
+   "actual_change": {
+    "canvas.icons.ico_star": true
+   },
+   "ok": true,
+   "ms_to_first_action": 1749.4,
+   "ms_total": 1884.1
+  },
+  {
+   "step": "typed, multi-step mixed",
+   "command": "select High then click the Turbo chip and click Apply",
+   "heard": null,
+   "agent_status": "unconfirmed",
+   "expected_change": {
+    "radio": "rad_high",
+    "canvas.mode": "chip_turbo",
+    "buttons.btn_apply": 1
+   },
+   "actual_change": {
+    "radio": "rad_high",
+    "buttons.btn_apply": 1,
+    "canvas.mode": "chip_turbo"
+   },
+   "ok": true,
+   "ms_to_first_action": 81.5,
+   "ms_total": 2413.7
+  },
+  {
+   "step": "spoken (synthetic wav, streaming recogniser)",
+   "command": "open the view menu and choose compact mode",
+   "heard": "opened the view menu and choose compact mode",
+   "agent_status": "success",
+   "expected_change": {
+    "compact": true
+   },
+   "actual_change": {
+    "compact": true
+   },
+   "ok": true,
+   "ms_to_first_action": 66.3,
+   "ms_total": 599.4
+  },
+  {
+   "step": "stop mid-typing, then rearm",
+   "command": "(stop hotkey path)",
+   "agent_status": "stopped",
+   "ok": true,
+   "stop_ms": 1.125,
+   "typed_before_stop": 21,
+   "typed_after_stop": 0,
+   "command_while_paused": "rejected",
+   "command_after_rearm": "success"
+  }
+ ],
+ "audio": "the spoken step uses SYNTHETIC speech (Windows SAPI) replayed from a wav file",
+ "event_log": "demo_events.jsonl"
+}
