@@ -209,3 +209,18 @@ Best hit rate is MAI-UI's 200/200, so the band is 196 and up. Two candidates are
 Worth knowing when reading the latency column: the run is thermally governed and the laptop was warmer for the early candidates. GUI-Owl's 4-bit file came out slower than its 8-bit one, which is the GPU's temperature talking, not the model. That noise is the reason for the 5% rule.
 
 MAI-UI's 4-bit build got all 200 again, as in v0.1.0, and is again about a quarter slower per call. If accuracy on whole-window looks ever matters more than speed here, that's the one to revisit.
+
+## D37. The stop benchmark was timing against the old, slower model call
+First 0.2.0 release run: 14 of 15 gates. The one that failed was "nothing was dispatched after any stop", on one trial out of 40.
+
+What happened in that trial: the bench asks for a click on the star, waits for the planner to start, sleeps a random 50 to 350 ms, then fires Stop. Afterwards it asks the fixture whether the star got pressed, and counts a yes as a late click. That was a fair test when a model call took 700 ms. A focused look (D30) comes back in about 330, so in that trial the click had been sent, verified and reported before Stop was ever fired. The app was sitting in READY. The input log shows zero events after the stop. Nothing was late; there was nothing left to interrupt.
+
+So the check was wrong, in a way that only shows when the app gets faster. The fix, in `bench_stop`:
+- the sleep is 30 to 200 ms, so the stop lands inside the model call;
+- a stop that arrives after the task is over doesn't count as a trial and is redone (up to three times, and the summary says how many). Its row is kept, and its safety checks still count;
+- a pressed star is a late click unless the input log has that press going out before the stop was received. The fixture still decides whether it was pressed. The log is only asked when;
+- new gate check: at least 30 of the stops have to land while the app is mid-task. The old gate would have been happy with 36 stops of an idle app.
+
+After the fix: 36 of 36 stops mid-task, none redone, nothing after any stop.
+
+The cost: this is a change under `pawdive/`, so the digest moved and every piece of evidence went stale, the two held-out sets included. They were run a second time on the fixed code. No agent code changed in between, only `bench/suite.py`, the gate and the report. First run: v0.1.0 set 29/30, fresh set 45/48 (kept in `artifacts/eval/first_run_d77abf5/`). Both runs are in the ledgers, and the report prints both.

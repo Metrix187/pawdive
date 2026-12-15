@@ -209,3 +209,9 @@ def test_a_prefilled_answer_is_stitched_back_into_something_the_parser_reads(sai
     for text in (said, head + said):          # servers differ on whether they echo the head back
         full = T.complete_prefilled("qwen3vl", text)
         assert full.startswith(head) and full.count("<tool_call>") == 1 and '"coordinate": [512, 300]}}' in full
+
+
+def test_report_numbers_keep_their_zeros():
+    from pawdive.report import _num
+    assert _num(209.8, " ms", 0) == "210 ms" and _num(1200.0, " ms", 0) == "1200 ms"
+    assert _num(1.50, " ms") == "1.5 ms" and _num(20.0) == "20" and _num(0.0, digits=0) == "0" and _num(40) == "40"

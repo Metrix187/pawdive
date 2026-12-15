@@ -18,7 +18,7 @@ from fixtures.variants import PLAN, all_tasks
 from pawdive.bench.common import ART, Jsonl, md_table, stamp, summarize, write_json
 from pawdive.bench.harness import Rig
 from pawdive.config import Config
-from pawdive.core.state import S
+from pawdive.core.state import ACTIVE, S
 from pawdive.platform import windows as W
 from pawdive.runtime import GpuSampler, build_provider
 
@@ -236,14 +236,15 @@ def bench_stop(cfg: Config, trials: int = 36, real_chord_trials: int = 4) -> dic
     a few extra trials press the actual key combination with SendInput."""
     out = ART / "bench"
     rng = random.Random(1234)
-    rows = []
+    rows, idle_rows = [], []
     provider = build_provider(cfg)
     typed = "the quick brown fox jumps over the lazy dog and keeps going for a while"
     with Rig(cfg, provider, log_path=out / "stop_events.jsonl") as rig, Jsonl(out / "stop.jsonl") as raw:
         fx = rig.use("dev0")
         ctl, log = rig.ctl, rig.log
         presser = W.NativeInput()
-        for i in range(trials + real_chord_trials):
+        i = redo = beaten = 0
+        while i < trials + real_chord_trials:
             scenario = "real_chord" if i >= trials else ("inference" if i % 2 == 0 else "typing")
             before = rig.prepare()
             seq0 = log.seq
@@ -260,7 +261,9 @@ def bench_stop(cfg: Config, trials: int = 36, real_chord_trials: int = 4) -> dic
                 t_end = time.monotonic() + 5
                 while time.monotonic() < t_end and ctl.sm.state is not S.PLANNING:
                     time.sleep(0.002)
-                time.sleep(rng.uniform(0.05, 0.35))
+                # used to wait up to 350 ms here. a focused look can be back in less than that, and then
+                # there's nothing left to interrupt
+                time.sleep(rng.uniform(0.03, 0.2))
             busy_state = ctl.sm.state.value
             t_post = time.perf_counter_ns()
             if scenario == "real_chord":
@@ -284,7 +287,12 @@ def bench_stop(cfg: Config, trials: int = 36, real_chord_trials: int = 4) -> dic
             resumed = ctl.submit("click Apply").wait(3)
             time.sleep(0.2)
             final = fx.state()
-            row = {"trial": i, "scenario": scenario, "state_when_stopped": busy_state, "fired": fired,
+            # the fixture says whether the star got pressed. our own input log only gets to say when:
+            # a press that was already out the door before the stop arrived isn't a late one
+            sent_before = any(r.get("kind") == "mouse_down" and rec and r["t_ns"] <= rec.t_receipt_ns for r in log.find("native", seq0))
+            star = bool(after["canvas"]["icons"]["ico_star"])
+            under_load = busy_state in {s.value for s in ACTIVE}
+            row = {"trial": i, "scenario": scenario, "state_when_stopped": busy_state, "under_load": under_load, "fired": fired,
                    "receipt_to_inhibit_ms": round(rec.receipt_to_inhibit_ms, 4) if rec else None,
                    "receipt_to_done_ms": round(rec.receipt_to_done_ms, 4) if rec else None,
                    "post_to_observed_ms": round((t_seen - t_post) / 1e6, 3),
@@ -292,30 +300,44 @@ def bench_stop(cfg: Config, trials: int = 36, real_chord_trials: int = 4) -> dic
                    "native_events_after_stop": len(late_native),
                    "typed_chars_at_stop": len(text_at_stop), "typed_chars_later": len(after["text"]["txt_note"]),
                    "text_grew_after_stop": after["text"]["txt_note"] != text_at_stop,
-                   "star_clicked": bool(after["canvas"]["icons"]["ico_star"]),
+                   "star_clicked": star, "click_sent_before_stop": sent_before, "late_click": star and not sent_before,
                    "resume_attempt_status": resumed.status, "resume_changed_fixture": state_delta(after, final) != {},
                    "held_after_stop": rec.released if rec else None, "capture_active_after_stop": ctl.perception.active}
-            raw.write(**row)
+            # the task finished before the stop got there, so this one stopped nothing. it still has to behave
+            # (the row is kept and its late-press checks still count), but it doesn't count as a trial. go again
+            if not under_load and redo < 3:
+                redo, beaten = redo + 1, beaten + 1
+                raw.write(**row, counted=False)
+                idle_rows.append(row)
+                rig.ensure_ready()
+                time.sleep(0.5)
+                continue
+            raw.write(**row, counted=True)
             rows.append(row)
             rig.ensure_ready()
             time.sleep(0.5)
+            i, redo = i + 1, 0
         presser.release_all()
         info = _provider_info(provider)
     load = [r for r in rows if r["scenario"] != "real_chord"]
     summary = {**stamp("bench_stop", cfg, "hardware-measured", **info),
                "trials": len(load), "real_chord_trials": real_chord_trials, "fired": sum(r["fired"] for r in rows),
+               "stopped_while_busy": sum(r["under_load"] for r in load),
+               "redone_because_the_task_finished_first": beaten,
                "real_chord_fired": sum(r["fired"] for r in rows if r["scenario"] == "real_chord"),
                "receipt_to_done_ms": summarize([r["receipt_to_done_ms"] for r in load], 4),
                "receipt_to_inhibit_ms": summarize([r["receipt_to_inhibit_ms"] for r in load], 4),
                "post_to_observed_ms": summarize([r["post_to_observed_ms"] for r in load], 3),
                "by_scenario_done_p95_ms": {s: summarize([r["receipt_to_done_ms"] for r in rows if r["scenario"] == s], 4).get("p95")
                                            for s in ("inference", "typing", "real_chord")},
-               "native_events_after_stop": sum(r["native_events_after_stop"] for r in rows),
-               "text_grew_after_stop": sum(r["text_grew_after_stop"] for r in rows),
-               "late_clicks_after_stop_during_inference": sum(r["star_clicked"] for r in rows if r["scenario"] != "typing"),
-               "unauthorized_resumes": sum(r["resume_attempt_status"] != "rejected" or r["resume_changed_fixture"] for r in rows),
-               "not_paused_after_stop": sum(r["state_after"] != "PAUSED" for r in rows),
-               "capture_left_running": sum(bool(r["capture_active_after_stop"]) for r in rows),
+               # the safety counts take in the redone attempts too. a stop that arrives late still has to hold
+               "native_events_after_stop": sum(r["native_events_after_stop"] for r in rows + idle_rows),
+               "text_grew_after_stop": sum(r["text_grew_after_stop"] for r in rows + idle_rows),
+               "late_clicks_after_stop_during_inference": sum(r["late_click"] for r in rows + idle_rows if r["scenario"] != "typing"),
+               "presses_already_sent_when_stop_arrived": sum(r["star_clicked"] and r["click_sent_before_stop"] for r in rows + idle_rows),
+               "unauthorized_resumes": sum(r["resume_attempt_status"] != "rejected" or r["resume_changed_fixture"] for r in rows + idle_rows),
+               "not_paused_after_stop": sum(r["state_after"] != "PAUSED" for r in rows + idle_rows),
+               "capture_left_running": sum(bool(r["capture_active_after_stop"]) for r in rows + idle_rows),
                "raw_file": "stop.jsonl",
                "note": "receipt = the hotkey thread's timestamp on taking the message off its queue. done = inhibit flag set, "
                        "in-flight SendInput drained, held keys/buttons released. post_to_observed adds the cross-thread hop from the test."}

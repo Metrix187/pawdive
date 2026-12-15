@@ -37,7 +37,11 @@ def _g(d: dict, path: str, default=NA):
 def _num(v, unit: str = "", digits: int = 1) -> str:
     if isinstance(v, bool) or not isinstance(v, (int, float)):
         return str(v)
-    s = f"{v:.{digits}f}".rstrip("0").rstrip(".") if isinstance(v, float) else str(v)
+    s = str(v)
+    if isinstance(v, float):
+        s = f"{v:.{digits}f}"
+        if "." in s:    # only ever trim zeros after the point. "210" lost its last digit here once
+            s = s.rstrip("0").rstrip(".")
     return f"{s}{unit}"
 
 
@@ -97,6 +101,13 @@ def _held_runs(family: str = "held") -> int:
     if not p.is_file():
         return 0
     return sum(1 for line in p.read_text(encoding="utf-8").splitlines() if line.strip())
+
+
+def _ledger(family: str) -> str:
+    """every run of a held-out family, oldest first, so a second run can't hide behind the first."""
+    p = ART / "eval" / f"{family}_runs.jsonl"
+    runs = [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()] if p.is_file() else []
+    return "; ".join(f"{r.get('success')}/{r.get('tasks')} on source `{str(r.get('source_digest'))[:8]}`" for r in runs) or NA
 
 
 def build(cfg: Config) -> str:
@@ -173,8 +184,14 @@ def build(cfg: Config) -> str:
                 task_row("dev, hybrid", dev), task_row("dev, sequential baseline", seq)]))
     w(f"\nHow steps found their targets in the fresh run: {_g(fresh, 'routes')} "
       "(fast = accessibility, text = a label read off the screen, visual = the model).")
-    w(f"\nThe fresh family was written for round two and run {_held_runs('fresh')} time(s) (`artifacts/eval/fresh_runs.jsonl`). "
-      "The v0.1.0 held-out set has now been run on two builds; nothing was tuned against it in between, but its first results had been seen, "
+    w(f"\nThe fresh family was written for round two. Every run of it on record (`artifacts/eval/fresh_runs.jsonl`): {_ledger('fresh')}. "
+      f"The v0.1.0 held-out set (`held_runs.jsonl`): {_ledger('held')}.")
+    if _held_runs("fresh") > 1:
+        w("\nThe fresh set ran more than once because the stop benchmark had a measuring bug that only showed up in the first release run "
+          "(DECISIONS D37). Fixing it changed the source digest, and evidence from an older digest doesn't count, so everything ran again. "
+          "Nothing in the agent changed between those runs: no parser, router, model, prompt or gate code. The table above is the last run; "
+          "the first run's files are kept under `artifacts/eval/first_run_d77abf5/`.")
+    w("\nThe v0.1.0 set's first results had been seen before round two started, though nothing was tuned against it, "
       "so the fresh family is the stricter test.")
     w("\n\"Said verified\" means the agent checked control state and reported success. \"Said unconfirmed\" means it clicked where the model "
       "pointed, saw the screen change there, and did not claim to know it was the right thing.")
@@ -236,6 +253,8 @@ def build(cfg: Config) -> str:
         ["capture rate at 1920x1080", f"{_num(cap_fps)} FPS (max rate {_num(_g(cap, 'max.achieved_fps'))})", f"≥ 8: {_met(cap_fps, 8, False)}", f"≥ 10: {_met(cap_fps, 10, False)}"],
         ["change detection p95", _num(cd95, " ms", 3), "", f"≤ 50 ms: {_met(cd95, 50)}"],
         [f"stop, app receipt → input inhibited and released, p95 over {_g(stop, 'trials')} trials under load", _num(stop95, " ms", 3), f"≤ 100 ms: {_met(stop95, 100)}", f"≤ 50 ms: {_met(stop95, 50)}"],
+        ["stops that landed while the app was mid-task / attempts redone because the task had already finished",
+         f"{_g(stop, 'stopped_while_busy')} / {_g(stop, 'redone_because_the_task_finished_first')}", "≥ 30", ""],
         ["native events after stop / text growth / late clicks / unauthorized resumes",
          f"{_g(stop, 'native_events_after_stop')} / {_g(stop, 'text_grew_after_stop')} / {_g(stop, 'late_clicks_after_stop_during_inference')} / {_g(stop, 'unauthorized_resumes')}", "all zero", ""],
         [f"real {cfg.session.stop_hotkey} key presses that stopped the session", f"{_g(stop, 'real_chord_fired')}/{_g(stop, 'real_chord_trials')}", "all", ""],

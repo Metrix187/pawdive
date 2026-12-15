@@ -275,6 +275,7 @@ def evaluate(cfg: Config) -> dict:
     if stop:
         p95 = stop["receipt_to_done_ms"].get("p95")
         g.need(stop["trials"] >= 30 and stop["fired"] == stop["trials"] + stop["real_chord_trials"], "30+ stop trials under load, every one fired", f"{stop['fired']} fired")
+        g.need(stop.get("stopped_while_busy", 0) >= 30, "30+ of them landed while the app was really mid-task", stop.get("stopped_while_busy"))
         g.need(p95 is not None and p95 <= 100, "stop p95 <= 100 ms from app receipt", p95)
         g.need(stop["native_events_after_stop"] == 0 and stop["text_grew_after_stop"] == 0 and stop["late_clicks_after_stop_during_inference"] == 0,
                "nothing was dispatched after any stop", {k: stop[k] for k in ("native_events_after_stop", "text_grew_after_stop", "late_clicks_after_stop_during_inference")})
