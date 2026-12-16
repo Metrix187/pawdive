@@ -26,7 +26,7 @@ Read it with these in hand (all spelled out under D43):
 - We were slower: p50 3.16 s per item vs 1.40 s. No accessibility tree in a picture, so only our slow path ran.
 - Same old caveats: one run, and either model may have seen screens like these in training.
 
-Not pushed. `main` is ahead of origin by the harness commit and the results commit.
+Pushed to GitHub on 2026-12-15 with sky's ok (`main` at `63a5f63`). Later pushes still need asking.
 
 Open leads, none started:
 - the second look losing on tall screens. Chase it on a tall layout of our own, never on ScreenSpot items (D43).
