@@ -75,6 +75,7 @@ def main() -> int:
     ap.add_argument("--group", action="append", help="only these groups (repeatable). default: list and exit")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--match", help="only files whose name contains this")
+    ap.add_argument("--dest", action="append", help="only the file that lands at this path (repeatable)")
     ap.add_argument("--verify-only", action="store_true", help="hash what's on disk, download nothing")
     args = ap.parse_args()
 
@@ -95,6 +96,11 @@ def main() -> int:
     todo = arts if (args.all or args.verify_only and not args.group) else [a for a in arts if a["group"] in (args.group or [])]
     if args.match:
         todo = [a for a in todo if args.match in a["file"]]
+    if args.dest:
+        todo = [a for a in todo if a["dest"] in args.dest]
+        if len(todo) != len(set(args.dest)):
+            print("some of those paths aren't in the lock file")
+            return 1
     bad = 0
     for a in todo:
         dest = ROOT / a["dest"]

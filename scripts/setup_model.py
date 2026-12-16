@@ -50,7 +50,11 @@ def main() -> int:
             print(f"{name}: already on disk")
             continue
         group = group_of[spec.source_repo]
-        if group not in seen_groups:
+        if not spec.converted_locally:
+            # qwen's repo has two sizes of everything and one model uses one of each. taking the lot was 2.7 GB of nothing
+            want = [p.relative_to(ROOT).as_posix() for p in (spec.gguf, spec.mmproj)]
+            run(py, "scripts/fetch_artifacts.py", "--group", group, *(x for w in want for x in ("--dest", w)))
+        elif group not in seen_groups:
             run(py, "scripts/fetch_artifacts.py", "--group", group)
             seen_groups.add(group)
         if spec.converted_locally:

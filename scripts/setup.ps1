@@ -4,7 +4,7 @@
 #
 # what it does NOT do: touch global python, need admin, change system settings, or use any account.
 # downloads are anonymous https from github releases and hugging face, checked against
-# config/artifacts.lock.json. about 3 GB for the default model.
+# config/artifacts.lock.json. about 2.5 GB for the default model.
 #
 #   powershell -File scripts\setup.ps1
 #   powershell -File scripts\setup.ps1 -SkipDownloads     (deps only)
