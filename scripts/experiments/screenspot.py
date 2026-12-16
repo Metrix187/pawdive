@@ -255,6 +255,46 @@ def summarise(system: str, raw: Path, extra: dict, cfg) -> dict:
     return s
 
 
+def seen_whole() -> list[str]:
+    # added after the scores were in, so it's a footnote and not the headline.
+    # dexter's server picks its own view, and on tall phone shots it kept a
+    # band out of the middle. a miss on a button it was never shown says
+    # nothing about the model, so here's the same count on the items where
+    # its capture was the whole picture (give or take 4 px).
+    def load(name):
+        return [json.loads(line) for line in (OUT / name).read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    ours = {r["id"]: r for r in load("pawdive.jsonl")}
+    theirs = load("dexter.jsonl")
+
+    def whole(r):
+        cap = r["capture"]
+        return bool(cap) and abs(cap[2] - r["size"][0]) <= 4 and abs(cap[3] - r["size"][1]) <= 4
+
+    def in_view(r):
+        cap, (x, y, w, h) = r["capture"], r["bbox"]
+        return bool(cap) and cap[0] <= x + w / 2 < cap[0] + cap[2] and cap[1] <= y + h / 2 < cap[1] + cap[3]
+
+    def cell(hits, n):
+        return f"{hits}/{n} ({hits / n:.1%})" if n else "n/a"
+
+    rows = []
+    for label, parts in (("desktop", ("desktop",)), ("web", ("web",)), ("mobile", ("mobile",)), ("everything", PARTS)):
+        rs = [r for r in theirs if r["part"] in parts]
+        ok = [r for r in rs if whole(r)]
+        rows.append([label, f"{len(ok)} of {len(rs)}",
+                     cell(sum(ours[r["id"]]["hit"] for r in ok), len(ok)),
+                     cell(sum(ours[r["id"]]["alone_hit"] for r in ok), len(ok)),
+                     cell(sum(r["hit"] for r in ok), len(ok)),
+                     str(sum(r["how"] == "error" for r in rs)),
+                     str(sum(bool(r["capture"]) and not in_view(r) for r in rs))])
+    return ["## Only the items where Dexter-1 was shown the whole picture", "",
+            "Worked out after the scores were in (see the results note under D43), so treat it as a footnote. "
+            "Same answers as above, nothing was re-run.", "",
+            md_table(["slice", "items it saw whole", "PawDive", "PawDive's model alone", "Dexter-1 0.8B",
+                      "views its server refused", "targets outside its view"], rows), ""]
+
+
 def report() -> str:
     p = json.loads((OUT / "pawdive.json").read_text(encoding="utf-8"))
     d = json.loads((OUT / "dexter.json").read_text(encoding="utf-8"))
@@ -276,6 +316,7 @@ def report() -> str:
           f"PawDive time per item p50 {p['wall_ms'].get('p50')} ms, Dexter-1 {d['wall_ms'].get('p50')} ms (to the end of its click).",
           f"PawDive found {p['found_by'].get('text', 0)} items by reading the screen ({p['found_by_text_hits']} of them right) and the rest with the model.",
           f"Dexter-1 pressed something on {d['answered']} of {d['items']} items; endings: {d['how']}.", ""]
+    md += seen_whole()
     text = "\n".join(md)
     (OUT / "compare.md").write_text(text, encoding="utf-8")
     return text

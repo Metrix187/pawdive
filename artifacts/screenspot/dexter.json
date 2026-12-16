@@ -1,0 +1,110 @@
+{
+ "schema": 1,
+ "kind": "screenspot_v2_dexter",
+ "pawdive": "0.3.0",
+ "created_utc": "2026-12-16T00:56:03Z",
+ "git": {
+  "commit": "a9617afe78fd174ea3651f231e41d3675d385f21",
+  "tree": "0fec03b81fd11bba784762fb384237e88c4d8c8b",
+  "dirty": false
+ },
+ "source_digest": "d420f51d8ac5d712bf5e",
+ "config_digest": "8d34e48dbc506dfb",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "dataset": {
+  "repo": "OS-Copilot/ScreenSpot-v2",
+  "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+  "license": "apache-2.0"
+ },
+ "system": "dexter",
+ "items": 1272,
+ "scores": {
+  "all": {
+   "n": 1272,
+   "hits": 673,
+   "rate": 0.5291
+  },
+  "desktop_and_web": {
+   "n": 771,
+   "hits": 520,
+   "rate": 0.6744
+  },
+  "desktop": {
+   "n": 334,
+   "hits": 205,
+   "rate": 0.6138,
+   "text": {
+    "n": 194,
+    "hits": 136,
+    "rate": 0.701
+   },
+   "icon": {
+    "n": 140,
+    "hits": 69,
+    "rate": 0.4929
+   }
+  },
+  "web": {
+   "n": 437,
+   "hits": 315,
+   "rate": 0.7208,
+   "text": {
+    "n": 234,
+    "hits": 194,
+    "rate": 0.8291
+   },
+   "icon": {
+    "n": 203,
+    "hits": 121,
+    "rate": 0.5961
+   }
+  },
+  "mobile": {
+   "n": 501,
+   "hits": 153,
+   "rate": 0.3054,
+   "text": {
+    "n": 290,
+    "hits": 111,
+    "rate": 0.3828
+   },
+   "icon": {
+    "n": 211,
+    "hits": 42,
+    "rate": 0.1991
+   }
+  }
+ },
+ "answered": 1186,
+ "wall_ms": {
+  "n": 1272,
+  "min": 0.4,
+  "p50": 1396.4,
+  "p90": 2862.3,
+  "p95": 15000.3,
+  "max": 15066.9,
+  "mean": 2146.1
+ },
+ "raw_file": "dexter.jsonl",
+ "rival": {
+  "model": "Dexter-1 0.8B",
+  "code": "Steelman-Labs/dexter@959f53a",
+  "client": "rivals/dexter/still_worker.py (their session code, a pretend desk, no input sent)"
+ },
+ "load_s": 19.5,
+ "ready_s": 21.6,
+ "gpu_baseline_mib": 2075,
+ "gpu_peak_total_mib": 4566,
+ "gpu_max_temp_c": 80,
+ "thermal_pauses": 79,
+ "thermal_pause_s": 158.0,
+ "how": {
+  "error": 18,
+  "released": 1187,
+  "timed out": 67
+ },
+ "capture_is_whole_picture": 656,
+ "target_outside_capture": 305
+}

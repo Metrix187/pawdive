@@ -312,3 +312,21 @@ Written before either system saw one item:
 
 No tuning on this set, in either direction. If something breaks mechanically (a size the server refuses, a crash), the fix is noted here with what it was.
 
+**What came out (2026-12-15, hardware-measured, one run each, both at source `d420f51d8ac5d712bf5e`, commit `a9617af`).** `artifacts/screenspot/`: `compare.md`, a summary json and every per-item point for each side.
+
+| slice | PawDive | PawDive's model alone, one look | Dexter-1 0.8B |
+|---|---|---|---|
+| desktop + web (the headline) | 682/771 (88.5%) | 682/771 (88.5%) | 520/771 (67.4%) |
+| desktop | 307/334 | 305/334 | 205/334 |
+| web | 375/437 | 377/437 | 315/437 |
+| mobile | 421/501 | 462/501 | 153/501 |
+| everything | 1103/1272 (86.7%) | 1144/1272 (89.9%) | 673/1272 (52.9%) |
+
+Nothing broke mechanically on our side and nothing was fixed or re-run. Three things the table doesn't say by itself:
+
+- **Dexter-1's mobile number is mostly its view, not its model.** Its server fits whatever it's handed to one of its served grids, and for a tall phone screenshot that meant a landscape band out of the middle (a 1080x2400 picture became rows 773 to 1626). On 290 of the 501 mobile items the target wasn't in the picture it was shown. It also refused 18 small desktop windows outright ("fits none of the served grids") and cropped 15 more desktop targets out. Those all count as misses under the rules above and I'm leaving the headline as written, but the fair read is the footnote table in `compare.md`: on the 737 items where it saw the whole picture, PawDive 648 (87.9%), Dexter-1 509 (69.1%). Web is the clean slice, every one of its 437 captures was the full page: 375 vs 315. I did not go looking for a way to make its server take portrait views. That would be me re-engineering their client, and the rules were set.
+- **Our pipeline bought nothing here, and on phones it cost us.** The model's first look, by itself, ties the full pipeline on desktop + web (682 each) and beats it on mobile by 41 (462 vs 421; the second look turned 46 right answers wrong and fixed 5). So on stills this is a 2B model beating a 0.8B model, and the reader, second look and adjective check are along for the ride. The reader answered 88 items and got 82 right. The adjective check fired on 9 and moved none. The second look hurting on tall screens is a real lead and it does not get fixed against these items (rule above). If it gets chased, it gets chased on a tall layout of our own.
+- **We were the slow one.** p50 3.16 s per item against Dexter-1's 1.40 s, because every model-found item took two looks at pictures up to 2880x1800 and there's no accessibility tree in a screenshot. The first look alone is 1.42 s. Thermal pacing added 1,855 s of pauses to our run on top of that (peak 81 C), not counted in the per-item time.
+
+Also for the record: 14 instructions named something the gate would have wanted a confirmation for. Dexter-1 pressed on 1,186 items, timed out on 67, and 513 presses landed outside the box. Item for item: both right 616, only PawDive 487, only Dexter-1 57, neither 112.
+

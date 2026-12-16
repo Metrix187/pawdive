@@ -3,6 +3,37 @@
 Living status for PawDive. v0.3.0 is the current release; older rounds are kept below it. Newest state at the top. If you're resuming: read this, then
 `DECISIONS.md`, then `git status`, then `artifacts/tmp/bakeoff_run.log` if a bake-off was in flight.
 
+## Round 4 (benchmark done, no code changed): somebody else's test. sky's ask on 2026-12-15: "keep integrating"
+
+ScreenSpot-v2, 1,272 instructions on 755 real screenshots that neither side built. Rules were committed before a
+single answer (`a9617af`, DECISIONS D43). Hardware-measured, one run each, no retries, both at source digest
+`d420f51d8ac5d712bf5e`, so v0.3.0's evidence is untouched. Files: `artifacts/screenspot/compare.md` and friends.
+Harness: `scripts/experiments/screenspot.py`, `rivals/dexter/still_worker.py`.
+
+| slice | PawDive | our model alone, one look | Dexter-1 0.8B |
+|---|---|---|---|
+| desktop + web (headline) | **682/771 (88.5%)** | 682/771 | 520/771 (67.4%) |
+| desktop | 307/334 | 305/334 | 205/334 |
+| web | 375/437 | 377/437 | 315/437 |
+| mobile | 421/501 | 462/501 | 153/501 |
+| only items Dexter-1 saw whole (footnote, worked out afterwards) | 648/737 (87.9%) | 650/737 | 509/737 (69.1%) |
+
+Read it with these in hand (all spelled out under D43):
+- Dexter-1's server cropped tall phone screenshots to a band, so 290 mobile targets were never in its view, and it
+  refused 18 odd-sized desktop windows. Its mobile score says little about its model. Web is the clean slice.
+- Our reader, second look and adjective check added nothing on this set. The model's first look ties the pipeline on
+  the headline and beats it by 41 on mobile, where the second look broke 46 right answers. This win is the 2B model.
+- We were slower: p50 3.16 s per item vs 1.40 s. No accessibility tree in a picture, so only our slow path ran.
+- Same old caveats: one run, and either model may have seen screens like these in training.
+
+Not pushed. `main` is ahead of origin by the harness commit and the results commit.
+
+Open leads, none started:
+- the second look losing on tall screens. Chase it on a tall layout of our own, never on ScreenSpot items (D43).
+- repeat runs for error bars, the known misses in round 3 below, longer tasks.
+
+If resuming: nothing is in flight. Any edit under `pawdive/`, `fixtures/` or `config/` means a new release run.
+
 ## Round 3 (done): v0.3.0. sky's asks on 2026-12-15: "we need to make sure ours is da best best", then "can we make it win picture clicks"
 
 **Release verifier: PASS, 16 of 16 gates** (`artifacts/release/verify.json`, source digest `d420f51d8ac5d712bf5e`,
@@ -43,7 +74,7 @@ Caveats that haven't gone away: it's our fixture, one run per system, small n (1
 Dexter-1's fast path is Linux-only so its timings here are worse than on its home setup, and its planner is ours
 (written to their guide, D35). Freefall was read and not run (D42), so there is no number for it at all.
 
-If resuming: round 3 is finished, committed and pushed. Nothing open.
+Round 3 is finished, committed and pushed.
 
 What was built (DECISIONS D38 to D42):
 - **Adjective check** (`pawdive/perception/lookalike.py`): "the yellow star", "the large paw", "the solid moon" are

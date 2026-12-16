@@ -1,0 +1,173 @@
+{
+ "schema": 1,
+ "kind": "screenspot_v2_pawdive",
+ "pawdive": "0.3.0",
+ "created_utc": "2026-12-16T00:07:01Z",
+ "git": {
+  "commit": "a9617afe78fd174ea3651f231e41d3675d385f21",
+  "tree": "0fec03b81fd11bba784762fb384237e88c4d8c8b",
+  "dirty": false
+ },
+ "source_digest": "d420f51d8ac5d712bf5e",
+ "config_digest": "8d34e48dbc506dfb",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "dataset": {
+  "repo": "OS-Copilot/ScreenSpot-v2",
+  "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+  "license": "apache-2.0"
+ },
+ "system": "pawdive",
+ "items": 1272,
+ "scores": {
+  "all": {
+   "n": 1272,
+   "hits": 1103,
+   "rate": 0.8671
+  },
+  "desktop_and_web": {
+   "n": 771,
+   "hits": 682,
+   "rate": 0.8846
+  },
+  "desktop": {
+   "n": 334,
+   "hits": 307,
+   "rate": 0.9192,
+   "text": {
+    "n": 194,
+    "hits": 182,
+    "rate": 0.9381
+   },
+   "icon": {
+    "n": 140,
+    "hits": 125,
+    "rate": 0.8929
+   }
+  },
+  "web": {
+   "n": 437,
+   "hits": 375,
+   "rate": 0.8581,
+   "text": {
+    "n": 234,
+    "hits": 217,
+    "rate": 0.9274
+   },
+   "icon": {
+    "n": 203,
+    "hits": 158,
+    "rate": 0.7783
+   }
+  },
+  "mobile": {
+   "n": 501,
+   "hits": 421,
+   "rate": 0.8403,
+   "text": {
+    "n": 290,
+    "hits": 262,
+    "rate": 0.9034
+   },
+   "icon": {
+    "n": 211,
+    "hits": 159,
+    "rate": 0.7536
+   }
+  }
+ },
+ "answered": 1272,
+ "wall_ms": {
+  "n": 1272,
+  "min": 61.0,
+  "p50": 3159.3,
+  "p90": 3877.7,
+  "p95": 4100.6,
+  "max": 5485.0,
+  "mean": 2861.7
+ },
+ "raw_file": "pawdive.jsonl",
+ "provider": "qwen3vl-2b-q4-lean",
+ "risky_labels_seen": 14,
+ "gpu_baseline_mib": 2084,
+ "gpu_peak_total_mib": 4458,
+ "gpu_max_temp_c": 81,
+ "thermal_pauses": 927,
+ "thermal_pause_s": 1854.8,
+ "model_alone_one_look": {
+  "all": {
+   "n": 1272,
+   "hits": 1144,
+   "rate": 0.8994
+  },
+  "desktop_and_web": {
+   "n": 771,
+   "hits": 682,
+   "rate": 0.8846
+  },
+  "desktop": {
+   "n": 334,
+   "hits": 305,
+   "rate": 0.9132,
+   "text": {
+    "n": 194,
+    "hits": 186,
+    "rate": 0.9588
+   },
+   "icon": {
+    "n": 140,
+    "hits": 119,
+    "rate": 0.85
+   }
+  },
+  "web": {
+   "n": 437,
+   "hits": 377,
+   "rate": 0.8627,
+   "text": {
+    "n": 234,
+    "hits": 220,
+    "rate": 0.9402
+   },
+   "icon": {
+    "n": 203,
+    "hits": 157,
+    "rate": 0.7734
+   }
+  },
+  "mobile": {
+   "n": 501,
+   "hits": 462,
+   "rate": 0.9222,
+   "text": {
+    "n": 290,
+    "hits": 285,
+    "rate": 0.9828
+   },
+   "icon": {
+    "n": 211,
+    "hits": 177,
+    "rate": 0.8389
+   }
+  }
+ },
+ "found_by": {
+  "model": 1184,
+  "text": 88
+ },
+ "found_by_text_hits": 82,
+ "adjective": {
+  "kept": 6,
+  "no_shape": 3
+ },
+ "alone_ms": {
+  "n": 1272,
+  "min": 109.5,
+  "p50": 1417.6,
+  "p90": 1530.8,
+  "p95": 1562.3,
+  "max": 1802.1,
+  "mean": 1270.7
+ }
+}

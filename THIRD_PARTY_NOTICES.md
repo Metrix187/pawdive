@@ -103,6 +103,10 @@ git-ignored folders by whoever wants to repeat that; none of it is in this repos
 release archive. `rivals/dexter/` holds PawDive's own glue for driving it on Windows. PawDive is
 not affiliated with Steelman Labs.
 
+ScreenSpot-v2 (`OS-Copilot/ScreenSpot-v2` on Hugging Face, Apache-2.0) was used as a public pointing
+test. Its screenshots are not in this repository. `artifacts/screenspot/*.jsonl` repeats its
+instruction text and target boxes next to each system's answer, so the scores can be checked.
+
 ## Not used
 
 No code, assets, prompts or branding from any proprietary assistant product were used. The
