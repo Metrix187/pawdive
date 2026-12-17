@@ -1,0 +1,8872 @@
+{
+ "schema": 1,
+ "kind": "tall_second_look",
+ "pawdive": "0.3.0",
+ "created_utc": "2026-12-17T00:14:56Z",
+ "git": {
+  "commit": "781a07c2cbea9cc767023fee2f7bcf4eeadb5b6b",
+  "tree": "e2762be71e63683b3eb2784fc07eee697dcdaa54",
+  "dirty": false
+ },
+ "source_digest": "d420f51d8ac5d712bf5e",
+ "config_digest": "8d34e48dbc506dfb",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "gpu": {
+  "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "driver": "621.14",
+  "total_mib": 8188
+ },
+ "set": "pick",
+ "note": "pictures drawn by this script, answers from the real model",
+ "results": {
+  "one_look": {
+   "hits": 300,
+   "n": 300,
+   "fixed": 0,
+   "broke": 0,
+   "by_group": {
+    "row": [
+     204,
+     204
+    ],
+    "header": [
+     32,
+     32
+    ],
+    "nav": [
+     64,
+     64
+    ]
+   },
+   "extra_ms": {
+    "n": 300,
+    "min": 657.6,
+    "p50": 755.1,
+    "p90": 1518.5,
+    "p95": 1577.2,
+    "max": 1787.1,
+    "mean": 935.1
+   }
+  },
+  "today": {
+   "hits": 130,
+   "n": 300,
+   "fixed": 0,
+   "broke": 170,
+   "by_group": {
+    "row": [
+     34,
+     204
+    ],
+    "header": [
+     32,
+     32
+    ],
+    "nav": [
+     64,
+     64
+    ]
+   },
+   "extra_ms": {
+    "n": 300,
+    "min": 482.6,
+    "p50": 516.9,
+    "p90": 544.4,
+    "p95": 549.5,
+    "max": 637.6,
+    "mean": 522.1
+   }
+  },
+  "wide": {
+   "hits": 300,
+   "n": 300,
+   "fixed": 0,
+   "broke": 0,
+   "by_group": {
+    "row": [
+     204,
+     204
+    ],
+    "header": [
+     32,
+     32
+    ],
+    "nav": [
+     64,
+     64
+    ]
+   },
+   "extra_ms": {
+    "n": 300,
+    "min": 493.9,
+    "p50": 518.8,
+    "p90": 704.0,
+    "p95": 714.7,
+    "max": 825.2,
+    "mean": 562.9
+   }
+  },
+  "square": {
+   "hits": 300,
+   "n": 300,
+   "fixed": 0,
+   "broke": 0,
+   "by_group": {
+    "row": [
+     204,
+     204
+    ],
+    "header": [
+     32,
+     32
+    ],
+    "nav": [
+     64,
+     64
+    ]
+   },
+   "extra_ms": {
+    "n": 300,
+    "min": 501.7,
+    "p50": 522.3,
+    "p90": 631.8,
+    "p95": 646.8,
+    "max": 782.1,
+    "mean": 547.8
+   }
+  },
+  "strip": {
+   "hits": 300,
+   "n": 300,
+   "fixed": 0,
+   "broke": 0,
+   "by_group": {
+    "row": [
+     204,
+     204
+    ],
+    "header": [
+     32,
+     32
+    ],
+    "nav": [
+     64,
+     64
+    ]
+   },
+   "extra_ms": {
+    "n": 300,
+    "min": 510.9,
+    "p50": 535.7,
+    "p90": 549.9,
+    "p95": 559.8,
+    "max": 676.8,
+    "mean": 537.5
+   }
+  }
+ },
+ "rows": [
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    825,
+    90,
+    902,
+    168
+   ],
+   "first": [
+    857.5200000000001,
+    132.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1396.8529000412673,
+    "today": 508.6503999773413,
+    "wide": 684.6997000975534,
+    "square": 622.2927999915555,
+    "strip": 517.4455000087619
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    954,
+    90,
+    1032,
+    168
+   ],
+   "first": [
+    992.5200000000001,
+    132.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1428.872000076808,
+    "today": 511.96799997705966,
+    "wide": 699.5369999203831,
+    "square": 617.4105000682175,
+    "strip": 544.4305000128224
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    27,
+    2248,
+    243,
+    2389
+   ],
+   "first": [
+    133.92,
+    2320.7999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1493.995099910535,
+    "today": 539.0431999694556,
+    "wide": 737.2180999955162,
+    "square": 655.8027999708429,
+    "strip": 563.5895000305027
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    297,
+    2248,
+    513,
+    2389
+   ],
+   "first": [
+    407.16,
+    2320.7999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1531.612600083463,
+    "today": 515.1921000797302,
+    "wide": 724.060499924235,
+    "square": 624.534499947913,
+    "strip": 546.7800999758765
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    567,
+    2248,
+    783,
+    2389
+   ],
+   "first": [
+    672.84,
+    2320.7999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1420.4203000990674,
+    "today": 515.1870999252424,
+    "wide": 683.7779999477789,
+    "square": 618.1030001025647,
+    "strip": 536.037000012584
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    837,
+    2248,
+    1053,
+    2389
+   ],
+   "first": [
+    943.92,
+    2320.7999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1572.816799976863,
+    "today": 540.3425000840798,
+    "wide": 709.5866999588907,
+    "square": 646.794900065288,
+    "strip": 543.2015999685973
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "click the Location switch",
+   "group": "row",
+   "box": [
+    885,
+    335,
+    1015,
+    400
+   ],
+   "first": [
+    943.92,
+    364.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1577.1546000614762,
+    "today": 531.2382000265643,
+    "wide": 714.5452999975532,
+    "square": 685.3870999766514,
+    "strip": 555.2196999778971
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "click the Spell check switch",
+   "group": "row",
+   "box": [
+    885,
+    553,
+    1015,
+    617
+   ],
+   "first": [
+    945.0,
+    583.1999999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1591.4342000614852,
+    "today": 510.8559000073001,
+    "wide": 692.0386999845505,
+    "square": 626.8471999792382,
+    "strip": 539.3976999912411
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "click the Night light switch",
+   "group": "row",
+   "box": [
+    885,
+    770,
+    1015,
+    835
+   ],
+   "first": [
+    945.0,
+    801.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1589.4566000206396,
+    "today": 509.8712999606505,
+    "wide": 700.7133999140933,
+    "square": 668.3854999719188,
+    "strip": 558.8226999389008
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "click the Auto update switch",
+   "group": "row",
+   "box": [
+    885,
+    987,
+    1015,
+    1052
+   ],
+   "first": [
+    943.92,
+    1022.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1641.621800023131,
+    "today": 548.3090999769047,
+    "wide": 737.1435000095516,
+    "square": 669.1661999793723,
+    "strip": 573.3150999294594
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "click the Read receipts switch",
+   "group": "row",
+   "box": [
+    885,
+    1205,
+    1015,
+    1270
+   ],
+   "first": [
+    945.0,
+    1233.6000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1637.3040999751538,
+    "today": 521.0998000111431,
+    "wide": 703.5260000266135,
+    "square": 650.7514999248087,
+    "strip": 549.5988999027759
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "click the Data saver switch",
+   "group": "row",
+   "box": [
+    885,
+    1422,
+    1015,
+    1487
+   ],
+   "first": [
+    943.92,
+    1449.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1604.408900020644,
+    "today": 534.9645999958739,
+    "wide": 723.5698000295088,
+    "square": 648.7104000989348,
+    "strip": 548.7478999421
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "click the Vibration switch",
+   "group": "row",
+   "box": [
+    885,
+    1640,
+    1015,
+    1705
+   ],
+   "first": [
+    945.0,
+    1665.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1557.8571000369266,
+    "today": 543.239300022833,
+    "wide": 728.087899973616,
+    "square": 633.1445999676362,
+    "strip": 549.5437999488786
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "click the Hotspot switch",
+   "group": "row",
+   "box": [
+    885,
+    1857,
+    1015,
+    1922
+   ],
+   "first": [
+    945.0,
+    1891.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1565.1783999055624,
+    "today": 513.2175999460742,
+    "wide": 691.8307000305504,
+    "square": 632.3640999617055,
+    "strip": 558.2089000381529
+   }
+  },
+  {
+   "screen": "pick-1080x2400-toggles",
+   "words": "click the Backups switch",
+   "group": "row",
+   "box": [
+    885,
+    2075,
+    1015,
+    2140
+   ],
+   "first": [
+    945.0,
+    2100.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1597.963299951516,
+    "today": 550.0899999169633,
+    "wide": 728.826200007461,
+    "square": 651.7155000474304,
+    "strip": 561.9362000143155
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    825,
+    90,
+    902,
+    168
+   ],
+   "first": [
+    857.5200000000001,
+    132.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1590.7598999328911,
+    "today": 555.2338999696076,
+    "wide": 773.8844999112189,
+    "square": 693.4430999681354,
+    "strip": 604.5871999813244
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    954,
+    90,
+    1032,
+    168
+   ],
+   "first": [
+    992.5200000000001,
+    132.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1583.889100002125,
+    "today": 593.9623999875039,
+    "wide": 823.5525001073256,
+    "square": 782.0788999088109,
+    "strip": 676.773100043647
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    27,
+    2248,
+    243,
+    2389
+   ],
+   "first": [
+    133.92,
+    2323.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1772.3329999716952,
+    "today": 621.8344999942929,
+    "wide": 793.4534000232816,
+    "square": 735.2256000740454,
+    "strip": 663.3949000388384
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    297,
+    2248,
+    513,
+    2389
+   ],
+   "first": [
+    405.0,
+    2323.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1633.8877999223769,
+    "today": 541.2836000323296,
+    "wide": 703.4788000164554,
+    "square": 629.1349000530317,
+    "strip": 538.6691999156028
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    567,
+    2248,
+    783,
+    2389
+   ],
+   "first": [
+    672.84,
+    2320.7999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1598.6317000351846,
+    "today": 527.1426000399515,
+    "wide": 712.3837000690401,
+    "square": 623.3751999679953,
+    "strip": 529.1881000157446
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    837,
+    2248,
+    1053,
+    2389
+   ],
+   "first": [
+    943.92,
+    2320.7999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1597.5168000441045,
+    "today": 514.4646000117064,
+    "wide": 705.3273000055924,
+    "square": 632.1914999280125,
+    "strip": 548.2678000116721
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the pencil icon for Recipes",
+   "group": "row",
+   "box": [
+    803,
+    333,
+    881,
+    411
+   ],
+   "first": [
+    834.84,
+    369.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1446.2913000024855,
+    "today": 510.5448999674991,
+    "wide": 686.4077999489382,
+    "square": 618.1847000261769,
+    "strip": 524.7707000235096
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the trash icon for Recipes",
+   "group": "row",
+   "box": [
+    933,
+    333,
+    1010,
+    411
+   ],
+   "first": [
+    967.6800000000001,
+    372.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1530.3478999994695,
+    "today": 539.7344999946654,
+    "wide": 704.0018000407144,
+    "square": 634.2222000239417,
+    "strip": 536.4990999223664
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the pencil icon for Workout",
+   "group": "row",
+   "box": [
+    803,
+    560,
+    881,
+    638
+   ],
+   "first": [
+    834.84,
+    597.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1787.1053999988362,
+    "today": 637.622500071302,
+    "wide": 825.1856999704614,
+    "square": 675.3753999946639,
+    "strip": 598.3397000236437
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the trash icon for Workout",
+   "group": "row",
+   "box": [
+    933,
+    560,
+    1010,
+    638
+   ],
+   "first": [
+    973.08,
+    600.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1497.155599994585,
+    "today": 549.4685000739992,
+    "wide": 731.7915000021458,
+    "square": 647.2758000018075,
+    "strip": 567.3987999325618
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the pencil icon for Groceries",
+   "group": "row",
+   "box": [
+    803,
+    787,
+    881,
+    865
+   ],
+   "first": [
+    834.84,
+    827.9999999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1500.4094999749213,
+    "today": 534.0929999947548,
+    "wide": 712.9330000607297,
+    "square": 636.7729000048712,
+    "strip": 544.3453000625595
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the trash icon for Groceries",
+   "group": "row",
+   "box": [
+    933,
+    787,
+    1010,
+    865
+   ],
+   "first": [
+    976.32,
+    827.9999999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1441.355500021018,
+    "today": 515.9662000369281,
+    "wide": 706.003800034523,
+    "square": 615.2148999972269,
+    "strip": 530.970900086686
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the pencil icon for Book list",
+   "group": "row",
+   "box": [
+    803,
+    1014,
+    881,
+    1091
+   ],
+   "first": [
+    834.84,
+    1051.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1437.013200018555,
+    "today": 502.55590002052486,
+    "wide": 688.3170999353752,
+    "square": 611.1218000296503,
+    "strip": 558.2621999783441
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the trash icon for Book list",
+   "group": "row",
+   "box": [
+    933,
+    1014,
+    1010,
+    1091
+   ],
+   "first": [
+    967.6800000000001,
+    1053.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1530.143800075166,
+    "today": 492.6407999591902,
+    "wide": 667.2978000715375,
+    "square": 597.7939000586048,
+    "strip": 514.9781000800431
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the pencil icon for Holiday plan",
+   "group": "row",
+   "box": [
+    803,
+    1240,
+    881,
+    1318
+   ],
+   "first": [
+    834.84,
+    1272.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1548.060900066048,
+    "today": 482.583099976182,
+    "wide": 656.9410999072716,
+    "square": 614.6425999468192,
+    "strip": 542.426300002262
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the trash icon for Holiday plan",
+   "group": "row",
+   "box": [
+    933,
+    1240,
+    1010,
+    1318
+   ],
+   "first": [
+    967.6800000000001,
+    1276.8000000000002
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1506.5484000369906,
+    "today": 500.32170000486076,
+    "wide": 676.8278999952599,
+    "square": 600.9311999659985,
+    "strip": 516.2077000131831
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the pencil icon for Tax notes",
+   "group": "row",
+   "box": [
+    803,
+    1467,
+    881,
+    1545
+   ],
+   "first": [
+    834.84,
+    1509.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1417.0481999171898,
+    "today": 504.37300000339746,
+    "wide": 681.5050999866799,
+    "square": 620.0101999565959,
+    "strip": 540.503800031729
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the trash icon for Tax notes",
+   "group": "row",
+   "box": [
+    933,
+    1467,
+    1010,
+    1545
+   ],
+   "first": [
+    967.6800000000001,
+    1509.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1508.831600076519,
+    "today": 519.9526000069454,
+    "wide": 696.2930000154302,
+    "square": 623.877799953334,
+    "strip": 548.9368999842554
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the pencil icon for Garden log",
+   "group": "row",
+   "box": [
+    803,
+    1694,
+    881,
+    1772
+   ],
+   "first": [
+    834.84,
+    1737.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1457.0975999813527,
+    "today": 514.6732999710366,
+    "wide": 723.1416000286117,
+    "square": 636.833900003694,
+    "strip": 532.6903000241145
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the trash icon for Garden log",
+   "group": "row",
+   "box": [
+    933,
+    1694,
+    1010,
+    1772
+   ],
+   "first": [
+    967.6800000000001,
+    1732.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1454.1739999549463,
+    "today": 504.9081000033766,
+    "wide": 672.2830000799149,
+    "square": 601.3316001044586,
+    "strip": 521.9333999557421
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the pencil icon for Band setlist",
+   "group": "row",
+   "box": [
+    803,
+    1921,
+    881,
+    1999
+   ],
+   "first": [
+    834.84,
+    1965.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1566.4280999917537,
+    "today": 493.99939994327724,
+    "wide": 667.146300082095,
+    "square": 586.2821999471635,
+    "strip": 530.5055000353605
+   }
+  },
+  {
+   "screen": "pick-1080x2400-files",
+   "words": "click the trash icon for Band setlist",
+   "group": "row",
+   "box": [
+    933,
+    1921,
+    1010,
+    1999
+   ],
+   "first": [
+    967.6800000000001,
+    1967.9999999999998
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1412.8667000913993,
+    "today": 516.3669999456033,
+    "wide": 697.1793998964131,
+    "square": 637.5030999770388,
+    "strip": 535.8098999131471
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    825,
+    90,
+    902,
+    168
+   ],
+   "first": [
+    857.5200000000001,
+    132.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1530.155000044033,
+    "today": 519.2433999618515,
+    "wide": 689.6077001001686,
+    "square": 630.2982000634074,
+    "strip": 542.1264000469819
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    954,
+    90,
+    1032,
+    168
+   ],
+   "first": [
+    992.5200000000001,
+    132.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1492.6198000321165,
+    "today": 515.1708000339568,
+    "wide": 709.1497000074014,
+    "square": 622.815000009723,
+    "strip": 537.9491000203416
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    27,
+    2248,
+    243,
+    2389
+   ],
+   "first": [
+    133.92,
+    2320.7999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1501.4687000075355,
+    "today": 528.0016999458894,
+    "wide": 710.9460999490693,
+    "square": 643.2222999865189,
+    "strip": 541.5007000556216
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    297,
+    2248,
+    513,
+    2389
+   ],
+   "first": [
+    405.0,
+    2320.7999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1600.95650004223,
+    "today": 507.7780999708921,
+    "wide": 682.5961000286043,
+    "square": 623.0253999819979,
+    "strip": 541.8711999664083
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    567,
+    2248,
+    783,
+    2389
+   ],
+   "first": [
+    672.84,
+    2320.7999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1518.4530999977142,
+    "today": 535.1840999210253,
+    "wide": 714.9348999373615,
+    "square": 640.9000999992713,
+    "strip": 554.8037000698969
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    837,
+    2248,
+    1053,
+    2389
+   ],
+   "first": [
+    943.92,
+    2320.7999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1500.4114999901503,
+    "today": 511.8841000366956,
+    "wide": 704.5964000280946,
+    "square": 634.7686999943107,
+    "strip": 546.2910999776796
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the phone icon for Tess Novak",
+   "group": "row",
+   "box": [
+    803,
+    333,
+    881,
+    411
+   ],
+   "first": [
+    839.1600000000001,
+    367.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1504.1712000966072,
+    "today": 530.4249000037089,
+    "wide": 693.2406999403611,
+    "square": 631.8420000607148,
+    "strip": 560.7629999285564
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the mail icon for Tess Novak",
+   "group": "row",
+   "box": [
+    933,
+    333,
+    1010,
+    411
+   ],
+   "first": [
+    967.6800000000001,
+    367.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1511.541899992153,
+    "today": 536.9409000268206,
+    "wide": 714.7403999697417,
+    "square": 639.6177998976782,
+    "strip": 549.9607000965625
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the phone icon for Jun Park",
+   "group": "row",
+   "box": [
+    803,
+    560,
+    881,
+    638
+   ],
+   "first": [
+    839.1600000000001,
+    597.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1514.0772999729961,
+    "today": 534.122500102967,
+    "wide": 716.8227999936789,
+    "square": 646.0097000235692,
+    "strip": 564.3069000216201
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the mail icon for Jun Park",
+   "group": "row",
+   "box": [
+    933,
+    560,
+    1010,
+    638
+   ],
+   "first": [
+    965.52,
+    600.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1576.0224000550807,
+    "today": 506.0051999753341,
+    "wide": 674.6399000985548,
+    "square": 607.9231000039726,
+    "strip": 520.4284000210464
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the phone icon for Omar Reyes",
+   "group": "row",
+   "box": [
+    803,
+    787,
+    881,
+    865
+   ],
+   "first": [
+    839.1600000000001,
+    827.9999999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1546.904499991797,
+    "today": 525.4444999154657,
+    "wide": 704.0632999269292,
+    "square": 619.9859000043944,
+    "strip": 547.3324999911711
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the mail icon for Omar Reyes",
+   "group": "row",
+   "box": [
+    933,
+    787,
+    1010,
+    865
+   ],
+   "first": [
+    965.52,
+    827.9999999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1477.9847000027075,
+    "today": 524.8286999994889,
+    "wide": 693.8050999306142,
+    "square": 624.3422999978065,
+    "strip": 541.4030000101775
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the phone icon for Leo Brandt",
+   "group": "row",
+   "box": [
+    803,
+    1014,
+    881,
+    1091
+   ],
+   "first": [
+    839.1600000000001,
+    1051.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1421.22720007319,
+    "today": 504.4630999909714,
+    "wide": 680.8701000409201,
+    "square": 620.9505000151694,
+    "strip": 534.1617000522092
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the mail icon for Leo Brandt",
+   "group": "row",
+   "box": [
+    933,
+    1014,
+    1010,
+    1091
+   ],
+   "first": [
+    965.52,
+    1053.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1514.9806999834254,
+    "today": 503.2550999894738,
+    "wide": 686.196600086987,
+    "square": 626.194900018163,
+    "strip": 535.7042999239638
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the phone icon for Ivy Cole",
+   "group": "row",
+   "box": [
+    803,
+    1240,
+    881,
+    1318
+   ],
+   "first": [
+    839.1600000000001,
+    1272.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1469.443199923262,
+    "today": 517.6469999132678,
+    "wide": 737.754000001587,
+    "square": 653.153800056316,
+    "strip": 547.4571000086144
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the mail icon for Ivy Cole",
+   "group": "row",
+   "box": [
+    933,
+    1240,
+    1010,
+    1318
+   ],
+   "first": [
+    965.52,
+    1272.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1410.8915999531746,
+    "today": 508.32809996791184,
+    "wide": 689.8079999955371,
+    "square": 627.4249999551103,
+    "strip": 559.8394999979064
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the phone icon for Nadia Osei",
+   "group": "row",
+   "box": [
+    803,
+    1467,
+    881,
+    1545
+   ],
+   "first": [
+    839.1600000000001,
+    1504.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1436.1679999856278,
+    "today": 511.8917999789119,
+    "wide": 689.5251999376342,
+    "square": 617.5744999200106,
+    "strip": 531.7525001009926
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the mail icon for Nadia Osei",
+   "group": "row",
+   "box": [
+    933,
+    1467,
+    1010,
+    1545
+   ],
+   "first": [
+    965.52,
+    1504.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1494.650400010869,
+    "today": 505.39609999395907,
+    "wide": 673.9457999356091,
+    "square": 609.6072000218555,
+    "strip": 530.2490999456495
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the phone icon for Maya Lindt",
+   "group": "row",
+   "box": [
+    803,
+    1694,
+    881,
+    1772
+   ],
+   "first": [
+    839.1600000000001,
+    1732.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1558.3318000426516,
+    "today": 511.72959990799427,
+    "wide": 678.0054999981076,
+    "square": 619.6869999403134,
+    "strip": 532.8872000100091
+   }
+  },
+  {
+   "screen": "pick-1080x2400-people",
+   "words": "click the mail icon for Maya Lindt",
+   "group": "row",
+   "box": [
+    933,
+    1694,
+    1010,
+    1772
+   ],
+   "first": [
+    967.6800000000001,
+    1732.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1517.9321999894455,
+    "today": 514.0250999247655,
+    "wide": 678.1643000431359,
+    "square": 636.2417000345886,
+    "strip": 549.2162000155076
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    825,
+    90,
+    902,
+    168
+   ],
+   "first": [
+    857.5200000000001,
+    132.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1518.835199996829,
+    "today": 515.4449999099597,
+    "wide": 693.9480999717489,
+    "square": 629.9351999768987,
+    "strip": 527.9556000605226
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    954,
+    90,
+    1032,
+    168
+   ],
+   "first": [
+    995.76,
+    132.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1452.21189991571,
+    "today": 524.6488999109715,
+    "wide": 713.223599945195,
+    "square": 646.9654999673367,
+    "strip": 560.8958000084385
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    27,
+    2248,
+    243,
+    2389
+   ],
+   "first": [
+    133.92,
+    2320.7999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1456.9550999440253,
+    "today": 526.8193000229076,
+    "wide": 706.0998000670224,
+    "square": 654.9379000207409,
+    "strip": 573.2491998933256
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    297,
+    2248,
+    513,
+    2389
+   ],
+   "first": [
+    405.0,
+    2323.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1587.5683000776917,
+    "today": 512.8885000012815,
+    "wide": 696.3231000117958,
+    "square": 631.7610999103636,
+    "strip": 551.6101999673992
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    567,
+    2248,
+    783,
+    2389
+   ],
+   "first": [
+    672.84,
+    2323.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1485.0463999900967,
+    "today": 511.10909995622933,
+    "wide": 687.1275999583304,
+    "square": 612.5691999914125,
+    "strip": 538.8488000025973
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    837,
+    2248,
+    1053,
+    2389
+   ],
+   "first": [
+    943.92,
+    2320.7999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1491.166300023906,
+    "today": 523.2215999858454,
+    "wide": 713.425499969162,
+    "square": 630.4362000664696,
+    "strip": 530.4846999933943
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "add one more Lentils",
+   "group": "row",
+   "box": [
+    928,
+    329,
+    1015,
+    415
+   ],
+   "first": [
+    967.6800000000001,
+    367.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1442.1691000461578,
+    "today": 513.6113999178633,
+    "wide": 688.1920999148861,
+    "square": 636.684300028719,
+    "strip": 574.8810999793932
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "one less Lentils",
+   "group": "row",
+   "box": [
+    712,
+    329,
+    799,
+    415
+   ],
+   "first": [
+    758.16,
+    369.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1450.5336000584066,
+    "today": 508.58040002640337,
+    "wide": 698.6250000772998,
+    "square": 618.3924999786541,
+    "strip": 538.7336999410763
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "add one more Rye bread",
+   "group": "row",
+   "box": [
+    928,
+    556,
+    1015,
+    642
+   ],
+   "first": [
+    967.6800000000001,
+    597.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1458.6227999534458,
+    "today": 515.5850999290124,
+    "wide": 711.2807999365032,
+    "square": 626.0240999981761,
+    "strip": 540.354200056754
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "one less Rye bread",
+   "group": "row",
+   "box": [
+    712,
+    556,
+    799,
+    642
+   ],
+   "first": [
+    760.3199999999999,
+    597.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1474.325800081715,
+    "today": 508.8567999191582,
+    "wide": 686.9598000776023,
+    "square": 622.6974000455812,
+    "strip": 536.3276000134647
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "add one more Plums",
+   "group": "row",
+   "box": [
+    928,
+    783,
+    1015,
+    869
+   ],
+   "first": [
+    967.6800000000001,
+    827.9999999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1481.6617000615224,
+    "today": 493.3152999728918,
+    "wide": 673.8773999968544,
+    "square": 612.005400005728,
+    "strip": 525.6557000102475
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "one less Plums",
+   "group": "row",
+   "box": [
+    712,
+    783,
+    799,
+    869
+   ],
+   "first": [
+    756.0,
+    827.9999999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1397.8596000233665,
+    "today": 499.3996999692172,
+    "wide": 679.8685999820009,
+    "square": 606.4035000745207,
+    "strip": 521.970700006932
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "add one more Olive oil",
+   "group": "row",
+   "box": [
+    928,
+    1009,
+    1015,
+    1096
+   ],
+   "first": [
+    965.52,
+    1053.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1555.7487000478432,
+    "today": 497.1386999823153,
+    "wide": 682.8504999866709,
+    "square": 612.6201999140903,
+    "strip": 542.6089999964461
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "one less Olive oil",
+   "group": "row",
+   "box": [
+    712,
+    1009,
+    799,
+    1096
+   ],
+   "first": [
+    756.0,
+    1051.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1502.8318000258878,
+    "today": 501.9890000112355,
+    "wide": 686.47079996299,
+    "square": 612.0247000362724,
+    "strip": 531.864200020209
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "add one more Green tea",
+   "group": "row",
+   "box": [
+    928,
+    1236,
+    1015,
+    1323
+   ],
+   "first": [
+    965.52,
+    1276.8000000000002
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1509.7896999213845,
+    "today": 514.9214999983087,
+    "wide": 692.1679000370204,
+    "square": 625.2695000730455,
+    "strip": 543.0838000029325
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "one less Green tea",
+   "group": "row",
+   "box": [
+    712,
+    1236,
+    799,
+    1323
+   ],
+   "first": [
+    760.3199999999999,
+    1274.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1508.464700076729,
+    "today": 508.9825999457389,
+    "wide": 681.7960999906063,
+    "square": 610.6734999921173,
+    "strip": 534.1722000157461
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "add one more Oat milk",
+   "group": "row",
+   "box": [
+    928,
+    1463,
+    1015,
+    1549
+   ],
+   "first": [
+    967.6800000000001,
+    1509.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1496.8802001094446,
+    "today": 498.06290003471076,
+    "wide": 678.8270999677479,
+    "square": 601.7225999385118,
+    "strip": 515.478300047107
+   }
+  },
+  {
+   "screen": "pick-1080x2400-shop",
+   "words": "one less Oat milk",
+   "group": "row",
+   "box": [
+    712,
+    1463,
+    799,
+    1549
+   ],
+   "first": [
+    756.0,
+    1509.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 1447.5975999375805,
+    "today": 493.3617999777198,
+    "wide": 664.7093000356108,
+    "square": 600.7225000066683,
+    "strip": 519.808700075373
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    550,
+    60,
+    601,
+    112
+   ],
+   "first": [
+    571.6800000000001,
+    88.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 773.729500011541,
+    "today": 494.0416000317782,
+    "wide": 512.1102000121027,
+    "square": 518.5815000440925,
+    "strip": 530.212500016205
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    636,
+    60,
+    688,
+    112
+   ],
+   "first": [
+    661.6800000000001,
+    88.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 761.4775999682024,
+    "today": 519.9543000198901,
+    "wide": 529.7510999953374,
+    "square": 524.3241999996826,
+    "strip": 542.0714999781922
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    18,
+    1499,
+    162,
+    1592
+   ],
+   "first": [
+    89.28,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 760.3971000062302,
+    "today": 513.9162000268698,
+    "wide": 519.9353999923915,
+    "square": 527.1947999717668,
+    "strip": 539.5224000094458
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    198,
+    1499,
+    342,
+    1592
+   ],
+   "first": [
+    271.44,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 735.5214999988675,
+    "today": 508.16690002102405,
+    "wide": 514.4690000452101,
+    "square": 521.8006999930367,
+    "strip": 527.5056000100449
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    378,
+    1499,
+    522,
+    1592
+   ],
+   "first": [
+    448.56,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 746.956399991177,
+    "today": 499.337499961257,
+    "wide": 505.9164999984205,
+    "square": 509.4110999489203,
+    "strip": 523.8194999983534
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    558,
+    1499,
+    702,
+    1592
+   ],
+   "first": [
+    629.28,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 804.1967999888584,
+    "today": 515.0358999380842,
+    "wide": 511.941000004299,
+    "square": 512.4529999447986,
+    "strip": 529.49769992847
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "click the Location switch",
+   "group": "row",
+   "box": [
+    590,
+    223,
+    676,
+    266
+   ],
+   "first": [
+    629.28,
+    243.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 776.2739000609145,
+    "today": 514.2815998988226,
+    "wide": 520.2655999455601,
+    "square": 526.0776999639347,
+    "strip": 541.4415000705048
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "click the Night light switch",
+   "group": "row",
+   "box": [
+    590,
+    368,
+    676,
+    411
+   ],
+   "first": [
+    629.28,
+    388.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 759.5729000167921,
+    "today": 519.7720000287518,
+    "wide": 523.3356000389904,
+    "square": 522.5270999362692,
+    "strip": 542.6830999786034
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "click the Vibration switch",
+   "group": "row",
+   "box": [
+    590,
+    513,
+    676,
+    556
+   ],
+   "first": [
+    629.28,
+    534.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 741.0750000271946,
+    "today": 505.61190000735223,
+    "wide": 511.01560005918145,
+    "square": 512.3747000470757,
+    "strip": 538.4144000709057
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "click the Spell check switch",
+   "group": "row",
+   "box": [
+    590,
+    658,
+    676,
+    701
+   ],
+   "first": [
+    629.28,
+    683.1999999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 772.3960001021624,
+    "today": 509.62540006730705,
+    "wide": 519.805199932307,
+    "square": 528.2870000228286,
+    "strip": 562.9202999407426
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "click the Data saver switch",
+   "group": "row",
+   "box": [
+    590,
+    803,
+    676,
+    846
+   ],
+   "first": [
+    629.28,
+    819.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 827.5873999809846,
+    "today": 516.7907000286505,
+    "wide": 519.4972000317648,
+    "square": 530.6649000849575,
+    "strip": 545.3944000182673
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "click the Read receipts switch",
+   "group": "row",
+   "box": [
+    590,
+    948,
+    676,
+    991
+   ],
+   "first": [
+    629.28,
+    968.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 771.2432000553235,
+    "today": 511.9465000461787,
+    "wide": 522.6597000146285,
+    "square": 517.0767999952659,
+    "strip": 525.3926999866962
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "click the Auto update switch",
+   "group": "row",
+   "box": [
+    590,
+    1093,
+    676,
+    1136
+   ],
+   "first": [
+    629.28,
+    1112.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 763.7784000253305,
+    "today": 516.6610000887886,
+    "wide": 517.0950999017805,
+    "square": 522.684600087814,
+    "strip": 542.475700029172
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "click the Hotspot switch",
+   "group": "row",
+   "box": [
+    590,
+    1238,
+    676,
+    1281
+   ],
+   "first": [
+    629.28,
+    1260.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 771.7411000048742,
+    "today": 515.9940999001265,
+    "wide": 519.1848000977188,
+    "square": 521.7603000346571,
+    "strip": 542.2792000463232
+   }
+  },
+  {
+   "screen": "pick-720x1600-toggles",
+   "words": "click the Backups switch",
+   "group": "row",
+   "box": [
+    590,
+    1383,
+    676,
+    1426
+   ],
+   "first": [
+    629.28,
+    1400.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 741.6848998982459,
+    "today": 513.6066999984905,
+    "wide": 518.4955999720842,
+    "square": 521.9022000674158,
+    "strip": 566.8159000342712
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    550,
+    60,
+    601,
+    112
+   ],
+   "first": [
+    571.6800000000001,
+    88.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 725.5240000085905,
+    "today": 508.9958000462502,
+    "wide": 510.11649996507913,
+    "square": 512.493799906224,
+    "strip": 532.6121000107378
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    636,
+    60,
+    688,
+    112
+   ],
+   "first": [
+    661.6800000000001,
+    88.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 759.2424999456853,
+    "today": 516.0903000505641,
+    "wide": 520.6136999186128,
+    "square": 521.5917000314221,
+    "strip": 541.2838000338525
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    18,
+    1499,
+    162,
+    1592
+   ],
+   "first": [
+    89.28,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 751.1947000166401,
+    "today": 506.1706000706181,
+    "wide": 511.76020002458245,
+    "square": 513.2571998983622,
+    "strip": 525.4140999168158
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    198,
+    1499,
+    342,
+    1592
+   ],
+   "first": [
+    269.28,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 780.8920999523252,
+    "today": 513.1449999753386,
+    "wide": 516.3706999737769,
+    "square": 524.919499992393,
+    "strip": 535.2663000812754
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    378,
+    1499,
+    522,
+    1592
+   ],
+   "first": [
+    448.56,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 766.654499922879,
+    "today": 508.08319996576756,
+    "wide": 511.8283999618143,
+    "square": 516.8298999778926,
+    "strip": 530.5770999984816
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    558,
+    1499,
+    702,
+    1592
+   ],
+   "first": [
+    629.28,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 771.0863999091089,
+    "today": 518.3405000716448,
+    "wide": 517.5748999463394,
+    "square": 523.5008000163361,
+    "strip": 538.2431000471115
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the pencil icon for Band setlist",
+   "group": "row",
+   "box": [
+    535,
+    222,
+    587,
+    274
+   ],
+   "first": [
+    556.5600000000001,
+    246.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 774.6444999938831,
+    "today": 518.6049999902025,
+    "wide": 521.7165000503883,
+    "square": 534.1862000059336,
+    "strip": 544.8652000632137
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the trash icon for Band setlist",
+   "group": "row",
+   "box": [
+    622,
+    222,
+    673,
+    274
+   ],
+   "first": [
+    643.6800000000001,
+    248.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 739.8449999745935,
+    "today": 506.12929998897016,
+    "wide": 510.22870000451803,
+    "square": 514.8630000185221,
+    "strip": 526.7896000295877
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the pencil icon for Workout",
+   "group": "row",
+   "box": [
+    535,
+    373,
+    587,
+    425
+   ],
+   "first": [
+    556.5600000000001,
+    400.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 762.6620000228286,
+    "today": 514.8098000790924,
+    "wide": 529.4035000260919,
+    "square": 519.7346999775618,
+    "strip": 542.3351000063121
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the trash icon for Workout",
+   "group": "row",
+   "box": [
+    622,
+    373,
+    673,
+    425
+   ],
+   "first": [
+    648.72,
+    400.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 755.1360999932513,
+    "today": 507.8910000156611,
+    "wide": 511.68090000282973,
+    "square": 514.4222999224439,
+    "strip": 526.6615999862552
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the pencil icon for Tax notes",
+   "group": "row",
+   "box": [
+    535,
+    524,
+    587,
+    576
+   ],
+   "first": [
+    556.5600000000001,
+    552.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 767.0659999130294,
+    "today": 495.61320000793785,
+    "wide": 506.57870003487915,
+    "square": 506.41570007428527,
+    "strip": 520.0967999408022
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the trash icon for Tax notes",
+   "group": "row",
+   "box": [
+    622,
+    524,
+    673,
+    576
+   ],
+   "first": [
+    645.12,
+    552.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 793.532200041227,
+    "today": 510.6031000614166,
+    "wide": 512.1061999816447,
+    "square": 514.8192000342533,
+    "strip": 528.3586999867111
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the pencil icon for Recipes",
+   "group": "row",
+   "box": [
+    535,
+    676,
+    587,
+    727
+   ],
+   "first": [
+    556.5600000000001,
+    704.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 808.4650000091642,
+    "today": 514.0730000566691,
+    "wide": 517.3488999716938,
+    "square": 527.1134000504389,
+    "strip": 541.8696000706404
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the trash icon for Recipes",
+   "group": "row",
+   "box": [
+    622,
+    676,
+    673,
+    727
+   ],
+   "first": [
+    643.6800000000001,
+    707.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 775.3913999767974,
+    "today": 507.2724000783637,
+    "wide": 517.6237999694422,
+    "square": 512.7334999851882,
+    "strip": 526.6252000583336
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the pencil icon for Holiday plan",
+   "group": "row",
+   "box": [
+    535,
+    827,
+    587,
+    879
+   ],
+   "first": [
+    556.5600000000001,
+    851.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 772.422399953939,
+    "today": 514.9765000678599,
+    "wide": 520.0764000182971,
+    "square": 522.7683000266552,
+    "strip": 532.8214999753982
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the trash icon for Holiday plan",
+   "group": "row",
+   "box": [
+    622,
+    827,
+    673,
+    879
+   ],
+   "first": [
+    643.6800000000001,
+    851.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 779.0658999001607,
+    "today": 518.3435999788344,
+    "wide": 519.2469999892637,
+    "square": 519.8065999429673,
+    "strip": 537.2134000062943
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the pencil icon for Book list",
+   "group": "row",
+   "box": [
+    535,
+    978,
+    587,
+    1030
+   ],
+   "first": [
+    556.5600000000001,
+    1006.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 744.7372999740764,
+    "today": 516.8584000784904,
+    "wide": 511.6908000782132,
+    "square": 514.5776000572369,
+    "strip": 529.6227999497205
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the trash icon for Book list",
+   "group": "row",
+   "box": [
+    622,
+    978,
+    673,
+    1030
+   ],
+   "first": [
+    643.6800000000001,
+    1006.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 778.2103999052197,
+    "today": 518.7613000161946,
+    "wide": 522.5273000542074,
+    "square": 545.2938999515027,
+    "strip": 535.6749000493437
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the pencil icon for Groceries",
+   "group": "row",
+   "box": [
+    535,
+    1129,
+    587,
+    1181
+   ],
+   "first": [
+    556.5600000000001,
+    1158.3999999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 727.0022000884637,
+    "today": 510.16390009317547,
+    "wide": 512.1986001031473,
+    "square": 511.5605000173673,
+    "strip": 525.5676999222487
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the trash icon for Groceries",
+   "group": "row",
+   "box": [
+    622,
+    1129,
+    673,
+    1181
+   ],
+   "first": [
+    643.6800000000001,
+    1158.3999999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 753.8351999828592,
+    "today": 501.8195998854935,
+    "wide": 503.81319993175566,
+    "square": 505.21249999292195,
+    "strip": 521.5945999370888
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the pencil icon for Garden log",
+   "group": "row",
+   "box": [
+    535,
+    1280,
+    587,
+    1332
+   ],
+   "first": [
+    556.5600000000001,
+    1312.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 807.1163999848068,
+    "today": 507.4581999797374,
+    "wide": 512.6877999864519,
+    "square": 512.6508000539616,
+    "strip": 526.6415999503806
+   }
+  },
+  {
+   "screen": "pick-720x1600-files",
+   "words": "click the trash icon for Garden log",
+   "group": "row",
+   "box": [
+    622,
+    1280,
+    673,
+    1332
+   ],
+   "first": [
+    643.6800000000001,
+    1312.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 803.2875000499189,
+    "today": 525.7954000262544,
+    "wide": 519.4443999789655,
+    "square": 525.5440000910312,
+    "strip": 551.5747000463307
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    550,
+    60,
+    601,
+    112
+   ],
+   "first": [
+    571.6800000000001,
+    88.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 755.827600019984,
+    "today": 521.8908999813721,
+    "wide": 530.8997000101954,
+    "square": 557.0831999648362,
+    "strip": 549.1014000726864
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    636,
+    60,
+    688,
+    112
+   ],
+   "first": [
+    661.6800000000001,
+    88.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 818.6406999593601,
+    "today": 509.81870002578944,
+    "wide": 523.6406000331044,
+    "square": 514.9572000373155,
+    "strip": 529.8777000280097
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    18,
+    1499,
+    162,
+    1592
+   ],
+   "first": [
+    89.28,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 788.4495999896899,
+    "today": 515.867399983108,
+    "wide": 523.5177000286058,
+    "square": 520.195999997668,
+    "strip": 535.6904999352992
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    198,
+    1499,
+    342,
+    1592
+   ],
+   "first": [
+    270.0,
+    1548.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 771.2766999611631,
+    "today": 514.8253999650478,
+    "wide": 509.73799999337643,
+    "square": 511.2245000200346,
+    "strip": 528.2198000932112
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    378,
+    1499,
+    522,
+    1592
+   ],
+   "first": [
+    452.88,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 788.2224000059068,
+    "today": 516.2368000019342,
+    "wide": 517.9033000022173,
+    "square": 521.2973000016063,
+    "strip": 531.5508999628946
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    558,
+    1499,
+    702,
+    1592
+   ],
+   "first": [
+    629.28,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 764.7100000176579,
+    "today": 514.8858000757173,
+    "wide": 518.7606000108644,
+    "square": 518.4325000736862,
+    "strip": 533.039000001736
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the phone icon for Tess Novak",
+   "group": "row",
+   "box": [
+    535,
+    222,
+    587,
+    274
+   ],
+   "first": [
+    556.5600000000001,
+    244.79999999999998
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 756.2456999439746,
+    "today": 509.060199954547,
+    "wide": 513.8191999867558,
+    "square": 513.2663999684155,
+    "strip": 527.5334999896586
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the mail icon for Tess Novak",
+   "group": "row",
+   "box": [
+    622,
+    222,
+    673,
+    274
+   ],
+   "first": [
+    643.6800000000001,
+    244.79999999999998
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 784.1741000302136,
+    "today": 513.6533000040799,
+    "wide": 525.442700018175,
+    "square": 526.3989000814036,
+    "strip": 543.7683000927791
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the phone icon for Maya Lindt",
+   "group": "row",
+   "box": [
+    535,
+    373,
+    587,
+    425
+   ],
+   "first": [
+    558.72,
+    400.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 729.7664999496192,
+    "today": 513.6751000536606,
+    "wide": 513.9100999804214,
+    "square": 512.168199988082,
+    "strip": 531.7821999778971
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the mail icon for Maya Lindt",
+   "group": "row",
+   "box": [
+    622,
+    373,
+    673,
+    425
+   ],
+   "first": [
+    643.6800000000001,
+    403.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 737.4805000144988,
+    "today": 506.4305999549106,
+    "wide": 510.5175001081079,
+    "square": 513.7200999306515,
+    "strip": 523.6511999974027
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the phone icon for Leo Brandt",
+   "group": "row",
+   "box": [
+    535,
+    524,
+    587,
+    576
+   ],
+   "first": [
+    556.5600000000001,
+    552.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 786.2533000297844,
+    "today": 510.5518000200391,
+    "wide": 520.3578999498859,
+    "square": 515.765400021337,
+    "strip": 531.592599931173
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the mail icon for Leo Brandt",
+   "group": "row",
+   "box": [
+    622,
+    524,
+    673,
+    576
+   ],
+   "first": [
+    643.6800000000001,
+    552.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 773.9315000362694,
+    "today": 503.09929996728897,
+    "wide": 507.560099940747,
+    "square": 510.6402999954298,
+    "strip": 523.6167999682948
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the phone icon for Nadia Osei",
+   "group": "row",
+   "box": [
+    535,
+    676,
+    587,
+    727
+   ],
+   "first": [
+    556.5600000000001,
+    700.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 769.1791999386624,
+    "today": 504.6677999198437,
+    "wide": 514.3990999786183,
+    "square": 515.6429000198841,
+    "strip": 533.8176999939606
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the mail icon for Nadia Osei",
+   "group": "row",
+   "box": [
+    622,
+    676,
+    673,
+    727
+   ],
+   "first": [
+    643.6800000000001,
+    700.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 790.0524000870064,
+    "today": 506.3230999512598,
+    "wide": 511.9826999725774,
+    "square": 508.0498999450356,
+    "strip": 525.7205000380054
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the phone icon for Jun Park",
+   "group": "row",
+   "box": [
+    535,
+    827,
+    587,
+    879
+   ],
+   "first": [
+    558.72,
+    846.4000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 798.8725000759587,
+    "today": 506.005100090988,
+    "wide": 514.6001999964938,
+    "square": 515.9736999776214,
+    "strip": 529.0726999519393
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the mail icon for Jun Park",
+   "group": "row",
+   "box": [
+    622,
+    827,
+    673,
+    879
+   ],
+   "first": [
+    643.6800000000001,
+    848.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 789.1068999888375,
+    "today": 504.80920006521046,
+    "wide": 507.0512999081984,
+    "square": 508.88790003955364,
+    "strip": 532.8034000704065
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the phone icon for Ivy Cole",
+   "group": "row",
+   "box": [
+    535,
+    978,
+    587,
+    1030
+   ],
+   "first": [
+    559.44,
+    1003.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 791.9852000195533,
+    "today": 508.3644000114873,
+    "wide": 510.8376999851316,
+    "square": 515.6183999497443,
+    "strip": 530.3037000121549
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the mail icon for Ivy Cole",
+   "group": "row",
+   "box": [
+    622,
+    978,
+    673,
+    1030
+   ],
+   "first": [
+    643.6800000000001,
+    1006.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 787.8420000197366,
+    "today": 500.1136000500992,
+    "wide": 500.7974000182003,
+    "square": 511.3442000001669,
+    "strip": 522.6904998999089
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the phone icon for Omar Reyes",
+   "group": "row",
+   "box": [
+    535,
+    1129,
+    587,
+    1181
+   ],
+   "first": [
+    556.5600000000001,
+    1158.3999999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 804.3357999995351,
+    "today": 508.72939999680966,
+    "wide": 514.5223999861628,
+    "square": 515.2067999588326,
+    "strip": 526.6121999593452
+   }
+  },
+  {
+   "screen": "pick-720x1600-people",
+   "words": "click the mail icon for Omar Reyes",
+   "group": "row",
+   "box": [
+    622,
+    1129,
+    673,
+    1181
+   ],
+   "first": [
+    645.12,
+    1155.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 792.4543999833986,
+    "today": 514.8756999988109,
+    "wide": 520.2389999758452,
+    "square": 522.3470000782982,
+    "strip": 537.7532000420615
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    550,
+    60,
+    601,
+    112
+   ],
+   "first": [
+    571.6800000000001,
+    88.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 749.6279000770301,
+    "today": 513.8901999453083,
+    "wide": 514.4156999886036,
+    "square": 517.9516000207514,
+    "strip": 534.1241999994963
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    636,
+    60,
+    688,
+    112
+   ],
+   "first": [
+    660.24,
+    88.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 773.5603000037372,
+    "today": 515.7935000024736,
+    "wide": 519.8208000510931,
+    "square": 523.5563000896946,
+    "strip": 538.07579993736
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    18,
+    1499,
+    162,
+    1592
+   ],
+   "first": [
+    89.28,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 776.2309999670833,
+    "today": 509.3185999430716,
+    "wide": 516.5470000356436,
+    "square": 514.0528000192717,
+    "strip": 524.8975999420509
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    198,
+    1499,
+    342,
+    1592
+   ],
+   "first": [
+    271.44,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 779.5224000001326,
+    "today": 514.7426000330597,
+    "wide": 517.9289999650791,
+    "square": 517.9265000624582,
+    "strip": 538.8456999789923
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    378,
+    1499,
+    522,
+    1592
+   ],
+   "first": [
+    448.56,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 770.1632999815047,
+    "today": 512.7293999539688,
+    "wide": 519.0843000309542,
+    "square": 520.6529999850318,
+    "strip": 537.871600012295
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    558,
+    1499,
+    702,
+    1592
+   ],
+   "first": [
+    629.28,
+    1547.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 767.2397999558598,
+    "today": 513.5492000263184,
+    "wide": 516.6521000210196,
+    "square": 520.8351999754086,
+    "strip": 534.1959000797942
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "add one more Rye bread",
+   "group": "row",
+   "box": [
+    619,
+    219,
+    676,
+    277
+   ],
+   "first": [
+    645.12,
+    246.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 788.5932999197394,
+    "today": 512.9602999659255,
+    "wide": 518.7194999307394,
+    "square": 537.7380000427365,
+    "strip": 538.1356999278069
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "one less Rye bread",
+   "group": "row",
+   "box": [
+    475,
+    219,
+    532,
+    277
+   ],
+   "first": [
+    506.88,
+    246.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 746.8187001068145,
+    "today": 504.77930007036775,
+    "wide": 509.2806000029668,
+    "square": 513.5335000231862,
+    "strip": 533.1761999987066
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "add one more Oat milk",
+   "group": "row",
+   "box": [
+    619,
+    370,
+    676,
+    428
+   ],
+   "first": [
+    643.6800000000001,
+    400.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 780.4409000091255,
+    "today": 515.6320000533015,
+    "wide": 517.2369000501931,
+    "square": 518.7532999552786,
+    "strip": 540.8334999810904
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "one less Oat milk",
+   "group": "row",
+   "box": [
+    475,
+    370,
+    532,
+    428
+   ],
+   "first": [
+    506.88,
+    400.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 753.8876000326127,
+    "today": 506.5869999816641,
+    "wide": 515.2555999811739,
+    "square": 511.4249000325799,
+    "strip": 529.782599885948
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "add one more Plums",
+   "group": "row",
+   "box": [
+    619,
+    522,
+    676,
+    579
+   ],
+   "first": [
+    645.12,
+    552.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 775.558999972418,
+    "today": 500.597000005655,
+    "wide": 506.92269997671247,
+    "square": 505.2915000123903,
+    "strip": 521.9664999749511
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "one less Plums",
+   "group": "row",
+   "box": [
+    475,
+    522,
+    532,
+    579
+   ],
+   "first": [
+    503.99999999999994,
+    552.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 778.1163000036031,
+    "today": 501.11040007323027,
+    "wide": 516.0748999333009,
+    "square": 514.6115000825375,
+    "strip": 526.6718999482691
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "add one more Olive oil",
+   "group": "row",
+   "box": [
+    619,
+    673,
+    676,
+    730
+   ],
+   "first": [
+    643.6800000000001,
+    700.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 806.0294999741018,
+    "today": 499.24449995160103,
+    "wide": 505.49360003788024,
+    "square": 509.8096000729129,
+    "strip": 520.6630000611767
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "one less Olive oil",
+   "group": "row",
+   "box": [
+    475,
+    673,
+    532,
+    730
+   ],
+   "first": [
+    503.99999999999994,
+    700.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 807.3088000528514,
+    "today": 508.08539998251945,
+    "wide": 513.8040999881923,
+    "square": 511.51950005441904,
+    "strip": 535.6274999212474
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "add one more Green tea",
+   "group": "row",
+   "box": [
+    619,
+    824,
+    676,
+    882
+   ],
+   "first": [
+    643.6800000000001,
+    851.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 800.6836000131443,
+    "today": 519.1498000640422,
+    "wide": 528.933799942024,
+    "square": 522.4827999481931,
+    "strip": 539.3049999838695
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "one less Green tea",
+   "group": "row",
+   "box": [
+    475,
+    824,
+    532,
+    882
+   ],
+   "first": [
+    503.99999999999994,
+    848.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 766.5031000506133,
+    "today": 510.6247999938205,
+    "wide": 509.67990001663566,
+    "square": 512.8224000800401,
+    "strip": 528.9091999875382
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "add one more Lentils",
+   "group": "row",
+   "box": [
+    619,
+    975,
+    676,
+    1033
+   ],
+   "first": [
+    645.12,
+    1006.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 797.6874000160024,
+    "today": 521.8395000556484,
+    "wide": 519.1234000958502,
+    "square": 521.3667000643909,
+    "strip": 534.8478000378236
+   }
+  },
+  {
+   "screen": "pick-720x1600-shop",
+   "words": "one less Lentils",
+   "group": "row",
+   "box": [
+    475,
+    975,
+    532,
+    1033
+   ],
+   "first": [
+    503.99999999999994,
+    1006.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 769.9126000516117,
+    "today": 506.0813999734819,
+    "wide": 507.342700031586,
+    "square": 510.5091000441462,
+    "strip": 533.6729999398813
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    412,
+    45,
+    451,
+    84
+   ],
+   "first": [
+    428.76000000000005,
+    63.84
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 719.064399949275,
+    "today": 523.2241000048816,
+    "wide": 526.2238000286743,
+    "square": 525.3652000101283,
+    "strip": 547.7986000478268
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    477,
+    45,
+    516,
+    84
+   ],
+   "first": [
+    496.26000000000005,
+    64.96000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 712.4755000695586,
+    "today": 524.8471000231802,
+    "wide": 523.0063999770209,
+    "square": 524.7387998970225,
+    "strip": 544.0716999582946
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    13,
+    1044,
+    121,
+    1114
+   ],
+   "first": [
+    66.96,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 719.6087000193074,
+    "today": 524.4763999944553,
+    "wide": 519.7368001099676,
+    "square": 528.5273999907076,
+    "strip": 536.077499971725
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    148,
+    1044,
+    256,
+    1114
+   ],
+   "first": [
+    201.96,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 714.8210000013933,
+    "today": 522.590700071305,
+    "wide": 522.7169999852777,
+    "square": 521.3295000139624,
+    "strip": 535.9186000423506
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    283,
+    1044,
+    391,
+    1114
+   ],
+   "first": [
+    339.66,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 727.8233000542969,
+    "today": 512.5797999789938,
+    "wide": 516.0780999576673,
+    "square": 517.1414000215009,
+    "strip": 529.6854000771418
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    418,
+    1044,
+    526,
+    1114
+   ],
+   "first": [
+    471.96,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 732.7078999951482,
+    "today": 519.7390000103042,
+    "wide": 533.338199951686,
+    "square": 526.6311999876052,
+    "strip": 534.1295000398532
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "click the Location switch",
+   "group": "row",
+   "box": [
+    442,
+    163,
+    507,
+    195
+   ],
+   "first": [
+    472.5,
+    176.96
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 731.4756000414491,
+    "today": 515.0548999663442,
+    "wide": 516.7008999269456,
+    "square": 517.0782000059262,
+    "strip": 535.7685000635684
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "click the Hotspot switch",
+   "group": "row",
+   "box": [
+    442,
+    263,
+    507,
+    295
+   ],
+   "first": [
+    470.34,
+    277.76
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 752.3160999407992,
+    "today": 529.8235999653116,
+    "wide": 544.6751000126824,
+    "square": 532.4432000052184,
+    "strip": 537.2228999622166
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "click the Auto update switch",
+   "group": "row",
+   "box": [
+    442,
+    363,
+    507,
+    395
+   ],
+   "first": [
+    470.34,
+    378.56
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 715.5956999631599,
+    "today": 520.8311000606045,
+    "wide": 534.5524000003934,
+    "square": 520.812900038436,
+    "strip": 540.1370000327006
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "click the Night light switch",
+   "group": "row",
+   "box": [
+    442,
+    462,
+    507,
+    495
+   ],
+   "first": [
+    470.34,
+    479.36
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 704.9045999301597,
+    "today": 517.8064999636263,
+    "wide": 521.6468999860808,
+    "square": 520.8885000320151,
+    "strip": 550.489200046286
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "click the Spell check switch",
+   "group": "row",
+   "box": [
+    442,
+    562,
+    507,
+    595
+   ],
+   "first": [
+    472.5,
+    576.8000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 715.402300003916,
+    "today": 521.9952999614179,
+    "wide": 521.1363999405876,
+    "square": 520.2793000498787,
+    "strip": 542.4191999481991
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "click the Read receipts switch",
+   "group": "row",
+   "box": [
+    442,
+    662,
+    507,
+    694
+   ],
+   "first": [
+    470.34,
+    676.48
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 719.3890999769792,
+    "today": 510.8718000119552,
+    "wide": 510.1125999353826,
+    "square": 514.2822000198066,
+    "strip": 527.8014000505209
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "click the Data saver switch",
+   "group": "row",
+   "box": [
+    442,
+    762,
+    507,
+    794
+   ],
+   "first": [
+    472.5,
+    775.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 754.4835000298917,
+    "today": 503.15230002161115,
+    "wide": 504.88629995379597,
+    "square": 506.04270002804697,
+    "strip": 521.8421999597922
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "click the Backups switch",
+   "group": "row",
+   "box": [
+    442,
+    862,
+    507,
+    894
+   ],
+   "first": [
+    472.5,
+    878.08
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 768.2360000908375,
+    "today": 512.6143000088632,
+    "wide": 512.4793000286445,
+    "square": 503.2503999536857,
+    "strip": 522.1816999837756
+   }
+  },
+  {
+   "screen": "pick-540x1120-toggles",
+   "words": "click the Vibration switch",
+   "group": "row",
+   "box": [
+    442,
+    962,
+    507,
+    994
+   ],
+   "first": [
+    472.5,
+    976.64
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 684.4211999559775,
+    "today": 505.3910999558866,
+    "wide": 504.0978000033647,
+    "square": 506.5040000481531,
+    "strip": 528.2684999983758
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    412,
+    45,
+    451,
+    84
+   ],
+   "first": [
+    428.76000000000005,
+    64.96000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 741.3817000342533,
+    "today": 505.18059998285025,
+    "wide": 497.8940000291914,
+    "square": 505.3758999565616,
+    "strip": 519.1499999491498
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    477,
+    45,
+    516,
+    84
+   ],
+   "first": [
+    495.18,
+    64.96000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 698.4283999772742,
+    "today": 505.8253000024706,
+    "wide": 514.9290999397635,
+    "square": 508.4844999946654,
+    "strip": 528.6403999198228
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    13,
+    1044,
+    121,
+    1114
+   ],
+   "first": [
+    66.96,
+    1080.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 740.0264999596402,
+    "today": 509.6932000014931,
+    "wide": 514.1426000045612,
+    "square": 517.3066999996081,
+    "strip": 532.3377000167966
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    148,
+    1044,
+    256,
+    1114
+   ],
+   "first": [
+    201.96,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 752.335499972105,
+    "today": 513.5786000173539,
+    "wide": 506.6566999303177,
+    "square": 512.9091999260709,
+    "strip": 524.1046999581158
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    283,
+    1044,
+    391,
+    1114
+   ],
+   "first": [
+    336.42,
+    1084.1599999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 664.5580999320373,
+    "today": 510.6112000066787,
+    "wide": 514.8912000004202,
+    "square": 515.4917000327259,
+    "strip": 543.2500999886543
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    418,
+    1044,
+    526,
+    1114
+   ],
+   "first": [
+    471.96,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 720.2107000630349,
+    "today": 525.1572000561282,
+    "wide": 522.9779999936,
+    "square": 527.1515999920666,
+    "strip": 539.51509995386
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the pencil icon for Tax notes",
+   "group": "row",
+   "box": [
+    401,
+    166,
+    440,
+    205
+   ],
+   "first": [
+    418.5,
+    183.68
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 711.509000044316,
+    "today": 522.2835999447852,
+    "wide": 521.0628999629989,
+    "square": 524.3888000259176,
+    "strip": 538.4463999653235
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the trash icon for Tax notes",
+   "group": "row",
+   "box": [
+    466,
+    166,
+    505,
+    205
+   ],
+   "first": [
+    487.08000000000004,
+    183.68
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 720.4505999106914,
+    "today": 513.9977000653744,
+    "wide": 521.6953000053763,
+    "square": 523.3125999802724,
+    "strip": 528.2677999930456
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the pencil icon for Garden log",
+   "group": "row",
+   "box": [
+    401,
+    278,
+    440,
+    317
+   ],
+   "first": [
+    418.5,
+    296.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 746.6139999451116,
+    "today": 528.8207000121474,
+    "wide": 527.8051999630406,
+    "square": 525.4701999947429,
+    "strip": 538.4184999857098
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the trash icon for Garden log",
+   "group": "row",
+   "box": [
+    466,
+    278,
+    505,
+    317
+   ],
+   "first": [
+    487.08000000000004,
+    296.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 725.6836000597104,
+    "today": 525.8705000160262,
+    "wide": 527.3574999300763,
+    "square": 527.4327000370249,
+    "strip": 536.9424000382423
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the pencil icon for Workout",
+   "group": "row",
+   "box": [
+    401,
+    390,
+    440,
+    429
+   ],
+   "first": [
+    415.8,
+    408.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 724.055300001055,
+    "today": 525.9498000377789,
+    "wide": 525.1863999292254,
+    "square": 529.6042999252677,
+    "strip": 550.298499991186
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the trash icon for Workout",
+   "group": "row",
+   "box": [
+    466,
+    390,
+    505,
+    429
+   ],
+   "first": [
+    487.08000000000004,
+    411.03999999999996
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 713.0847999360412,
+    "today": 520.9123999811709,
+    "wide": 524.3405000073835,
+    "square": 527.696399949491,
+    "strip": 541.5139000397176
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the pencil icon for Book list",
+   "group": "row",
+   "box": [
+    401,
+    503,
+    440,
+    542
+   ],
+   "first": [
+    418.5,
+    520.8000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 714.5024000201374,
+    "today": 523.1554999481887,
+    "wide": 530.3497000131756,
+    "square": 532.1703000226989,
+    "strip": 549.8702999902889
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the trash icon for Book list",
+   "group": "row",
+   "box": [
+    466,
+    503,
+    505,
+    542
+   ],
+   "first": [
+    482.76,
+    520.8000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 713.2399000693113,
+    "today": 527.6120000053197,
+    "wide": 550.0902999192476,
+    "square": 539.5878999261186,
+    "strip": 539.8049000650644
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the pencil icon for Recipes",
+   "group": "row",
+   "box": [
+    401,
+    615,
+    440,
+    654
+   ],
+   "first": [
+    418.5,
+    632.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 676.3190999627113,
+    "today": 512.2927000047639,
+    "wide": 512.4020000221208,
+    "square": 519.8149000061676,
+    "strip": 524.3542999960482
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the trash icon for Recipes",
+   "group": "row",
+   "box": [
+    466,
+    615,
+    505,
+    654
+   ],
+   "first": [
+    482.76,
+    635.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 722.9679001029581,
+    "today": 518.8757999567315,
+    "wide": 521.7767999274656,
+    "square": 527.6048999512568,
+    "strip": 538.6091999243945
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the pencil icon for Holiday plan",
+   "group": "row",
+   "box": [
+    401,
+    727,
+    440,
+    766
+   ],
+   "first": [
+    415.8,
+    745.9200000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 727.5934999343008,
+    "today": 528.1919999979436,
+    "wide": 551.0369000257924,
+    "square": 526.3060999568552,
+    "strip": 551.6641000285745
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the trash icon for Holiday plan",
+   "group": "row",
+   "box": [
+    466,
+    727,
+    505,
+    766
+   ],
+   "first": [
+    487.08000000000004,
+    747.0400000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 702.7754000155255,
+    "today": 517.6305000204593,
+    "wide": 515.4714999953285,
+    "square": 524.1478000534698,
+    "strip": 530.9423999860883
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the pencil icon for Band setlist",
+   "group": "row",
+   "box": [
+    401,
+    840,
+    440,
+    879
+   ],
+   "first": [
+    418.5,
+    859.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 711.3235000288114,
+    "today": 520.7820000359789,
+    "wide": 528.0146000441164,
+    "square": 519.3147000391036,
+    "strip": 545.1373000396416
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the trash icon for Band setlist",
+   "group": "row",
+   "box": [
+    466,
+    840,
+    505,
+    879
+   ],
+   "first": [
+    482.76,
+    859.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 718.6921000247821,
+    "today": 520.4189999494702,
+    "wide": 524.031599983573,
+    "square": 525.4520999733359,
+    "strip": 538.6930999811739
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the pencil icon for Groceries",
+   "group": "row",
+   "box": [
+    401,
+    952,
+    440,
+    991
+   ],
+   "first": [
+    418.5,
+    968.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 715.9145999467,
+    "today": 526.8238000571728,
+    "wide": 536.334800068289,
+    "square": 524.8744999989867,
+    "strip": 540.5229000607505
+   }
+  },
+  {
+   "screen": "pick-540x1120-files",
+   "words": "click the trash icon for Groceries",
+   "group": "row",
+   "box": [
+    466,
+    952,
+    505,
+    991
+   ],
+   "first": [
+    482.76,
+    968.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 718.5809999937192,
+    "today": 531.0774000827223,
+    "wide": 519.5381999947131,
+    "square": 526.0047999909148,
+    "strip": 547.0350999385118
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    412,
+    45,
+    451,
+    84
+   ],
+   "first": [
+    428.76000000000005,
+    64.96000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 707.3587999911979,
+    "today": 524.4654999114573,
+    "wide": 530.6958999717608,
+    "square": 530.1622999832034,
+    "strip": 539.3263000296429
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    477,
+    45,
+    516,
+    84
+   ],
+   "first": [
+    495.18,
+    64.96000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 709.7384999506176,
+    "today": 520.4926000442356,
+    "wide": 521.3463000254706,
+    "square": 533.1335000228137,
+    "strip": 539.9480999913067
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    13,
+    1044,
+    121,
+    1114
+   ],
+   "first": [
+    66.96,
+    1080.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 714.5273999776691,
+    "today": 533.4562999196351,
+    "wide": 517.3114000353962,
+    "square": 528.1456999946386,
+    "strip": 533.3479999098927
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    148,
+    1044,
+    256,
+    1114
+   ],
+   "first": [
+    201.96,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 731.7426000954583,
+    "today": 526.653700042516,
+    "wide": 521.529300021939,
+    "square": 525.5111999576911,
+    "strip": 539.6417999872938
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    283,
+    1044,
+    391,
+    1114
+   ],
+   "first": [
+    336.42,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 716.3278999505565,
+    "today": 517.5130000570789,
+    "wide": 518.3753999881446,
+    "square": 520.793000003323,
+    "strip": 535.0160000380129
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    418,
+    1044,
+    526,
+    1114
+   ],
+   "first": [
+    471.96,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 705.3997999755666,
+    "today": 512.4636000255123,
+    "wide": 511.6806000005454,
+    "square": 511.120600043796,
+    "strip": 526.0009000776336
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the phone icon for Nadia Osei",
+   "group": "row",
+   "box": [
+    401,
+    166,
+    440,
+    205
+   ],
+   "first": [
+    418.5,
+    182.56
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 753.8428000407293,
+    "today": 522.5168999750167,
+    "wide": 526.4626001007855,
+    "square": 546.7452000593767,
+    "strip": 559.1614000732079
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the mail icon for Nadia Osei",
+   "group": "row",
+   "box": [
+    466,
+    166,
+    505,
+    205
+   ],
+   "first": [
+    482.76,
+    183.68
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 713.3879000321031,
+    "today": 514.507699990645,
+    "wide": 510.49200003035367,
+    "square": 514.2674000235274,
+    "strip": 552.0395999774337
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the phone icon for Leo Brandt",
+   "group": "row",
+   "box": [
+    401,
+    280,
+    440,
+    319
+   ],
+   "first": [
+    419.58000000000004,
+    299.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 727.7389999944717,
+    "today": 509.8524000495672,
+    "wide": 507.37499992828816,
+    "square": 507.8202999429777,
+    "strip": 518.4363999869674
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the mail icon for Leo Brandt",
+   "group": "row",
+   "box": [
+    466,
+    280,
+    505,
+    319
+   ],
+   "first": [
+    482.76,
+    299.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 769.9499999871477,
+    "today": 522.8020999347791,
+    "wide": 506.19310000911355,
+    "square": 506.228500045836,
+    "strip": 520.284799975343
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the phone icon for Jun Park",
+   "group": "row",
+   "box": [
+    401,
+    393,
+    440,
+    432
+   ],
+   "first": [
+    418.5,
+    412.15999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 677.0582000026479,
+    "today": 497.4357000319287,
+    "wide": 499.33190003503114,
+    "square": 513.3897999767214,
+    "strip": 531.5728000132367
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the mail icon for Jun Park",
+   "group": "row",
+   "box": [
+    466,
+    393,
+    505,
+    432
+   ],
+   "first": [
+    482.76,
+    413.28
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 746.0107000079006,
+    "today": 506.08089996967465,
+    "wide": 517.9175999946892,
+    "square": 522.3623999627307,
+    "strip": 528.919400065206
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the phone icon for Omar Reyes",
+   "group": "row",
+   "box": [
+    401,
+    507,
+    440,
+    545
+   ],
+   "first": [
+    418.5,
+    523.0400000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 742.7937999600545,
+    "today": 508.9604000095278,
+    "wide": 510.62549999915063,
+    "square": 510.4667000705376,
+    "strip": 528.8798999972641
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the mail icon for Omar Reyes",
+   "group": "row",
+   "box": [
+    466,
+    507,
+    505,
+    545
+   ],
+   "first": [
+    482.76,
+    524.1600000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 677.138700033538,
+    "today": 505.0004000077024,
+    "wide": 516.565200057812,
+    "square": 516.9002999318764,
+    "strip": 533.7432000087574
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the phone icon for Maya Lindt",
+   "group": "row",
+   "box": [
+    401,
+    620,
+    440,
+    659
+   ],
+   "first": [
+    418.5,
+    637.28
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 719.1751000937074,
+    "today": 519.5976999821141,
+    "wide": 525.8845000062138,
+    "square": 527.151899994351,
+    "strip": 543.9645999576896
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the mail icon for Maya Lindt",
+   "group": "row",
+   "box": [
+    466,
+    620,
+    505,
+    659
+   ],
+   "first": [
+    482.76,
+    638.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 708.8892000028864,
+    "today": 513.8164999661967,
+    "wide": 521.3626000331715,
+    "square": 519.642399973236,
+    "strip": 532.9261999577284
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the phone icon for Tess Novak",
+   "group": "row",
+   "box": [
+    401,
+    733,
+    440,
+    772
+   ],
+   "first": [
+    418.5,
+    752.6400000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 747.5866000168025,
+    "today": 519.9379000114277,
+    "wide": 521.2674000067636,
+    "square": 532.2446000063792,
+    "strip": 538.7086999835446
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the mail icon for Tess Novak",
+   "group": "row",
+   "box": [
+    466,
+    733,
+    505,
+    772
+   ],
+   "first": [
+    482.76,
+    752.6400000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 719.1171000013128,
+    "today": 507.210599957034,
+    "wide": 517.2131999861449,
+    "square": 521.6937999939546,
+    "strip": 535.7071999460459
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the phone icon for Ivy Cole",
+   "group": "row",
+   "box": [
+    401,
+    847,
+    440,
+    886
+   ],
+   "first": [
+    418.5,
+    866.88
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 758.7061000522226,
+    "today": 520.8984999917448,
+    "wide": 523.9855000982061,
+    "square": 532.075299997814,
+    "strip": 545.4623999539763
+   }
+  },
+  {
+   "screen": "pick-540x1120-people",
+   "words": "click the mail icon for Ivy Cole",
+   "group": "row",
+   "box": [
+    466,
+    847,
+    505,
+    886
+   ],
+   "first": [
+    482.76,
+    868.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 721.8545000068843,
+    "today": 522.7622999809682,
+    "wide": 524.6150000020862,
+    "square": 531.2033999944106,
+    "strip": 542.8460000548512
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    412,
+    45,
+    451,
+    84
+   ],
+   "first": [
+    428.76000000000005,
+    64.96000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 707.6182999880984,
+    "today": 516.9397999998182,
+    "wide": 516.7899000225589,
+    "square": 511.458000051789,
+    "strip": 530.6798000819981
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    477,
+    45,
+    516,
+    84
+   ],
+   "first": [
+    496.26000000000005,
+    64.96000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 744.0274000400677,
+    "today": 511.532099917531,
+    "wide": 509.5212000887841,
+    "square": 509.09149996005,
+    "strip": 528.3466000109911
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    13,
+    1044,
+    121,
+    1114
+   ],
+   "first": [
+    66.96,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 663.8676999136806,
+    "today": 503.60619998537004,
+    "wide": 519.0905999625102,
+    "square": 515.576200094074,
+    "strip": 528.8645999971777
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    148,
+    1044,
+    256,
+    1114
+   ],
+   "first": [
+    204.12,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 741.6266000363976,
+    "today": 514.9343000957742,
+    "wide": 507.9039999982342,
+    "square": 511.27030001953244,
+    "strip": 519.5353000890464
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    283,
+    1044,
+    391,
+    1114
+   ],
+   "first": [
+    339.66,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 657.6153000351042,
+    "today": 507.80650007072836,
+    "wide": 508.2914000377059,
+    "square": 514.4457999849692,
+    "strip": 533.9353999588639
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    418,
+    1044,
+    526,
+    1114
+   ],
+   "first": [
+    471.96,
+    1083.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 744.3488999269903,
+    "today": 514.3781000515446,
+    "wide": 509.29349998477846,
+    "square": 505.38200000301003,
+    "strip": 522.7699999231845
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "add one more Rye bread",
+   "group": "row",
+   "box": [
+    464,
+    164,
+    507,
+    207
+   ],
+   "first": [
+    482.76,
+    183.68
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 667.3237000359222,
+    "today": 505.8251000009477,
+    "wide": 507.46660004369915,
+    "square": 504.93890000507236,
+    "strip": 516.8803998967633
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "one less Rye bread",
+   "group": "row",
+   "box": [
+    356,
+    164,
+    399,
+    207
+   ],
+   "first": [
+    378.0,
+    182.56
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 735.9918999718502,
+    "today": 499.89340000320226,
+    "wide": 497.04200006090105,
+    "square": 506.03130005765706,
+    "strip": 524.4179000146687
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "add one more Oat milk",
+   "group": "row",
+   "box": [
+    464,
+    278,
+    507,
+    321
+   ],
+   "first": [
+    482.76,
+    299.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 696.1171999573708,
+    "today": 509.25750005990267,
+    "wide": 502.43090000003576,
+    "square": 510.2593000046909,
+    "strip": 518.512099981308
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "one less Oat milk",
+   "group": "row",
+   "box": [
+    356,
+    278,
+    399,
+    321
+   ],
+   "first": [
+    380.15999999999997,
+    299.04
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 761.1624000128359,
+    "today": 503.1890000682324,
+    "wide": 506.5238999668509,
+    "square": 513.9631000347435,
+    "strip": 533.7737000081688
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "add one more Plums",
+   "group": "row",
+   "box": [
+    464,
+    391,
+    507,
+    434
+   ],
+   "first": [
+    482.76,
+    414.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 671.4256999548525,
+    "today": 512.5016999663785,
+    "wide": 507.63650005683303,
+    "square": 506.3383000670001,
+    "strip": 517.0848000561818
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "one less Plums",
+   "group": "row",
+   "box": [
+    356,
+    391,
+    399,
+    434
+   ],
+   "first": [
+    376.91999999999996,
+    413.28
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 735.7572999317199,
+    "today": 500.0927000073716,
+    "wide": 499.9003999400884,
+    "square": 507.6777000213042,
+    "strip": 524.714200058952
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "add one more Lentils",
+   "group": "row",
+   "box": [
+    464,
+    504,
+    507,
+    548
+   ],
+   "first": [
+    482.76,
+    524.1600000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 686.9026999920607,
+    "today": 513.8895000563934,
+    "wide": 520.7216000417247,
+    "square": 515.4164000414312,
+    "strip": 526.7710000043735
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "one less Lentils",
+   "group": "row",
+   "box": [
+    356,
+    504,
+    399,
+    548
+   ],
+   "first": [
+    380.15999999999997,
+    524.1600000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 720.9720999235287,
+    "today": 513.2533999858424,
+    "wide": 509.1217999579385,
+    "square": 514.9720000335947,
+    "strip": 529.3836999917403
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "add one more Green tea",
+   "group": "row",
+   "box": [
+    464,
+    618,
+    507,
+    661
+   ],
+   "first": [
+    482.76,
+    638.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 745.1612999429926,
+    "today": 510.138800018467,
+    "wide": 500.1859999028966,
+    "square": 517.9153999779373,
+    "strip": 525.3450999734923
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "one less Green tea",
+   "group": "row",
+   "box": [
+    356,
+    618,
+    399,
+    661
+   ],
+   "first": [
+    380.15999999999997,
+    638.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 693.7597000505775,
+    "today": 506.2116999179125,
+    "wide": 511.3625000230968,
+    "square": 513.597899931483,
+    "strip": 526.0273999301717
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "add one more Olive oil",
+   "group": "row",
+   "box": [
+    464,
+    731,
+    507,
+    774
+   ],
+   "first": [
+    482.76,
+    752.6400000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 734.7019000444561,
+    "today": 501.1769999982789,
+    "wide": 505.03560004290193,
+    "square": 508.28419998288155,
+    "strip": 521.5995999751613
+   }
+  },
+  {
+   "screen": "pick-540x1120-shop",
+   "words": "one less Olive oil",
+   "group": "row",
+   "box": [
+    356,
+    731,
+    399,
+    774
+   ],
+   "first": [
+    378.0,
+    750.4000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 678.3218999626115,
+    "today": 502.52539990469813,
+    "wide": 502.74410005658865,
+    "square": 508.0496999435127,
+    "strip": 529.2843000497669
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    488,
+    53,
+    535,
+    99
+   ],
+   "first": [
+    508.16,
+    77.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 754.3797000544146,
+    "today": 527.4402999784797,
+    "wide": 510.18849993124604,
+    "square": 511.8015999905765,
+    "strip": 518.5202999273315
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    565,
+    53,
+    611,
+    99
+   ],
+   "first": [
+    588.1600000000001,
+    77.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 778.0415999004617,
+    "today": 525.9568999754265,
+    "wide": 494.44010003935546,
+    "square": 504.5460000401363,
+    "strip": 510.9468000009656
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    16,
+    1310,
+    144,
+    1393
+   ],
+   "first": [
+    79.36,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 705.705099971965,
+    "today": 524.0918000927195,
+    "wide": 506.30410003941506,
+    "square": 511.7850999813527,
+    "strip": 520.0847999658436
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    176,
+    1310,
+    304,
+    1393
+   ],
+   "first": [
+    239.36,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 711.6875998908654,
+    "today": 522.5238000275567,
+    "wide": 493.867100100033,
+    "square": 501.74400000832975,
+    "strip": 524.189900024794
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    336,
+    1310,
+    464,
+    1393
+   ],
+   "first": [
+    398.72,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 842.7117000101134,
+    "today": 516.7512999614701,
+    "wide": 502.42620008066297,
+    "square": 518.7144000083208,
+    "strip": 538.8030000030994
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    496,
+    1310,
+    624,
+    1393
+   ],
+   "first": [
+    559.36,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 741.0708999959752,
+    "today": 544.9445999693125,
+    "wide": 535.1272999541834,
+    "square": 522.413200000301,
+    "strip": 547.9224999435246
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "click the Data saver switch",
+   "group": "row",
+   "box": [
+    524,
+    197,
+    601,
+    236
+   ],
+   "first": [
+    559.36,
+    214.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 706.7975000245497,
+    "today": 539.9455999722704,
+    "wide": 519.1928999265656,
+    "square": 536.1852999776602,
+    "strip": 539.5639000926167
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "click the Read receipts switch",
+   "group": "row",
+   "box": [
+    524,
+    324,
+    601,
+    362
+   ],
+   "first": [
+    559.36,
+    343.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 788.1323000183329,
+    "today": 537.2547000879422,
+    "wide": 526.9640000769868,
+    "square": 517.4723999807611,
+    "strip": 530.5846000555903
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "click the Location switch",
+   "group": "row",
+   "box": [
+    524,
+    450,
+    601,
+    488
+   ],
+   "first": [
+    559.36,
+    469.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 752.0623999880627,
+    "today": 544.570199912414,
+    "wide": 517.7106999326497,
+    "square": 522.3348999861628,
+    "strip": 538.4104000404477
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "click the Vibration switch",
+   "group": "row",
+   "box": [
+    524,
+    576,
+    601,
+    615
+   ],
+   "first": [
+    559.36,
+    597.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 743.8826999859884,
+    "today": 535.0384999765083,
+    "wide": 510.8021000633016,
+    "square": 520.5731999594718,
+    "strip": 524.0520999068394
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "click the Spell check switch",
+   "group": "row",
+   "box": [
+    524,
+    703,
+    601,
+    741
+   ],
+   "first": [
+    553.6,
+    719.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 730.6997999548912,
+    "today": 545.3180000185966,
+    "wide": 514.1757000237703,
+    "square": 530.2647999487817,
+    "strip": 535.2374999783933
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "click the Hotspot switch",
+   "group": "row",
+   "box": [
+    524,
+    829,
+    601,
+    868
+   ],
+   "first": [
+    552.96,
+    845.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 729.1397000662982,
+    "today": 546.6631000163034,
+    "wide": 517.08089991007,
+    "square": 522.1744999289513,
+    "strip": 542.7391999401152
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "click the Night light switch",
+   "group": "row",
+   "box": [
+    524,
+    955,
+    601,
+    994
+   ],
+   "first": [
+    559.36,
+    968.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 710.99380007945,
+    "today": 533.1351000349969,
+    "wide": 514.226800063625,
+    "square": 516.9030000688508,
+    "strip": 532.8051000833511
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "click the Backups switch",
+   "group": "row",
+   "box": [
+    524,
+    1082,
+    601,
+    1120
+   ],
+   "first": [
+    559.36,
+    1101.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 720.0131999561563,
+    "today": 541.3834000937641,
+    "wide": 518.3340000221506,
+    "square": 525.4646999528632,
+    "strip": 541.7902000481263
+   }
+  },
+  {
+   "screen": "pick-640x1400-toggles",
+   "words": "click the Auto update switch",
+   "group": "row",
+   "box": [
+    524,
+    1208,
+    601,
+    1247
+   ],
+   "first": [
+    559.36,
+    1223.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 713.6249999748543,
+    "today": 543.9317000564188,
+    "wide": 518.5229000635445,
+    "square": 520.7761001074687,
+    "strip": 547.7586999768391
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    488,
+    53,
+    535,
+    99
+   ],
+   "first": [
+    508.16,
+    77.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 785.4873000178486,
+    "today": 537.1585000539199,
+    "wide": 508.3011999959126,
+    "square": 513.6647000908852,
+    "strip": 528.2588000409305
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    565,
+    53,
+    611,
+    99
+   ],
+   "first": [
+    588.1600000000001,
+    79.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 773.3064000494778,
+    "today": 546.5616000583395,
+    "wide": 520.0635999208316,
+    "square": 525.4838999826461,
+    "strip": 545.8939999807626
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    16,
+    1310,
+    144,
+    1393
+   ],
+   "first": [
+    79.36,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 742.6470000064,
+    "today": 541.2309999810532,
+    "wide": 516.4199999999255,
+    "square": 526.4522000215948,
+    "strip": 533.756099990569
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    176,
+    1310,
+    304,
+    1393
+   ],
+   "first": [
+    239.36,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 726.3827999122441,
+    "today": 540.8489999826998,
+    "wide": 517.302899970673,
+    "square": 523.1556999497116,
+    "strip": 535.1471999892965
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    336,
+    1310,
+    464,
+    1393
+   ],
+   "first": [
+    398.72,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 696.6955999378115,
+    "today": 534.9317999789491,
+    "wide": 510.91970002744347,
+    "square": 516.0491999704391,
+    "strip": 523.7260999856517
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    496,
+    1310,
+    624,
+    1393
+   ],
+   "first": [
+    559.36,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 745.7103000488132,
+    "today": 548.0346999829635,
+    "wide": 519.21219995711,
+    "square": 519.4415000732988,
+    "strip": 537.9743999801576
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the pencil icon for Band setlist",
+   "group": "row",
+   "box": [
+    476,
+    197,
+    522,
+    243
+   ],
+   "first": [
+    494.72,
+    218.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 726.7821000423282,
+    "today": 536.2424000632018,
+    "wide": 509.94639995042235,
+    "square": 513.3075000485405,
+    "strip": 529.4018000131473
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the trash icon for Band setlist",
+   "group": "row",
+   "box": [
+    552,
+    197,
+    599,
+    243
+   ],
+   "first": [
+    573.44,
+    218.4
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 728.3237999072298,
+    "today": 535.2971999673173,
+    "wide": 517.3090000171214,
+    "square": 522.3740000510588,
+    "strip": 536.4681000355631
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the pencil icon for Recipes",
+   "group": "row",
+   "box": [
+    476,
+    332,
+    522,
+    378
+   ],
+   "first": [
+    494.72,
+    354.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 721.4646000647917,
+    "today": 532.7381000388414,
+    "wide": 511.5066999569535,
+    "square": 513.2083999924362,
+    "strip": 524.7644999762997
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the trash icon for Recipes",
+   "group": "row",
+   "box": [
+    552,
+    332,
+    599,
+    378
+   ],
+   "first": [
+    578.5600000000001,
+    355.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 728.8611999247223,
+    "today": 540.4772999463603,
+    "wide": 518.4900999302045,
+    "square": 521.9375999877229,
+    "strip": 540.6896999338642
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the pencil icon for Groceries",
+   "group": "row",
+   "box": [
+    476,
+    466,
+    522,
+    512
+   ],
+   "first": [
+    494.72,
+    488.59999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 735.3834999958053,
+    "today": 539.8271000012755,
+    "wide": 514.1440000152215,
+    "square": 522.1147000556812,
+    "strip": 534.6656000474468
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the trash icon for Groceries",
+   "group": "row",
+   "box": [
+    552,
+    466,
+    599,
+    512
+   ],
+   "first": [
+    578.5600000000001,
+    488.59999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 719.0176999429241,
+    "today": 537.9410999594256,
+    "wide": 509.3720000004396,
+    "square": 510.68320008926094,
+    "strip": 533.8760999729857
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the pencil icon for Book list",
+   "group": "row",
+   "box": [
+    476,
+    600,
+    522,
+    647
+   ],
+   "first": [
+    494.72,
+    623.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 742.0808000024408,
+    "today": 538.4890000568703,
+    "wide": 524.4218999287114,
+    "square": 527.1173999644816,
+    "strip": 539.2269999720156
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the trash icon for Book list",
+   "group": "row",
+   "box": [
+    552,
+    600,
+    599,
+    647
+   ],
+   "first": [
+    572.16,
+    625.8000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 725.3743000328541,
+    "today": 554.7705000499263,
+    "wide": 514.4543000496924,
+    "square": 520.9622000111267,
+    "strip": 536.4182000048459
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the pencil icon for Holiday plan",
+   "group": "row",
+   "box": [
+    476,
+    735,
+    522,
+    781
+   ],
+   "first": [
+    494.72,
+    753.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 683.8384000584483,
+    "today": 533.1723000854254,
+    "wide": 509.7200999734923,
+    "square": 526.4503000071272,
+    "strip": 525.51249996759
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the trash icon for Holiday plan",
+   "group": "row",
+   "box": [
+    552,
+    735,
+    599,
+    781
+   ],
+   "first": [
+    578.5600000000001,
+    753.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 746.6685000108555,
+    "today": 539.6101999795064,
+    "wide": 516.3935000309721,
+    "square": 522.207299945876,
+    "strip": 543.6040000058711
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the pencil icon for Garden log",
+   "group": "row",
+   "box": [
+    476,
+    869,
+    522,
+    915
+   ],
+   "first": [
+    492.8,
+    894.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 714.9580999976024,
+    "today": 533.4412000374869,
+    "wide": 510.85439999587834,
+    "square": 511.973200016655,
+    "strip": 525.993200019002
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the trash icon for Garden log",
+   "group": "row",
+   "box": [
+    552,
+    869,
+    599,
+    915
+   ],
+   "first": [
+    572.16,
+    894.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 743.9142999937758,
+    "today": 551.6106999712065,
+    "wide": 516.4465999696404,
+    "square": 520.1706999214366,
+    "strip": 540.7635000301525
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the pencil icon for Tax notes",
+   "group": "row",
+   "box": [
+    476,
+    1004,
+    522,
+    1050
+   ],
+   "first": [
+    494.72,
+    1027.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 718.6966999433935,
+    "today": 547.8640999644995,
+    "wide": 513.2147999247536,
+    "square": 527.0469000097364,
+    "strip": 534.1415000148118
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the trash icon for Tax notes",
+   "group": "row",
+   "box": [
+    552,
+    1004,
+    599,
+    1050
+   ],
+   "first": [
+    573.44,
+    1026.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 700.8976000361145,
+    "today": 538.3617000188679,
+    "wide": 514.1728000016883,
+    "square": 529.0624999906868,
+    "strip": 548.0096000246704
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the pencil icon for Workout",
+   "group": "row",
+   "box": [
+    476,
+    1138,
+    522,
+    1184
+   ],
+   "first": [
+    492.16,
+    1163.3999999999999
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 694.3164999829605,
+    "today": 550.4067000001669,
+    "wide": 522.3656999878585,
+    "square": 520.3759999712929,
+    "strip": 538.7582000112161
+   }
+  },
+  {
+   "screen": "pick-640x1400-files",
+   "words": "click the trash icon for Workout",
+   "group": "row",
+   "box": [
+    552,
+    1138,
+    599,
+    1184
+   ],
+   "first": [
+    572.16,
+    1166.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 692.7744999993593,
+    "today": 533.6605000775307,
+    "wide": 515.913899987936,
+    "square": 521.4246999239549,
+    "strip": 542.2398999799043
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    488,
+    53,
+    535,
+    99
+   ],
+   "first": [
+    508.16,
+    77.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 707.3024000274017,
+    "today": 542.4322999315336,
+    "wide": 516.6125000687316,
+    "square": 530.1334001123905,
+    "strip": 534.7127000568435
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    565,
+    53,
+    611,
+    99
+   ],
+   "first": [
+    588.1600000000001,
+    79.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 693.7141000526026,
+    "today": 544.4281999953091,
+    "wide": 518.0748000275344,
+    "square": 520.7411999581382,
+    "strip": 546.1848999839276
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    16,
+    1310,
+    144,
+    1393
+   ],
+   "first": [
+    79.36,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 695.4802999971434,
+    "today": 544.6061999537051,
+    "wide": 514.2559000523761,
+    "square": 526.613499969244,
+    "strip": 539.2415999667719
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    176,
+    1310,
+    304,
+    1393
+   ],
+   "first": [
+    236.8,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 693.9429000485688,
+    "today": 543.7754000304267,
+    "wide": 517.4239999614656,
+    "square": 520.0617000227794,
+    "strip": 535.8325999695808
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    336,
+    1310,
+    464,
+    1393
+   ],
+   "first": [
+    398.72,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 709.358699969016,
+    "today": 539.3053999869153,
+    "wide": 516.7860999936238,
+    "square": 530.7378999423236,
+    "strip": 535.0719999987632
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    496,
+    1310,
+    624,
+    1393
+   ],
+   "first": [
+    559.36,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 703.2925999956205,
+    "today": 537.0063000591472,
+    "wide": 516.7947000591084,
+    "square": 519.9456000700593,
+    "strip": 538.7840000912547
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the phone icon for Maya Lindt",
+   "group": "row",
+   "box": [
+    476,
+    197,
+    522,
+    243
+   ],
+   "first": [
+    494.72,
+    217.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 705.6897999718785,
+    "today": 533.1169000128284,
+    "wide": 512.6405000919476,
+    "square": 515.561499982141,
+    "strip": 528.8483999902382
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the mail icon for Maya Lindt",
+   "group": "row",
+   "box": [
+    552,
+    197,
+    599,
+    243
+   ],
+   "first": [
+    572.16,
+    217.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 744.5527999661863,
+    "today": 536.9227000046521,
+    "wide": 520.5983000341803,
+    "square": 523.385199951008,
+    "strip": 548.580399947241
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the phone icon for Leo Brandt",
+   "group": "row",
+   "box": [
+    476,
+    332,
+    522,
+    378
+   ],
+   "first": [
+    494.72,
+    354.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 705.3613000316545,
+    "today": 556.7806999897584,
+    "wide": 513.4441000409424,
+    "square": 527.7937999926507,
+    "strip": 536.8962000356987
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the mail icon for Leo Brandt",
+   "group": "row",
+   "box": [
+    552,
+    332,
+    599,
+    378
+   ],
+   "first": [
+    572.16,
+    354.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 791.3672999711707,
+    "today": 539.8465999169275,
+    "wide": 517.4394999630749,
+    "square": 521.203999989666,
+    "strip": 531.0897999443114
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the phone icon for Ivy Cole",
+   "group": "row",
+   "box": [
+    476,
+    466,
+    522,
+    512
+   ],
+   "first": [
+    494.72,
+    488.59999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 757.2869000723585,
+    "today": 531.3533999724314,
+    "wide": 511.18250004947186,
+    "square": 509.3055999604985,
+    "strip": 522.6743000093848
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the mail icon for Ivy Cole",
+   "group": "row",
+   "box": [
+    552,
+    466,
+    599,
+    512
+   ],
+   "first": [
+    572.16,
+    492.79999999999995
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 749.3763999082148,
+    "today": 543.1478000245988,
+    "wide": 516.5247999830171,
+    "square": 521.4683000231162,
+    "strip": 529.9431000603363
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the phone icon for Nadia Osei",
+   "group": "row",
+   "box": [
+    476,
+    600,
+    522,
+    647
+   ],
+   "first": [
+    493.44,
+    623.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 742.0953999971971,
+    "today": 545.9917999105528,
+    "wide": 526.4670000178739,
+    "square": 531.0803999891505,
+    "strip": 539.0297999838367
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the mail icon for Nadia Osei",
+   "group": "row",
+   "box": [
+    552,
+    600,
+    599,
+    647
+   ],
+   "first": [
+    572.16,
+    623.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 700.3043000586331,
+    "today": 533.622800023295,
+    "wide": 511.47320005111396,
+    "square": 514.4277000799775,
+    "strip": 532.2965999366716
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the phone icon for Omar Reyes",
+   "group": "row",
+   "box": [
+    476,
+    735,
+    522,
+    781
+   ],
+   "first": [
+    494.72,
+    753.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 732.0195999927819,
+    "today": 553.5043999552727,
+    "wide": 520.7234000554308,
+    "square": 525.3759999759495,
+    "strip": 544.9003999819979
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the mail icon for Omar Reyes",
+   "group": "row",
+   "box": [
+    552,
+    735,
+    599,
+    781
+   ],
+   "first": [
+    572.16,
+    753.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 787.8256000112742,
+    "today": 535.3880000766367,
+    "wide": 509.61319997441024,
+    "square": 519.5602000458166,
+    "strip": 528.5204000538215
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the phone icon for Tess Novak",
+   "group": "row",
+   "box": [
+    476,
+    869,
+    522,
+    915
+   ],
+   "first": [
+    493.44,
+    891.8000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 755.2313999040052,
+    "today": 576.7085000406951,
+    "wide": 514.9837000062689,
+    "square": 525.0440000090748,
+    "strip": 538.5085000889376
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the mail icon for Tess Novak",
+   "group": "row",
+   "box": [
+    552,
+    869,
+    599,
+    915
+   ],
+   "first": [
+    572.16,
+    891.8000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 730.6103000883013,
+    "today": 545.5409999703988,
+    "wide": 517.6083000842482,
+    "square": 524.0452999714762,
+    "strip": 543.8510000240058
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the phone icon for Jun Park",
+   "group": "row",
+   "box": [
+    476,
+    1004,
+    522,
+    1050
+   ],
+   "first": [
+    494.72,
+    1027.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 700.680400012061,
+    "today": 539.0613999916241,
+    "wide": 517.4230000702664,
+    "square": 521.2132000597194,
+    "strip": 534.7180999815464
+   }
+  },
+  {
+   "screen": "pick-640x1400-people",
+   "words": "click the mail icon for Jun Park",
+   "group": "row",
+   "box": [
+    552,
+    1004,
+    599,
+    1050
+   ],
+   "first": [
+    572.16,
+    1027.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 697.0473999390379,
+    "today": 535.6295000528917,
+    "wide": 513.9395999722183,
+    "square": 510.9521000413224,
+    "strip": 526.1426999932155
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "click the search icon",
+   "group": "header",
+   "box": [
+    488,
+    53,
+    535,
+    99
+   ],
+   "first": [
+    508.16,
+    77.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 737.4849000480026,
+    "today": 544.2700000712648,
+    "wide": 519.9701000237837,
+    "square": 521.5986000839621,
+    "strip": 551.9438999472186
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "click the gear icon",
+   "group": "header",
+   "box": [
+    565,
+    53,
+    611,
+    99
+   ],
+   "first": [
+    588.1600000000001,
+    77.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 712.6109000528231,
+    "today": 552.1656000055373,
+    "wide": 515.6704001128674,
+    "square": 521.3012000313029,
+    "strip": 542.6096000010148
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "open the Home tab",
+   "group": "nav",
+   "box": [
+    16,
+    1310,
+    144,
+    1393
+   ],
+   "first": [
+    79.36,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 703.3314999425784,
+    "today": 539.8332999320701,
+    "wide": 523.0339000700042,
+    "square": 512.7541000256315,
+    "strip": 533.2615000661463
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "open the Plan tab",
+   "group": "nav",
+   "box": [
+    176,
+    1310,
+    304,
+    1393
+   ],
+   "first": [
+    239.36,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 731.508000055328,
+    "today": 545.0894999084994,
+    "wide": 518.7497999286279,
+    "square": 524.6852999553084,
+    "strip": 534.4775998964906
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "open the Alerts tab",
+   "group": "nav",
+   "box": [
+    336,
+    1310,
+    464,
+    1393
+   ],
+   "first": [
+    398.72,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 711.6034000646323,
+    "today": 543.1579999858513,
+    "wide": 512.9387000342831,
+    "square": 520.4361999640241,
+    "strip": 533.1374000525102
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "open the Me tab",
+   "group": "nav",
+   "box": [
+    496,
+    1310,
+    624,
+    1393
+   ],
+   "first": [
+    559.36,
+    1353.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 729.09009992145,
+    "today": 541.4471999974921,
+    "wide": 518.775700009428,
+    "square": 519.9012999655679,
+    "strip": 544.4118999876082
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "add one more Green tea",
+   "group": "row",
+   "box": [
+    550,
+    195,
+    601,
+    246
+   ],
+   "first": [
+    573.44,
+    217.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 728.3069000113755,
+    "today": 530.2567000035197,
+    "wide": 508.1866999389604,
+    "square": 514.8403999628499,
+    "strip": 524.2204000242054
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "one less Green tea",
+   "group": "row",
+   "box": [
+    422,
+    195,
+    473,
+    246
+   ],
+   "first": [
+    450.55999999999995,
+    217.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": true,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 720.7401000196114,
+    "today": 528.3057000488043,
+    "wide": 501.4716999139637,
+    "square": 508.32669995725155,
+    "strip": 520.2020000433549
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "add one more Oat milk",
+   "group": "row",
+   "box": [
+    550,
+    329,
+    601,
+    380
+   ],
+   "first": [
+    573.44,
+    352.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 760.7475999975577,
+    "today": 533.9359999634326,
+    "wide": 509.44819999858737,
+    "square": 518.0825999705121,
+    "strip": 527.058600098826
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "one less Oat milk",
+   "group": "row",
+   "box": [
+    422,
+    329,
+    473,
+    380
+   ],
+   "first": [
+    450.55999999999995,
+    352.8
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 768.9420999959111,
+    "today": 544.893000042066,
+    "wide": 518.5152000049129,
+    "square": 521.8388999346644,
+    "strip": 537.1847999049351
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "add one more Rye bread",
+   "group": "row",
+   "box": [
+    550,
+    463,
+    601,
+    515
+   ],
+   "first": [
+    572.16,
+    488.59999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 738.7019000016153,
+    "today": 556.1850999947637,
+    "wide": 521.0627999622375,
+    "square": 536.5406000055373,
+    "strip": 534.1886000242084
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "one less Rye bread",
+   "group": "row",
+   "box": [
+    422,
+    463,
+    473,
+    515
+   ],
+   "first": [
+    450.55999999999995,
+    488.59999999999997
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 696.9985000323504,
+    "today": 540.725399972871,
+    "wide": 516.1396999610588,
+    "square": 517.5946999806911,
+    "strip": 536.3051999593154
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "add one more Olive oil",
+   "group": "row",
+   "box": [
+    550,
+    598,
+    601,
+    649
+   ],
+   "first": [
+    573.44,
+    625.8000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 719.6560999145731,
+    "today": 549.4772000238299,
+    "wide": 513.4822999825701,
+    "square": 522.7768999757245,
+    "strip": 537.9398999502882
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "one less Olive oil",
+   "group": "row",
+   "box": [
+    422,
+    598,
+    473,
+    649
+   ],
+   "first": [
+    450.55999999999995,
+    623.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 699.5472999988124,
+    "today": 557.0788000477478,
+    "wide": 544.7165999794379,
+    "square": 527.8605000348762,
+    "strip": 535.6389000080526
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "add one more Plums",
+   "group": "row",
+   "box": [
+    550,
+    732,
+    601,
+    784
+   ],
+   "first": [
+    573.44,
+    756.0
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 780.0756000215188,
+    "today": 533.0945000750944,
+    "wide": 510.8231999911368,
+    "square": 510.50560001749545,
+    "strip": 533.8507000124082
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "one less Plums",
+   "group": "row",
+   "box": [
+    422,
+    732,
+    473,
+    784
+   ],
+   "first": [
+    450.55999999999995,
+    753.2
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 754.8411999596283,
+    "today": 539.7044999990612,
+    "wide": 515.6272000167519,
+    "square": 518.5616000089794,
+    "strip": 540.6694000121206
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "add one more Lentils",
+   "group": "row",
+   "box": [
+    550,
+    867,
+    601,
+    918
+   ],
+   "first": [
+    573.44,
+    894.6
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 742.894500028342,
+    "today": 532.3218000121415,
+    "wide": 508.34109995048493,
+    "square": 512.0608999859542,
+    "strip": 525.9593001101166
+   }
+  },
+  {
+   "screen": "pick-640x1400-shop",
+   "words": "one less Lentils",
+   "group": "row",
+   "box": [
+    422,
+    867,
+    473,
+    918
+   ],
+   "first": [
+    450.55999999999995,
+    891.8000000000001
+   ],
+   "hit": {
+    "one_look": true,
+    "today": false,
+    "wide": true,
+    "square": true,
+    "strip": true
+   },
+   "ms": {
+    "one_look": 743.0663999402896,
+    "today": 545.3503000317141,
+    "wide": 515.6103000044823,
+    "square": 532.7333000022918,
+    "strip": 536.7044999729842
+   }
+  }
+ ]
+}
