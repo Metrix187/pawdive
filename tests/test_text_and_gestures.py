@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from pawdive.core.intents import Step, parse_intent
-from pawdive.core.router import blind_rects, focus_rect, route
+from pawdive.core.router import blind_rects, focus_rect, route, second_look_box
 from pawdive.core.world import WorldState
 from pawdive.models import templates as T
 from pawdive.models.base import ModelRequest
@@ -124,6 +124,29 @@ def test_focus_is_the_blind_spot_with_a_little_margin():
 def test_no_focus_when_the_blind_spot_is_most_of_the_window_or_there_is_none():
     assert focus_rect(_world(_el(0, "group", "", (0, 0, 800, 560))), 0.6) is None
     assert focus_rect(_world(_el(0, "button", "Apply", (20, 20, 120, 50))), 0.6) is None
+
+
+def test_second_look_halves_a_wide_window_both_ways():
+    assert second_look_box(960, 800, 480, 400, 0.5) == (240, 200, 480, 400)
+    assert second_look_box(800, 800, 400, 400, 0.5) == (200, 200, 400, 400)     # square counts as wide
+
+
+def test_second_look_keeps_whole_rows_in_a_tall_window():
+    # the switch is at the right edge and its label at the left. both have to make it into the crop
+    assert second_look_box(540, 1120, 475, 560, 0.5) == (0, 398, 540, 324)
+    assert second_look_box(960, 1030, 900, 1000, 0.5) == (0, 454, 960, 576)
+
+
+@pytest.mark.parametrize("w,h", [(960, 800), (540, 1120), (300, 120), (100, 400)])
+@pytest.mark.parametrize("fx,fy", [(0, 0), (1, 1), (0.02, 0.97), (0.5, 0.5)])
+def test_second_look_never_leaves_the_window_and_always_has_the_first_answer_in_it(w, h, fx, fy):
+    x, y, cw, ch = second_look_box(w, h, fx * w, fy * h, 0.5)
+    assert x >= 0 and y >= 0 and x + cw <= w and y + ch <= h
+    assert x <= fx * w <= x + cw and y <= fy * h <= y + ch
+
+
+def test_a_window_too_small_to_zoom_into_gets_no_second_look():
+    assert second_look_box(90, 80, 40, 40, 0.5) is None
 
 
 def test_gestures_on_a_named_control_go_straight_to_its_middle():

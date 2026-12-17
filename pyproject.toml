@@ -1,6 +1,6 @@
 [project]
 name = "pawdive"
-version = "0.3.0"
+version = "0.3.1"
 description = "A local-first desktop assistant for Windows: sees a window you pick, acts through a policy gate, stops when you say stop."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"

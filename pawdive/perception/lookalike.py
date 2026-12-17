@@ -83,8 +83,15 @@ class Pick:
     candidates: int = 0
 
 
+def _unname(phrase: str) -> str:
+    """blank out capitalised words past the first. "add one more Black beans" is asking for beans, not for a black
+    button, and taking it literally pressed the wrong plus (D45). a phrase in all caps is just someone shouting."""
+    return phrase if phrase.isupper() else re.sub(r"(?<=\s)[\"'(]?[A-Z][a-z]+\b", "_", phrase)
+
+
 def qualifier(phrase: str) -> dict:
     """what the words ask for beyond the noun. empty dict = nothing for us to check."""
+    phrase = _unname(phrase.strip())
     q: dict = {}
     m = _COLOUR.search(phrase)
     if m:

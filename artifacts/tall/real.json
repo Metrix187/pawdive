@@ -1,0 +1,4978 @@
+{
+ "schema": 1,
+ "kind": "tall_second_look",
+ "pawdive": "0.3.1",
+ "created_utc": "2026-12-17T01:42:18Z",
+ "git": {
+  "commit": "e2b6b24ec9aaa6a463c44461d3ea5e06be3c1b07",
+  "tree": "8f4576ddc0c564f7e03073744d870ea524f3a085",
+  "dirty": true
+ },
+ "source_digest": "a187e9d416a30c8cda33",
+ "config_digest": "8d34e48dbc506dfb",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "set": "real",
+ "note": "drawn pictures through Controller._plan_pointing, nothing dispatched",
+ "rows": [
+  {
+   "id": "check-1170x2532-toggles#0",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "check-1170x2532-toggles.png",
+   "instruction": "click the plus icon",
+   "bbox": [
+    893,
+    98,
+    85,
+    84
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    929,
+    139
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1926.7,
+   "wall_ms": 2109.1,
+   "alone_point": [
+    929,
+    139
+   ],
+   "alone_hit": true,
+   "alone_ms": 1403.7
+  },
+  {
+   "id": "check-1170x2532-toggles#4",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-1170x2532-toggles.png",
+   "instruction": "open the Inbox tab",
+   "bbox": [
+    614,
+    2368,
+    234,
+    152
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    736,
+    2446
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 1277.1,
+   "inference_ms": 1730.9,
+   "wall_ms": 3102.3,
+   "alone_point": [
+    729,
+    2448
+   ],
+   "alone_hit": true,
+   "alone_ms": 1218.8
+  },
+  {
+   "id": "check-1170x2532-toggles#8",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-toggles.png",
+   "instruction": "click the Dark theme switch",
+   "bbox": [
+    959,
+    815,
+    140,
+    70
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    1019,
+    851
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 1210.1,
+   "inference_ms": 1696.7,
+   "wall_ms": 2998.5,
+   "alone_point": [
+    1023,
+    846
+   ],
+   "alone_hit": true,
+   "alone_ms": 1186.9
+  },
+  {
+   "id": "check-1170x2532-toggles#12",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-toggles.png",
+   "instruction": "click the Autoplay switch",
+   "bbox": [
+    959,
+    1727,
+    140,
+    71
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    1019,
+    1762
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 1069.3,
+   "inference_ms": 1985.8,
+   "wall_ms": 3144.4,
+   "alone_point": [
+    1023,
+    1755
+   ],
+   "alone_hit": true,
+   "alone_ms": 1479.9
+  },
+  {
+   "id": "check-1170x2532-files#1",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "check-1170x2532-files.png",
+   "instruction": "click the lock icon",
+   "bbox": [
+    1034,
+    98,
+    84,
+    84
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    1075,
+    142
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1687.2,
+   "wall_ms": 1783.2,
+   "alone_point": [
+    1079,
+    144
+   ],
+   "alone_hit": true,
+   "alone_ms": 1178.0
+  },
+  {
+   "id": "check-1170x2532-files#5",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-1170x2532-files.png",
+   "instruction": "open the Top tab",
+   "bbox": [
+    906,
+    2368,
+    234,
+    152
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    1023,
+    2448
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 1078.2,
+   "inference_ms": 1848.9,
+   "wall_ms": 3013.6,
+   "alone_point": [
+    1023,
+    2448
+   ],
+   "alone_hit": true,
+   "alone_ms": 1335.6
+  },
+  {
+   "id": "check-1170x2532-files#9",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-files.png",
+   "instruction": "click the share icon for Invoices",
+   "bbox": [
+    1010,
+    607,
+    85,
+    84
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    1046,
+    650
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1704.2,
+   "wall_ms": 1813.3,
+   "alone_point": [
+    1046,
+    651
+   ],
+   "alone_hit": true,
+   "alone_ms": 1192.2
+  },
+  {
+   "id": "check-1170x2532-files#13",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-files.png",
+   "instruction": "click the share icon for Poem drafts",
+   "bbox": [
+    1010,
+    1098,
+    85,
+    84
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    1039,
+    1144
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1711.4,
+   "wall_ms": 1809.4,
+   "alone_point": [
+    1046,
+    1144
+   ],
+   "alone_hit": true,
+   "alone_ms": 1200.0
+  },
+  {
+   "id": "check-1170x2532-files#17",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-files.png",
+   "instruction": "click the share icon for Lecture two",
+   "bbox": [
+    1010,
+    1590,
+    85,
+    84
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    1046,
+    1635
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1881.3,
+   "wall_ms": 1963.7,
+   "alone_point": [
+    1046,
+    1633
+   ],
+   "alone_hit": true,
+   "alone_ms": 1370.7
+  },
+  {
+   "id": "check-1170x2532-files#21",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-files.png",
+   "instruction": "click the share icon for Car service",
+   "bbox": [
+    1010,
+    2081,
+    85,
+    84
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    1046,
+    2126
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1906.6,
+   "wall_ms": 1984.1,
+   "alone_point": [
+    1046,
+    2127
+   ],
+   "alone_hit": true,
+   "alone_ms": 1400.7
+  },
+  {
+   "id": "check-1170x2532-people#3",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-1170x2532-people.png",
+   "instruction": "open the Saved tab",
+   "bbox": [
+    321,
+    2368,
+    234,
+    152
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    449,
+    2446
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 1132.9,
+   "inference_ms": 1977.4,
+   "wall_ms": 3189.8,
+   "alone_point": [
+    441,
+    2448
+   ],
+   "alone_hit": true,
+   "alone_ms": 1466.7
+  },
+  {
+   "id": "check-1170x2532-people#7",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-people.png",
+   "instruction": "click the clock icon for Dev Anand",
+   "bbox": [
+    1010,
+    361,
+    85,
+    84
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    1051,
+    405
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1902.8,
+   "wall_ms": 1991.9,
+   "alone_point": [
+    1054,
+    400
+   ],
+   "alone_hit": true,
+   "alone_ms": 1403.4
+  },
+  {
+   "id": "check-1170x2532-people#11",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-people.png",
+   "instruction": "click the clock icon for Aiko Mori",
+   "bbox": [
+    1010,
+    852,
+    85,
+    85
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    1046,
+    894
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1928.1,
+   "wall_ms": 2025.5,
+   "alone_point": [
+    1048,
+    899
+   ],
+   "alone_hit": true,
+   "alone_ms": 1414.4
+  },
+  {
+   "id": "check-1170x2532-people#15",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-people.png",
+   "instruction": "click the clock icon for Ben Adler",
+   "bbox": [
+    1010,
+    1344,
+    85,
+    84
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    1046,
+    1387
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1901.9,
+   "wall_ms": 1995.5,
+   "alone_point": [
+    1046,
+    1380
+   ],
+   "alone_hit": true,
+   "alone_ms": 1388.1
+  },
+  {
+   "id": "check-1170x2532-people#19",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-people.png",
+   "instruction": "click the clock icon for Farid Haddad",
+   "bbox": [
+    1010,
+    1835,
+    85,
+    84
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    1046,
+    1877
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1897.8,
+   "wall_ms": 1988.9,
+   "alone_point": [
+    1048,
+    1881
+   ],
+   "alone_hit": true,
+   "alone_ms": 1391.0
+  },
+  {
+   "id": "check-1170x2532-shop#3",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-1170x2532-shop.png",
+   "instruction": "open the Saved tab",
+   "bbox": [
+    321,
+    2368,
+    234,
+    152
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    442,
+    2430
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 1529.5,
+   "inference_ms": 1978.0,
+   "wall_ms": 3591.7,
+   "alone_point": [
+    441,
+    2448
+   ],
+   "alone_hit": true,
+   "alone_ms": 1452.3
+  },
+  {
+   "id": "check-1170x2532-shop#7",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-shop.png",
+   "instruction": "one less Couscous",
+   "bbox": [
+    772,
+    356,
+    93,
+    94
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    819,
+    408
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 1470.6,
+   "inference_ms": 2000.7,
+   "wall_ms": 3558.9,
+   "alone_point": [
+    819,
+    400
+   ],
+   "alone_hit": true,
+   "alone_ms": 1489.8
+  },
+  {
+   "id": "check-1170x2532-shop#11",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-shop.png",
+   "instruction": "one less Soy sauce",
+   "bbox": [
+    772,
+    848,
+    93,
+    93
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    824,
+    900
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 1503.2,
+   "inference_ms": 2007.7,
+   "wall_ms": 3596.7,
+   "alone_point": [
+    819,
+    896
+   ],
+   "alone_hit": true,
+   "alone_ms": 1503.9
+  },
+  {
+   "id": "check-1170x2532-shop#15",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-1170x2532-shop.png",
+   "instruction": "one less Pears",
+   "bbox": [
+    772,
+    1339,
+    93,
+    94
+   ],
+   "size": [
+    1170,
+    2532
+   ],
+   "point": [
+    819,
+    1389
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 1470.4,
+   "inference_ms": 1872.1,
+   "wall_ms": 3434.2,
+   "alone_point": [
+    824,
+    1385
+   ],
+   "alone_hit": true,
+   "alone_ms": 1351.4
+  },
+  {
+   "id": "check-828x1792-toggles#1",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "check-828x1792-toggles.png",
+   "instruction": "click the lock icon",
+   "bbox": [
+    731,
+    69,
+    60,
+    60
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    760,
+    102
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1481.7,
+   "wall_ms": 1545.4,
+   "alone_point": [
+    761,
+    102
+   ],
+   "alone_hit": true,
+   "alone_ms": 948.8
+  },
+  {
+   "id": "check-828x1792-toggles#5",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-828x1792-toggles.png",
+   "instruction": "open the Top tab",
+   "bbox": [
+    641,
+    1676,
+    166,
+    107
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    724,
+    1734
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 574.6,
+   "inference_ms": 1542.1,
+   "wall_ms": 2185.1,
+   "alone_point": [
+    724,
+    1733
+   ],
+   "alone_hit": true,
+   "alone_ms": 1024.1
+  },
+  {
+   "id": "check-828x1792-toggles#9",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-828x1792-toggles.png",
+   "instruction": "click the Captions switch",
+   "bbox": [
+    678,
+    738,
+    100,
+    50
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    715,
+    763
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 549.6,
+   "inference_ms": 1436.2,
+   "wall_ms": 2051.7,
+   "alone_point": [
+    724,
+    765
+   ],
+   "alone_hit": true,
+   "alone_ms": 921.5
+  },
+  {
+   "id": "check-828x1792-toggles#13",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-828x1792-toggles.png",
+   "instruction": "click the Focus time switch",
+   "bbox": [
+    678,
+    1384,
+    100,
+    49
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    721,
+    1408
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 568.8,
+   "inference_ms": 1533.3,
+   "wall_ms": 2168.0,
+   "alone_point": [
+    724,
+    1412
+   ],
+   "alone_hit": true,
+   "alone_ms": 1013.8
+  },
+  {
+   "id": "check-828x1792-files#2",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-828x1792-files.png",
+   "instruction": "open the Nearby tab",
+   "bbox": [
+    20,
+    1676,
+    166,
+    107
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    103,
+    1732
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 579.9,
+   "inference_ms": 1548.7,
+   "wall_ms": 2199.8,
+   "alone_point": [
+    103,
+    1733
+   ],
+   "alone_hit": true,
+   "alone_ms": 1027.6
+  },
+  {
+   "id": "check-828x1792-files#6",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-828x1792-files.png",
+   "instruction": "click the download icon for Car service",
+   "bbox": [
+    616,
+    255,
+    59,
+    60
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    641,
+    288
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1514.2,
+   "wall_ms": 1577.0,
+   "alone_point": [
+    640,
+    283
+   ],
+   "alone_hit": true,
+   "alone_ms": 995.0
+  },
+  {
+   "id": "check-828x1792-files#10",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-828x1792-files.png",
+   "instruction": "click the download icon for Moving list",
+   "bbox": [
+    616,
+    603,
+    59,
+    60
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    641,
+    635
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1506.5,
+   "wall_ms": 1570.2,
+   "alone_point": [
+    638,
+    634
+   ],
+   "alone_hit": true,
+   "alone_ms": 989.1
+  },
+  {
+   "id": "check-828x1792-files#14",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-828x1792-files.png",
+   "instruction": "click the download icon for Wish list",
+   "bbox": [
+    616,
+    951,
+    59,
+    59
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    641,
+    983
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1517.4,
+   "wall_ms": 1575.1,
+   "alone_point": [
+    640,
+    977
+   ],
+   "alone_hit": true,
+   "alone_ms": 999.7
+  },
+  {
+   "id": "check-828x1792-files#18",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-828x1792-files.png",
+   "instruction": "click the download icon for Bird counts",
+   "bbox": [
+    616,
+    1299,
+    59,
+    59
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    641,
+    1331
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1519.4,
+   "wall_ms": 1578.2,
+   "alone_point": [
+    640,
+    1331
+   ],
+   "alone_hit": true,
+   "alone_ms": 1008.9
+  },
+  {
+   "id": "check-828x1792-people#0",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "check-828x1792-people.png",
+   "instruction": "click the plus icon",
+   "bbox": [
+    632,
+    69,
+    60,
+    60
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    657,
+    102
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1520.5,
+   "wall_ms": 1579.9,
+   "alone_point": [
+    657,
+    99
+   ],
+   "alone_hit": true,
+   "alone_ms": 1012.5
+  },
+  {
+   "id": "check-828x1792-people#4",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-828x1792-people.png",
+   "instruction": "open the Inbox tab",
+   "bbox": [
+    434,
+    1676,
+    166,
+    107
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    521,
+    1730
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 561.5,
+   "inference_ms": 1482.0,
+   "wall_ms": 2101.8,
+   "alone_point": [
+    521,
+    1733
+   ],
+   "alone_hit": true,
+   "alone_ms": 966.8
+  },
+  {
+   "id": "check-828x1792-people#8",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-828x1792-people.png",
+   "instruction": "click the camera icon for Carla Ruiz",
+   "bbox": [
+    616,
+    429,
+    59,
+    60
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    638,
+    460
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1265.9,
+   "wall_ms": 1337.7,
+   "alone_point": [
+    643,
+    459
+   ],
+   "alone_hit": true,
+   "alone_ms": 755.3
+  },
+  {
+   "id": "check-828x1792-people#12",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-828x1792-people.png",
+   "instruction": "click the camera icon for Gus Moran",
+   "bbox": [
+    616,
+    777,
+    59,
+    60
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    640,
+    807
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1534.5,
+   "wall_ms": 1596.2,
+   "alone_point": [
+    640,
+    803
+   ],
+   "alone_hit": true,
+   "alone_ms": 1012.5
+  },
+  {
+   "id": "check-828x1792-people#16",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-828x1792-people.png",
+   "instruction": "click the camera icon for Aiko Mori",
+   "bbox": [
+    616,
+    1125,
+    59,
+    59
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    641,
+    1156
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1545.1,
+   "wall_ms": 1609.0,
+   "alone_point": [
+    641,
+    1156
+   ],
+   "alone_hit": true,
+   "alone_ms": 1025.4
+  },
+  {
+   "id": "check-828x1792-shop#0",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "check-828x1792-shop.png",
+   "instruction": "click the plus icon",
+   "bbox": [
+    632,
+    69,
+    60,
+    60
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    740,
+    984
+   ],
+   "hit": false,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1525.0,
+   "wall_ms": 1585.6,
+   "alone_point": [
+    746,
+    1161
+   ],
+   "alone_hit": false,
+   "alone_ms": 1005.7
+  },
+  {
+   "id": "check-828x1792-shop#4",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-828x1792-shop.png",
+   "instruction": "open the Inbox tab",
+   "bbox": [
+    434,
+    1676,
+    166,
+    107
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    521,
+    1720
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 540.3,
+   "inference_ms": 1456.5,
+   "wall_ms": 2054.4,
+   "alone_point": [
+    516,
+    1733
+   ],
+   "alone_hit": true,
+   "alone_ms": 942.8
+  },
+  {
+   "id": "check-828x1792-shop#8",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-828x1792-shop.png",
+   "instruction": "add one more Goat cheese",
+   "bbox": [
+    712,
+    426,
+    66,
+    66
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    740,
+    461
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 525.3,
+   "inference_ms": 1517.8,
+   "wall_ms": 2109.0,
+   "alone_point": [
+    747,
+    461
+   ],
+   "alone_hit": true,
+   "alone_ms": 1003.5
+  },
+  {
+   "id": "check-828x1792-shop#12",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-828x1792-shop.png",
+   "instruction": "add one more Soy sauce",
+   "bbox": [
+    712,
+    774,
+    66,
+    66
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    740,
+    810
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 516.4,
+   "inference_ms": 1479.5,
+   "wall_ms": 2055.9,
+   "alone_point": [
+    742,
+    810
+   ],
+   "alone_hit": true,
+   "alone_ms": 968.3
+  },
+  {
+   "id": "check-828x1792-shop#16",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-828x1792-shop.png",
+   "instruction": "add one more Black beans",
+   "bbox": [
+    712,
+    1121,
+    66,
+    67
+   ],
+   "size": [
+    828,
+    1792
+   ],
+   "point": [
+    740,
+    1157
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1500.9,
+   "wall_ms": 1558.6,
+   "alone_point": [
+    742,
+    1156
+   ],
+   "alone_hit": true,
+   "alone_ms": 988.9
+  },
+  {
+   "id": "check-480x1040-toggles#2",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-480x1040-toggles.png",
+   "instruction": "open the Nearby tab",
+   "bbox": [
+    12,
+    972,
+    96,
+    63
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    60,
+    1005
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 194.0,
+   "inference_ms": 1310.3,
+   "wall_ms": 1563.8,
+   "alone_point": [
+    60,
+    1006
+   ],
+   "alone_hit": true,
+   "alone_ms": 787.3
+  },
+  {
+   "id": "check-480x1040-toggles#6",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-toggles.png",
+   "instruction": "click the Focus time switch",
+   "bbox": [
+    393,
+    147,
+    58,
+    29
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    418,
+    162
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 185.4,
+   "inference_ms": 1226.4,
+   "wall_ms": 1472.9,
+   "alone_point": [
+    420,
+    159
+   ],
+   "alone_hit": true,
+   "alone_ms": 698.7
+  },
+  {
+   "id": "check-480x1040-toggles#10",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-toggles.png",
+   "instruction": "click the Autoplay switch",
+   "bbox": [
+    393,
+    522,
+    58,
+    29
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    418,
+    537
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 235.0,
+   "inference_ms": 1046.1,
+   "wall_ms": 1346.9,
+   "alone_point": [
+    420,
+    535
+   ],
+   "alone_hit": true,
+   "alone_ms": 520.2
+  },
+  {
+   "id": "check-480x1040-toggles#14",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-toggles.png",
+   "instruction": "click the Sync photos switch",
+   "bbox": [
+    393,
+    897,
+    58,
+    28
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    413,
+    912
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 186.2,
+   "inference_ms": 1315.2,
+   "wall_ms": 1560.9,
+   "alone_point": [
+    420,
+    909
+   ],
+   "alone_hit": true,
+   "alone_ms": 791.7
+  },
+  {
+   "id": "check-480x1040-files#3",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-480x1040-files.png",
+   "instruction": "open the Saved tab",
+   "bbox": [
+    132,
+    972,
+    96,
+    63
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    181,
+    1006
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 183.1,
+   "inference_ms": 1232.8,
+   "wall_ms": 1477.1,
+   "alone_point": [
+    180,
+    1006
+   ],
+   "alone_hit": true,
+   "alone_ms": 704.7
+  },
+  {
+   "id": "check-480x1040-files#7",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-files.png",
+   "instruction": "click the share icon for Car service",
+   "bbox": [
+    414,
+    148,
+    35,
+    34
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    429,
+    166
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1291.2,
+   "wall_ms": 1350.9,
+   "alone_point": [
+    429,
+    162
+   ],
+   "alone_hit": true,
+   "alone_ms": 763.7
+  },
+  {
+   "id": "check-480x1040-files#11",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-files.png",
+   "instruction": "click the share icon for Wish list",
+   "bbox": [
+    414,
+    349,
+    35,
+    35
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    429,
+    365
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1314.2,
+   "wall_ms": 1374.6,
+   "alone_point": [
+    431,
+    368
+   ],
+   "alone_hit": true,
+   "alone_ms": 785.0
+  },
+  {
+   "id": "check-480x1040-files#15",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-files.png",
+   "instruction": "click the share icon for Invoices",
+   "bbox": [
+    414,
+    551,
+    35,
+    35
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    426,
+    569
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1216.3,
+   "wall_ms": 1275.9,
+   "alone_point": [
+    429,
+    567
+   ],
+   "alone_hit": true,
+   "alone_ms": 687.9
+  },
+  {
+   "id": "check-480x1040-files#19",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-files.png",
+   "instruction": "click the share icon for Poem drafts",
+   "bbox": [
+    414,
+    753,
+    35,
+    34
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    429,
+    770
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1286.2,
+   "wall_ms": 1348.6,
+   "alone_point": [
+    431,
+    770
+   ],
+   "alone_hit": true,
+   "alone_ms": 763.6
+  },
+  {
+   "id": "check-480x1040-people#1",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "check-480x1040-people.png",
+   "instruction": "click the lock icon",
+   "bbox": [
+    424,
+    40,
+    34,
+    34
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    441,
+    58
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1284.1,
+   "wall_ms": 1343.6,
+   "alone_point": [
+    440,
+    57
+   ],
+   "alone_hit": true,
+   "alone_ms": 762.6
+  },
+  {
+   "id": "check-480x1040-people#5",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-480x1040-people.png",
+   "instruction": "open the Top tab",
+   "bbox": [
+    372,
+    972,
+    96,
+    63
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    420,
+    1006
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 186.4,
+   "inference_ms": 1219.2,
+   "wall_ms": 1462.2,
+   "alone_point": [
+    420,
+    1006
+   ],
+   "alone_hit": true,
+   "alone_ms": 708.4
+  },
+  {
+   "id": "check-480x1040-people#9",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-people.png",
+   "instruction": "click the clock icon for Dev Anand",
+   "bbox": [
+    414,
+    249,
+    35,
+    34
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    429,
+    266
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1284.2,
+   "wall_ms": 1339.9,
+   "alone_point": [
+    433,
+    265
+   ],
+   "alone_hit": true,
+   "alone_ms": 774.8
+  },
+  {
+   "id": "check-480x1040-people#13",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-people.png",
+   "instruction": "click the clock icon for Aiko Mori",
+   "bbox": [
+    414,
+    450,
+    35,
+    35
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    429,
+    467
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1213.1,
+   "wall_ms": 1274.4,
+   "alone_point": [
+    431,
+    470
+   ],
+   "alone_hit": true,
+   "alone_ms": 690.1
+  },
+  {
+   "id": "check-480x1040-people#17",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-people.png",
+   "instruction": "click the clock icon for Carla Ruiz",
+   "bbox": [
+    414,
+    652,
+    35,
+    34
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    429,
+    671
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1278.9,
+   "wall_ms": 1336.1,
+   "alone_point": [
+    431,
+    671
+   ],
+   "alone_hit": true,
+   "alone_ms": 759.6
+  },
+  {
+   "id": "check-480x1040-shop#1",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "check-480x1040-shop.png",
+   "instruction": "click the lock icon",
+   "bbox": [
+    424,
+    40,
+    34,
+    34
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    441,
+    59
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1198.6,
+   "wall_ms": 1250.9,
+   "alone_point": [
+    441,
+    57
+   ],
+   "alone_hit": true,
+   "alone_ms": 676.6
+  },
+  {
+   "id": "check-480x1040-shop#5",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-480x1040-shop.png",
+   "instruction": "open the Top tab",
+   "bbox": [
+    372,
+    972,
+    96,
+    63
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    420,
+    998
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 209.1,
+   "inference_ms": 1034.6,
+   "wall_ms": 1297.0,
+   "alone_point": [
+    420,
+    1009
+   ],
+   "alone_hit": true,
+   "alone_ms": 524.2
+  },
+  {
+   "id": "check-480x1040-shop#9",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-shop.png",
+   "instruction": "one less Soy sauce",
+   "bbox": [
+    316,
+    247,
+    39,
+    38
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    338,
+    266
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 178.8,
+   "inference_ms": 1255.8,
+   "wall_ms": 1495.9,
+   "alone_point": [
+    337,
+    265
+   ],
+   "alone_hit": true,
+   "alone_ms": 733.1
+  },
+  {
+   "id": "check-480x1040-shop#13",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-shop.png",
+   "instruction": "one less Black beans",
+   "bbox": [
+    316,
+    448,
+    39,
+    39
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    338,
+    469
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1295.0,
+   "wall_ms": 1359.5,
+   "alone_point": [
+    338,
+    467
+   ],
+   "alone_hit": true,
+   "alone_ms": 766.3
+  },
+  {
+   "id": "check-480x1040-shop#17",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-480x1040-shop.png",
+   "instruction": "one less Walnuts",
+   "bbox": [
+    316,
+    650,
+    39,
+    38
+   ],
+   "size": [
+    480,
+    1040
+   ],
+   "point": [
+    338,
+    671
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 185.0,
+   "inference_ms": 1234.1,
+   "wall_ms": 1481.4,
+   "alone_point": [
+    337,
+    671
+   ],
+   "alone_hit": true,
+   "alone_ms": 703.0
+  },
+  {
+   "id": "check-900x1900-toggles#3",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-900x1900-toggles.png",
+   "instruction": "open the Saved tab",
+   "bbox": [
+    247,
+    1774,
+    180,
+    117
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    340,
+    1832
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 714.8,
+   "inference_ms": 1724.2,
+   "wall_ms": 2518.0,
+   "alone_point": [
+    339,
+    1837
+   ],
+   "alone_hit": true,
+   "alone_ms": 1189.2
+  },
+  {
+   "id": "check-900x1900-toggles#7",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-toggles.png",
+   "instruction": "click the Dark theme switch",
+   "bbox": [
+    738,
+    444,
+    108,
+    54
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    778,
+    472
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 688.8,
+   "inference_ms": 1645.8,
+   "wall_ms": 2414.3,
+   "alone_point": [
+    787,
+    469
+   ],
+   "alone_hit": true,
+   "alone_ms": 1116.7
+  },
+  {
+   "id": "check-900x1900-toggles#11",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-toggles.png",
+   "instruction": "click the Captions switch",
+   "bbox": [
+    738,
+    1124,
+    108,
+    54
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    784,
+    1150
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 672.8,
+   "inference_ms": 1638.8,
+   "wall_ms": 2378.6,
+   "alone_point": [
+    787,
+    1148
+   ],
+   "alone_hit": true,
+   "alone_ms": 1123.3
+  },
+  {
+   "id": "check-900x1900-files#0",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "check-900x1900-files.png",
+   "instruction": "click the plus icon",
+   "bbox": [
+    687,
+    75,
+    65,
+    65
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    715,
+    105
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1652.9,
+   "wall_ms": 1712.1,
+   "alone_point": [
+    715,
+    108
+   ],
+   "alone_hit": true,
+   "alone_ms": 1139.3
+  },
+  {
+   "id": "check-900x1900-files#4",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-900x1900-files.png",
+   "instruction": "open the Inbox tab",
+   "bbox": [
+    472,
+    1774,
+    180,
+    117
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    566,
+    1832
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 785.0,
+   "inference_ms": 1650.5,
+   "wall_ms": 2503.0,
+   "alone_point": [
+    566,
+    1837
+   ],
+   "alone_hit": true,
+   "alone_ms": 1119.6
+  },
+  {
+   "id": "check-900x1900-files#8",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-files.png",
+   "instruction": "click the download icon for Car service",
+   "bbox": [
+    669,
+    467,
+    65,
+    64
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    697,
+    500
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1665.8,
+   "wall_ms": 1727.2,
+   "alone_point": [
+    699,
+    500
+   ],
+   "alone_hit": true,
+   "alone_ms": 1144.0
+  },
+  {
+   "id": "check-900x1900-files#12",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-files.png",
+   "instruction": "click the download icon for Poem drafts",
+   "bbox": [
+    669,
+    845,
+    65,
+    64
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    697,
+    879
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1723.1,
+   "wall_ms": 1785.6,
+   "alone_point": [
+    696,
+    880
+   ],
+   "alone_hit": true,
+   "alone_ms": 1187.4
+  },
+  {
+   "id": "check-900x1900-files#16",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-files.png",
+   "instruction": "click the download icon for Invoices",
+   "bbox": [
+    669,
+    1223,
+    65,
+    64
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    697,
+    1256
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1732.3,
+   "wall_ms": 1799.6,
+   "alone_point": [
+    697,
+    1254
+   ],
+   "alone_hit": true,
+   "alone_ms": 1190.7
+  },
+  {
+   "id": "check-900x1900-files#20",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-files.png",
+   "instruction": "click the download icon for Moving list",
+   "bbox": [
+    669,
+    1601,
+    65,
+    64
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    697,
+    1632
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1724.4,
+   "wall_ms": 1795.2,
+   "alone_point": [
+    695,
+    1628
+   ],
+   "alone_hit": true,
+   "alone_ms": 1181.8
+  },
+  {
+   "id": "check-900x1900-people#2",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-900x1900-people.png",
+   "instruction": "open the Nearby tab",
+   "bbox": [
+    22,
+    1774,
+    180,
+    117
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    112,
+    1835
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 731.3,
+   "inference_ms": 1644.7,
+   "wall_ms": 2434.7,
+   "alone_point": [
+    112,
+    1837
+   ],
+   "alone_hit": true,
+   "alone_ms": 1113.4
+  },
+  {
+   "id": "check-900x1900-people#6",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-people.png",
+   "instruction": "click the camera icon for Carla Ruiz",
+   "bbox": [
+    669,
+    278,
+    65,
+    64
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    698,
+    310
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1708.9,
+   "wall_ms": 1779.7,
+   "alone_point": [
+    699,
+    304
+   ],
+   "alone_hit": true,
+   "alone_ms": 1172.1
+  },
+  {
+   "id": "check-900x1900-people#10",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-people.png",
+   "instruction": "click the camera icon for Farid Haddad",
+   "bbox": [
+    669,
+    656,
+    65,
+    64
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    696,
+    686
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1701.9,
+   "wall_ms": 1774.5,
+   "alone_point": [
+    698,
+    692
+   ],
+   "alone_hit": true,
+   "alone_ms": 1179.8
+  },
+  {
+   "id": "check-900x1900-people#14",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-people.png",
+   "instruction": "click the camera icon for Elin Berg",
+   "bbox": [
+    669,
+    1034,
+    65,
+    64
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    696,
+    1065
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1646.9,
+   "wall_ms": 1710.4,
+   "alone_point": [
+    699,
+    1062
+   ],
+   "alone_hit": true,
+   "alone_ms": 1143.7
+  },
+  {
+   "id": "check-900x1900-people#18",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-people.png",
+   "instruction": "click the camera icon for Aiko Mori",
+   "bbox": [
+    669,
+    1412,
+    65,
+    64
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    696,
+    1442
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1596.1,
+   "wall_ms": 1657.6,
+   "alone_point": [
+    698,
+    1444
+   ],
+   "alone_hit": true,
+   "alone_ms": 1079.9
+  },
+  {
+   "id": "check-900x1900-shop#2",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "check-900x1900-shop.png",
+   "instruction": "open the Nearby tab",
+   "bbox": [
+    22,
+    1774,
+    180,
+    117
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    112,
+    1823
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 609.4,
+   "inference_ms": 1691.6,
+   "wall_ms": 2362.8,
+   "alone_point": [
+    112,
+    1837
+   ],
+   "alone_hit": true,
+   "alone_ms": 1182.6
+  },
+  {
+   "id": "check-900x1900-shop#6",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-shop.png",
+   "instruction": "add one more Pears",
+   "bbox": [
+    774,
+    274,
+    72,
+    72
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    805,
+    315
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 612.2,
+   "inference_ms": 1602.0,
+   "wall_ms": 2283.3,
+   "alone_point": [
+    806,
+    308
+   ],
+   "alone_hit": true,
+   "alone_ms": 1081.9
+  },
+  {
+   "id": "check-900x1900-shop#10",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-shop.png",
+   "instruction": "add one more Soy sauce",
+   "bbox": [
+    774,
+    652,
+    72,
+    72
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    805,
+    692
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 621.0,
+   "inference_ms": 1689.5,
+   "wall_ms": 2385.3,
+   "alone_point": [
+    806,
+    690
+   ],
+   "alone_hit": true,
+   "alone_ms": 1162.0
+  },
+  {
+   "id": "check-900x1900-shop#14",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "check-900x1900-shop.png",
+   "instruction": "add one more Black beans",
+   "bbox": [
+    774,
+    1030,
+    72,
+    72
+   ],
+   "size": [
+    900,
+    1900
+   ],
+   "point": [
+    805,
+    1068
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1666.6,
+   "wall_ms": 1736.5,
+   "alone_point": [
+    806,
+    1068
+   ],
+   "alone_hit": true,
+   "alone_ms": 1142.5
+  },
+  {
+   "id": "snap2-950x1010-toggles#0",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "snap2-950x1010-toggles.png",
+   "instruction": "click the calendar icon",
+   "bbox": [
+    725,
+    79,
+    69,
+    69
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    754,
+    113
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1225.2,
+   "wall_ms": 1294.0,
+   "alone_point": [
+    754,
+    114
+   ],
+   "alone_hit": true,
+   "alone_ms": 687.9
+  },
+  {
+   "id": "snap2-950x1010-toggles#4",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-950x1010-toggles.png",
+   "instruction": "open the Vault tab",
+   "bbox": [
+    498,
+    877,
+    190,
+    123
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    598,
+    938
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 455.7,
+   "inference_ms": 1017.3,
+   "wall_ms": 1549.8,
+   "alone_point": [
+    598,
+    938
+   ],
+   "alone_hit": true,
+   "alone_ms": 496.2
+  },
+  {
+   "id": "snap2-950x1010-toggles#8",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-950x1010-toggles.png",
+   "instruction": "click the Night shift switch",
+   "bbox": [
+    779,
+    509,
+    114,
+    57
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    821,
+    535
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 374.9,
+   "inference_ms": 1215.4,
+   "wall_ms": 1664.4,
+   "alone_point": [
+    827,
+    533
+   ],
+   "alone_hit": true,
+   "alone_ms": 690.1
+  },
+  {
+   "id": "snap2-950x1010-files#1",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "snap2-950x1010-files.png",
+   "instruction": "click the pencil icon",
+   "bbox": [
+    839,
+    79,
+    69,
+    69
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    873,
+    115
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1015.4,
+   "wall_ms": 1098.5,
+   "alone_point": [
+    873,
+    114
+   ],
+   "alone_hit": true,
+   "alone_ms": 500.3
+  },
+  {
+   "id": "snap2-950x1010-files#5",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-950x1010-files.png",
+   "instruction": "open the Start tab",
+   "bbox": [
+    736,
+    877,
+    190,
+    123
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    830,
+    927
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 387.0,
+   "inference_ms": 1192.1,
+   "wall_ms": 1645.7,
+   "alone_point": [
+    830,
+    938
+   ],
+   "alone_hit": true,
+   "alone_ms": 681.1
+  },
+  {
+   "id": "snap2-950x1010-files#9",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-950x1010-files.png",
+   "instruction": "click the clock icon for Meal prep",
+   "bbox": [
+    820,
+    379,
+    69,
+    69
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    849,
+    411
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1264.1,
+   "wall_ms": 1328.7,
+   "alone_point": [
+    849,
+    418
+   ],
+   "alone_hit": true,
+   "alone_ms": 742.8
+  },
+  {
+   "id": "snap2-950x1010-files#13",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-950x1010-files.png",
+   "instruction": "click the clock icon for Rent receipts",
+   "bbox": [
+    820,
+    628,
+    69,
+    68
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    849,
+    661
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1225.2,
+   "wall_ms": 1296.1,
+   "alone_point": [
+    853,
+    662
+   ],
+   "alone_hit": true,
+   "alone_ms": 695.9
+  },
+  {
+   "id": "snap2-950x1010-people#1",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "snap2-950x1010-people.png",
+   "instruction": "click the pencil icon",
+   "bbox": [
+    839,
+    79,
+    69,
+    69
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    869,
+    115
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1266.7,
+   "wall_ms": 1340.8,
+   "alone_point": [
+    873,
+    114
+   ],
+   "alone_hit": true,
+   "alone_ms": 736.0
+  },
+  {
+   "id": "snap2-950x1010-people#5",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-950x1010-people.png",
+   "instruction": "open the Start tab",
+   "bbox": [
+    736,
+    877,
+    190,
+    123
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    830,
+    938
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 404.2,
+   "inference_ms": 1317.4,
+   "wall_ms": 1806.7,
+   "alone_point": [
+    830,
+    938
+   ],
+   "alone_hit": true,
+   "alone_ms": 785.5
+  },
+  {
+   "id": "snap2-950x1010-people#9",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-950x1010-people.png",
+   "instruction": "click the star icon for Olga Weiss",
+   "bbox": [
+    820,
+    379,
+    69,
+    69
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    849,
+    411
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1305.6,
+   "wall_ms": 1385.7,
+   "alone_point": [
+    849,
+    418
+   ],
+   "alone_hit": true,
+   "alone_ms": 764.6
+  },
+  {
+   "id": "snap2-950x1010-people#13",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-950x1010-people.png",
+   "instruction": "click the star icon for Quinn Hart",
+   "bbox": [
+    820,
+    628,
+    69,
+    68
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    849,
+    658
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1305.5,
+   "wall_ms": 1395.4,
+   "alone_point": [
+    849,
+    664
+   ],
+   "alone_hit": true,
+   "alone_ms": 761.0
+  },
+  {
+   "id": "snap2-950x1010-shop#1",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "snap2-950x1010-shop.png",
+   "instruction": "click the pencil icon",
+   "bbox": [
+    839,
+    79,
+    69,
+    69
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    869,
+    117
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1047.6,
+   "wall_ms": 1146.0,
+   "alone_point": [
+    873,
+    114
+   ],
+   "alone_hit": true,
+   "alone_ms": 514.8
+  },
+  {
+   "id": "snap2-950x1010-shop#5",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-950x1010-shop.png",
+   "instruction": "open the Start tab",
+   "bbox": [
+    736,
+    877,
+    190,
+    123
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    830,
+    944
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 388.3,
+   "inference_ms": 1232.7,
+   "wall_ms": 1701.5,
+   "alone_point": [
+    830,
+    938
+   ],
+   "alone_hit": true,
+   "alone_ms": 699.1
+  },
+  {
+   "id": "snap2-950x1010-shop#9",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-950x1010-shop.png",
+   "instruction": "one less Crackers",
+   "bbox": [
+    627,
+    376,
+    76,
+    76
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    669,
+    416
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 374.4,
+   "inference_ms": 1277.0,
+   "wall_ms": 1726.5,
+   "alone_point": [
+    663,
+    416
+   ],
+   "alone_hit": true,
+   "alone_ms": 750.8
+  },
+  {
+   "id": "snap2-950x1010-shop#13",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-950x1010-shop.png",
+   "instruction": "one less Maple syrup",
+   "bbox": [
+    627,
+    624,
+    76,
+    76
+   ],
+   "size": [
+    950,
+    1010
+   ],
+   "point": [
+    669,
+    661
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 372.1,
+   "inference_ms": 1206.9,
+   "wall_ms": 1654.5,
+   "alone_point": [
+    659,
+    659
+   ],
+   "alone_hit": true,
+   "alone_ms": 686.7
+  },
+  {
+   "id": "snap2-620x1000-toggles#1",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "snap2-620x1000-toggles.png",
+   "instruction": "click the pencil icon",
+   "bbox": [
+    548,
+    52,
+    44,
+    44
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    565,
+    73
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1020.3,
+   "wall_ms": 1096.6,
+   "alone_point": [
+    570,
+    74
+   ],
+   "alone_hit": true,
+   "alone_ms": 507.2
+  },
+  {
+   "id": "snap2-620x1000-toggles#5",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-620x1000-toggles.png",
+   "instruction": "open the Start tab",
+   "bbox": [
+    480,
+    913,
+    124,
+    80
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    542,
+    956
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 223.0,
+   "inference_ms": 1215.2,
+   "wall_ms": 1497.9,
+   "alone_point": [
+    542,
+    958
+   ],
+   "alone_hit": true,
+   "alone_ms": 691.6
+  },
+  {
+   "id": "snap2-620x1000-toggles#9",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-620x1000-toggles.png",
+   "instruction": "click the Crash reports switch",
+   "bbox": [
+    508,
+    585,
+    74,
+    38
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    540,
+    604
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 208.9,
+   "inference_ms": 1283.7,
+   "wall_ms": 1555.9,
+   "alone_point": [
+    540,
+    603
+   ],
+   "alone_hit": true,
+   "alone_ms": 755.8
+  },
+  {
+   "id": "snap2-620x1000-files#2",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-620x1000-files.png",
+   "instruction": "open the Profile tab",
+   "bbox": [
+    15,
+    913,
+    124,
+    80
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    77,
+    953
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 215.4,
+   "inference_ms": 1293.2,
+   "wall_ms": 1566.4,
+   "alone_point": [
+    77,
+    959
+   ],
+   "alone_hit": true,
+   "alone_ms": 773.4
+  },
+  {
+   "id": "snap2-620x1000-files#6",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-620x1000-files.png",
+   "instruction": "click the heart icon for Trip photos",
+   "bbox": [
+    461,
+    191,
+    44,
+    45
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    481,
+    214
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1201.9,
+   "wall_ms": 1257.9,
+   "alone_point": [
+    482,
+    213
+   ],
+   "alone_hit": true,
+   "alone_ms": 675.6
+  },
+  {
+   "id": "snap2-620x1000-files#10",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-620x1000-files.png",
+   "instruction": "click the heart icon for Meal prep",
+   "bbox": [
+    461,
+    451,
+    44,
+    45
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    481,
+    473
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1044.3,
+   "wall_ms": 1119.0,
+   "alone_point": [
+    482,
+    472
+   ],
+   "alone_hit": true,
+   "alone_ms": 520.7
+  },
+  {
+   "id": "snap2-620x1000-files#14",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-620x1000-files.png",
+   "instruction": "click the heart icon for Rent receipts",
+   "bbox": [
+    461,
+    712,
+    44,
+    45
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    481,
+    733
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1228.1,
+   "wall_ms": 1288.7,
+   "alone_point": [
+    482,
+    732
+   ],
+   "alone_hit": true,
+   "alone_ms": 693.6
+  },
+  {
+   "id": "snap2-620x1000-people#2",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-620x1000-people.png",
+   "instruction": "open the Profile tab",
+   "bbox": [
+    15,
+    913,
+    124,
+    80
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    78,
+    956
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 263.8,
+   "inference_ms": 1247.8,
+   "wall_ms": 1570.6,
+   "alone_point": [
+    78,
+    955
+   ],
+   "alone_hit": true,
+   "alone_ms": 724.4
+  },
+  {
+   "id": "snap2-620x1000-people#6",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-620x1000-people.png",
+   "instruction": "click the map pin icon for Quinn Hart",
+   "bbox": [
+    461,
+    191,
+    44,
+    45
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    481,
+    216
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1036.3,
+   "wall_ms": 1114.2,
+   "alone_point": [
+    479,
+    215
+   ],
+   "alone_hit": true,
+   "alone_ms": 518.6
+  },
+  {
+   "id": "snap2-620x1000-people#10",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-620x1000-people.png",
+   "instruction": "click the map pin icon for Sam Okafor",
+   "bbox": [
+    461,
+    451,
+    44,
+    45
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    478,
+    474
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1228.1,
+   "wall_ms": 1287.7,
+   "alone_point": [
+    479,
+    472
+   ],
+   "alone_hit": true,
+   "alone_ms": 712.7
+  },
+  {
+   "id": "snap2-620x1000-people#14",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-620x1000-people.png",
+   "instruction": "click the map pin icon for Rosa Bianchi",
+   "bbox": [
+    461,
+    712,
+    44,
+    45
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    481,
+    736
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1272.8,
+   "wall_ms": 1332.6,
+   "alone_point": [
+    479,
+    735
+   ],
+   "alone_hit": true,
+   "alone_ms": 750.1
+  },
+  {
+   "id": "snap2-620x1000-shop#2",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-620x1000-shop.png",
+   "instruction": "open the Profile tab",
+   "bbox": [
+    15,
+    913,
+    124,
+    80
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    80,
+    955
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 261.3,
+   "inference_ms": 1028.9,
+   "wall_ms": 1351.8,
+   "alone_point": [
+    77,
+    960
+   ],
+   "alone_hit": true,
+   "alone_ms": 511.6
+  },
+  {
+   "id": "snap2-620x1000-shop#6",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-620x1000-shop.png",
+   "instruction": "add one more Carrots",
+   "bbox": [
+    533,
+    189,
+    49,
+    49
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    554,
+    216
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 210.7,
+   "inference_ms": 1238.2,
+   "wall_ms": 1508.1,
+   "alone_point": [
+    554,
+    215
+   ],
+   "alone_hit": true,
+   "alone_ms": 718.4
+  },
+  {
+   "id": "snap2-620x1000-shop#10",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-620x1000-shop.png",
+   "instruction": "add one more Maple syrup",
+   "bbox": [
+    533,
+    449,
+    49,
+    50
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    554,
+    477
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 217.6,
+   "inference_ms": 1268.9,
+   "wall_ms": 1544.9,
+   "alone_point": [
+    554,
+    473
+   ],
+   "alone_hit": true,
+   "alone_ms": 753.6
+  },
+  {
+   "id": "snap2-620x1000-shop#14",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-620x1000-shop.png",
+   "instruction": "add one more Basil",
+   "bbox": [
+    533,
+    709,
+    49,
+    50
+   ],
+   "size": [
+    620,
+    1000
+   ],
+   "point": [
+    554,
+    736
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 211.5,
+   "inference_ms": 1314.4,
+   "wall_ms": 1584.5,
+   "alone_point": [
+    554,
+    734
+   ],
+   "alone_hit": true,
+   "alone_ms": 790.0
+  },
+  {
+   "id": "snap2-860x1060-toggles#2",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-860x1060-toggles.png",
+   "instruction": "open the Profile tab",
+   "bbox": [
+    21,
+    939,
+    172,
+    112
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    107,
+    1000
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 425.3,
+   "inference_ms": 1035.6,
+   "wall_ms": 1538.9,
+   "alone_point": [
+    107,
+    995
+   ],
+   "alone_hit": true,
+   "alone_ms": 523.8
+  },
+  {
+   "id": "snap2-860x1060-toggles#6",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-860x1060-toggles.png",
+   "instruction": "click the Crash reports switch",
+   "bbox": [
+    705,
+    251,
+    103,
+    51
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    749,
+    277
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 352.7,
+   "inference_ms": 1270.7,
+   "wall_ms": 1686.7,
+   "alone_point": [
+    752,
+    276
+   ],
+   "alone_hit": true,
+   "alone_ms": 763.5
+  },
+  {
+   "id": "snap2-860x1060-toggles#10",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-860x1060-toggles.png",
+   "instruction": "click the Night shift switch",
+   "bbox": [
+    705,
+    817,
+    103,
+    51
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    749,
+    843
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 347.5,
+   "inference_ms": 1218.8,
+   "wall_ms": 1637.8,
+   "alone_point": [
+    752,
+    843
+   ],
+   "alone_hit": true,
+   "alone_ms": 699.9
+  },
+  {
+   "id": "snap2-860x1060-files#3",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-860x1060-files.png",
+   "instruction": "open the Calls tab",
+   "bbox": [
+    236,
+    939,
+    172,
+    112
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    322,
+    1000
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 351.1,
+   "inference_ms": 1302.9,
+   "wall_ms": 1726.6,
+   "alone_point": [
+    325,
+    1002
+   ],
+   "alone_hit": true,
+   "alone_ms": 782.0
+  },
+  {
+   "id": "snap2-860x1060-files#7",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-860x1060-files.png",
+   "instruction": "click the clock icon for Passwords hint",
+   "bbox": [
+    743,
+    246,
+    61,
+    62
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    772,
+    277
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1214.6,
+   "wall_ms": 1279.6,
+   "alone_point": [
+    775,
+    278
+   ],
+   "alone_hit": true,
+   "alone_ms": 685.5
+  },
+  {
+   "id": "snap2-860x1060-files#11",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-860x1060-files.png",
+   "instruction": "click the clock icon for Trip photos",
+   "bbox": [
+    743,
+    529,
+    61,
+    62
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    769,
+    560
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1251.8,
+   "wall_ms": 1316.9,
+   "alone_point": [
+    775,
+    560
+   ],
+   "alone_hit": true,
+   "alone_ms": 734.8
+  },
+  {
+   "id": "snap2-860x1060-files#15",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-860x1060-files.png",
+   "instruction": "click the clock icon for Rent receipts",
+   "bbox": [
+    743,
+    812,
+    61,
+    62
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    769,
+    843
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1194.0,
+   "wall_ms": 1264.9,
+   "alone_point": [
+    772,
+    846
+   ],
+   "alone_hit": true,
+   "alone_ms": 669.7
+  },
+  {
+   "id": "snap2-860x1060-people#3",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-860x1060-people.png",
+   "instruction": "open the Calls tab",
+   "bbox": [
+    236,
+    939,
+    172,
+    112
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    325,
+    995
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 434.5,
+   "inference_ms": 1039.4,
+   "wall_ms": 1552.8,
+   "alone_point": [
+    325,
+    1002
+   ],
+   "alone_hit": true,
+   "alone_ms": 520.7
+  },
+  {
+   "id": "snap2-860x1060-people#7",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-860x1060-people.png",
+   "instruction": "click the star icon for Quinn Hart",
+   "bbox": [
+    743,
+    246,
+    61,
+    62
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    769,
+    279
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1314.6,
+   "wall_ms": 1384.6,
+   "alone_point": [
+    769,
+    278
+   ],
+   "alone_hit": true,
+   "alone_ms": 778.0
+  },
+  {
+   "id": "snap2-860x1060-people#11",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-860x1060-people.png",
+   "instruction": "click the star icon for Olga Weiss",
+   "bbox": [
+    743,
+    529,
+    61,
+    62
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    769,
+    557
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1317.2,
+   "wall_ms": 1390.8,
+   "alone_point": [
+    769,
+    560
+   ],
+   "alone_hit": true,
+   "alone_ms": 786.1
+  },
+  {
+   "id": "snap2-860x1060-people#15",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-860x1060-people.png",
+   "instruction": "click the star icon for Sam Okafor",
+   "bbox": [
+    743,
+    812,
+    61,
+    62
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    769,
+    843
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1298.7,
+   "wall_ms": 1370.3,
+   "alone_point": [
+    769,
+    847
+   ],
+   "alone_hit": true,
+   "alone_ms": 771.6
+  },
+  {
+   "id": "snap2-860x1060-shop#3",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-860x1060-shop.png",
+   "instruction": "open the Calls tab",
+   "bbox": [
+    236,
+    939,
+    172,
+    112
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    325,
+    995
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 364.1,
+   "inference_ms": 1250.4,
+   "wall_ms": 1690.1,
+   "alone_point": [
+    325,
+    1002
+   ],
+   "alone_hit": true,
+   "alone_ms": 723.7
+  },
+  {
+   "id": "snap2-860x1060-shop#7",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-860x1060-shop.png",
+   "instruction": "one less Yogurt",
+   "bbox": [
+    567,
+    242,
+    69,
+    69
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    605,
+    278
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 355.1,
+   "inference_ms": 1307.7,
+   "wall_ms": 1736.4,
+   "alone_point": [
+    602,
+    276
+   ],
+   "alone_hit": true,
+   "alone_ms": 784.7
+  },
+  {
+   "id": "snap2-860x1060-shop#11",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-860x1060-shop.png",
+   "instruction": "one less Carrots",
+   "bbox": [
+    567,
+    525,
+    69,
+    69
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    605,
+    559
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 335.4,
+   "inference_ms": 1250.7,
+   "wall_ms": 1657.9,
+   "alone_point": [
+    605,
+    556
+   ],
+   "alone_hit": true,
+   "alone_ms": 730.0
+  },
+  {
+   "id": "snap2-860x1060-shop#15",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-860x1060-shop.png",
+   "instruction": "one less Basil",
+   "bbox": [
+    567,
+    808,
+    69,
+    69
+   ],
+   "size": [
+    860,
+    1060
+   ],
+   "point": [
+    605,
+    843
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 418.7,
+   "inference_ms": 1035.1,
+   "wall_ms": 1528.1,
+   "alone_point": [
+    597,
+    842
+   ],
+   "alone_hit": true,
+   "alone_ms": 521.3
+  },
+  {
+   "id": "snap2-560x780-toggles#3",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-560x780-toggles.png",
+   "instruction": "open the Calls tab",
+   "bbox": [
+    154,
+    701,
+    112,
+    73
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    210,
+    740
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 162.5,
+   "inference_ms": 1208.6,
+   "wall_ms": 1431.5,
+   "alone_point": [
+    212,
+    744
+   ],
+   "alone_hit": true,
+   "alone_ms": 688.8
+  },
+  {
+   "id": "snap2-560x780-toggles#7",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-560x780-toggles.png",
+   "instruction": "click the Night shift switch",
+   "bbox": [
+    459,
+    282,
+    67,
+    34
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    488,
+    299
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 199.1,
+   "inference_ms": 1021.6,
+   "wall_ms": 1280.6,
+   "alone_point": [
+    490,
+    303
+   ],
+   "alone_hit": true,
+   "alone_ms": 508.2
+  },
+  {
+   "id": "snap2-560x780-files#0",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "snap2-560x780-files.png",
+   "instruction": "click the calendar icon",
+   "bbox": [
+    427,
+    47,
+    41,
+    40
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    445,
+    67
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1224.6,
+   "wall_ms": 1281.4,
+   "alone_point": [
+    445,
+    68
+   ],
+   "alone_hit": true,
+   "alone_ms": 709.2
+  },
+  {
+   "id": "snap2-560x780-files#4",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-560x780-files.png",
+   "instruction": "open the Vault tab",
+   "bbox": [
+    294,
+    701,
+    112,
+    73
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    352,
+    740
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 163.4,
+   "inference_ms": 1217.2,
+   "wall_ms": 1441.1,
+   "alone_point": [
+    347,
+    744
+   ],
+   "alone_hit": true,
+   "alone_ms": 685.5
+  },
+  {
+   "id": "snap2-560x780-files#8",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-560x780-files.png",
+   "instruction": "click the heart icon for Rent receipts",
+   "bbox": [
+    416,
+    279,
+    40,
+    40
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    435,
+    300
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1292.0,
+   "wall_ms": 1350.6,
+   "alone_point": [
+    434,
+    300
+   ],
+   "alone_hit": true,
+   "alone_ms": 765.1
+  },
+  {
+   "id": "snap2-560x780-files#12",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-560x780-files.png",
+   "instruction": "click the heart icon for Meal prep",
+   "bbox": [
+    416,
+    499,
+    40,
+    40
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    435,
+    520
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1301.1,
+   "wall_ms": 1363.7,
+   "alone_point": [
+    434,
+    519
+   ],
+   "alone_hit": true,
+   "alone_ms": 776.1
+  },
+  {
+   "id": "snap2-560x780-people#0",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "snap2-560x780-people.png",
+   "instruction": "click the calendar icon",
+   "bbox": [
+    427,
+    47,
+    41,
+    40
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    445,
+    66
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1227.9,
+   "wall_ms": 1297.0,
+   "alone_point": [
+    445,
+    68
+   ],
+   "alone_hit": true,
+   "alone_ms": 687.9
+  },
+  {
+   "id": "snap2-560x780-people#4",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-560x780-people.png",
+   "instruction": "open the Vault tab",
+   "bbox": [
+    294,
+    701,
+    112,
+    73
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    352,
+    740
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 171.1,
+   "inference_ms": 1316.8,
+   "wall_ms": 1555.4,
+   "alone_point": [
+    347,
+    744
+   ],
+   "alone_hit": true,
+   "alone_ms": 778.1
+  },
+  {
+   "id": "snap2-560x780-people#8",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-560x780-people.png",
+   "instruction": "click the map pin icon for Olga Weiss",
+   "bbox": [
+    416,
+    279,
+    40,
+    40
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    432,
+    301
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1325.6,
+   "wall_ms": 1393.8,
+   "alone_point": [
+    434,
+    300
+   ],
+   "alone_hit": true,
+   "alone_ms": 781.9
+  },
+  {
+   "id": "snap2-560x780-people#12",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-560x780-people.png",
+   "instruction": "click the map pin icon for Rosa Bianchi",
+   "bbox": [
+    416,
+    499,
+    40,
+    40
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    433,
+    522
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1297.4,
+   "wall_ms": 1360.6,
+   "alone_point": [
+    434,
+    520
+   ],
+   "alone_hit": true,
+   "alone_ms": 766.6
+  },
+  {
+   "id": "snap2-560x780-shop#0",
+   "part": "tall",
+   "type": "header",
+   "source": "drawn",
+   "img": "snap2-560x780-shop.png",
+   "instruction": "click the calendar icon",
+   "bbox": [
+    427,
+    47,
+    41,
+    40
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    445,
+    66
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": null,
+   "inference_ms": 1207.2,
+   "wall_ms": 1268.8,
+   "alone_point": [
+    445,
+    68
+   ],
+   "alone_hit": true,
+   "alone_ms": 669.7
+  },
+  {
+   "id": "snap2-560x780-shop#4",
+   "part": "tall",
+   "type": "nav",
+   "source": "drawn",
+   "img": "snap2-560x780-shop.png",
+   "instruction": "open the Vault tab",
+   "bbox": [
+    294,
+    701,
+    112,
+    73
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    347,
+    740
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 163.4,
+   "inference_ms": 1314.2,
+   "wall_ms": 1540.7,
+   "alone_point": [
+    349,
+    744
+   ],
+   "alone_hit": true,
+   "alone_ms": 783.8
+  },
+  {
+   "id": "snap2-560x780-shop#8",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-560x780-shop.png",
+   "instruction": "add one more Crackers",
+   "bbox": [
+    481,
+    277,
+    45,
+    44
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    501,
+    301
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 155.4,
+   "inference_ms": 1226.3,
+   "wall_ms": 1440.0,
+   "alone_point": [
+    503,
+    300
+   ],
+   "alone_hit": true,
+   "alone_ms": 703.4
+  },
+  {
+   "id": "snap2-560x780-shop#12",
+   "part": "tall",
+   "type": "row",
+   "source": "drawn",
+   "img": "snap2-560x780-shop.png",
+   "instruction": "add one more Basil",
+   "bbox": [
+    481,
+    497,
+    45,
+    45
+   ],
+   "size": [
+    560,
+    780
+   ],
+   "point": [
+    501,
+    520
+   ],
+   "hit": true,
+   "route": "fast",
+   "error": null,
+   "found_by": "model",
+   "adjective": "",
+   "model_calls": 2,
+   "text_ms": 164.1,
+   "inference_ms": 1289.7,
+   "wall_ms": 1506.3,
+   "alone_point": [
+    501,
+    519
+   ],
+   "alone_hit": true,
+   "alone_ms": 771.2
+  }
+ ]
+}

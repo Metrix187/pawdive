@@ -1,7 +1,25 @@
 # Progress
 
-Living status for PawDive. v0.3.0 is the current release; older rounds are kept below it. Newest state at the top. If you're resuming: read this, then
+Living status for PawDive. v0.3.1 is the current code; older rounds are kept below it. Newest state at the top. If you're resuming: read this, then
 `DECISIONS.md`, then `git status`, then `artifacts/tmp/bakeoff_run.log` if a bake-off was in flight.
+
+## Round 5: v0.3.1, the second look stops breaking tall windows. sky's ask on 2026-12-16
+
+The zoomed second look cut rows in half in any window taller than it is wide, so labels and buttons got separated. On
+1,072 targets on screens we drew ourselves, 0.3.0's crop kept 475 right, one look got 1,068 and the new crop gets 1,068.
+Phone shapes and half-a-screen snapped shapes both. Rules, the candidate that missed its own bar, and the limits: D44.
+Files: `artifacts/tall/`, `scripts/experiments/tall_second_look.py`.
+
+- Windows wider than tall are untouched, and every fixture window is wider than tall.
+- Also fixed: "add one more Black beans" made the adjective check hunt for a black button and press the wrong one (D45).
+  Lower-case or spoken "black beans" can still do it.
+- It stops harm. It didn't beat a single look on these screens.
+- ScreenSpot-v2 was not re-run, so its mobile number is still 0.3.0's.
+
+Launched 2026-12-16 with sky's say-so: GitHub release v0.3.0, Bluesky, dev.to, quantara.cv. Hacker News and Reddit are
+sky's to post. Setup now downloads only the two model files it uses (was all four, about 5 GB).
+
+Release run: started 2026-12-16 evening, see `artifacts/release/verify.json` for how it went.
 
 ## Round 4 (benchmark done, no code changed): somebody else's test. sky's ask on 2026-12-15: "keep integrating"
 
@@ -29,7 +47,7 @@ Read it with these in hand (all spelled out under D43):
 Pushed to GitHub on 2026-12-15 with sky's ok (`main` at `63a5f63`). Later pushes still need asking.
 
 Open leads, none started:
-- the second look losing on tall screens. Chase it on a tall layout of our own, never on ScreenSpot items (D43).
+- ~~the second look losing on tall screens~~ done in round 5 (D44).
 - repeat runs for error bars, the known misses in round 3 below, longer tasks.
 
 If resuming: nothing is in flight. Any edit under `pawdive/`, `fixtures/` or `config/` means a new release run.

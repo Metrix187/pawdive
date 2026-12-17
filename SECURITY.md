@@ -5,7 +5,7 @@ should. This file says what stands between that decision and your desktop, and w
 
 ## Status
 
-v0.3.0 is a developer preview, same as the two before it. It was built, tested and measured against the bundled fixture
+v0.3.1 is a developer preview, same as the ones before it. It was built, tested and measured against the bundled fixture
 window only. Real-application mode exists, is off by default, takes two separate opt-ins, and
 was **not** security-evaluated. Treat it accordingly.
 

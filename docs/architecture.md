@@ -115,7 +115,7 @@ In `ground` mode there are two kinds of look (D30). If the request doesn't name 
 control and the window has a UIA-blind region, the model is shown only that region, upscaled to
 576 image tokens: a **focused look**, one inference. Otherwise it gets the whole window at 1024
 tokens and a **second look**: the same instruction asked again on a crop (half the width and
-height) centred on the first answer, with the zoomed answer being the one used (D22).
+height, or a full-width strip if the window is taller than it is wide, D44) centred on the first answer, with the zoomed answer being the one used (D22).
 
 Pointing questions are **prefilled**: the request ends with the start of the assistant's tool
 call already written, so the model only has to produce two numbers. Arming a session sends one

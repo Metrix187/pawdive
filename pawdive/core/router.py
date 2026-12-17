@@ -131,6 +131,22 @@ def focus_rect(world: WorldState, max_frac: float, pad: int = 6) -> Rect | None:
     return box
 
 
+TALL_STRIP = 0.6        # strip height, as a share of the window's width
+
+
+def second_look_box(w: int, h: int, px: float, py: float, frac: float) -> tuple[int, int, int, int] | None:
+    """(x, y, width, height) of the crop for a second look, centred on the first answer and pushed back inside the
+    window. a window taller than it is wide gets a full-width strip instead: half of a narrow list is either all
+    labels or all buttons, and then "the switch for Roaming" is a coin toss (D44). None means nothing to zoom into."""
+    if h > w:
+        cw, ch = w, min(h, max(96, int(w * TALL_STRIP)))
+    else:
+        cw, ch = min(w, max(96, int(w * frac))), min(h, max(96, int(h * frac)))
+    if cw >= w and ch >= h:
+        return None
+    return int(min(max(px - cw / 2, 0), w - cw)), int(min(max(py - ch / 2, 0), h - ch)), cw, ch
+
+
 def route(step: Step, world: WorldState, phase: int = 0) -> Route:
     k = step.kind
     if k == "free":

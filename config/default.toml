@@ -37,6 +37,7 @@ gpu_layers = "all"
 kv_cache_type = "q8_0"         # 8-bit attention cache. ~200 MiB less vram at this context size, same dev-set answers (D32)
 # for "click the <thing>" on something only the model can find: ask a second time on a crop around the first
 # answer and go with the zoomed one. costs one more inference (about 0.7 s here), fixes look-alike mix-ups (D22)
+# the crop is this fraction of the window each way. a window taller than it is wide gets a full-width strip instead (D44)
 second_look = true
 second_look_frac = 0.5
 # "the yellow star", "the large paw": when the words carry a colour, a size or filled/hollow, check the shape the

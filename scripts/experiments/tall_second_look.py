@@ -22,6 +22,7 @@ met the same bar on check). if not, wide from twice as tall as wide and nothing 
 
     python scripts/experiments/tall_second_look.py draw             just write the pictures, to eyeball them
     python scripts/experiments/tall_second_look.py pick|check|snap|snap2
+    python scripts/experiments/tall_second_look.py real             every 4th item of check and snap2 through the actual controller
 """
 from __future__ import annotations
 
@@ -162,8 +163,34 @@ def crops(W: int, H: int, px: float, py: float) -> dict[str, tuple[int, int, int
     }
 
 
+def real() -> None:
+    """the sets above crop for themselves. this one asks the shipped planning code, same harness as screenspot."""
+    import screenspot as ss
+    TMP.mkdir(parents=True, exist_ok=True)
+    (TMP / "images").mkdir(exist_ok=True)
+    todo = []
+    for s in screens("check") + screens("snap2"):
+        s["image"].save(TMP / "images" / f"{s['id']}.png")
+        todo += [{"id": f"{s['id']}#{i}", "img": f"{s['id']}.png", "instruction": w, "bbox": [b[0], b[1], b[2] - b[0], b[3] - b[1]],
+                  "part": "tall", "type": g, "source": "drawn"} for i, (w, b, g) in enumerate(s["items"])]
+    todo = todo[::4]
+    raw = TMP / "real.jsonl"
+    raw.unlink(missing_ok=True)
+    ss.DATA = TMP
+    cfg = load_config()
+    ss.run_pawdive(todo, raw)
+    rows = [json.loads(x) for x in raw.read_text(encoding="utf-8").splitlines()]
+    write_json(OUT / "real.json", {**stamp("tall_second_look", cfg, "hardware-measured"), "set": "real",
+                                   "note": "drawn pictures through Controller._plan_pointing, nothing dispatched", "rows": rows})
+    print("rows", len(rows), "keys", sorted(rows[0]))
+    for k in [k for k in rows[0] if "hit" in k]:
+        print(k, sum(bool(r[k]) for r in rows), "of", len(rows))
+
+
 def main() -> None:
     which = sys.argv[1]
+    if which == "real":
+        return real()
     if which == "draw":
         TMP.mkdir(parents=True, exist_ok=True)
         for w in SETS:

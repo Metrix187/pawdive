@@ -188,6 +188,9 @@ def build(cfg: Config) -> str:
     w(f"\nThe blind family is round three's test. Its layouts, themes, labels and decoys were written before the look-alike work was "
       f"finished, and nothing ran on it, not even a model, until the code was frozen. Every run of it on record "
       f"(`artifacts/eval/blind_runs.jsonl`): {_ledger('blind')}.")
+    if _held_runs("blind") > 1:
+        w("\nOnly the first of those was blind. The later ones are repeats on a set whose results had been seen, so they show that "
+          "nothing got worse, not that anything got better. Nothing was tuned on its tasks.")
     bfail = _g(blind, "failed_tasks", [])
     if bfail:
         w("\nBlind failures: " + "; ".join(f"`{t.get('task')}` ({str(t.get('detail') or t.get('agent_status'))[:70]})" if isinstance(t, dict) else f"`{t}`" for t in bfail))

@@ -29,7 +29,7 @@ from pawdive.config import Config
 from pawdive.core.executor import DispatchResult, Executor
 from pawdive.core.intents import Step, _tidy_target, parse_intent
 from pawdive.core.log import EventLog
-from pawdive.core.router import Route, blind_rects, focus_rect, match_elements, route
+from pawdive.core.router import Route, blind_rects, focus_rect, match_elements, route, second_look_box
 from pawdive.core.state import ACTIVE, HALTED, S, IllegalTransition, StateMachine
 from pawdive.core.verify import Expect, verify
 from pawdive.core.world import Observer, Perception, WindowPin, WorldState
@@ -691,13 +691,11 @@ class Controller:
         thing. the zoomed answer wins; if it's unusable the first one stands. same instruction, same frame."""
         cfg, f = self.cfg, world.frame
         W, H = f.region.width, f.region.height
-        cw, ch = max(96, int(W * cfg.model.second_look_frac)), max(96, int(H * cfg.model.second_look_frac))
-        if cw >= W and ch >= H:
-            return reply
-        cw, ch = min(cw, W), min(ch, H)
         px, py = reply.point[0] * W, reply.point[1] * H
-        x0 = int(min(max(px - cw / 2, 0), W - cw))
-        y0 = int(min(max(py - ch / 2, 0), H - ch))
+        crop = second_look_box(W, H, px, py, cfg.model.second_look_frac)
+        if crop is None:
+            return reply
+        x0, y0, cw, ch = crop
         png, size = await self._in(self._io_pool, self._encode, world, (x0, y0, cw, ch), cfg.model.look_tokens)
         h.result.inference_calls += 1
         again: ModelReply = await asyncio.wait_for(

@@ -5,7 +5,7 @@ spoken command, looks at **one window you picked**, and acts on it with real mou
 input. A vision model running on your own GPU finds the things accessibility APIs can't name.
 One hotkey stops everything.
 
-**v0.3.0 is still a developer preview.** It is built and measured against a bundled test window
+**v0.3.1 is still a developer preview.** It is built and measured against a bundled test window
 ("the fixture"). Pointing it at real applications is possible but experimental, off by default,
 and not something this release makes any promises about. Read [SECURITY.md](SECURITY.md) first.
 

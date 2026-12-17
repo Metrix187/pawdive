@@ -57,6 +57,18 @@ def test_what_the_words_ask_for(phrase, want):
     assert L.qualifier(phrase) == want
 
 
+@pytest.mark.parametrize("phrase,want", [
+    ("add one more Black beans", {}),
+    ("click the Large text switch", {}),
+    ('remove "Green tea"', {}),
+    ("click the yellow star next to Black beans", {"colour": "yellow"}),
+    ("Yellow star", {"colour": "yellow"}),              # first word of a sentence gets a capital anyway
+    ("CLICK THE YELLOW STAR", {"colour": "yellow"}),
+])
+def test_a_colour_inside_a_name_is_not_a_request(phrase, want):
+    assert L.qualifier(phrase) == want
+
+
 @pytest.mark.parametrize("rgb,name,yes", [
     ((255, 209, 102), "yellow", True), ((255, 209, 102), "blue", False), ((239, 71, 111), "red", True), ((230, 57, 70), "red", True),
     ((47, 111, 237), "blue", True), ((42, 157, 79), "green", True), ((6, 214, 160), "green", True), ((58, 134, 255), "red", False),

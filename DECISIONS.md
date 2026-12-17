@@ -330,3 +330,31 @@ Nothing broke mechanically on our side and nothing was fixed or re-run. Three th
 
 Also for the record: 14 instructions named something the gate would have wanted a confirmation for. Dexter-1 pressed on 1,186 items, timed out on 67, and 513 presses landed outside the box. Item for item: both right 616, only PawDive 487, only Dexter-1 57, neither 112.
 
+## D44. The second look cut rows in half on tall windows
+D43 left a lead: on phone screenshots the second look turned 46 right answers wrong and fixed 5. The crop was half the width and half the height. In a narrow list that leaves the labels on one side of the cut and the buttons on the other, so the model is asked for "the switch for Roaming" and shown a column of switches with no names.
+
+ScreenSpot items weren't looked at to work this out (D43's rule). `scripts/experiments/tall_second_look.py` draws its own screens: settings, notes, contacts, a basket. Each rule was committed before its run. Synthetic pictures, answers from the real model, hits out of n:
+
+| set | shapes | one look, no crop | 0.3.0's crop | wide (full width, half height) | strip (full width, 0.6 of the width tall) |
+|---|---|---|---|---|---|
+| pick | phone | 300/300 | 130/300 | 300/300 | 300/300 |
+| check | phone, all new | 296/300 | 115/300 | 296/300 | 296/300 |
+| snap | half and third of a screen | 236/236 | 122/236 | 235/236 | 236/236 |
+| snap2 | same, all new | 236/236 | 108/236 | 236/236 | 236/236 |
+
+- `wide` won pick (a three-way tie, settled by "smallest change") and passed check. That was going to be the fix for every window taller than wide.
+- Then it occurred to me that tall windows on Windows are mostly windows snapped to half the screen, so snap asked again at those shapes. The bar was "no worse than one look" and wide broke one item. By the rule, out. One item is noise, but bending a rule the first time it bites makes the rest of them decoration.
+- strip hadn't broken anything anywhere, but taking it because it won on snap would be picking on the test. So it got snap2: fresh words, themes and sizes, one run, rule first. It passed.
+
+So: a window taller than it is wide gets a full-width strip, 0.6 of its width tall, centred on the first answer. Wide and square windows get exactly the crop they always did, so nothing about the fixture's results should move (all its windows are wider than tall).
+
+What this is and isn't: it stops the second look doing damage. It did not make anything better than one look on these screens, because one look already got nearly all of them. ScreenSpot was not re-run, so there's no claim about the mobile number there. The drawn screens are tidy and similar to each other, which is why the gaps look so stark. Real tall windows are messier.
+
+The blind set gets run again as part of this release. It isn't blind any more, its results have been seen, so a second run only says nothing broke. The report says so too.
+
+## D45. "Black beans" is a name, not a colour
+Before freezing D44, every fourth item of check and snap2 went through the real planning code (`tall_second_look.py real`, 134 items) instead of the experiment's own cropping. 132 hit. One miss was the model's own first answer. The other was ours: "add one more Black beans" set off the adjective check (D38), which went looking for a *black* plus and moved a right answer onto the wrong button. 0.3.0 does this too.
+
+Now a capitalised word past the start of the phrase is taken as part of a name and can't be an adjective. A phrase in all caps still counts as ordinary words. Same 134 items afterwards: 133, the leftover being the model's. That's the set the bug was found on, so it shows the fix works, not how often this happens.
+
+Still open: "black beans" typed in lower case, or spoken, looks exactly like an adjective and can still go wrong. And "the Yellow star" with a capital now skips the check and gets the model's plain answer. Skipping a check seemed the better way to be wrong than moving a good click.
