@@ -1,0 +1,153 @@
+{
+ "what": "real public sites in a throwaway chrome profile. synthetic ElevenLabs voices played by a second chrome window, tapped digitally, no microphone. checked by asking chrome, not pawdive",
+ "day": "2026-12-17",
+ "right": 3,
+ "tasks": 5,
+ "rows": [
+  {
+   "id": "web-last-02",
+   "voice": "Chris",
+   "url": "https://www.sqlite.org/index.html",
+   "said": "Open the documentation page.",
+   "heard": "open the documentation page",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 240,
+   "ms_total": 710,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.sqlite.org/index.html",
+   "to": "https://www.sqlite.org/docs.html",
+   "seq": [
+    4,
+    20
+   ]
+  },
+  {
+   "id": "web-last-07",
+   "voice": "Chris",
+   "url": "https://en.wiktionary.org/wiki/dog",
+   "said": "Can you click on main page?",
+   "heard": "can you click on Main Page",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "denied",
+   "detail": "another_window_is_on_top_there",
+   "ms_to_first_action": null,
+   "ms_total": 2346,
+   "model_calls": 1,
+   "steps": [
+    [
+     "click",
+     "visual",
+     "click",
+     "another_window_is_on_top_there",
+     ""
+    ]
+   ],
+   "from": "https://en.wiktionary.org/wiki/dog",
+   "to": "https://en.wiktionary.org/wiki/dog",
+   "seq": [
+    20,
+    32
+   ]
+  },
+  {
+   "id": "web-last-09",
+   "voice": "Daniel (UK)",
+   "url": "https://www.scrapethissite.com/pages/",
+   "said": "Open countries of the world.",
+   "heard": "open Countries of the World",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 619,
+   "ms_total": 849,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "text",
+     "read its label off the screen",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.scrapethissite.com/pages/",
+   "to": "https://www.scrapethissite.com/pages/simple/",
+   "seq": [
+    32,
+    51
+   ]
+  },
+  {
+   "id": "web-last-15",
+   "voice": "Harry",
+   "url": "https://todomvc.com/",
+   "said": "Click on React.",
+   "heard": "click on React",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "asked",
+   "detail": "2 controls match \u201cReact\u201d",
+   "ms_to_first_action": null,
+   "ms_total": 389,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "ask",
+     "2 controls match \u201cReact\u201d",
+     "",
+     ""
+    ]
+   ],
+   "from": "https://todomvc.com/",
+   "to": "https://todomvc.com/",
+   "seq": [
+    51,
+    60
+   ]
+  },
+  {
+   "id": "web-last-19",
+   "voice": "Daniel (UK)",
+   "url": "https://www.gnu.org/",
+   "said": "Open the philosophy page.",
+   "heard": "open the Philosophy page",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 217,
+   "ms_total": 742,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.gnu.org/",
+   "to": "https://www.gnu.org/philosophy/philosophy.html",
+   "seq": [
+    60,
+    76
+   ]
+  }
+ ]
+}

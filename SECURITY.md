@@ -5,7 +5,7 @@ should. This file says what stands between that decision and your desktop, and w
 
 ## Status
 
-v0.3.1 is a developer preview, same as the ones before it. It was built, tested and measured against the bundled fixture
+v0.4.0 is a developer preview, same as the ones before it. It was built, tested and measured against the bundled fixture
 window only. Real-application mode exists, is off by default, takes two separate opt-ins, and
 was **not** security-evaluated. Treat it accordingly.
 
@@ -63,6 +63,17 @@ overlay approval an unidentified click does. And nothing read off the screen is 
 client learns outcomes and reason codes. Stop is the one thing it can do at any time, because a
 stop is always safe. A client is very likely a model that has been reading untrusted text of its
 own, which is why it is given this little.
+
+**In a browser, only the page counts** (D48). Tabs, the address bar and the toolbar are treated as
+window chrome: no clicks, no typing, and no key presses while the address bar has the keyboard.
+Back, forward and refresh can lose what you typed on a page, so they need your own words ("go
+back"), never the model's idea, and only work in a known browser. Scrolling a link into view is an
+action like any other and another agent asking for it needs your OK. Text on a page is as untrusted
+as any other text on screen. None of this has been attacked by anyone but us, and a page can call
+a button whatever it likes: the risky-word list reads names, and names can lie.
+
+**Speech that makes no sense does nothing** (D47). A spoken command the parser can't read is never
+handed to the model to improvise on.
 
 **Dry run and "show me" don't dispatch.** A dry-run task goes through routing, the model and the
 gate, then stops at the point where input would be sent; the session-wide switch can be turned on

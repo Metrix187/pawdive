@@ -2,7 +2,9 @@
 """spoken commands on real websites, in a real chrome.
 
     web_spoken.py make dev|fresh
-    web_spoken.py run dev|fresh [tag] [--only N,N] [--typed]
+    web_spoken.py run dev|fresh|last [tag] [--only N,N] [--typed | --bot [--mic]]
+
+--bot has a second chrome window say the commands (see bot.py) instead of feeding the clips in as files.
 
 voice clip -> the app's own speech pipeline -> controller -> real mouse and keyboard on a real page. then chrome itself is
 asked what happened, over its debugging port, which pawdive knows nothing about.
@@ -117,20 +119,20 @@ def tasks(family: str) -> list[dict]:
 class Devtools:
     """just enough of the debugging protocol to ask a page a question. a raw socket, so nothing new to install."""
 
-    def __init__(self):
+    def __init__(self, port: int = PORT):
         for _ in range(60):
             try:
-                tabs = json.load(urllib.request.urlopen(f"http://127.0.0.1:{PORT}/json/list", timeout=2))
+                tabs = json.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/json/list", timeout=2))
                 page = next(t for t in tabs if t["type"] == "page")
                 break
             except Exception:
                 time.sleep(0.25)
         else:
             raise RuntimeError("chrome's debugging port never came up")
-        self.n, path = 0, page["webSocketDebuggerUrl"].split(f":{PORT}", 1)[1]
-        self.s = socket.create_connection(("127.0.0.1", PORT), timeout=20)
+        self.n, path = 0, page["webSocketDebuggerUrl"].split(f":{port}", 1)[1]
+        self.s = socket.create_connection(("127.0.0.1", port), timeout=20)
         key = base64.b64encode(os.urandom(16)).decode()
-        self.s.sendall((f"GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{PORT}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+        self.s.sendall((f"GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
                         f"Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n").encode())
         head = b""
         while b"\r\n\r\n" not in head:
@@ -203,7 +205,7 @@ def app_cfg():
     return cfg.model_copy(update={"session": cfg.session.model_copy(update={"fixture_only": False})})
 
 
-def run(family: str, tag: str, only: set[int] | None, typed: bool) -> None:
+def run(family: str, tag: str, only: set[int] | None, typed: bool, speak: bool = False, mic: bool = False) -> None:
     from pawdive.core.controller import Controller
     from pawdive.core.log import EventLog
     from pawdive.core.state import HALTED
@@ -215,6 +217,10 @@ def run(family: str, tag: str, only: set[int] | None, typed: bool) -> None:
     from pawdive.voice.pipeline import VoicePipeline
     W.enable_dpi_awareness()
     cfg = app_cfg()
+    bot = None
+    if speak:
+        from scripts.experiments.bot import Bot
+        bot = Bot()
     chrome = start_chrome()
     dt = Devtools()
     hwnd = find_window(chrome.pid)
@@ -239,9 +245,11 @@ def run(family: str, tag: str, only: set[int] | None, typed: bool) -> None:
             if typed:
                 res, heard = ctl.submit(t["said"]).wait(60), t["said"]
             else:
-                holder["src"] = WavSource(WAV / f"{t['id']}.wav")
+                holder["src"] = bot.source(mic, cfg.voice.device or None) if bot else WavSource(WAV / f"{t['id']}.wav")
                 pipe.last_handle = None
                 pipe.start_listening()
+                if bot:
+                    bot.say(WAV / f"{t['id']}.wav", t["said"], t["voice"])
                 end = time.monotonic() + 15
                 while time.monotonic() < end and (len(pipe.finals) == n or pipe.last_handle is None):
                     time.sleep(0.01)
@@ -264,6 +272,8 @@ def run(family: str, tag: str, only: set[int] | None, typed: bool) -> None:
         pipe.close()
         ctl.shutdown()
         log.close()
+        if bot:
+            bot.close()
         try:
             dt.call("Browser.close")
         except Exception:
@@ -271,7 +281,7 @@ def run(family: str, tag: str, only: set[int] | None, typed: bool) -> None:
     right = sum(r["ok"] for r in rows)
     print(f"\n{family} [{tag}]: {right}/{len(rows)} really happened. said success but wasn't: {sum(r['status'] == 'success' and not r['ok'] for r in rows)}")
     (OUT / f"web_{family}_{tag}.json").write_text(json.dumps({
-        "what": "real public sites in a throwaway chrome profile. " + ("typed" if typed else "synthetic ElevenLabs voices fed in as wavs, no microphone")
+        "what": "real public sites in a throwaway chrome profile. " + ("typed" if typed else f"synthetic ElevenLabs voices played by a second chrome window, {'through the speakers into the real microphone' if mic else 'tapped digitally, no microphone'}" if bot else "synthetic ElevenLabs voices fed in as wavs, no microphone")
                 + ". checked by asking chrome, not pawdive", "day": time.strftime("%Y-%m-%d"), "right": right, "tasks": len(rows), "rows": rows}, indent=1), encoding="utf-8")
 
 
@@ -302,4 +312,4 @@ if __name__ == "__main__":
         m = re.search(r"--only[ =]([\d,]+)", " ".join(sys.argv))
         if m:
             a = [x for x in a if x != m[1]]
-        run(a[1], a[2] if len(a) > 2 else "now", {int(x) for x in m[1].split(",")} if m else None, "--typed" in sys.argv)
+        run(a[1], a[2] if len(a) > 2 else "now", {int(x) for x in m[1].split(",")} if m else None, "--typed" in sys.argv, "--bot" in sys.argv, "--mic" in sys.argv)

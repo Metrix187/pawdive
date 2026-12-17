@@ -1,0 +1,2801 @@
+{
+ "what": "synthetic ElevenLabs voices, wav straight into the recogniser. no microphone, no human",
+ "asr": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder) for captions, parakeet-tdt-0.6b-v2 (int8) for finals",
+ "tts": "eleven_multilingual_v2",
+ "right": 127,
+ "clips": 128,
+ "rows": [
+  {
+   "id": "fresh-00-laura",
+   "voice": "Laura",
+   "said": "Press cancel.",
+   "heard": "press cancel",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-00-liam",
+   "voice": "Liam",
+   "said": "Press cancel.",
+   "heard": "press cancel",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-00-will",
+   "voice": "Will",
+   "said": "Press cancel.",
+   "heard": "press cancel",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-00-eric",
+   "voice": "Eric",
+   "said": "Press cancel.",
+   "heard": "press cancel",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-01-george",
+   "voice": "George (UK)",
+   "said": "Hey, could you click apply?",
+   "heard": "hey, could you click apply",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-01-matilda",
+   "voice": "Matilda",
+   "said": "Hey, could you click apply?",
+   "heard": "hey, could you click apply",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-01-lily",
+   "voice": "Lily (UK)",
+   "said": "Hey, could you click apply?",
+   "heard": "hey could you click apply",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-01-brian",
+   "voice": "Brian",
+   "said": "Hey, could you click apply?",
+   "heard": "hey, could you click apply",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-02-liam",
+   "voice": "Liam",
+   "said": "Please turn notifications on.",
+   "heard": "please turn notifications on",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-02-will",
+   "voice": "Will",
+   "said": "Please turn notifications on.",
+   "heard": "please turn notifications on",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-02-eric",
+   "voice": "Eric",
+   "said": "Please turn notifications on.",
+   "heard": "please turn notifications on",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-02-laura",
+   "voice": "Laura",
+   "said": "Please turn notifications on.",
+   "heard": "please turn notifications on",
+   "finals": 2,
+   "got": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-03-matilda",
+   "voice": "Matilda",
+   "said": "Switch auto save off.",
+   "heard": "switch auto-save off",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-03-lily",
+   "voice": "Lily (UK)",
+   "said": "Switch auto save off.",
+   "heard": "switch Auto Save Off",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-03-brian",
+   "voice": "Brian",
+   "said": "Switch auto save off.",
+   "heard": "switch auto-save off",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-03-george",
+   "voice": "George (UK)",
+   "said": "Switch auto save off.",
+   "heard": "switch Auto Save Off",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-04-will",
+   "voice": "Will",
+   "said": "Choose medium.",
+   "heard": "choose Medium",
+   "finals": 1,
+   "got": [
+    [
+     "select",
+     "Medium"
+    ]
+   ],
+   "want": [
+    [
+     "select",
+     "Medium"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-04-eric",
+   "voice": "Eric",
+   "said": "Choose medium.",
+   "heard": "choose Medium",
+   "finals": 1,
+   "got": [
+    [
+     "select",
+     "Medium"
+    ]
+   ],
+   "want": [
+    [
+     "select",
+     "Medium"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-04-laura",
+   "voice": "Laura",
+   "said": "Choose medium.",
+   "heard": "choose Medium",
+   "finals": 1,
+   "got": [
+    [
+     "select",
+     "Medium"
+    ]
+   ],
+   "want": [
+    [
+     "select",
+     "Medium"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-04-liam",
+   "voice": "Liam",
+   "said": "Choose medium.",
+   "heard": "choose Medium",
+   "finals": 1,
+   "got": [
+    [
+     "select",
+     "Medium"
+    ]
+   ],
+   "want": [
+    [
+     "select",
+     "Medium"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-05-lily",
+   "voice": "Lily (UK)",
+   "said": "Type see you tomorrow in the note box.",
+   "heard": "type see you tomorrow in the notebox",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Note",
+     "see you tomorrow"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Note",
+     "see you tomorrow"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-05-brian",
+   "voice": "Brian",
+   "said": "Type see you tomorrow in the note box.",
+   "heard": "type See you tomorrow in the notebox",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Note",
+     "see you tomorrow"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Note",
+     "see you tomorrow"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-05-george",
+   "voice": "George (UK)",
+   "said": "Type see you tomorrow in the note box.",
+   "heard": "type see you tomorrow in the notebox",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Note",
+     "see you tomorrow"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Note",
+     "see you tomorrow"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-05-matilda",
+   "voice": "Matilda",
+   "said": "Type see you tomorrow in the note box.",
+   "heard": "type see you tomorrow in the notebox",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Note",
+     "see you tomorrow"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Note",
+     "see you tomorrow"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-06-eric",
+   "voice": "Eric",
+   "said": "Click on the heart icon.",
+   "heard": "click on the heart icon",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "heart"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "heart"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-06-laura",
+   "voice": "Laura",
+   "said": "Click on the heart icon.",
+   "heard": "click on the heart icon",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "heart"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "heart"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-06-liam",
+   "voice": "Liam",
+   "said": "Click on the heart icon.",
+   "heard": "click on the heart icon",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "heart"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "heart"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-06-will",
+   "voice": "Will",
+   "said": "Click on the heart icon.",
+   "heard": "click on the heart icon",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "heart"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "heart"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-07-brian",
+   "voice": "Brian",
+   "said": "Click show dialog.",
+   "heard": "click Show Dialog",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Show dialog"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Show dialog"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-07-george",
+   "voice": "George (UK)",
+   "said": "Click show dialog.",
+   "heard": "click Show Dialog",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Show dialog"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Show dialog"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-07-matilda",
+   "voice": "Matilda",
+   "said": "Click show dialog.",
+   "heard": "click Show Dialog",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Show dialog"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Show dialog"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-07-lily",
+   "voice": "Lily (UK)",
+   "said": "Click show dialog.",
+   "heard": "click Show Dialog",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Show dialog"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Show dialog"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-08-laura",
+   "voice": "Laura",
+   "said": "Go to the tools menu and click run check.",
+   "heard": "go to the Tools menu and click Run Check",
+   "finals": 1,
+   "got": [
+    [
+     "menu",
+     "Run check",
+     "Tools"
+    ]
+   ],
+   "want": [
+    [
+     "menu",
+     "Run check",
+     "Tools"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-08-liam",
+   "voice": "Liam",
+   "said": "Go to the tools menu and click run check.",
+   "heard": "go to the Tools menu and click Run Check",
+   "finals": 1,
+   "got": [
+    [
+     "menu",
+     "Run check",
+     "Tools"
+    ]
+   ],
+   "want": [
+    [
+     "menu",
+     "Run check",
+     "Tools"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-08-will",
+   "voice": "Will",
+   "said": "Go to the tools menu and click run check.",
+   "heard": "go to the Tools menu and click Run Check",
+   "finals": 1,
+   "got": [
+    [
+     "menu",
+     "Run check",
+     "Tools"
+    ]
+   ],
+   "want": [
+    [
+     "menu",
+     "Run check",
+     "Tools"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-08-eric",
+   "voice": "Eric",
+   "said": "Go to the tools menu and click run check.",
+   "heard": "go to the Tools menu and click Run Check",
+   "finals": 1,
+   "got": [
+    [
+     "menu",
+     "Run check",
+     "Tools"
+    ]
+   ],
+   "want": [
+    [
+     "menu",
+     "Run check",
+     "Tools"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-09-george",
+   "voice": "George (UK)",
+   "said": "Scroll down some more.",
+   "heard": "scroll down some more",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-09-matilda",
+   "voice": "Matilda",
+   "said": "Scroll down some more.",
+   "heard": "scroll down some more",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-09-lily",
+   "voice": "Lily (UK)",
+   "said": "Scroll down some more.",
+   "heard": "scroll down some more",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-09-brian",
+   "voice": "Brian",
+   "said": "Scroll down some more.",
+   "heard": "scroll down some more",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-10-liam",
+   "voice": "Liam",
+   "said": "Select low and then press finish.",
+   "heard": "select Low and then press Finish",
+   "finals": 1,
+   "got": [
+    [
+     "select",
+     "Low"
+    ],
+    [
+     "click",
+     "Finish"
+    ]
+   ],
+   "want": [
+    [
+     "select",
+     "Low"
+    ],
+    [
+     "click",
+     "Finish"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-10-will",
+   "voice": "Will",
+   "said": "Select low and then press finish.",
+   "heard": "select Low and then press Finish",
+   "finals": 1,
+   "got": [
+    [
+     "select",
+     "Low"
+    ],
+    [
+     "click",
+     "Finish"
+    ]
+   ],
+   "want": [
+    [
+     "select",
+     "Low"
+    ],
+    [
+     "click",
+     "Finish"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-10-eric",
+   "voice": "Eric",
+   "said": "Select low and then press finish.",
+   "heard": "select Low and then press Finish",
+   "finals": 1,
+   "got": [
+    [
+     "select",
+     "Low"
+    ],
+    [
+     "click",
+     "Finish"
+    ]
+   ],
+   "want": [
+    [
+     "select",
+     "Low"
+    ],
+    [
+     "click",
+     "Finish"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-10-laura",
+   "voice": "Laura",
+   "said": "Select low and then press finish.",
+   "heard": "select Low and then press Finish",
+   "finals": 1,
+   "got": [
+    [
+     "select",
+     "Low"
+    ],
+    [
+     "click",
+     "Finish"
+    ]
+   ],
+   "want": [
+    [
+     "select",
+     "Low"
+    ],
+    [
+     "click",
+     "Finish"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-11-matilda",
+   "voice": "Matilda",
+   "said": "Where is the apply button?",
+   "heard": "where is the apply button",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-11-lily",
+   "voice": "Lily (UK)",
+   "said": "Where is the apply button?",
+   "heard": "where is the apply button",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-11-brian",
+   "voice": "Brian",
+   "said": "Where is the apply button?",
+   "heard": "where is the apply button",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-11-george",
+   "voice": "George (UK)",
+   "said": "Where is the apply button?",
+   "heard": "where is the apply button",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-12-will",
+   "voice": "Will",
+   "said": "Uh, click save a copy.",
+   "heard": "uh click save a copy",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Save a copy"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Save a copy"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-12-eric",
+   "voice": "Eric",
+   "said": "Uh, click save a copy.",
+   "heard": "uh click save a copy",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Save a copy"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Save a copy"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-12-laura",
+   "voice": "Laura",
+   "said": "Uh, click save a copy.",
+   "heard": "uh click save a copy",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Save a copy"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Save a copy"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-12-liam",
+   "voice": "Liam",
+   "said": "Uh, click save a copy.",
+   "heard": "a click save a copy",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Save a copy"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Save a copy"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-13-lily",
+   "voice": "Lily (UK)",
+   "said": "Double click the folder.",
+   "heard": "double-click the folder",
+   "finals": 1,
+   "got": [
+    [
+     "double_click",
+     "folder"
+    ]
+   ],
+   "want": [
+    [
+     "double_click",
+     "folder"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-13-brian",
+   "voice": "Brian",
+   "said": "Double click the folder.",
+   "heard": "double-click the folder",
+   "finals": 1,
+   "got": [
+    [
+     "double_click",
+     "folder"
+    ]
+   ],
+   "want": [
+    [
+     "double_click",
+     "folder"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-13-george",
+   "voice": "George (UK)",
+   "said": "Double click the folder.",
+   "heard": "double-click the folder",
+   "finals": 1,
+   "got": [
+    [
+     "double_click",
+     "folder"
+    ]
+   ],
+   "want": [
+    [
+     "double_click",
+     "folder"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-13-matilda",
+   "voice": "Matilda",
+   "said": "Double click the folder.",
+   "heard": "double-click the folder",
+   "finals": 1,
+   "got": [
+    [
+     "double_click",
+     "folder"
+    ]
+   ],
+   "want": [
+    [
+     "double_click",
+     "folder"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-14-eric",
+   "voice": "Eric",
+   "said": "I'd like you to click the green circle.",
+   "heard": "i'd like you to click the green circle",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "green circle"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "green circle"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-14-laura",
+   "voice": "Laura",
+   "said": "I'd like you to click the green circle.",
+   "heard": "i'd like you to click the green circle",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "green circle"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "green circle"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-14-liam",
+   "voice": "Liam",
+   "said": "I'd like you to click the green circle.",
+   "heard": "i'd like you to click the green circle",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "green circle"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "green circle"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-14-will",
+   "voice": "Will",
+   "said": "I'd like you to click the green circle.",
+   "heard": "i'd like you to click the green circle",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "green circle"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "green circle"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-15-brian",
+   "voice": "Brian",
+   "said": "Scroll up.",
+   "heard": "scroll up",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-15-george",
+   "voice": "George (UK)",
+   "said": "Scroll up.",
+   "heard": "scroll up",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-15-matilda",
+   "voice": "Matilda",
+   "said": "Scroll up.",
+   "heard": "scroll up",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-15-lily",
+   "voice": "Lily (UK)",
+   "said": "Scroll up.",
+   "heard": "scroll up",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-16-laura",
+   "voice": "Laura",
+   "said": "Go back to the top.",
+   "heard": "go back to the top",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-16-liam",
+   "voice": "Liam",
+   "said": "Go back to the top.",
+   "heard": "go back to the top",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-16-will",
+   "voice": "Will",
+   "said": "Go back to the top.",
+   "heard": "go back to the top",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-16-eric",
+   "voice": "Eric",
+   "said": "Go back to the top.",
+   "heard": "go back to the top",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-17-george",
+   "voice": "George (UK)",
+   "said": "Scroll all the way down.",
+   "heard": "scroll all the way down",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-17-matilda",
+   "voice": "Matilda",
+   "said": "Scroll all the way down.",
+   "heard": "scroll all the way down",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-17-lily",
+   "voice": "Lily (UK)",
+   "said": "Scroll all the way down.",
+   "heard": "scroll all the way down",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-17-brian",
+   "voice": "Brian",
+   "said": "Scroll all the way down.",
+   "heard": "scroll all the way down",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-18-liam",
+   "voice": "Liam",
+   "said": "Go back a page.",
+   "heard": "go back a page",
+   "finals": 1,
+   "got": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "want": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-18-will",
+   "voice": "Will",
+   "said": "Go back a page.",
+   "heard": "go back a page",
+   "finals": 1,
+   "got": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "want": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-18-eric",
+   "voice": "Eric",
+   "said": "Go back a page.",
+   "heard": "go back a page",
+   "finals": 1,
+   "got": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "want": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-18-laura",
+   "voice": "Laura",
+   "said": "Go back a page.",
+   "heard": "go back a page",
+   "finals": 1,
+   "got": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "want": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-19-matilda",
+   "voice": "Matilda",
+   "said": "Look up giant pandas.",
+   "heard": "look up giant pandas",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "giant pandas"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "giant pandas"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-19-lily",
+   "voice": "Lily (UK)",
+   "said": "Look up giant pandas.",
+   "heard": "look up giant pandas",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "giant pandas"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "giant pandas"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-19-brian",
+   "voice": "Brian",
+   "said": "Look up giant pandas.",
+   "heard": "look up giant pandas",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "giant pandas"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "giant pandas"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-19-george",
+   "voice": "George (UK)",
+   "said": "Look up giant pandas.",
+   "heard": "look up giant pandas",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "giant pandas"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "giant pandas"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-20-will",
+   "voice": "Will",
+   "said": "Type Mount Everest into the search bar then hit enter.",
+   "heard": "type Mount Everest into the search bar then hit enter",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Search Wikipedia",
+     "mount everest"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Search Wikipedia",
+     "mount everest"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-20-eric",
+   "voice": "Eric",
+   "said": "Type Mount Everest into the search bar then hit enter.",
+   "heard": "type Mount Everest into the search bar then hit enter",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Search Wikipedia",
+     "mount everest"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Search Wikipedia",
+     "mount everest"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-20-laura",
+   "voice": "Laura",
+   "said": "Type Mount Everest into the search bar then hit enter.",
+   "heard": "type Mount Everest into the search bar then hit enter",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Search Wikipedia",
+     "mount everest"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Search Wikipedia",
+     "mount everest"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-20-liam",
+   "voice": "Liam",
+   "said": "Type Mount Everest into the search bar then hit enter.",
+   "heard": "type Mount Everest into the search bar then hit enter",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Search Wikipedia",
+     "mount everest"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Search Wikipedia",
+     "mount everest"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-21-lily",
+   "voice": "Lily (UK)",
+   "said": "Click main page.",
+   "heard": "click Man Page",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Main page"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Main page"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-21-brian",
+   "voice": "Brian",
+   "said": "Click main page.",
+   "heard": "clickman page",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Main page"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Main page"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-21-george",
+   "voice": "George (UK)",
+   "said": "Click main page.",
+   "heard": "click My Page",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "my page"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Main page"
+    ]
+   ],
+   "ok": false,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-21-matilda",
+   "voice": "Matilda",
+   "said": "Click main page.",
+   "heard": "clickman page",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Main page"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Main page"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-22-eric",
+   "voice": "Eric",
+   "said": "Open recent changes.",
+   "heard": "open recent changes",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Recent changes"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Recent changes"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-22-laura",
+   "voice": "Laura",
+   "said": "Open recent changes.",
+   "heard": "open recent changes",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Recent changes"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Recent changes"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-22-liam",
+   "voice": "Liam",
+   "said": "Open recent changes.",
+   "heard": "open recent changes",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Recent changes"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Recent changes"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-22-will",
+   "voice": "Will",
+   "said": "Open recent changes.",
+   "heard": "open recent changes",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Recent changes"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Recent changes"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-23-brian",
+   "voice": "Brian",
+   "said": "Go to the community portal.",
+   "heard": "go to the community portal",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Community portal"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Community portal"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-23-george",
+   "voice": "George (UK)",
+   "said": "Go to the community portal.",
+   "heard": "go to the community portal",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Community portal"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Community portal"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-23-matilda",
+   "voice": "Matilda",
+   "said": "Go to the community portal.",
+   "heard": "go to the community portal",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Community portal"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Community portal"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-23-lily",
+   "voice": "Lily (UK)",
+   "said": "Go to the community portal.",
+   "heard": "go to the community portal",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Community portal"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Community portal"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-24-laura",
+   "voice": "Laura",
+   "said": "Click on privacy policy.",
+   "heard": "click on Privacy Policy",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Privacy policy"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Privacy policy"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-24-liam",
+   "voice": "Liam",
+   "said": "Click on privacy policy.",
+   "heard": "click on Privacy Policy",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Privacy policy"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Privacy policy"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-24-will",
+   "voice": "Will",
+   "said": "Click on privacy policy.",
+   "heard": "click on Privacy Policy",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Privacy policy"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Privacy policy"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-24-eric",
+   "voice": "Eric",
+   "said": "Click on privacy policy.",
+   "heard": "click on Privacy Policy",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Privacy policy"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Privacy policy"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-25-george",
+   "voice": "George (UK)",
+   "said": "Show me where the help link is.",
+   "heard": "show me where the help link is",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Help"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Help"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-25-matilda",
+   "voice": "Matilda",
+   "said": "Show me where the help link is.",
+   "heard": "show me where the help link is",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Help"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Help"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-25-lily",
+   "voice": "Lily (UK)",
+   "said": "Show me where the help link is.",
+   "heard": "show me where the help link is",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Help"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Help"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-25-brian",
+   "voice": "Brian",
+   "said": "Show me where the help link is.",
+   "heard": "show me where the help link is",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Help"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Help"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-26-liam",
+   "voice": "Liam",
+   "said": "Hit enter.",
+   "heard": "hit enter",
+   "finals": 1,
+   "got": [
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "want": [
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-26-will",
+   "voice": "Will",
+   "said": "Hit enter.",
+   "heard": "hit enter",
+   "finals": 1,
+   "got": [
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "want": [
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-26-eric",
+   "voice": "Eric",
+   "said": "Hit enter.",
+   "heard": "hit enter",
+   "finals": 1,
+   "got": [
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "want": [
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-26-laura",
+   "voice": "Laura",
+   "said": "Hit enter.",
+   "heard": "hit enter",
+   "finals": 2,
+   "got": [
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "want": [
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-27-matilda",
+   "voice": "Matilda",
+   "said": "Click the edit link.",
+   "heard": "click the Edit link",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Edit"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Edit"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-27-lily",
+   "voice": "Lily (UK)",
+   "said": "Click the edit link.",
+   "heard": "click the Edit link",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Edit"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Edit"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-27-brian",
+   "voice": "Brian",
+   "said": "Click the edit link.",
+   "heard": "click the edit link",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Edit"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Edit"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-27-george",
+   "voice": "George (UK)",
+   "said": "Click the edit link.",
+   "heard": "click the edit link",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Edit"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Edit"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-28-will",
+   "voice": "Will",
+   "said": "All right, click on next page.",
+   "heard": "alright, click on Next Page",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Next page"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Next page"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-28-eric",
+   "voice": "Eric",
+   "said": "All right, click on next page.",
+   "heard": "alright, click on next page",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Next page"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Next page"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-28-laura",
+   "voice": "Laura",
+   "said": "All right, click on next page.",
+   "heard": "alright, click on next page",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Next page"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Next page"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-28-liam",
+   "voice": "Liam",
+   "said": "All right, click on next page.",
+   "heard": "alright, click on Next Page",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Next page"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Next page"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-29-lily",
+   "voice": "Lily (UK)",
+   "said": "Can you scroll down a bit for me?",
+   "heard": "can you scroll down a bit for me",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-29-brian",
+   "voice": "Brian",
+   "said": "Can you scroll down a bit for me?",
+   "heard": "can you scroll down a bit for me",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-29-george",
+   "voice": "George (UK)",
+   "said": "Can you scroll down a bit for me?",
+   "heard": "can you scroll down a bit for me",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-29-matilda",
+   "voice": "Matilda",
+   "said": "Can you scroll down a bit for me?",
+   "heard": "can you scroll down a bit for me",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-30-eric",
+   "voice": "Eric",
+   "said": "Search for how volcanoes work.",
+   "heard": "search for how volcanoes work",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "how volcanoes work"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "how volcanoes work"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-30-laura",
+   "voice": "Laura",
+   "said": "Search for how volcanoes work.",
+   "heard": "search for how volcanoes work",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "how volcanoes work"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "how volcanoes work"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-30-liam",
+   "voice": "Liam",
+   "said": "Search for how volcanoes work.",
+   "heard": "search for how volcanoes work",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "how volcanoes work"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "how volcanoes work"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-30-will",
+   "voice": "Will",
+   "said": "Search for how volcanoes work.",
+   "heard": "search for how volcanoes work",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "how volcanoes work"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "how volcanoes work"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-31-brian",
+   "voice": "Brian",
+   "said": "Refresh the page.",
+   "heard": "refresh the page",
+   "finals": 1,
+   "got": [
+    [
+     "nav",
+     "refresh"
+    ]
+   ],
+   "want": [
+    [
+     "nav",
+     "refresh"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-31-george",
+   "voice": "George (UK)",
+   "said": "Refresh the page.",
+   "heard": "refresh the page",
+   "finals": 1,
+   "got": [
+    [
+     "nav",
+     "refresh"
+    ]
+   ],
+   "want": [
+    [
+     "nav",
+     "refresh"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-31-matilda",
+   "voice": "Matilda",
+   "said": "Refresh the page.",
+   "heard": "refresh the page",
+   "finals": 1,
+   "got": [
+    [
+     "nav",
+     "refresh"
+    ]
+   ],
+   "want": [
+    [
+     "nav",
+     "refresh"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "fresh-31-lily",
+   "voice": "Lily (UK)",
+   "said": "Refresh the page.",
+   "heard": "refresh the page",
+   "finals": 1,
+   "got": [
+    [
+     "nav",
+     "refresh"
+    ]
+   ],
+   "want": [
+    [
+     "nav",
+     "refresh"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  }
+ ]
+}

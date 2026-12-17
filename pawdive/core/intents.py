@@ -77,8 +77,8 @@ def _menu_c(m, raw):
     return Step("menu", target=_tidy_target(m["item"]), menu=m["menu"].strip(), raw=raw)
 
 
-@_rule(r"^(?:type|enter|write|input)\s+(?P<text>.+?)\s+(?:in\s?to|in|inside)\s+(?:the\s+)?(?P<target>.+)$")
-def _type(m, raw):
+@_rule(r"^(?:type|enter|write|input)\s+(?P<text>.+)\s+(?:in\s?to|in|inside)\s+(?:the\s+)?(?P<target>.+)$")
+def _type(m, raw):      # the *last* "in" is the one that names the field. "back in five minutes in the note field"
     return Step("type", target=_tidy_target(m["target"]), text=_unquote(m["text"]), raw=raw)
 
 

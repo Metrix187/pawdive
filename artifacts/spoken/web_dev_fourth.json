@@ -1,0 +1,686 @@
+{
+ "what": "real public sites in a throwaway chrome profile. synthetic ElevenLabs voices fed in as wavs, no microphone. checked by asking chrome, not pawdive",
+ "day": "2026-12-17",
+ "right": 20,
+ "tasks": 20,
+ "rows": [
+  {
+   "id": "web-dev-00",
+   "voice": "Roger",
+   "url": "https://en.wikipedia.org/wiki/Red_panda",
+   "said": "Scroll down.",
+   "heard": "scroll down",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 749,
+   "ms_total": 1073,
+   "model_calls": 0,
+   "steps": [
+    [
+     "scroll",
+     "fast",
+     "scroll at the scrollable area",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://en.wikipedia.org/wiki/Red_panda",
+   "to": "https://en.wikipedia.org/wiki/Red_panda",
+   "seq": [
+    4,
+    23
+   ]
+  },
+  {
+   "id": "web-dev-01",
+   "voice": "Sarah",
+   "url": "https://en.wikipedia.org/wiki/Red_panda",
+   "said": "Go to the bottom of the page.",
+   "heard": "go to the bottom of the page",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 337,
+   "ms_total": 1667,
+   "model_calls": 0,
+   "steps": [
+    [
+     "jump",
+     "fast",
+     "give the page the keyboard",
+     "ok",
+     "verified"
+    ],
+    [
+     "jump",
+     "fast",
+     "page edge by key",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://en.wikipedia.org/wiki/Red_panda",
+   "to": "https://en.wikipedia.org/wiki/Red_panda",
+   "seq": [
+    23,
+    51
+   ]
+  },
+  {
+   "id": "web-dev-02",
+   "voice": "Charlie (AU)",
+   "url": "https://en.wikipedia.org/wiki/Red_panda#Threats",
+   "said": "Scroll back up to the top.",
+   "heard": "scroll back up to the top",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 407,
+   "ms_total": 734,
+   "model_calls": 0,
+   "steps": [
+    [
+     "jump",
+     "fast",
+     "page edge by key",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://en.wikipedia.org/wiki/Red_panda#Threats",
+   "to": "https://en.wikipedia.org/wiki/Red_panda#Threats",
+   "seq": [
+    51,
+    70
+   ]
+  },
+  {
+   "id": "web-dev-03",
+   "voice": "Alice (UK)",
+   "url": "https://en.wikipedia.org/wiki/Red_panda",
+   "said": "Search for giant pandas.",
+   "heard": "search for giant pandas",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 396,
+   "ms_total": 2463,
+   "model_calls": 0,
+   "steps": [
+    [
+     "search",
+     "fast",
+     "focus the search box",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "type the search",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "search",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://en.wikipedia.org/wiki/Red_panda",
+   "to": "https://en.wikipedia.org/wiki/Giant_pandas",
+   "seq": [
+    70,
+    128
+   ]
+  },
+  {
+   "id": "web-dev-04",
+   "voice": "Callum",
+   "url": "https://en.wikipedia.org/wiki/Red_panda",
+   "said": "Click on view history.",
+   "heard": "click on View History",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 407,
+   "ms_total": 1327,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://en.wikipedia.org/wiki/Red_panda",
+   "to": "https://en.wikipedia.org/w/index.php?title=Red_panda&action=history",
+   "seq": [
+    128,
+    144
+   ]
+  },
+  {
+   "id": "web-dev-05",
+   "voice": "Jessica",
+   "url": "https://en.wikipedia.org/wiki/Red_panda",
+   "said": "Open the talk page.",
+   "heard": "open the talk page",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 377,
+   "ms_total": 1444,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://en.wikipedia.org/wiki/Red_panda",
+   "to": "https://en.wikipedia.org/wiki/Talk:Red_panda",
+   "seq": [
+    144,
+    160
+   ]
+  },
+  {
+   "id": "web-dev-06",
+   "voice": "Bill",
+   "url": "https://en.wikipedia.org/wiki/Red_panda",
+   "said": "Click privacy policy.",
+   "heard": "click Privacy Policy",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 866,
+   "ms_total": 1870,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "it's further down the page",
+     "ok",
+     "verified"
+    ],
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://en.wikipedia.org/wiki/Red_panda",
+   "to": "https://foundation.wikimedia.org/wiki/Policy:Privacy_policy",
+   "seq": [
+    160,
+    185
+   ]
+  },
+  {
+   "id": "web-dev-07",
+   "voice": "River",
+   "url": "https://en.wikipedia.org/wiki/Red_panda",
+   "said": "Click on Himalayas.",
+   "heard": "click on Himalayas",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 928,
+   "ms_total": 2713,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "it's further down the page",
+     "ok",
+     "verified"
+    ],
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://en.wikipedia.org/wiki/Red_panda",
+   "to": "https://en.wikipedia.org/wiki/Himalayas",
+   "seq": [
+    185,
+    210
+   ]
+  },
+  {
+   "id": "web-dev-08",
+   "voice": "Roger",
+   "url": "https://en.wikipedia.org/wiki/Red_panda",
+   "said": "Click talk, then go back.",
+   "heard": "click Talk then go back",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 381,
+   "ms_total": 2983,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ],
+    [
+     "nav",
+     "fast",
+     "browser back",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://en.wikipedia.org/wiki/Red_panda",
+   "to": "https://en.wikipedia.org/wiki/Red_panda",
+   "seq": [
+    210,
+    238
+   ]
+  },
+  {
+   "id": "web-dev-09",
+   "voice": "Sarah",
+   "url": "https://en.wikipedia.org/wiki/Red_panda",
+   "said": "Type snow leopard into the search box.",
+   "heard": "type Snow Leopard into the search box",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 384,
+   "ms_total": 1451,
+   "model_calls": 0,
+   "steps": [
+    [
+     "type",
+     "fast",
+     "focus the field first",
+     "ok",
+     "verified"
+    ],
+    [
+     "type",
+     "fast",
+     "type into focused field",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://en.wikipedia.org/wiki/Red_panda",
+   "to": "https://en.wikipedia.org/wiki/Red_panda",
+   "seq": [
+    238,
+    286
+   ]
+  },
+  {
+   "id": "web-dev-10",
+   "voice": "Charlie (AU)",
+   "url": "https://books.toscrape.com/",
+   "said": "Click on travel.",
+   "heard": "click on Travel",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 229,
+   "ms_total": 560,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://books.toscrape.com/",
+   "to": "https://books.toscrape.com/catalogue/category/books/travel_2/index.html",
+   "seq": [
+    286,
+    302
+   ]
+  },
+  {
+   "id": "web-dev-11",
+   "voice": "Alice (UK)",
+   "url": "https://books.toscrape.com/",
+   "said": "Click next.",
+   "heard": "click Next",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 467,
+   "ms_total": 1267,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "it's further down the page",
+     "ok",
+     "verified"
+    ],
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://books.toscrape.com/",
+   "to": "https://books.toscrape.com/catalogue/page-2.html",
+   "seq": [
+    302,
+    327
+   ]
+  },
+  {
+   "id": "web-dev-12",
+   "voice": "Callum",
+   "url": "https://books.toscrape.com/",
+   "said": "Can you open the mystery section for me?",
+   "heard": "can you open the mystery section for me",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 234,
+   "ms_total": 628,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://books.toscrape.com/",
+   "to": "https://books.toscrape.com/catalogue/category/books/mystery_3/index.html",
+   "seq": [
+    327,
+    343
+   ]
+  },
+  {
+   "id": "web-dev-13",
+   "voice": "Jessica",
+   "url": "https://the-internet.herokuapp.com/checkboxes",
+   "said": "Refresh the page.",
+   "heard": "refresh the page",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 103,
+   "ms_total": 235,
+   "model_calls": 0,
+   "steps": [
+    [
+     "nav",
+     "fast",
+     "browser refresh",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://the-internet.herokuapp.com/checkboxes",
+   "to": "https://the-internet.herokuapp.com/checkboxes",
+   "seq": [
+    343,
+    360
+   ]
+  },
+  {
+   "id": "web-dev-14",
+   "voice": "Bill",
+   "url": "https://the-internet.herokuapp.com/",
+   "said": "Click on checkboxes.",
+   "heard": "click on checkboxes",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 403,
+   "ms_total": 996,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "it's further down the page",
+     "ok",
+     "verified"
+    ],
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://the-internet.herokuapp.com/",
+   "to": "https://the-internet.herokuapp.com/checkboxes",
+   "seq": [
+    360,
+    385
+   ]
+  },
+  {
+   "id": "web-dev-15",
+   "voice": "River",
+   "url": "https://the-internet.herokuapp.com/",
+   "said": "Go to the inputs page, then go back.",
+   "heard": "go to the inputs page, then go back",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 344,
+   "ms_total": 1807,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "it's further down the page",
+     "ok",
+     "verified"
+    ],
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ],
+    [
+     "nav",
+     "fast",
+     "browser back",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://the-internet.herokuapp.com/",
+   "to": "https://the-internet.herokuapp.com/",
+   "seq": [
+    385,
+    422
+   ]
+  },
+  {
+   "id": "web-dev-16",
+   "voice": "Roger",
+   "url": "https://the-internet.herokuapp.com/add_remove_elements/",
+   "said": "Press add element.",
+   "heard": "press Add Element",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 115,
+   "ms_total": 254,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://the-internet.herokuapp.com/add_remove_elements/",
+   "to": "https://the-internet.herokuapp.com/add_remove_elements/",
+   "seq": [
+    422,
+    438
+   ]
+  },
+  {
+   "id": "web-dev-17",
+   "voice": "Sarah",
+   "url": "https://news.ycombinator.com/",
+   "said": "Click on past.",
+   "heard": "click on past",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 545,
+   "ms_total": 817,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://news.ycombinator.com/",
+   "to": "https://news.ycombinator.com/front",
+   "seq": [
+    438,
+    454
+   ]
+  },
+  {
+   "id": "web-dev-18",
+   "voice": "Charlie (AU)",
+   "url": "https://news.ycombinator.com/",
+   "said": "Search for rust compilers.",
+   "heard": "search for Rust compilers",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 795,
+   "ms_total": 2804,
+   "model_calls": 0,
+   "steps": [
+    [
+     "search",
+     "fast",
+     "it's further down the page",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "focus the search box",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "type the search",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "search",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://news.ycombinator.com/",
+   "to": "https://hn.algolia.com/?q=Rust+compilers",
+   "seq": [
+    454,
+    525
+   ]
+  },
+  {
+   "id": "web-dev-19",
+   "voice": "Alice (UK)",
+   "url": "https://news.ycombinator.com/",
+   "said": "Um, can you click on ask?",
+   "heard": "um can you click on ask",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 487,
+   "ms_total": 757,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://news.ycombinator.com/",
+   "to": "https://news.ycombinator.com/ask",
+   "seq": [
+    525,
+    541
+   ]
+  }
+ ]
+}

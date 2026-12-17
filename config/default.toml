@@ -86,7 +86,7 @@ fixture_diagnostics = false    # opt-in: save fixture-only screenshots for bug r
 risky_words = ["delete", "remove", "erase", "format", "send", "submit", "post", "publish", "share", "pay", "buy",
                "purchase", "order", "checkout", "transfer", "install", "uninstall", "sign out", "log out", "logout",
                "sign in", "log in", "login", "execute", "sudo", "admin", "elevate", "reset password", "wipe"]
-sensitive_field_words = ["password", "passcode", "pin", "cvv", "card", "ssn", "secret", "token", "address bar",
+sensitive_field_words = ["password", "passcode", "pin", "cvv", "card", "ssn", "secret", "token", "address bar", "address and search",
                          "url", "command", "terminal", "search or enter address"]
 denied_process_names = ["cmd.exe", "powershell.exe", "pwsh.exe", "windowsterminal.exe", "conhost.exe", "wt.exe",
                         "mmc.exe", "regedit.exe", "taskmgr.exe", "consent.exe", "keepass.exe", "1password.exe",

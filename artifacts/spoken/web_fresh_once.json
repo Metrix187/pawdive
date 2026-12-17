@@ -1,0 +1,636 @@
+{
+ "what": "real public sites in a throwaway chrome profile. synthetic ElevenLabs voices fed in as wavs, no microphone. checked by asking chrome, not pawdive",
+ "day": "2026-12-17",
+ "right": 12,
+ "tasks": 19,
+ "rows": [
+  {
+   "id": "web-fresh-00",
+   "voice": "Laura",
+   "url": "https://www.python.org/",
+   "said": "Click on downloads.",
+   "heard": "click on Downloads",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 290,
+   "ms_total": 1025,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.python.org/",
+   "to": "https://www.python.org/downloads/",
+   "seq": [
+    4,
+    20
+   ]
+  },
+  {
+   "id": "web-fresh-01",
+   "voice": "George (UK)",
+   "url": "https://www.python.org/",
+   "said": "Search for asyncio.",
+   "heard": "search for Asincio",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 332,
+   "ms_total": 1666,
+   "model_calls": 0,
+   "steps": [
+    [
+     "search",
+     "fast",
+     "focus the search box",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "type the search",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "search",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.python.org/",
+   "to": "https://www.python.org/search/?q=Asincio&submit=",
+   "seq": [
+    20,
+    68
+   ]
+  },
+  {
+   "id": "web-fresh-02",
+   "voice": "Liam",
+   "url": "https://www.python.org/about/",
+   "said": "Go to the bottom.",
+   "heard": "go to the bottom",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 194,
+   "ms_total": 454,
+   "model_calls": 0,
+   "steps": [
+    [
+     "jump",
+     "fast",
+     "page edge by key",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.python.org/about/",
+   "to": "https://www.python.org/about/",
+   "seq": [
+    68,
+    87
+   ]
+  },
+  {
+   "id": "web-fresh-03",
+   "voice": "Matilda",
+   "url": "https://docs.python.org/3/",
+   "said": "Open the library reference.",
+   "heard": "open the library reference",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 195,
+   "ms_total": 660,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://docs.python.org/3/",
+   "to": "https://docs.python.org/3/library/index.html",
+   "seq": [
+    87,
+    103
+   ]
+  },
+  {
+   "id": "web-fresh-04",
+   "voice": "Will",
+   "url": "https://docs.python.org/3/library/",
+   "said": "Click on tutorial, please.",
+   "heard": "click on tutorial please",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "unconfirmed",
+   "detail": "done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing",
+   "ms_to_first_action": 3308,
+   "ms_total": 3763,
+   "model_calls": 2,
+   "steps": [
+    [
+     "click",
+     "visual",
+     "click",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://docs.python.org/3/library/",
+   "to": "https://docs.python.org/3/library/intro.html",
+   "seq": [
+    103,
+    125
+   ]
+  },
+  {
+   "id": "web-fresh-05",
+   "voice": "Lily (UK)",
+   "url": "https://xkcd.com/353/",
+   "said": "Click the previous button.",
+   "heard": "click the previous button",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "unconfirmed",
+   "detail": "done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing",
+   "ms_to_first_action": 3177,
+   "ms_total": 3373,
+   "model_calls": 2,
+   "steps": [
+    [
+     "click",
+     "visual",
+     "click",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://xkcd.com/353/",
+   "to": "https://xkcd.com/352/",
+   "seq": [
+    125,
+    147
+   ]
+  },
+  {
+   "id": "web-fresh-06",
+   "voice": "Eric",
+   "url": "https://xkcd.com/353/",
+   "said": "Hit random.",
+   "heard": "hit random",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 192,
+   "ms_total": 524,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://xkcd.com/353/",
+   "to": "https://xkcd.com/716/",
+   "seq": [
+    147,
+    163
+   ]
+  },
+  {
+   "id": "web-fresh-07",
+   "voice": "Brian",
+   "url": "https://xkcd.com/353/",
+   "said": "Open the archive.",
+   "heard": "open the archive",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 182,
+   "ms_total": 440,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://xkcd.com/353/",
+   "to": "https://xkcd.com/archive/",
+   "seq": [
+    163,
+    179
+   ]
+  },
+  {
+   "id": "web-fresh-08",
+   "voice": "Laura",
+   "url": "https://quotes.toscrape.com/",
+   "said": "Scroll down a bit.",
+   "heard": "scroll down a bit",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 200,
+   "ms_total": 455,
+   "model_calls": 0,
+   "steps": [
+    [
+     "scroll",
+     "fast",
+     "scroll at the scrollable area",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://quotes.toscrape.com/",
+   "to": "https://quotes.toscrape.com/",
+   "seq": [
+    179,
+    198
+   ]
+  },
+  {
+   "id": "web-fresh-09",
+   "voice": "George (UK)",
+   "url": "https://quotes.toscrape.com/",
+   "said": "Go to the next page.",
+   "heard": "go to the next page",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 401,
+   "ms_total": 1192,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "it's further down the page",
+     "ok",
+     "verified"
+    ],
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://quotes.toscrape.com/",
+   "to": "https://quotes.toscrape.com/page/2/",
+   "seq": [
+    198,
+    223
+   ]
+  },
+  {
+   "id": "web-fresh-10",
+   "voice": "Liam",
+   "url": "https://quotes.toscrape.com/",
+   "said": "Click on the inspirational tag.",
+   "heard": "click on the inspirational tag",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 394,
+   "ms_total": 852,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://quotes.toscrape.com/",
+   "to": "https://quotes.toscrape.com/tag/inspirational/page/1/",
+   "seq": [
+    223,
+    239
+   ]
+  },
+  {
+   "id": "web-fresh-11",
+   "voice": "Matilda",
+   "url": "https://simple.wikipedia.org/wiki/Cat",
+   "said": "Look up volcanoes.",
+   "heard": "look up volcanoes",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 491,
+   "ms_total": 3009,
+   "model_calls": 0,
+   "steps": [
+    [
+     "search",
+     "fast",
+     "focus the search box",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "type the search",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "search",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://simple.wikipedia.org/wiki/Cat",
+   "to": "https://simple.wikipedia.org/wiki/Volcano",
+   "seq": [
+    239,
+    291
+   ]
+  },
+  {
+   "id": "web-fresh-12",
+   "voice": "Will",
+   "url": "https://simple.wikipedia.org/wiki/Cat",
+   "said": "Could you click on mammal?",
+   "heard": "could you click on Mammal",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 940,
+   "ms_total": 2536,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "it's further down the page",
+     "ok",
+     "verified"
+    ],
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://simple.wikipedia.org/wiki/Cat",
+   "to": "https://books.google.com/books?id=JgAMbNSt8ikC&pg=PA534%E2%80%93535#v=onepage&q&f=false",
+   "seq": [
+    291,
+    316
+   ]
+  },
+  {
+   "id": "web-fresh-13",
+   "voice": "Lily (UK)",
+   "url": "https://simple.wikipedia.org/wiki/Cat",
+   "said": "Click on simple talk, then go back to the top.",
+   "heard": "click on Simple Talk then go back to the top",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "unconfirmed",
+   "detail": "done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing",
+   "ms_to_first_action": 3784,
+   "ms_total": 5315,
+   "model_calls": 2,
+   "steps": [
+    [
+     "click",
+     "visual",
+     "click",
+     "ok",
+     "verified"
+    ],
+    [
+     "jump",
+     "noop",
+     "already there",
+     "",
+     "verified"
+    ]
+   ],
+   "from": "https://simple.wikipedia.org/wiki/Cat",
+   "to": "https://simple.wikipedia.org/wiki/Talk:Cat",
+   "seq": [
+    316,
+    340
+   ]
+  },
+  {
+   "id": "web-fresh-14",
+   "voice": "Eric",
+   "url": "https://www.gutenberg.org/",
+   "said": "Type Frankenstein in the search box and hit enter.",
+   "heard": "type Frankenstein in the search box and hit enter",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 359,
+   "ms_total": 2220,
+   "model_calls": 0,
+   "steps": [
+    [
+     "type",
+     "fast",
+     "focus the field first",
+     "ok",
+     "verified"
+    ],
+    [
+     "type",
+     "fast",
+     "type into focused field",
+     "ok",
+     "verified"
+    ],
+    [
+     "key",
+     "fast",
+     "explicit key",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.gutenberg.org/",
+   "to": "https://www.gutenberg.org/ebooks/search/?query=Frankenstein",
+   "seq": [
+    340,
+    398
+   ]
+  },
+  {
+   "id": "web-fresh-15",
+   "voice": "Brian",
+   "url": "https://www.gutenberg.org/",
+   "said": "Click on about.",
+   "heard": "click on about",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 541,
+   "ms_total": 662,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "text",
+     "read its label off the screen",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.gutenberg.org/",
+   "to": "https://www.gutenberg.org/",
+   "seq": [
+    398,
+    417
+   ]
+  },
+  {
+   "id": "web-fresh-16",
+   "voice": "Laura",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+   "said": "Scroll all the way down.",
+   "heard": "scroll all the way down",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 267,
+   "ms_total": 866,
+   "model_calls": 0,
+   "steps": [
+    [
+     "jump",
+     "fast",
+     "page edge by key",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+   "to": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+   "seq": [
+    417,
+    436
+   ]
+  },
+  {
+   "id": "web-fresh-17",
+   "voice": "George (UK)",
+   "url": "https://crates.io/",
+   "said": "Search for serde.",
+   "heard": "search for Saturday",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 138,
+   "ms_total": 868,
+   "model_calls": 0,
+   "steps": [
+    [
+     "search",
+     "fast",
+     "focus the search box",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "type the search",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "search",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://crates.io/",
+   "to": "https://crates.io/search?q=Saturday",
+   "seq": [
+    436,
+    486
+   ]
+  },
+  {
+   "id": "web-fresh-18",
+   "voice": "Liam",
+   "url": "https://www.w3.org/TR/",
+   "said": "Uh, go back up to the top please.",
+   "heard": "uh, go back up to the top, please",
+   "ok": false,
+   "true_before_starting": true,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": null,
+   "ms_total": 832,
+   "model_calls": 0,
+   "steps": [
+    [
+     "jump",
+     "noop",
+     "already there",
+     "",
+     "verified"
+    ]
+   ],
+   "from": "https://www.w3.org/TR/",
+   "to": "https://www.w3.org/TR/",
+   "seq": [
+    486,
+    495
+   ]
+  }
+ ]
+}

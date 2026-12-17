@@ -1,0 +1,348 @@
+{
+ "parakeet2": {
+  "exact": 122,
+  "clips": 128,
+  "load_s": 1.82,
+  "p50_ms": 172,
+  "p95_ms": 250,
+  "misses": [
+   [
+    "Turn off auto save, please.",
+    "Turn off Autosave please.",
+    "Alice (UK)"
+   ],
+   [
+    "Turn off auto save, please.",
+    "Turn off Autosave please.",
+    "Jessica"
+   ],
+   [
+    "Turn off auto save, please.",
+    "Turn off autosave please.",
+    "River"
+   ],
+   [
+    "Turn off auto save, please.",
+    "Turn off autosave please.",
+    "Sarah"
+   ],
+   [
+    "Um, press add one.",
+    "Um, press Add 1.",
+    "Bill"
+   ],
+   [
+    "Um, press add one.",
+    "Um, press add 1.",
+    "Roger"
+   ]
+  ]
+ },
+ "moonshine": {
+  "exact": 122,
+  "clips": 128,
+  "load_s": 1.16,
+  "p50_ms": 48,
+  "p95_ms": 77,
+  "misses": [
+   [
+    "Turn off auto save, please.",
+    "Turn off autosave, please.",
+    "River"
+   ],
+   [
+    "Select high.",
+    "Select \"Hi\".",
+    "Callum"
+   ],
+   [
+    "Select high.",
+    "Select \"Hi\".",
+    "Bill"
+   ],
+   [
+    "Select high.",
+    "Select \"Hi\".",
+    "Roger"
+   ],
+   [
+    "Select high.",
+    "Select \"Hi\".",
+    "Charlie (AU)"
+   ],
+   [
+    "Hit save draft.",
+    "Hitsave draft.",
+    "Alice (UK)"
+   ]
+  ]
+ },
+ "wbase": {
+  "exact": 84,
+  "clips": 128,
+  "load_s": 0.76,
+  "p50_ms": 184,
+  "p95_ms": 283,
+  "misses": [
+   [
+    "Click apply.",
+    "Click Click Click Click Click Click Click Click Click Click Click Click",
+    "Roger"
+   ],
+   [
+    "Click apply.",
+    "Click Click Click Click Click Click Click Click Click Click Click",
+    "Charlie (AU)"
+   ],
+   [
+    "Can you click cancel for me?",
+    "Can You Can You Can You Can You Can You Can You Can You",
+    "Alice (UK)"
+   ],
+   [
+    "Can you click cancel for me?",
+    "Can Can Can Can Can Can Can Can Can Can Can Can Can Can",
+    "Jessica"
+   ],
+   [
+    "Can you click cancel for me?",
+    "Can You Can You Can You Can Can Can Can Can Can Can Can",
+    "River"
+   ],
+   [
+    "Turn on notifications.",
+    "turn turn turn turn turn turn turn turn turn turn turn turn turn turn",
+    "Charlie (AU)"
+   ],
+   [
+    "Turn on notifications.",
+    "turn turn turn turn turn turn turn turn turn turn turn turn turn turn turn",
+    "Callum"
+   ],
+   [
+    "Turn on notifications.",
+    "turn turn turn turn turn turn turn turn turn turn turn turn turn turn turn",
+    "Bill"
+   ],
+   [
+    "Turn off auto save, please.",
+    "Turn",
+    "Alice (UK)"
+   ],
+   [
+    "Select high.",
+    "Select Select Select Select Select Select Select Select Select Select Select",
+    "Callum"
+   ],
+   [
+    "Select high.",
+    "Select \"hi\"",
+    "Bill"
+   ],
+   [
+    "Select high.",
+    "Select \"Hi\"",
+    "Roger"
+   ],
+   [
+    "Select high.",
+    "Select \"",
+    "Charlie (AU)"
+   ],
+   [
+    "Type hello there into the note field.",
+    "Type 'Hello there' into the notefield.",
+    "Alice (UK)"
+   ],
+   [
+    "Click the star icon.",
+    "Click Click Click Click Click Click Click Click Click Click Click Click Click Click Click",
+    "Bill"
+   ],
+   [
+    "Click the star icon.",
+    "Click Click Click Click Click Click Click Click Click Click Click Click Click Click",
+    "Charlie (AU)"
+   ],
+   [
+    "Hit save draft.",
+    "hit hit hit hit hit hit hit hit hit hit hit hit",
+    "River"
+   ],
+   [
+    "Hit save draft.",
+    "hit hit hit hit hit hit hit hit hit hit hit hit hit",
+    "Alice (UK)"
+   ],
+   [
+    "Scroll down.",
+    "Scroll",
+    "River"
+   ],
+   [
+    "Um, press add one.",
+    "Press Add 1",
+    "Callum"
+   ],
+   [
+    "Um, press add one.",
+    "Um, press Add 1.",
+    "Bill"
+   ],
+   [
+    "Um, press add one.",
+    "Press add one.",
+    "Roger"
+   ],
+   [
+    "Um, press add one.",
+    "press add one",
+    "Charlie (AU)"
+   ],
+   [
+    "I want you to click the blue circle.",
+    "I I I I I I want you I want",
+    "Charlie (AU)"
+   ],
+   [
+    "Scroll down a little bit.",
+    "Scroll Scroll Scroll Scroll Scroll Scroll",
+    "Jessica"
+   ],
+   [
+    "Scroll back up to the top.",
+    "Scroll Scroll Scroll Scroll Scroll Scroll Scroll Scroll Scroll Scroll Scroll Scroll Scroll Scroll Scroll",
+    "Bill"
+   ],
+   [
+    "Go to the bottom of the page.",
+    "Go to go to go to go to go to go to go to",
+    "Jessica"
+   ],
+   [
+    "Go to the bottom of the page.",
+    "Go to go to go to go to go to go to go to",
+    "River"
+   ],
+   [
+    "Go back.",
+    "Go Go Go Go Go Go Go Go Go Go",
+    "Charlie (AU)"
+   ],
+   [
+    "Go back.",
+    "Go Go Go Go Go Go Go Go Go Go",
+    "Callum"
+   ],
+   [
+    "Go back.",
+    "Go go go go back go back go back go",
+    "Bill"
+   ],
+   [
+    "Go back.",
+    "Go go go go go go go go go go",
+    "Roger"
+   ],
+   [
+    "Click on random article.",
+    "Click Click Click Click Click Click Click Click Click Click Click Click Click Click Click",
+    "Alice (UK)"
+   ],
+   [
+    "Open current events.",
+    "Open Open Open Open Open Open Open Open Open Open Open Open Open",
+    "Charlie (AU)"
+   ],
+   [
+    "Go to the contents page.",
+    "go to go to go to go to go to go to go to go",
+    "Alice (UK)"
+   ],
+   [
+    "Click view history.",
+    "Click Click Click Click Click Click Click Click Click Click Click Click",
+    "Charlie (AU)"
+   ],
+   [
+    "Where's the search box?",
+    "Where is the search",
+    "Alice (UK)"
+   ],
+   [
+    "Click the donate link.",
+    "Click Click Click Click Click Click Click Click Click Click Click Click Click Click Click",
+    "Alice (UK)"
+   ],
+   [
+    "Okay, now click on help.",
+    "Okay Okay Okay Okay Okay Okay Okay Okay Okay Okay Okay Okay Okay Okay",
+    "Charlie (AU)"
+   ],
+   [
+    "Could you scroll up a bit?",
+    "Could Could Could Could Could Could Could Could Could Could Could Could Could Could",
+    "Alice (UK)"
+   ],
+   [
+    "Search for the Eiffel Tower.",
+    "search search search search search search search search search search search search search search",
+    "Charlie (AU)"
+   ],
+   [
+    "Search for the Eiffel Tower.",
+    "search search search search search search search search search search search search search search search search",
+    "Callum"
+   ],
+   [
+    "Click on the talk tab.",
+    "Click Click Click Click Click Click Click Click Click Click Click Click Click",
+    "River"
+   ],
+   [
+    "Click on the talk tab.",
+    "Click Click Click Click Click Click Click Click Click Click Click Click Click",
+    "Jessica"
+   ]
+  ]
+ },
+ "wsmall": {
+  "exact": 122,
+  "clips": 128,
+  "load_s": 1.38,
+  "p50_ms": 534,
+  "p95_ms": 784,
+  "misses": [
+   [
+    "Select high.",
+    "Select \"Hi\".",
+    "Charlie (AU)"
+   ],
+   [
+    "Type hello there into the note field.",
+    "Type 'Hello there' into the note field.",
+    "Alice (UK)"
+   ],
+   [
+    "Um, press add one.",
+    "Press Add 1",
+    "Callum"
+   ],
+   [
+    "Um, press add one.",
+    "Press Add 1.",
+    "Bill"
+   ],
+   [
+    "Um, press add one.",
+    "Press Add 1.",
+    "Roger"
+   ],
+   [
+    "Um, press add one.",
+    "Press Add 1.",
+    "Charlie (AU)"
+   ]
+  ]
+ }
+}

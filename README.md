@@ -5,7 +5,7 @@ spoken command, looks at **one window you picked**, and acts on it with real mou
 input. A vision model running on your own GPU finds the things accessibility APIs can't name.
 One hotkey stops everything.
 
-**v0.3.1 is still a developer preview.** It is built and measured against a bundled test window
+**v0.4.0 is still a developer preview.** It is built and measured against a bundled test window
 ("the fixture"). Pointing it at real applications is possible but experimental, off by default,
 and not something this release makes any promises about. Read [SECURITY.md](SECURITY.md) first.
 
@@ -45,8 +45,15 @@ other assistant product or vendor.
   a click on something only the model could find, all PawDive can see is that the screen changed
   there, so it says "clicked where the model pointed" and does not claim it hit the right thing.
   A label read word for word off the screen counts as knowing what was clicked.
-- **Voice** is push-to-talk with a streaming on-device recogniser. Only a final transcript is
-  ever acted on.
+- **Voice** is push-to-talk, and you can talk normally: "um, can you click cancel for me?" is fine.
+  A small streaming recogniser does the live caption and notices when you stop, then a bigger one
+  (Parakeet, also on your CPU) listens to the whole sentence again, about 0.2 seconds, and that's
+  the version that counts. If it still makes no sense, PawDive tells you what it heard and touches
+  nothing.
+- **Web pages** in Chrome and friends, experimental like every real app: click links by name (it
+  scrolls to them if they're further down), search, type in boxes, scroll, jump to the top or
+  bottom, back, forward, refresh. It reads the page through accessibility, no extension. The tabs
+  and the address bar are off limits.
 - **Stop** (`Ctrl+Alt+Esc`, the Stop button, or `Esc` in the overlay) halts input mid-keystroke,
   releases anything held, cancels inference, turns capture off, and stays stopped until you
   press Rearm.
@@ -55,16 +62,17 @@ other assistant product or vendor.
 
 ## What it doesn't do
 
-No real-app guarantees, no clipboard, no shell, no browser automation, no multi-monitor, no
+No real-app guarantees, no clipboard, no shell, no opening sites or tabs for you, no multi-monitor, no
 installer, no wake word, no memory between sessions, no always-listening mode, no macOS or Linux. No "set the slider to 40%", only all the
 way to an end. No middle button, no modifier-clicks, no freehand paths. Multi-step free-form
-planning by the model exists but is basic. The speech tests use synthetic voices.
+planning by the model exists but is basic, and spoken commands never use it. The speech tests use
+synthetic voices, not people, and English is all it knows.
 
 ## Requirements
 
 - Windows 11, one display (tested at 1920x1080, 125% scaling)
 - NVIDIA GPU with 8 GB VRAM and a current driver (built and measured on an RTX 4060 Laptop GPU)
-- [uv](https://docs.astral.sh/uv/) and about 4 GB of disk for the default model, runtime and
+- [uv](https://docs.astral.sh/uv/) and about 5 GB of disk for the default model, runtime and
   speech model
 - No admin rights. Nothing is installed outside this folder.
 
@@ -75,7 +83,7 @@ powershell -File scripts\setup.ps1
 ```
 
 That creates `.venv`, installs hash-pinned dependencies from `requirements.lock`, downloads the
-pinned llama.cpp build, the selected vision model and the speech model (anonymous HTTPS, checked
+pinned llama.cpp build, the selected vision model and the two speech models (anonymous HTTPS, checked
 against `config/artifacts.lock.json`), and runs the doctor. If your execution policy doesn't allow
 scripts, don't change it; the script is five commands and you can run them by hand:
 
@@ -86,7 +94,7 @@ uv venv --python 3.12 .venv
 uv pip install --python .venv\Scripts\python.exe --require-hashes -r requirements.lock
 ```
 ```powershell
-.venv\Scripts\python.exe scripts\fetch_artifacts.py --group llama.cpp --group asr-zipformer-en
+.venv\Scripts\python.exe scripts\fetch_artifacts.py --group llama.cpp --group asr-zipformer-en --group asr-parakeet-en
 ```
 ```powershell
 .venv\Scripts\python.exe scripts\unpack_runtime.py

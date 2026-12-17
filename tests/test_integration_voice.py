@@ -76,7 +76,7 @@ def test_recogniser_streams_partials_then_a_final(asr, wavs):
 
 def test_spoken_command_becomes_a_verified_action(rig, asr, wavs):
     pipe, res, delta, events = speak(rig, asr, wavs["apply"])
-    assert pipe.finals and pipe.finals[-1].text == "click apply"
+    assert pipe.finals and pipe.finals[-1].text.lower() == "click apply"
     assert res is not None and res.status == "success"
     assert delta == {"buttons.btn_apply": 1}
 

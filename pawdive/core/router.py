@@ -65,6 +65,12 @@ _SORTS = {"button": {"button"}, "link": {"link"}, "checkbox": {"checkbox"}, "box
 _WEBBY = re.compile(r"\s+(?:link|page|tab|section|article|bar|screen|menu)$", re.I)
 
 
+def _other_sort(said: str, cut: str, name: str) -> bool:
+    """"main page" with the "page" taken off is "main", and "Main menu" has a main in it. it's still not a page."""
+    a, b = _WEBBY.search(said), _WEBBY.search(name)
+    return bool(said != cut and a and b and a[0].strip().lower() != b[0].strip().lower())
+
+
 _GLUED = re.compile(r"(?<=\w{3})(?:box|field|button|bar|tab|link)$", re.I)
 
 
@@ -134,7 +140,7 @@ def _find(step: Step, target: str, world: WorldState, roles: set[str], in_popups
     # says "click mammal" meaning a footnote they can't see called "Mammal Species of the World"
     # and if they said what sort of thing it is, anything of that sort beats everything that isn't
     for r, how, t in ((r, how, t) for r in ([sort] if sort and sort != roles else []) + [roles] for how in (_same, _plural, None) for t in said):
-        hits = [e for e in match_elements(t, world, r, in_popups) if (how(e.name, t) if how else not e.away)]
+        hits = [e for e in match_elements(t, world, r, in_popups) if (how(e.name, t) if how else not e.away and not _other_sort(target, t, e.name))]
         if not hits and how is _plural:
             hits = [e for s in (t + "s", t[:-1] if t.endswith("s") else "") if s for e in match_elements(s, world, r, in_popups) if _same(e.name, s)]
         if hits:

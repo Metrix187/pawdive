@@ -1,0 +1,77 @@
+{
+ "what": "the recorded demo. synthetic voices, tapped from chrome, live public sites, one take",
+ "rows": [
+  {
+   "said": "Scroll down.",
+   "voice": "Roger",
+   "heard": "scroll down",
+   "status": "success",
+   "ms_to_first_action": 857,
+   "really_happened": true,
+   "played_at_s": 2.39
+  },
+  {
+   "said": "Click on Himalayas.",
+   "voice": "River",
+   "heard": "click on Himalayas",
+   "status": "success",
+   "ms_to_first_action": 942,
+   "really_happened": true,
+   "played_at_s": 8.03
+  },
+  {
+   "said": "Go back.",
+   "voice": "Charlie (AU)",
+   "heard": "go back",
+   "status": "success",
+   "ms_to_first_action": 390,
+   "really_happened": true,
+   "played_at_s": 15.03
+  },
+  {
+   "said": "Search for giant pandas.",
+   "voice": "Alice (UK)",
+   "heard": "search for giant pandas",
+   "status": "success",
+   "ms_to_first_action": 922,
+   "really_happened": true,
+   "played_at_s": 19.77
+  },
+  {
+   "said": "Go to the bottom of the page.",
+   "voice": "Sarah",
+   "heard": "go to the bottom of the page",
+   "status": "success",
+   "ms_to_first_action": 296,
+   "really_happened": true,
+   "played_at_s": 28.25
+  },
+  {
+   "said": "Scroll back up to the top.",
+   "voice": "Charlie (AU)",
+   "heard": "scroll back up to the top",
+   "status": "success",
+   "ms_to_first_action": 403,
+   "really_happened": true,
+   "played_at_s": 33.77
+  },
+  {
+   "said": "Can you open the mystery section for me?",
+   "voice": "Callum",
+   "heard": "can you open the mystery section for me",
+   "status": "success",
+   "ms_to_first_action": 261,
+   "really_happened": true,
+   "played_at_s": 41.06
+  },
+  {
+   "said": "Click next.",
+   "voice": "Alice (UK)",
+   "heard": "click Next",
+   "status": "success",
+   "ms_to_first_action": 610,
+   "really_happened": true,
+   "played_at_s": 47.52
+  }
+ ]
+}

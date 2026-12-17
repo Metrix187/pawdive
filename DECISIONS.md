@@ -358,3 +358,54 @@ Before freezing D44, every fourth item of check and snap2 went through the real 
 Now a capitalised word past the start of the phrase is taken as part of a name and can't be an adjective. A phrase in all caps still counts as ordinary words. Same 134 items afterwards: 133, the leftover being the model's. That's the set the bug was found on, so it shows the fix works, not how often this happens.
 
 Still open: "black beans" typed in lower case, or spoken, looks exactly like an adjective and can still go wrong. And "the Yellow star" with a capital now skips the check and gets the model's plain answer. Skipping a check seemed the better way to be wrong than moving a good click.
+
+## D46. Two sets of ears
+sky's first real spoken command came out as a garbled word. So: 32 everyday phrases, 8 ElevenLabs voices, 128 clips, straight into the recogniser. 0.3.1 got **56 of 128** to the right action. With perfect hearing the parser alone would have got 72, so both halves needed work.
+
+| recogniser, same 128 clips | words exactly right | noisy room (simulated) | median time, CPU |
+|---|---|---|---|
+| streaming zipformer (what we had) | 85 | 29 | live |
+| Parakeet TDT 0.6b v2, int8 | 122 | 124 | 172 ms |
+| Moonshine | 122 | 109 | 48 ms |
+| whisper base.en | 84 | not run | 184 ms |
+| whisper small.en | 122 | not run | 534 ms |
+
+The small one stays for live captions and for noticing you've stopped. Parakeet then hears the whole sentence again and its version is the one that counts. Moonshine is quicker but heard "High" as "Hi" and fell apart sooner in noise. Costs: 661 MB more to download, a fifth of a second per command, English only. If the files are missing, voice works the old way. A sentence ending in "and" or "the" keeps the mic open instead of firing.
+
+Two phrase sets were written to be run once each, on frozen code, with voices the tuning never heard:
+
+| set | first and only run | after fixing what it showed |
+|---|---|---|
+| dev, tuned on | 56/128 (0.3.1) | 128/128 |
+| fresh | **119/128** | 127/128 |
+| last | **121/128** | 125/128 |
+
+The middle column is the honest one. Synthetic voices with clean audio, no people, no real microphone. ElevenLabs was only used to make test clips. The app never talks to it.
+
+## D47. Garbled speech asks, it doesn't improvise
+That garbled word went to the vision model as a free-form request, and the model clicked nine random places in sixteen seconds until Stop. Now a spoken command the parser can't read ends with "I heard ... and I'm not sure what to do with it" and nothing is touched. Typed free-form requests still reach the model, since those words are at least the ones you meant. What we lose: you can't speak a free-form request any more.
+
+Also, the model poking the same spot over and over now counts as a loop even if the screen blinks.
+
+## D48. Web pages
+Reading a Wikipedia article through accessibility took 5.2 seconds against a 4 second limit, so the web never worked at all. Now only the branches in view get read (0.1 to 0.3 s) and a name that isn't in view is looked up separately further down the page.
+
+- A link further down is scrolled to, looked at again, then pressed. Never pressed unseen.
+- A full name anywhere beats part of a name on screen, and part of a name off screen counts for nothing. "Click on mammal" had followed a footnote to Google Books.
+- "Main page" must not match "Main menu". It did, and said success.
+- On a web page everything has a name. If the model points at a link called "Introduction" when asked for "tutorial", that's a question, not a click.
+- Success for "go to the bottom" is the page saying it's at the bottom.
+
+Checked on live public sites, spoken commands, a throwaway Chrome profile, and Chrome itself asked afterwards what happened (`scripts/experiments/web_spoken.py`):
+
+| set | first run on frozen code | wrongly said success |
+|---|---|---|
+| dev sites, tuned on | 12/20, later 20/20 | 0 |
+| fresh sites | **12/19** | 5 |
+| last sites | **17/20** | 2 |
+
+One of the last set's three misses was a bad check of ours (true before it started), so it proves nothing either way. It's counted as a miss and as a wrong success. Same for one in fresh. Two more of fresh's five are mishearings: it searched for exactly what it heard. The 12/20 was the second go: the first scored 0 because the script had pinned the wrong window. Sites change, so these won't reproduce exactly.
+
+Known gaps: links hidden in a closed menu, two links that share a word ("React", "React Redux") get a question, made-up words get misheard ("serde" came out as "Saturday").
+
+"The bot" (`scripts/experiments/bot.py`) is a second Chrome window that says the commands, with its sound tapped from that one process because the speakers were muted. Over the air into a real microphone hasn't been done.

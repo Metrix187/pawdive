@@ -1,0 +1,189 @@
+{
+ "what": "real public sites in a throwaway chrome profile. synthetic ElevenLabs voices fed in as wavs, no microphone. checked by asking chrome, not pawdive",
+ "day": "2026-12-17",
+ "right": 3,
+ "tasks": 6,
+ "rows": [
+  {
+   "id": "web-fresh-04",
+   "voice": "Will",
+   "url": "https://docs.python.org/3/library/",
+   "said": "Click on tutorial, please.",
+   "heard": "click on tutorial please",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "asked",
+   "detail": "I can't find \u201ctutorial\u201d here. closest I can see is \u201cIntroduction\u201d, say that if you meant it",
+   "ms_to_first_action": null,
+   "ms_total": 3313,
+   "model_calls": 2,
+   "steps": [
+    [
+     "click",
+     "ask",
+     "I can't find \u201ctutorial\u201d here. closest I can see is \u201cIntroduction\u201d, say that if you meant it",
+     "",
+     ""
+    ]
+   ],
+   "from": "https://docs.python.org/3/library/",
+   "to": "https://docs.python.org/3/library/",
+   "seq": [
+    4,
+    17
+   ]
+  },
+  {
+   "id": "web-fresh-05",
+   "voice": "Lily (UK)",
+   "url": "https://xkcd.com/353/",
+   "said": "Click the previous button.",
+   "heard": "click the previous button",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "unconfirmed",
+   "detail": "done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing",
+   "ms_to_first_action": 3140,
+   "ms_total": 3397,
+   "model_calls": 2,
+   "steps": [
+    [
+     "click",
+     "visual",
+     "click",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://xkcd.com/353/",
+   "to": "https://xkcd.com/352/",
+   "seq": [
+    17,
+    39
+   ]
+  },
+  {
+   "id": "web-fresh-09",
+   "voice": "George (UK)",
+   "url": "https://quotes.toscrape.com/",
+   "said": "Go to the next page.",
+   "heard": "go to the next page",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 402,
+   "ms_total": 1134,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "it's further down the page",
+     "ok",
+     "verified"
+    ],
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://quotes.toscrape.com/",
+   "to": "https://quotes.toscrape.com/page/2/",
+   "seq": [
+    39,
+    64
+   ]
+  },
+  {
+   "id": "web-fresh-12",
+   "voice": "Will",
+   "url": "https://simple.wikipedia.org/wiki/Cat",
+   "said": "Could you click on mammal?",
+   "heard": "could you click on Mammal",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 848,
+   "ms_total": 1516,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://simple.wikipedia.org/wiki/Cat",
+   "to": "https://simple.wikipedia.org/wiki/Mammal",
+   "seq": [
+    64,
+    80
+   ]
+  },
+  {
+   "id": "web-fresh-13",
+   "voice": "Lily (UK)",
+   "url": "https://simple.wikipedia.org/wiki/Cat",
+   "said": "Click on simple talk, then go back to the top.",
+   "heard": "click on Simple Talk then go back to the top",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "asked",
+   "detail": "I can't find \u201cSimple Talk\u201d here. closest I can see is \u201cTalk\u201d, say that if you meant it",
+   "ms_to_first_action": null,
+   "ms_total": 3716,
+   "model_calls": 2,
+   "steps": [
+    [
+     "click",
+     "ask",
+     "I can't find \u201cSimple Talk\u201d here. closest I can see is \u201cTalk\u201d, say that if you meant it",
+     "",
+     ""
+    ]
+   ],
+   "from": "https://simple.wikipedia.org/wiki/Cat",
+   "to": "https://simple.wikipedia.org/wiki/Cat",
+   "seq": [
+    80,
+    93
+   ]
+  },
+  {
+   "id": "web-fresh-15",
+   "voice": "Brian",
+   "url": "https://www.gutenberg.org/",
+   "said": "Click on about.",
+   "heard": "click on about",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 533,
+   "ms_total": 723,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "text",
+     "read its label off the screen",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.gutenberg.org/",
+   "to": "https://www.gutenberg.org/",
+   "seq": [
+    93,
+    112
+   ]
+  }
+ ]
+}

@@ -31,6 +31,7 @@ request (`scripts/download-models.ps1 -All`).
 | GUI-Owl-1.5-2B-Instruct | upstream safetensors, converted locally to GGUF with llama.cpp's converter and quantized | MIT | https://huggingface.co/mPLUG/GUI-Owl-1.5-2B-Instruct @ `528ceaec795bbfbe6103bd79e03db849feadfb24` |
 | MAI-UI-2B | upstream safetensors, converted locally to GGUF and quantized | Apache-2.0 | https://huggingface.co/Tongyi-MAI/MAI-UI-2B @ `503050934809558c8dfd2ddedaf9621fa74ac2de` |
 | Streaming Zipformer transducer, English (2023-06-26), int8 encoder | ONNX files + tokens | Apache-2.0 | https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26 @ `672fbf1b30579d6585301139bb363f42a0ad4a24` |
+| Parakeet TDT 0.6B v2 by NVIDIA, int8 ONNX conversion by the sherpa-onnx project | ONNX files + tokens | CC-BY-4.0 | https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 @ `84b478d541cdbf0c296a7ab5f1e20a6f8f998114`, converted from https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2 |
 
 Locally converted GGUF files are derivative files of the upstream checkpoints and stay under the
 upstream license. The conversion commands and input/output hashes are recorded in

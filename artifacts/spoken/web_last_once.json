@@ -1,0 +1,658 @@
+{
+ "what": "real public sites in a throwaway chrome profile. synthetic ElevenLabs voices fed in as wavs, no microphone. checked by asking chrome, not pawdive",
+ "day": "2026-12-17",
+ "right": 17,
+ "tasks": 20,
+ "rows": [
+  {
+   "id": "web-last-00",
+   "voice": "Harry",
+   "url": "https://www.rust-lang.org/",
+   "said": "Click on learn.",
+   "heard": "click on Learn",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 150,
+   "ms_total": 611,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://rust-lang.org/",
+   "to": "https://rust-lang.org/learn/",
+   "seq": [
+    4,
+    20
+   ]
+  },
+  {
+   "id": "web-last-01",
+   "voice": "Bella",
+   "url": "https://www.rust-lang.org/",
+   "said": "Scroll down a bit.",
+   "heard": "scroll down a bit",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 156,
+   "ms_total": 416,
+   "model_calls": 0,
+   "steps": [
+    [
+     "scroll",
+     "fast",
+     "scroll at the scrollable area",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://rust-lang.org/",
+   "to": "https://rust-lang.org/",
+   "seq": [
+    20,
+    39
+   ]
+  },
+  {
+   "id": "web-last-02",
+   "voice": "Chris",
+   "url": "https://www.sqlite.org/index.html",
+   "said": "Open the documentation page.",
+   "heard": "open the documentation page",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 202,
+   "ms_total": 666,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.sqlite.org/index.html",
+   "to": "https://www.sqlite.org/docs.html",
+   "seq": [
+    39,
+    55
+   ]
+  },
+  {
+   "id": "web-last-03",
+   "voice": "Adam",
+   "url": "https://www.sqlite.org/index.html",
+   "said": "Click on download, then go back.",
+   "heard": "click on download then go back",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 199,
+   "ms_total": 1598,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ],
+    [
+     "nav",
+     "fast",
+     "browser back",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.sqlite.org/index.html",
+   "to": "https://www.sqlite.org/index.html",
+   "seq": [
+    55,
+    83
+   ]
+  },
+  {
+   "id": "web-last-04",
+   "voice": "Daniel (UK)",
+   "url": "https://www.rfc-editor.org/",
+   "said": "Go to the bottom of the page.",
+   "heard": "go to the bottom of the page",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 183,
+   "ms_total": 576,
+   "model_calls": 0,
+   "steps": [
+    [
+     "jump",
+     "fast",
+     "page edge by key",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.rfc-editor.org/",
+   "to": "https://www.rfc-editor.org/",
+   "seq": [
+    83,
+    102
+   ]
+  },
+  {
+   "id": "web-last-05",
+   "voice": "Harry",
+   "url": "https://www.kernel.org/",
+   "said": "Click on about.",
+   "heard": "click on about",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 330,
+   "ms_total": 854,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.kernel.org/",
+   "to": "https://www.kernel.org/category/about.html",
+   "seq": [
+    102,
+    118
+   ]
+  },
+  {
+   "id": "web-last-06",
+   "voice": "Bella",
+   "url": "https://en.wiktionary.org/wiki/dog",
+   "said": "Search for puppy.",
+   "heard": "search for puppy",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 648,
+   "ms_total": 3317,
+   "model_calls": 0,
+   "steps": [
+    [
+     "search",
+     "fast",
+     "focus the search box",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "type the search",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "search",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://en.wiktionary.org/wiki/dog",
+   "to": "https://en.wiktionary.org/wiki/puppy",
+   "seq": [
+    118,
+    162
+   ]
+  },
+  {
+   "id": "web-last-07",
+   "voice": "Chris",
+   "url": "https://en.wiktionary.org/wiki/dog",
+   "said": "Can you click on main page?",
+   "heard": "can you click on main page",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 1244,
+   "ms_total": 1699,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "click on uia rect",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://en.wiktionary.org/wiki/dog",
+   "to": "https://en.wiktionary.org/wiki/dog",
+   "seq": [
+    162,
+    180
+   ]
+  },
+  {
+   "id": "web-last-08",
+   "voice": "Adam",
+   "url": "https://commons.wikimedia.org/wiki/Main_Page",
+   "said": "Look up red pandas.",
+   "heard": "look up red pandas",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 243,
+   "ms_total": 1643,
+   "model_calls": 0,
+   "steps": [
+    [
+     "search",
+     "fast",
+     "focus the search box",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "type the search",
+     "ok",
+     "verified"
+    ],
+    [
+     "search",
+     "fast",
+     "search",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://commons.wikimedia.org/wiki/Main_Page",
+   "to": "https://commons.wikimedia.org/w/index.php?search=red+pandas&title=Special%3AMediaSearch&wprov=acrw1_-1",
+   "seq": [
+    180,
+    234
+   ]
+  },
+  {
+   "id": "web-last-09",
+   "voice": "Daniel (UK)",
+   "url": "https://www.scrapethissite.com/pages/",
+   "said": "Open countries of the world.",
+   "heard": "open Countries of the World",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 639,
+   "ms_total": 861,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "text",
+     "read its label off the screen",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.scrapethissite.com/pages/",
+   "to": "https://www.scrapethissite.com/pages/simple/",
+   "seq": [
+    234,
+    253
+   ]
+  },
+  {
+   "id": "web-last-10",
+   "voice": "Harry",
+   "url": "https://www.scrapethissite.com/pages/forms/",
+   "said": "Type Boston in the search box and press enter.",
+   "heard": "type Boston in the search box and press enter",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 220,
+   "ms_total": 2086,
+   "model_calls": 0,
+   "steps": [
+    [
+     "type",
+     "fast",
+     "focus the field first",
+     "ok",
+     "verified"
+    ],
+    [
+     "type",
+     "fast",
+     "type into focused field",
+     "ok",
+     "verified"
+    ],
+    [
+     "key",
+     "fast",
+     "explicit key",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.scrapethissite.com/pages/forms/",
+   "to": "https://www.scrapethissite.com/pages/forms/?q=Boston",
+   "seq": [
+    253,
+    299
+   ]
+  },
+  {
+   "id": "web-last-11",
+   "voice": "Bella",
+   "url": "https://toscrape.com/",
+   "said": "Uh, scroll all the way down.",
+   "heard": "uh scroll all the way down",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 168,
+   "ms_total": 500,
+   "model_calls": 0,
+   "steps": [
+    [
+     "jump",
+     "fast",
+     "page edge by key",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://toscrape.com/",
+   "to": "https://toscrape.com/",
+   "seq": [
+    299,
+    318
+   ]
+  },
+  {
+   "id": "web-last-12",
+   "voice": "Chris",
+   "url": "https://httpbin.org/forms/post",
+   "said": "Type Biscuit into the customer name field.",
+   "heard": "type biscuit into the customer name field",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 87,
+   "ms_total": 488,
+   "model_calls": 0,
+   "steps": [
+    [
+     "type",
+     "fast",
+     "focus the field first",
+     "ok",
+     "verified"
+    ],
+    [
+     "type",
+     "fast",
+     "type into focused field",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://httpbin.org/forms/post",
+   "to": "https://httpbin.org/forms/post",
+   "seq": [
+    318,
+    356
+   ]
+  },
+  {
+   "id": "web-last-13",
+   "voice": "Adam",
+   "url": "https://httpbin.org/forms/post",
+   "said": "Select large.",
+   "heard": "select Large",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 103,
+   "ms_total": 235,
+   "model_calls": 0,
+   "steps": [
+    [
+     "select",
+     "fast",
+     "uia select",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://httpbin.org/forms/post",
+   "to": "https://httpbin.org/forms/post",
+   "seq": [
+    356,
+    372
+   ]
+  },
+  {
+   "id": "web-last-14",
+   "voice": "Daniel (UK)",
+   "url": "https://httpbin.org/forms/post",
+   "said": "Check bacon, then check mushroom.",
+   "heard": "check bacon, then check mushroom",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 102,
+   "ms_total": 1105,
+   "model_calls": 0,
+   "steps": [
+    [
+     "toggle_on",
+     "fast",
+     "uia toggle",
+     "ok",
+     "verified"
+    ],
+    [
+     "toggle_on",
+     "fast",
+     "uia toggle",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://httpbin.org/forms/post",
+   "to": "https://httpbin.org/forms/post",
+   "seq": [
+    372,
+    397
+   ]
+  },
+  {
+   "id": "web-last-15",
+   "voice": "Harry",
+   "url": "https://todomvc.com/",
+   "said": "Click on React.",
+   "heard": "click on React",
+   "ok": false,
+   "true_before_starting": false,
+   "status": "asked",
+   "detail": "2 controls match \u201cReact\u201d",
+   "ms_to_first_action": null,
+   "ms_total": 400,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "ask",
+     "2 controls match \u201cReact\u201d",
+     "",
+     ""
+    ]
+   ],
+   "from": "https://todomvc.com/",
+   "to": "https://todomvc.com/",
+   "seq": [
+    397,
+    406
+   ]
+  },
+  {
+   "id": "web-last-16",
+   "voice": "Bella",
+   "url": "https://www.iana.org/",
+   "said": "Click domains.",
+   "heard": "click Domains",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 354,
+   "ms_total": 1015,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.iana.org/",
+   "to": "https://www.iana.org/domains/root/db",
+   "seq": [
+    406,
+    422
+   ]
+  },
+  {
+   "id": "web-last-17",
+   "voice": "Chris",
+   "url": "https://www.iana.org/domains/reserved",
+   "said": "Refresh the page please.",
+   "heard": "refresh the page, please",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 161,
+   "ms_total": 361,
+   "model_calls": 0,
+   "steps": [
+    [
+     "nav",
+     "fast",
+     "browser refresh",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.iana.org/domains/reserved",
+   "to": "https://www.iana.org/domains/reserved",
+   "seq": [
+    422,
+    439
+   ]
+  },
+  {
+   "id": "web-last-18",
+   "voice": "Adam",
+   "url": "https://lite.cnn.com/",
+   "said": "Scroll down, then go back to the top.",
+   "heard": "scroll down, then go back to the top",
+   "ok": false,
+   "true_before_starting": true,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 260,
+   "ms_total": 2182,
+   "model_calls": 0,
+   "steps": [
+    [
+     "scroll",
+     "fast",
+     "scroll at the scrollable area",
+     "ok",
+     "verified"
+    ],
+    [
+     "jump",
+     "fast",
+     "page edge by key",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://lite.cnn.com/",
+   "to": "https://lite.cnn.com/",
+   "seq": [
+    439,
+    470
+   ]
+  },
+  {
+   "id": "web-last-19",
+   "voice": "Daniel (UK)",
+   "url": "https://www.gnu.org/",
+   "said": "Open the philosophy page.",
+   "heard": "open the Philosophy page",
+   "ok": true,
+   "true_before_starting": false,
+   "status": "success",
+   "detail": "all steps verified",
+   "ms_to_first_action": 183,
+   "ms_total": 513,
+   "model_calls": 0,
+   "steps": [
+    [
+     "click",
+     "fast",
+     "uia invoke",
+     "ok",
+     "verified"
+    ]
+   ],
+   "from": "https://www.gnu.org/",
+   "to": "https://www.gnu.org/philosophy/philosophy.html",
+   "seq": [
+    470,
+    486
+   ]
+  }
+ ]
+}

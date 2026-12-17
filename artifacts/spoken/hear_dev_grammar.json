@@ -1,0 +1,2809 @@
+{
+ "what": "synthetic ElevenLabs voices, wav straight into the recogniser. no microphone, no human",
+ "asr": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder) for captions, parakeet-tdt-0.6b-v2 (int8) for finals",
+ "tts": "eleven_multilingual_v2",
+ "right": 128,
+ "clips": 128,
+ "rows": [
+  {
+   "id": "dev-00-roger",
+   "voice": "Roger",
+   "said": "Click apply.",
+   "heard": "click Apply",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-00-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Click apply.",
+   "heard": "click Apply",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-00-callum",
+   "voice": "Callum",
+   "said": "Click apply.",
+   "heard": "click Apply",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-00-bill",
+   "voice": "Bill",
+   "said": "Click apply.",
+   "heard": "click Apply",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-01-sarah",
+   "voice": "Sarah",
+   "said": "Can you click cancel for me?",
+   "heard": "can you click cancel for me",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-01-alice",
+   "voice": "Alice (UK)",
+   "said": "Can you click cancel for me?",
+   "heard": "can you click cancel for me",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-01-jessica",
+   "voice": "Jessica",
+   "said": "Can you click cancel for me?",
+   "heard": "can you click cancel for me",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-01-river",
+   "voice": "River",
+   "said": "Can you click cancel for me?",
+   "heard": "can you click cancel for me",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Cancel"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-02-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Turn on notifications.",
+   "heard": "turn on notifications",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-02-callum",
+   "voice": "Callum",
+   "said": "Turn on notifications.",
+   "heard": "turn on notifications",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-02-bill",
+   "voice": "Bill",
+   "said": "Turn on notifications.",
+   "heard": "turn on notifications",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-02-roger",
+   "voice": "Roger",
+   "said": "Turn on notifications.",
+   "heard": "turn on notifications",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-03-alice",
+   "voice": "Alice (UK)",
+   "said": "Turn off auto save, please.",
+   "heard": "turn off Autosave please",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-03-jessica",
+   "voice": "Jessica",
+   "said": "Turn off auto save, please.",
+   "heard": "turn off Autosave, please",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-03-river",
+   "voice": "River",
+   "said": "Turn off auto save, please.",
+   "heard": "turn off autosave, please",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-03-sarah",
+   "voice": "Sarah",
+   "said": "Turn off auto save, please.",
+   "heard": "turn off autosave please",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_off",
+     "Auto-save"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-04-callum",
+   "voice": "Callum",
+   "said": "Select high.",
+   "heard": "select High",
+   "finals": 1,
+   "got": [
+    [
+     "select",
+     "High"
+    ]
+   ],
+   "want": [
+    [
+     "select",
+     "High"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-04-bill",
+   "voice": "Bill",
+   "said": "Select high.",
+   "heard": "select High",
+   "finals": 1,
+   "got": [
+    [
+     "select",
+     "High"
+    ]
+   ],
+   "want": [
+    [
+     "select",
+     "High"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-04-roger",
+   "voice": "Roger",
+   "said": "Select high.",
+   "heard": "select High",
+   "finals": 1,
+   "got": [
+    [
+     "select",
+     "High"
+    ]
+   ],
+   "want": [
+    [
+     "select",
+     "High"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-04-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Select high.",
+   "heard": "select High",
+   "finals": 1,
+   "got": [
+    [
+     "select",
+     "High"
+    ]
+   ],
+   "want": [
+    [
+     "select",
+     "High"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-05-jessica",
+   "voice": "Jessica",
+   "said": "Type hello there into the note field.",
+   "heard": "type hello there into the note field",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Note",
+     "hello there"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Note",
+     "hello there"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-05-river",
+   "voice": "River",
+   "said": "Type hello there into the note field.",
+   "heard": "type hello there into the note field",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Note",
+     "hello there"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Note",
+     "hello there"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-05-sarah",
+   "voice": "Sarah",
+   "said": "Type hello there into the note field.",
+   "heard": "type Hello There into the note field",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Note",
+     "hello there"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Note",
+     "hello there"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-05-alice",
+   "voice": "Alice (UK)",
+   "said": "Type hello there into the note field.",
+   "heard": "type hello there into the note field",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Note",
+     "hello there"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Note",
+     "hello there"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-06-bill",
+   "voice": "Bill",
+   "said": "Click the star icon.",
+   "heard": "click the star icon",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "star"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "star"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-06-roger",
+   "voice": "Roger",
+   "said": "Click the star icon.",
+   "heard": "click the star icon",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "star"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "star"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-06-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Click the star icon.",
+   "heard": "click the star icon",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "star"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "star"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-06-callum",
+   "voice": "Callum",
+   "said": "Click the star icon.",
+   "heard": "click the star icon",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "star"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "star"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-07-river",
+   "voice": "River",
+   "said": "Hit save draft.",
+   "heard": "hit save draft",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Save draft"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Save draft"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-07-sarah",
+   "voice": "Sarah",
+   "said": "Hit save draft.",
+   "heard": "hit save draft",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Save draft"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Save draft"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-07-alice",
+   "voice": "Alice (UK)",
+   "said": "Hit save draft.",
+   "heard": "hit save draft",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Save draft"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Save draft"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-07-jessica",
+   "voice": "Jessica",
+   "said": "Hit save draft.",
+   "heard": "hit save draft",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Save draft"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Save draft"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-08-roger",
+   "voice": "Roger",
+   "said": "Open the view menu and pick compact mode.",
+   "heard": "open the View menu and pick Compact Mode",
+   "finals": 1,
+   "got": [
+    [
+     "menu",
+     "Compact mode",
+     "View"
+    ]
+   ],
+   "want": [
+    [
+     "menu",
+     "Compact mode",
+     "View"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-08-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Open the view menu and pick compact mode.",
+   "heard": "open the View menu and pick Compact Mode",
+   "finals": 1,
+   "got": [
+    [
+     "menu",
+     "Compact mode",
+     "View"
+    ]
+   ],
+   "want": [
+    [
+     "menu",
+     "Compact mode",
+     "View"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-08-callum",
+   "voice": "Callum",
+   "said": "Open the view menu and pick compact mode.",
+   "heard": "open the View menu and pick Compact Mode",
+   "finals": 1,
+   "got": [
+    [
+     "menu",
+     "Compact mode",
+     "View"
+    ]
+   ],
+   "want": [
+    [
+     "menu",
+     "Compact mode",
+     "View"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-08-bill",
+   "voice": "Bill",
+   "said": "Open the view menu and pick compact mode.",
+   "heard": "open the View menu and pick Compact Mode",
+   "finals": 1,
+   "got": [
+    [
+     "menu",
+     "Compact mode",
+     "View"
+    ]
+   ],
+   "want": [
+    [
+     "menu",
+     "Compact mode",
+     "View"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-09-sarah",
+   "voice": "Sarah",
+   "said": "Scroll down.",
+   "heard": "scroll down",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-09-alice",
+   "voice": "Alice (UK)",
+   "said": "Scroll down.",
+   "heard": "scroll down",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-09-jessica",
+   "voice": "Jessica",
+   "said": "Scroll down.",
+   "heard": "scroll down",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-09-river",
+   "voice": "River",
+   "said": "Scroll down.",
+   "heard": "scroll down",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-10-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Turn on notifications, then click apply.",
+   "heard": "turn on notifications, then click Apply",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ],
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ],
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-10-callum",
+   "voice": "Callum",
+   "said": "Turn on notifications, then click apply.",
+   "heard": "turn on notifications, then click Apply",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ],
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ],
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-10-bill",
+   "voice": "Bill",
+   "said": "Turn on notifications, then click apply.",
+   "heard": "turn on notifications, then click Apply",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ],
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ],
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-10-roger",
+   "voice": "Roger",
+   "said": "Turn on notifications, then click apply.",
+   "heard": "turn on notifications then click Apply",
+   "finals": 1,
+   "got": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ],
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "want": [
+    [
+     "toggle_on",
+     "Enable notifications"
+    ],
+    [
+     "click",
+     "Apply"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-11-alice",
+   "voice": "Alice (UK)",
+   "said": "Show me the cancel button.",
+   "heard": "show me the cancel button",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Cancel"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Cancel"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-11-jessica",
+   "voice": "Jessica",
+   "said": "Show me the cancel button.",
+   "heard": "show me the cancel button",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Cancel"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Cancel"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-11-river",
+   "voice": "River",
+   "said": "Show me the cancel button.",
+   "heard": "show me the cancel button",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Cancel"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Cancel"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-11-sarah",
+   "voice": "Sarah",
+   "said": "Show me the cancel button.",
+   "heard": "show me the cancel button",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Cancel"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Cancel"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-12-callum",
+   "voice": "Callum",
+   "said": "Um, press add one.",
+   "heard": "um, press add one",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Add one"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Add one"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-12-bill",
+   "voice": "Bill",
+   "said": "Um, press add one.",
+   "heard": "um, press Add 1",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Add one"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Add one"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-12-roger",
+   "voice": "Roger",
+   "said": "Um, press add one.",
+   "heard": "um, press add 1",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Add one"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Add one"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-12-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Um, press add one.",
+   "heard": "um press add one",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Add one"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Add one"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-13-jessica",
+   "voice": "Jessica",
+   "said": "Drag the volume slider all the way to the right.",
+   "heard": "drag the volume slider all the way to the right",
+   "finals": 1,
+   "got": [
+    [
+     "drag",
+     "volume",
+     "@right"
+    ]
+   ],
+   "want": [
+    [
+     "drag",
+     "volume",
+     "@right"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-13-river",
+   "voice": "River",
+   "said": "Drag the volume slider all the way to the right.",
+   "heard": "drag the volume slider all the way to the right",
+   "finals": 1,
+   "got": [
+    [
+     "drag",
+     "volume",
+     "@right"
+    ]
+   ],
+   "want": [
+    [
+     "drag",
+     "volume",
+     "@right"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-13-sarah",
+   "voice": "Sarah",
+   "said": "Drag the volume slider all the way to the right.",
+   "heard": "drag the volume slider all the way to the right",
+   "finals": 1,
+   "got": [
+    [
+     "drag",
+     "volume",
+     "@right"
+    ]
+   ],
+   "want": [
+    [
+     "drag",
+     "volume",
+     "@right"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-13-alice",
+   "voice": "Alice (UK)",
+   "said": "Drag the volume slider all the way to the right.",
+   "heard": "drag the volume slider all the way to the right",
+   "finals": 1,
+   "got": [
+    [
+     "drag",
+     "volume",
+     "@right"
+    ]
+   ],
+   "want": [
+    [
+     "drag",
+     "volume",
+     "@right"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-14-bill",
+   "voice": "Bill",
+   "said": "I want you to click the blue circle.",
+   "heard": "i want you to click the blue circle",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "blue circle"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "blue circle"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-14-roger",
+   "voice": "Roger",
+   "said": "I want you to click the blue circle.",
+   "heard": "i want you to click the blue circle",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "blue circle"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "blue circle"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-14-charlie",
+   "voice": "Charlie (AU)",
+   "said": "I want you to click the blue circle.",
+   "heard": "i want you to click the blue circle",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "blue circle"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "blue circle"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-14-callum",
+   "voice": "Callum",
+   "said": "I want you to click the blue circle.",
+   "heard": "i want you to click the blue circle",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "blue circle"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "blue circle"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-15-river",
+   "voice": "River",
+   "said": "Scroll down a little bit.",
+   "heard": "scroll down a little bit",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-15-sarah",
+   "voice": "Sarah",
+   "said": "Scroll down a little bit.",
+   "heard": "scroll down a little bit",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-15-alice",
+   "voice": "Alice (UK)",
+   "said": "Scroll down a little bit.",
+   "heard": "scroll down a little bit",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-15-jessica",
+   "voice": "Jessica",
+   "said": "Scroll down a little bit.",
+   "heard": "scroll down a little bit",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "down"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-16-roger",
+   "voice": "Roger",
+   "said": "Scroll back up to the top.",
+   "heard": "scroll back up to the top",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-16-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Scroll back up to the top.",
+   "heard": "scroll back up to the top",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-16-callum",
+   "voice": "Callum",
+   "said": "Scroll back up to the top.",
+   "heard": "scroll back up to the top",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-16-bill",
+   "voice": "Bill",
+   "said": "Scroll back up to the top.",
+   "heard": "scroll back up to the top",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "top"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-17-sarah",
+   "voice": "Sarah",
+   "said": "Go to the bottom of the page.",
+   "heard": "go to the bottom of the page",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-17-alice",
+   "voice": "Alice (UK)",
+   "said": "Go to the bottom of the page.",
+   "heard": "go to the bottom of the page",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-17-jessica",
+   "voice": "Jessica",
+   "said": "Go to the bottom of the page.",
+   "heard": "go to the bottom of the page",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-17-river",
+   "voice": "River",
+   "said": "Go to the bottom of the page.",
+   "heard": "go to the bottom of the page",
+   "finals": 1,
+   "got": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "want": [
+    [
+     "jump",
+     "bottom"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-18-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Go back.",
+   "heard": "go back",
+   "finals": 1,
+   "got": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "want": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-18-callum",
+   "voice": "Callum",
+   "said": "Go back.",
+   "heard": "go back",
+   "finals": 1,
+   "got": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "want": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-18-bill",
+   "voice": "Bill",
+   "said": "Go back.",
+   "heard": "go back",
+   "finals": 2,
+   "got": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "want": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-18-roger",
+   "voice": "Roger",
+   "said": "Go back.",
+   "heard": "go back",
+   "finals": 1,
+   "got": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "want": [
+    [
+     "nav",
+     "back"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-19-alice",
+   "voice": "Alice (UK)",
+   "said": "Search for red pandas.",
+   "heard": "search for red pandas",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "red pandas"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "red pandas"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-19-jessica",
+   "voice": "Jessica",
+   "said": "Search for red pandas.",
+   "heard": "search for red pandas",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "red pandas"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "red pandas"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-19-river",
+   "voice": "River",
+   "said": "Search for red pandas.",
+   "heard": "search for red pandas",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "red pandas"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "red pandas"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-19-sarah",
+   "voice": "Sarah",
+   "said": "Search for red pandas.",
+   "heard": "search for red pandas",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "red pandas"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "red pandas"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-20-callum",
+   "voice": "Callum",
+   "said": "Type red pandas in the search box and press enter.",
+   "heard": "type red pandas in the search box and press enter",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Search Wikipedia",
+     "red pandas"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Search Wikipedia",
+     "red pandas"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-20-bill",
+   "voice": "Bill",
+   "said": "Type red pandas in the search box and press enter.",
+   "heard": "type red pandas in the search box and press enter",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Search Wikipedia",
+     "red pandas"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Search Wikipedia",
+     "red pandas"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-20-roger",
+   "voice": "Roger",
+   "said": "Type red pandas in the search box and press enter.",
+   "heard": "type Red Pandas in the search box and press Enter",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Search Wikipedia",
+     "red pandas"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Search Wikipedia",
+     "red pandas"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-20-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Type red pandas in the search box and press enter.",
+   "heard": "type Red Pandas in the search box and press enter",
+   "finals": 1,
+   "got": [
+    [
+     "type",
+     "Search Wikipedia",
+     "red pandas"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "want": [
+    [
+     "type",
+     "Search Wikipedia",
+     "red pandas"
+    ],
+    [
+     "key",
+     "enter"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-21-jessica",
+   "voice": "Jessica",
+   "said": "Click on random article.",
+   "heard": "click on Random Article",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Random article"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Random article"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-21-river",
+   "voice": "River",
+   "said": "Click on random article.",
+   "heard": "click on Random Article",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Random article"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Random article"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-21-sarah",
+   "voice": "Sarah",
+   "said": "Click on random article.",
+   "heard": "click on Random Article",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Random article"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Random article"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-21-alice",
+   "voice": "Alice (UK)",
+   "said": "Click on random article.",
+   "heard": "click on random article",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Random article"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Random article"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-22-bill",
+   "voice": "Bill",
+   "said": "Open current events.",
+   "heard": "open current events",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Current events"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Current events"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-22-roger",
+   "voice": "Roger",
+   "said": "Open current events.",
+   "heard": "open current events",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Current events"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Current events"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-22-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Open current events.",
+   "heard": "open current events",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Current events"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Current events"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-22-callum",
+   "voice": "Callum",
+   "said": "Open current events.",
+   "heard": "open current events",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Current events"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Current events"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-23-river",
+   "voice": "River",
+   "said": "Go to the contents page.",
+   "heard": "go to the contents page",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Contents"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Contents"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-23-sarah",
+   "voice": "Sarah",
+   "said": "Go to the contents page.",
+   "heard": "go to the contents page",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Contents"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Contents"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-23-alice",
+   "voice": "Alice (UK)",
+   "said": "Go to the contents page.",
+   "heard": "go to the Contents page",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Contents"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Contents"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-23-jessica",
+   "voice": "Jessica",
+   "said": "Go to the contents page.",
+   "heard": "go to the Contents page",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Contents"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Contents"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-24-roger",
+   "voice": "Roger",
+   "said": "Click view history.",
+   "heard": "click View History",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "View history"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "View history"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-24-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Click view history.",
+   "heard": "click View History",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "View history"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "View history"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-24-callum",
+   "voice": "Callum",
+   "said": "Click view history.",
+   "heard": "click View History",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "View history"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "View history"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-24-bill",
+   "voice": "Bill",
+   "said": "Click view history.",
+   "heard": "click View History",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "View history"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "View history"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-25-sarah",
+   "voice": "Sarah",
+   "said": "Where's the search box?",
+   "heard": "where's the search box",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Search Wikipedia"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Search Wikipedia"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-25-alice",
+   "voice": "Alice (UK)",
+   "said": "Where's the search box?",
+   "heard": "where's the search box",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Search Wikipedia"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Search Wikipedia"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-25-jessica",
+   "voice": "Jessica",
+   "said": "Where's the search box?",
+   "heard": "where's the search box",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Search Wikipedia"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Search Wikipedia"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-25-river",
+   "voice": "River",
+   "said": "Where's the search box?",
+   "heard": "where's the search box",
+   "finals": 1,
+   "got": [
+    [
+     "show",
+     "Search Wikipedia"
+    ]
+   ],
+   "want": [
+    [
+     "show",
+     "Search Wikipedia"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-26-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Press escape.",
+   "heard": "press Escape",
+   "finals": 1,
+   "got": [
+    [
+     "key",
+     "escape"
+    ]
+   ],
+   "want": [
+    [
+     "key",
+     "escape"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-26-callum",
+   "voice": "Callum",
+   "said": "Press escape.",
+   "heard": "press Escape",
+   "finals": 1,
+   "got": [
+    [
+     "key",
+     "escape"
+    ]
+   ],
+   "want": [
+    [
+     "key",
+     "escape"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-26-bill",
+   "voice": "Bill",
+   "said": "Press escape.",
+   "heard": "press Escape",
+   "finals": 1,
+   "got": [
+    [
+     "key",
+     "escape"
+    ]
+   ],
+   "want": [
+    [
+     "key",
+     "escape"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-26-roger",
+   "voice": "Roger",
+   "said": "Press escape.",
+   "heard": "press Escape",
+   "finals": 1,
+   "got": [
+    [
+     "key",
+     "escape"
+    ]
+   ],
+   "want": [
+    [
+     "key",
+     "escape"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-27-alice",
+   "voice": "Alice (UK)",
+   "said": "Click the donate link.",
+   "heard": "click the donate link",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Donate"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Donate"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-27-jessica",
+   "voice": "Jessica",
+   "said": "Click the donate link.",
+   "heard": "click the donate link",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Donate"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Donate"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-27-river",
+   "voice": "River",
+   "said": "Click the donate link.",
+   "heard": "click the donate link",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Donate"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Donate"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-27-sarah",
+   "voice": "Sarah",
+   "said": "Click the donate link.",
+   "heard": "click the donate link",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Donate"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Donate"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-28-callum",
+   "voice": "Callum",
+   "said": "Okay, now click on help.",
+   "heard": "ok, now click on Help",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Help"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Help"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-28-bill",
+   "voice": "Bill",
+   "said": "Okay, now click on help.",
+   "heard": "ok, now click on help",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Help"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Help"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-28-roger",
+   "voice": "Roger",
+   "said": "Okay, now click on help.",
+   "heard": "ok, now click on Help",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Help"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Help"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-28-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Okay, now click on help.",
+   "heard": "ok, now click on help",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Help"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Help"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-29-jessica",
+   "voice": "Jessica",
+   "said": "Could you scroll up a bit?",
+   "heard": "could you scroll up a bit",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-29-river",
+   "voice": "River",
+   "said": "Could you scroll up a bit?",
+   "heard": "could you scroll up a bit",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-29-sarah",
+   "voice": "Sarah",
+   "said": "Could you scroll up a bit?",
+   "heard": "could you scroll up a bit",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-29-alice",
+   "voice": "Alice (UK)",
+   "said": "Could you scroll up a bit?",
+   "heard": "could you scroll up a bit",
+   "finals": 1,
+   "got": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "want": [
+    [
+     "scroll",
+     "up"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-30-bill",
+   "voice": "Bill",
+   "said": "Search for the Eiffel Tower.",
+   "heard": "search for the Eiffel Tower",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "the eiffel tower"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "the eiffel tower"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-30-roger",
+   "voice": "Roger",
+   "said": "Search for the Eiffel Tower.",
+   "heard": "search for the Eiffel Tower",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "the eiffel tower"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "the eiffel tower"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-30-charlie",
+   "voice": "Charlie (AU)",
+   "said": "Search for the Eiffel Tower.",
+   "heard": "search for the Eiffel Tower",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "the eiffel tower"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "the eiffel tower"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-30-callum",
+   "voice": "Callum",
+   "said": "Search for the Eiffel Tower.",
+   "heard": "search for the Eiffel Tower",
+   "finals": 1,
+   "got": [
+    [
+     "search",
+     "",
+     "the eiffel tower"
+    ]
+   ],
+   "want": [
+    [
+     "search",
+     "",
+     "the eiffel tower"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-31-river",
+   "voice": "River",
+   "said": "Click on the talk tab.",
+   "heard": "click on the Talk tab",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Talk"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Talk"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-31-sarah",
+   "voice": "Sarah",
+   "said": "Click on the talk tab.",
+   "heard": "click on the Talk tab",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Talk"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Talk"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-31-alice",
+   "voice": "Alice (UK)",
+   "said": "Click on the talk tab.",
+   "heard": "click on the Talk tab",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Talk"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Talk"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  },
+  {
+   "id": "dev-31-jessica",
+   "voice": "Jessica",
+   "said": "Click on the talk tab.",
+   "heard": "click on the Talk tab",
+   "finals": 1,
+   "got": [
+    [
+     "click",
+     "Talk"
+    ]
+   ],
+   "want": [
+    [
+     "click",
+     "Talk"
+    ]
+   ],
+   "ok": true,
+   "ok_if_heard_right": true
+  }
+ ]
+}

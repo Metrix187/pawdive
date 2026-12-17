@@ -36,8 +36,8 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 $py = ".venv\Scripts\python.exe"
 
 if (-not $SkipDownloads) {
-    Write-Host "== downloading llama.cpp runtime and speech model"
-    & $py scripts\fetch_artifacts.py --group llama.cpp --group asr-zipformer-en
+    Write-Host "== downloading llama.cpp runtime and speech models"
+    & $py scripts\fetch_artifacts.py --group llama.cpp --group asr-zipformer-en --group asr-parakeet-en
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     & $py scripts\unpack_runtime.py
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

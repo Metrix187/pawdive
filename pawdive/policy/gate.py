@@ -315,16 +315,13 @@ class Gate:
                 if not el.focused:
                     return deny("target_not_focused", **target)
             elif isinstance(a, A.InvokeElement):
-                if a.verb == "reveal":      # scrolls to it. doesn't press it
-                    self._count(p, now)
-                    return Decision("allow", "ok", target)
-                if el.away:
-                    return deny("target_out_of_view", **target)
-                if self._risky_name(el.name):
-                    return deny("risky_target", **target)
-                need = {"invoke": "invoke", "toggle": "toggle", "select": "select", "expand": "expand"}[a.verb]
-                if need not in el.patterns:
-                    return deny("pattern_not_supported", **target)
+                if a.verb != "reveal":      # reveal scrolls to it, it doesn't press it. somebody else asking still needs your ok below
+                    if el.away:
+                        return deny("target_out_of_view", **target)
+                    if self._risky_name(el.name):
+                        return deny("risky_target", **target)
+                    if a.verb not in el.patterns:
+                        return deny("pattern_not_supported", **target)
         elif isinstance(a, A.KeyChord):
             nav = a.keys in A.NAV_CHORDS
             # leaving a page can lose what was typed on it, so it takes the user's own words ("go back") and a browser.
@@ -350,9 +347,6 @@ class Gate:
             if not self.approvals.consume(key):
                 return Decision("confirm", "unidentified_target_needs_confirmation" if needs_confirm else "remote_request_needs_confirmation", target, key)
 
-        self._count(p, now)
-        return Decision("allow", "ok", target)
-
-    def _count(self, p: Proposal, now: int) -> None:
         self._recent.append(now)
         self._steps[p.intent_id] = self._steps.get(p.intent_id, 0) + 1
+        return Decision("allow", "ok", target)

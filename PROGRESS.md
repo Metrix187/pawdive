@@ -1,7 +1,17 @@
 # Progress
 
-Living status for PawDive. v0.3.1 is the current release; older rounds are kept below it. Newest state at the top. If you're resuming: read this, then
+Living status for PawDive. v0.3.1 is the last pushed release, v0.4.0 is being finished locally; older rounds are kept below it. Newest state at the top. If you're resuming: read this, then
 `DECISIONS.md`, then `git status`, then `artifacts/tmp/bakeoff_run.log` if a bake-off was in flight.
+
+## Round 6: v0.4.0, normal speech and real websites. sky's ask on 2026-12-17
+
+sky tried one spoken command, it was misheard, and the model clicked nine random places. Now: better hearing (D46),
+nonsense gets a question instead of clicks (D47), and web pages work (D48).
+
+- Spoken phrases, synthetic voices, first run on unseen phrases and voices: 119/128 and 121/128. 0.3.1 got 56/128 on the dev set.
+- Spoken commands on live public sites, first run on unseen sites: 12/19, then 17/20 after fixes.
+- `scripts/experiments/{spoken,web_spoken,bot,tap,ears,ears_room}.py`, results in `artifacts/spoken/`.
+- Not done: over-the-air into the real microphone (speakers were muted), a real person talking to it.
 
 ## Round 5: v0.3.1, the second look stops breaking tall windows. sky's ask on 2026-12-16
 
