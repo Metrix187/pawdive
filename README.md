@@ -1,9 +1,15 @@
 # PawDive
 
-A small, local-first desktop assistant for Windows. It floats over your desktop, takes a typed or
-spoken command, looks at **one window you picked**, and acts on it with real mouse and keyboard
-input. A vision model running on your own GPU finds the things accessibility APIs can't name.
-One hotkey stops everything.
+**Talk to your PC and it clicks for you. All of it runs on your own machine.**
+
+![PawDive scrolling Wikipedia, opening a link, going back and searching, all from spoken commands](docs/demo.gif)
+
+*One take, real time, a real website. The pink window is a second Chrome saying the commands in
+synthetic voices. PawDive hears them and drives the page with the real mouse and keyboard.*
+
+Pick **one window**, say "um, can you click cancel for me?" or type it, and PawDive does it. A
+vision model on your own GPU finds the things Windows can't name. `Ctrl+Alt+Esc` stops everything.
+No cloud, no account, no telemetry. [Set it up](#setup) (Windows 11, NVIDIA GPU with 8 GB).
 
 **v0.4.0 is still a developer preview.** It is built and measured against a bundled test window
 ("the fixture"). Pointing it at real applications is possible but experimental, off by default,
