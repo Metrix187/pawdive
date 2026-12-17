@@ -1,0 +1,74 @@
+{
+ "schema": 1,
+ "kind": "bench_visual",
+ "pawdive": "0.3.1",
+ "created_utc": "2026-12-17T11:51:05Z",
+ "git": {
+  "commit": "f0d5071531057129448d28007791c187e818c1e8",
+  "tree": "fb8b807c0cda0614c4080d6f1202ebc7aa8fb30b",
+  "dirty": false
+ },
+ "source_digest": "a187e9d416a30c8cda33",
+ "config_digest": "8d34e48dbc506dfb",
+ "evidence_class": "hardware-measured",
+ "python": "3.12.11",
+ "os": "Windows 11 build 10.0.26320",
+ "provider": "qwen3vl-2b-q4-lean",
+ "is_fake": false,
+ "load_ms": 1905,
+ "gpu_offload": {
+  "cuda_device_seen": true,
+  "layers": [
+   29,
+   29
+  ]
+ },
+ "trials": 36,
+ "ok": 36,
+ "warmup_first_action_ms": [
+  579.0,
+  141.2
+ ],
+ "intent_to_first_action_ms": {
+  "n": 36,
+  "min": 138.5,
+  "p50": 580.1,
+  "p90": 909.2,
+  "p95": 1579.4,
+  "max": 1588.2,
+  "mean": 612.2
+ },
+ "intent_to_verified_ms": {
+  "n": 36,
+  "min": 222.2,
+  "p50": 696.0,
+  "p90": 1025.4,
+  "p95": 1695.9,
+  "max": 1705.5,
+  "mean": 719.6
+ },
+ "inference_ms": {
+  "n": 24,
+  "min": 330.7,
+  "p50": 513.0,
+  "p90": 1125.1,
+  "p95": 1136.1,
+  "max": 1138.6,
+  "mean": 537.9
+ },
+ "first_token_ms": {
+  "n": 24,
+  "min": 277.8,
+  "p50": 454.3,
+  "p90": 558.9,
+  "p95": 559.6,
+  "max": 568.8,
+  "mean": 416.8
+ },
+ "gpu_peak_total_mib": 5200,
+ "gpu_max_temp_c": 77,
+ "thermal_pauses": 0,
+ "thermal_pause_s": 0.0,
+ "raw_file": "visual.jsonl",
+ "note": "timings include every trial that produced an action, hit or miss; 'ok' counts ground-truth hits"
+}

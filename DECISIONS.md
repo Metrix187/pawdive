@@ -413,4 +413,4 @@ Known gaps: links hidden in a closed menu, two links that share a word ("React",
 ## D49. The fast path looked twice as slow, and wasn't ours
 0.4.0's release run measured 126 ms from command to first action on named controls. 0.3.1's had 62. Every gate passed, none of them would have said a word. So 0.3.1 and 0.4.0 were run back to back, alternating, three rounds each, GPU cool: about 130 ms for both, every time (last round of each in `artifacts/bench/ab_fast/`). The machine is in a slower mood tonight and we don't know why. The README now says 60 to 130 ms instead of "tens of milliseconds".
 
-The GPU also ran hotter than last time (87 C against 76), so the visual numbers include more throttling and 23 cool-down pauses. Those weren't A/B'd.
+The GPU also ran hotter than last time (87 C against 76), so the visual numbers include more throttling and 23 cool-down pauses. Next morning, fans on full (sky turned that loose), old and new alternated twice: 580 and 587 ms for 0.3.1, 586 and 590 ms for 0.4.0 to the first action, 79 C at most (`artifacts/bench/ab_visual/`). So that was heat. The release evidence keeps its hot 834 ms, since that's what that run measured.
