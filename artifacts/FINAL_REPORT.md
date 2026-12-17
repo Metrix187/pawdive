@@ -2,12 +2,12 @@
 
 **Verdict: PASS** (16 of 16 release gates pass)
 
-Generated 2026-12-17T08:01:50Z by `python -m pawdive report` from the evidence files in `artifacts/`. The verdict is the output of `python -m pawdive verify-release` (`artifacts/release/verify.json`, verified 2026-12-17T08:01:50Z).
+Generated 2026-12-17T08:05:13Z by `python -m pawdive report` from the evidence files in `artifacts/`. The verdict is the output of `python -m pawdive verify-release` (`artifacts/release/verify.json`, verified 2026-12-17T08:05:12Z).
 
 |  |  |
 |---|---|
-| commit | `c504949e1fbf6fdc8feb1271b68c46e0039b2288` |
-| tree | `23138a15f7ef1eba5d406a2d1e6f97401fd2d92f` |
+| commit | `d0ec3ae5337825756adbe9e42f288208241ff98c` |
+| tree | `0c100a303023ad1da90f45ccc03ba3037e46a4ca` |
 | source digest | `f582b715121222f8dfc6` |
 | config digest | `a77071a0111dc3f1` |
 | model | qwen3vl-2b-q4-lean (Qwen/Qwen3-VL-2B-Instruct-GGUF @ `52d6c8ffea26`, apache-2.0) |
