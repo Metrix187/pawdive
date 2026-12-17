@@ -9,8 +9,13 @@ the rule, written before either half was run: the crop with the most hits on pic
 fewer right first answers, then to the smaller change. it only ships if on check it's no worse than one look and
 no worse than today's crop.
 
+afterthought, written after pick and check but before "snap" was run: those are phone shapes, and the tall windows
+people really have on windows are snapped to half or a third of the screen. so "snap" asks the winner ("wide") the
+same question at those shapes. no worse than one look and no worse than today: it's used whenever a window is taller
+than it is wide. otherwise only from twice as tall as wide, which is what pick and check covered.
+
     python scripts/experiments/tall_second_look.py draw             just write the pictures, to eyeball them
-    python scripts/experiments/tall_second_look.py pick|check
+    python scripts/experiments/tall_second_look.py pick|check|snap
 """
 from __future__ import annotations
 
@@ -52,6 +57,14 @@ SETS = {
                   goods=["Goat cheese", "Pears", "Black beans", "Soy sauce", "Walnuts", "Couscous"],
                   file_icons=["download", "share"], people_icons=["camera", "clock"], head=["plus", "lock"],
                   nav=[("map pin", "Nearby"), ("heart", "Saved"), ("mail", "Inbox"), ("star", "Top")]),
+    "snap": dict(seed=47, sizes=[(960, 1030), (640, 1030), (800, 1100), (700, 840)],
+                 themes=[("#f4f7f4", "#1d2b22", "#66786c", "#2c7a4b", "#dbe5dd"), ("#201a26", "#f0eaf5", "#a596b3", "#c48bf0", "#382f42")],
+                 toggles=["Quiet hours", "Large text", "Auto lock", "Key sounds", "Metered link"],
+                 files=["Budget", "Seating chart", "Song ideas", "Repair log", "Paint colors"],
+                 people=["Hana Sato", "Igor Petrov", "Lena Vogt", "Marc Dubois", "Priya Nair"],
+                 goods=["Cheddar", "Apples", "Chickpeas", "Honey", "Almonds"],
+                 file_icons=["star", "lock"], people_icons=["calendar", "share"], head=["bell", "download"],
+                 nav=[("clock", "Recent"), ("search", "Find"), ("camera", "Photos"), ("gear", "Options")]),
 }
 
 
