@@ -34,6 +34,7 @@ MOUSEEVENTF_RIGHTUP = 0x0010
 MOUSEEVENTF_WHEEL = 0x0800
 MOUSEEVENTF_VIRTUALDESK = 0x4000
 MOUSEEVENTF_ABSOLUTE = 0x8000
+KEYEVENTF_EXTENDEDKEY = 0x0001
 KEYEVENTF_KEYUP = 0x0002
 KEYEVENTF_UNICODE = 0x0004
 WHEEL_DELTA = 120
@@ -457,7 +458,8 @@ class NativeInput:
     # -- keyboard
     def key(self, vk: int, down: bool, guard: Guard) -> None:
         g = guard if down else (lambda: True)
-        self._emit(self._key(vk=vk, flags=0 if down else KEYEVENTF_KEYUP), g,
+        ext = KEYEVENTF_EXTENDEDKEY if 0x21 <= vk <= 0x28 or vk == 0x2E else 0      # the real arrows, not the numpad's. alt+numpad types symbols
+        self._emit(self._key(vk=vk, flags=ext | (0 if down else KEYEVENTF_KEYUP)), g,
                    "key_down" if down else "key_up", vk=vk)
         if down:
             self._held_keys.append(vk)

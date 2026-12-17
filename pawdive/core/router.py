@@ -9,14 +9,16 @@ asks the vision model. two plausible matches means ask the user, not pick one.
 from __future__ import annotations
 
 import difflib
+import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pawdive.core.intents import Step
 from pawdive.core.verify import Expect
 from pawdive.core.world import WorldState
 from pawdive.perception.uia import UiaElement
 from pawdive.platform.windows import Rect
+from pawdive.policy.schema import BROWSERS
 
 
 @dataclass(frozen=True)
@@ -29,8 +31,12 @@ class Route:
     area: Rect | None = None
 
 
+# a recogniser writes "Add 1" for a button that says "Add one". one spelling for both sides
+_DIGITS = {w: str(i) for i, w in enumerate(("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"))}
+
+
 def _norm(s: str) -> str:
-    return re.sub(r"[^a-z0-9 ]+", " ", s.lower()).strip()
+    return " ".join(_DIGITS.get(w, w) for w in re.sub(r"[^a-z0-9 ]+", " ", s.lower()).split())
 
 
 def _tokens(s: str) -> list[str]:
@@ -53,13 +59,59 @@ def match_elements(target: str, world: WorldState, roles: set[str], in_popups: b
     return [e for e in pool if wt and wt <= set(_tokens(e.name))]
 
 
+# "the search BOX", "the help LINK". the last word often says what sort of thing it is
+_SORTS = {"button": {"button"}, "link": {"link"}, "checkbox": {"checkbox"}, "box": {"edit", "checkbox"}, "field": {"edit"}, "bar": {"edit"},
+          "input": {"edit"}, "tab": {"tabitem", "link"}, "item": {"menuitem", "listitem"}, "menu": {"menuitem", "button"}}
+_WEBBY = re.compile(r"\s+(?:link|page|tab|section|article|bar|screen|menu)$", re.I)
+
+
+def _one_each(hits: list[UiaElement]) -> list[UiaElement]:
+    """a web page says everything twice: the link, and the bit of text inside the link. same name, same spot, one thing.
+    same name and same address is one thing too, wherever it is."""
+    if len(hits) < 2:
+        return hits
+    kept: list[UiaElement] = []
+    seen: list[UiaElement] = []
+    for e in sorted(hits, key=lambda e: (e.away, e.role not in _CLICKABLE, e.role == "listitem")):
+        twin = any(_norm(k.name) == _norm(e.name) and (k.rect.contains(*e.rect.center()) or e.rect.contains(*k.rect.center())
+                                                        or (k.role == e.role == "link" and k.value and k.value == e.value)) for k in seen)
+        # a list row that contains the link you meant. the link's the thing
+        wraps = e.role == "listitem" and any(e.rect.contains(*k.rect.center()) for k in seen)
+        seen.append(e)
+        if not twin and not wraps:
+            kept.append(e)
+    return kept
+
+
+def _on_screen(hits: list[UiaElement], world: WorldState) -> list[UiaElement]:
+    """if the same name is both in view and somewhere down the page, they mean the one they can see."""
+    if len(hits) < 2 or world.window is None:
+        return hits
+    seen = [e for e in hits if not e.away and (e.hwnd in world.popups or world.window.client.contains(*e.rect.center()))]
+    return seen or hits
+
+
 def _find(step: Step, target: str, world: WorldState, roles: set[str], in_popups: bool | None = None) -> list[UiaElement]:
+    """the words as said, then the words minus a trailing "link"/"page", each tried on the sort of control they
+    named before on everything."""
+    last = re.sub(r"\s+(?:is|are)$", "", step.raw.lower().rstrip(" .!?")).rsplit(" ", 1)[-1]
+    sort = _SORTS.get(last, set()) & roles
+    bare = _WEBBY.sub("", target)
+    tries = [(t, r) for t in dict.fromkeys((target, bare)) for r in ([sort] if sort and sort != roles else []) + [roles]]
+    for spot_on in (True, False):       # the full name anywhere beats part of a name somewhere
+        for t, r in tries:
+            hits = [e for e in match_elements(t, world, r, in_popups) if not spot_on or _norm(e.name) == _norm(t)]
+            if hits:
+                return _on_screen(_one_each(hits), world)
+    return _sounds_like(step, bare, world, roles, in_popups)
+
+
+def _sounds_like(step: Step, target: str, world: WorldState, roles: set[str], in_popups: bool | None = None) -> list[UiaElement]:
     """exact / all-words match first. for *spoken* commands only, fall back to the closest-sounding
     control name, because a recogniser hears "otto save" where the screen says "Auto-save".
     it has to be a clear winner; a near tie is an ask, same as two exact matches would be."""
-    hits = match_elements(target, world, roles, in_popups)
-    if hits or not step.spoken or world.uia is None or world.uia.error or not target:
-        return hits
+    if not step.spoken or world.uia is None or world.uia.error or not target:
+        return []
     want = _norm(target).replace(" ", "")
     if len(want) < 4:
         return []
@@ -72,9 +124,16 @@ def _find(step: Step, target: str, world: WorldState, roles: set[str], in_popups
                     key=lambda t: -t[0])
     if not scored or scored[0][0] < FUZZY_MIN:
         return []
+    # the same control listed twice isn't a tie
+    scored = [s for i, s in enumerate(scored) if i == 0 or _norm(s[1].name) != _norm(scored[0][1].name)]
     if len(scored) > 1 and scored[0][0] - scored[1][0] < FUZZY_MARGIN:
         return [scored[0][1], scored[1][1]]     # too close to call -> the caller asks
     return [scored[0][1]]
+
+
+def _expect(kind: str, el: UiaElement, want=None) -> Expect:
+    """web pages mostly don't bother with automation ids, so the runtime id tags along."""
+    return Expect(kind, el.automation_id, want, rid=el.runtime_id)
 
 
 def _ref(world: WorldState, el: UiaElement) -> dict:
@@ -147,8 +206,107 @@ def second_look_box(w: int, h: int, px: float, py: float, frac: float) -> tuple[
     return int(min(max(px - cw / 2, 0), w - cw)), int(min(max(py - ch / 2, 0), h - ch)), cw, ch
 
 
+def in_browser(world: WorldState) -> bool:
+    return bool(world.window) and os.path.basename(world.window.exe or "").lower() in BROWSERS
+
+
+def _search_box(world: WorldState) -> list[UiaElement]:
+    els = world.uia.elements if world.uia and not world.uia.error else ()
+    boxes = [e for e in els if e.role == "edit" and e.enabled and not e.nonclient and not e.password
+             and "search" in _tokens(f"{e.name} {e.short_id}")]
+    return _on_screen(boxes, world)
+
+
+def _type_route(el: UiaElement, text: str, world: WorldState, phase: int) -> Route:
+    if not el.focused:
+        if phase >= 2:
+            return Route("fail", why="could not move keyboard focus to the field")
+        return Route("fast", {"type": "focus_element", "target": _ref(world, el)}, _expect("focus", el), done=False, why="focus the field first")
+    return Route("fast", {"type": "type_text", "text": text, "target": _ref(world, el)},
+                 _expect("value", el, (el.value or "") + text), why="type into focused field")
+
+
+def _search_route(el: UiaElement, text: str, world: WorldState, phase: int) -> Route:
+    """focus, select whatever an earlier search left in there, type over it, enter. it always starts with the focus
+    step, even if the box has it, so the phase number says exactly what's been done."""
+    if el.focused and (el.value or "") == text:
+        return Route("fast", {"type": "key_chord", "keys": ["enter"]}, Expect("changed"), why="search")
+    if phase == 0:
+        return Route("fast", {"type": "focus_element", "target": _ref(world, el)}, _expect("focus", el), done=False, why="focus the search box")
+    if not el.focused or phase > 2:
+        return Route("fail", why="the search box didn't take the text")
+    if phase == 1 and el.value:
+        return Route("fast", {"type": "key_chord", "keys": ["ctrl", "a"]}, _expect("focus", el), done=False, why="select the old search")
+    return Route("fast", {"type": "type_text", "text": text, "target": _ref(world, el)}, _expect("value", el, text), done=False, why="type the search")
+
+
+def elsewhere(step: Step, world: WorldState) -> tuple[str, ...]:
+    """what to look for further down the page when it isn't in view."""
+    if world.uia is None or world.uia.page is None:
+        return ()
+    if step.kind == "search":
+        return () if _search_box(world) else ("search",)
+    if step.kind in ("free", "drag", "key", "scroll", "jump", "nav") or not step.target:
+        return ()
+    names = {_norm(step.target), _norm(_WEBBY.sub("", step.target))}
+    if any(_norm(e.name) in names for e in world.uia.elements if not e.nonclient):
+        return ()       # it's right there
+    return (_WEBBY.sub("", step.target),)
+
+
 def route(step: Step, world: WorldState, phase: int = 0) -> Route:
+    r = _route(step, world, phase)
+    ref = r.action.get("target") if r.kind == "fast" and r.action else None
+    el = None
+    if ref is not None:
+        el = world.uia.elements[ref["index"]]
+    elif r.kind == "fast" and r.action and "x" in r.action and world.uia and any(e.away for e in world.uia.elements):
+        x, y = r.action["x"], r.action["y"]
+        el = next((e for e in world.uia.elements if e.away and (e.rect.center() == (x, y) or (e.rect.left, e.rect.top) == (x, y))), None)
+    if el is None or not el.away:
+        return r
+    return Route("fast", {"type": "invoke_element", "target": _ref(world, el), "verb": "reveal"}, Expect("changed"), done=False, why="it's further down the page")
+
+
+def _route(step: Step, world: WorldState, phase: int = 0) -> Route:
     k = step.kind
+    if k == "nav":
+        if in_browser(world):
+            return Route("fast", {"type": "key_chord", "keys": {"back": ["alt", "left"], "forward": ["alt", "right"], "refresh": ["f5"]}[step.target]},
+                         Expect("changed"), why=f"browser {step.target}")
+        # plenty of ordinary windows have a button that says it
+        hits = [e for n in (f"go {step.target}", step.target) for e in match_elements(n, world, _CLICKABLE) if _norm(e.name) == n]
+        if len(hits) != 1:
+            return Route("fail", why=f"there's no {step.target} button here, and this isn't a browser")
+        return Route("fast", {"type": "click", "x": hits[0].rect.center()[0], "y": hits[0].rect.center()[1]}, Expect("changed"), why="a button by that name")
+
+    if k == "jump":
+        foc = world.uia.focused() if world.uia and not world.uia.error else None
+        if in_browser(world) and world.uia.page_index is not None and phase <= 1:
+            page = world.uia.elements[world.uia.page_index]
+            edge = 0.0 if step.target == "top" else 100.0
+            if world.uia.scrolled is not None and abs(world.uia.scrolled - edge) < 0.5:
+                return Route("noop", why="already there")
+            if foc is not None and foc.role != "edit" and not foc.nonclient:
+                return Route("fast", {"type": "key_chord", "keys": ["ctrl", "home" if step.target == "top" else "end"]},
+                             Expect("scrolled", want=edge), why="page edge by key")
+            if phase == 0:      # the address bar or a text box has the keyboard, and the page wouldn't hear us
+                return Route("fast", {"type": "focus_element", "target": _ref(world, page)}, Expect("focus", rid=page.runtime_id), done=False, why="give the page the keyboard")
+        r = _route(replace(step, kind="scroll", target="", amount=10 if step.target == "top" else -10), world)
+        # keep rolling until it stops moving. the controller knows that for this one, "nothing changed" means we've arrived
+        return replace(r, done=phase >= 9, why="wheel to the edge") if r.kind == "fast" else r
+
+    if k == "search":
+        boxes = _search_box(world)
+        if not boxes:
+            # an unlabelled box further down. all we can find from here is the word next to it, so go there first
+            near = [e for e in (world.uia.elements if world.uia else ()) if e.away and e.role == "text" and len(e.name) < 30 and _tokens(e.name)[:1] == ["search"]]
+            if near:
+                return Route("fast", {"type": "invoke_element", "target": _ref(world, near[0]), "verb": "reveal"}, Expect("changed"), done=False, why="go to the search box")
+        if len(boxes) != 1:
+            return Route("ask" if boxes else "fail", why="more than one search box, which one?" if boxes else "can't see a search box on here")
+        return _search_route(boxes[0], step.text, world, phase)
+
     if k == "free":
         return Route("visual", why="free-form request, needs the model")
 
@@ -188,19 +346,18 @@ def route(step: Step, world: WorldState, phase: int = 0) -> Route:
         return Route("fast", {"type": "click", "x": x, "y": y}, Expect("popup_closed"), why="choose menu item")
 
     if k == "type":
-        hits = _find(step, step.target, world, {"edit"})
+        if step.target:
+            hits = _find(step, step.target, world, {"edit"})
+        else:
+            foc = world.uia.focused() if world.uia and not world.uia.error else None
+            hits = [foc] if foc is not None and foc.role == "edit" and not foc.nonclient else []
+            if not hits:
+                return Route("ask", why="type it where? click a field first, or say which one")
         if len(hits) > 1:
             return Route("ask", why="more than one field matches that name")
         if not hits:
             return Route("fail", why="no accessible text field by that name. typing needs a field UIA can vouch for")
-        el = hits[0]
-        if not el.focused:
-            if phase >= 2:
-                return Route("fail", why="could not move keyboard focus to the field")
-            return Route("fast", {"type": "focus_element", "target": _ref(world, el)}, Expect("focus", el.automation_id),
-                         done=False, why="focus the field first")
-        return Route("fast", {"type": "type_text", "text": step.text, "target": _ref(world, el)},
-                     Expect("value", el.automation_id, (el.value or "") + step.text), why="type into focused field")
+        return _type_route(hits[0], step.text, world, phase)
 
     if k == "focus":
         hits = _find(step, step.target, world, {"edit", "button", "checkbox", "radio"})
@@ -208,7 +365,7 @@ def route(step: Step, world: WorldState, phase: int = 0) -> Route:
             return Route("ask", why="more than one control matches that name")
         if not hits:
             return Route("visual", why="nothing accessible by that name")
-        return Route("fast", {"type": "focus_element", "target": _ref(world, hits[0])}, Expect("focus", hits[0].automation_id), why="uia focus")
+        return Route("fast", {"type": "focus_element", "target": _ref(world, hits[0])}, _expect("focus", hits[0]), why="uia focus")
 
     if k in ("double_click", "right_click", "hover"):
         hits = _find(step, step.target, world, _POINTABLE)
@@ -247,22 +404,22 @@ def route(step: Step, world: WorldState, phase: int = 0) -> Route:
         if el.toggle is None or "toggle" not in el.patterns:
             return Route("fail", why="that control isn't a toggle")
         if k != "toggle" and el.toggle == (1 if k == "toggle_on" else 0):
-            return Route("noop", expect=Expect("toggle", el.automation_id, el.toggle), why="already in that state")
+            return Route("noop", expect=_expect("toggle", el, el.toggle), why="already in that state")
         want = 1 if k == "toggle_on" else 0 if k == "toggle_off" else (0 if el.toggle == 1 else 1)
-        return Route("fast", {"type": "invoke_element", "target": ref, "verb": "toggle"}, Expect("toggle", el.automation_id, want), why="uia toggle")
+        return Route("fast", {"type": "invoke_element", "target": ref, "verb": "toggle"}, _expect("toggle", el, want), why="uia toggle")
 
     if k == "select":
         if el.role == "radio" or "select" in el.patterns:
             verb = "select" if "select" in el.patterns else "invoke"
-            return Route("fast", {"type": "invoke_element", "target": ref, "verb": verb}, Expect("selected", el.automation_id), why="uia select")
+            return Route("fast", {"type": "invoke_element", "target": ref, "verb": verb}, _expect("selected", el), why="uia select")
         # fall through: "select Apply" on a plain button is just a click
 
     if el.role == "checkbox" and "toggle" in el.patterns:
         want = 0 if el.toggle == 1 else 1
-        return Route("fast", {"type": "invoke_element", "target": ref, "verb": "toggle"}, Expect("toggle", el.automation_id, want), why="uia toggle")
+        return Route("fast", {"type": "invoke_element", "target": ref, "verb": "toggle"}, _expect("toggle", el, want), why="uia toggle")
     if el.role == "radio":
         verb = "select" if "select" in el.patterns else "invoke"
-        return Route("fast", {"type": "invoke_element", "target": ref, "verb": verb}, Expect("selected", el.automation_id), why="uia select")
+        return Route("fast", {"type": "invoke_element", "target": ref, "verb": verb}, _expect("selected", el), why="uia select")
     if el.role == "menuitem":
         x, y = el.rect.center()
         return Route("fast", {"type": "click", "x": x, "y": y}, Expect("changed"), why="menu entry by rect")

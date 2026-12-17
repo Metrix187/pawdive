@@ -20,6 +20,7 @@ import uuid
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
 from dataclasses import replace as dataclass_replace
+from functools import partial
 from typing import Callable
 
 import numpy as np
@@ -29,7 +30,7 @@ from pawdive.config import Config
 from pawdive.core.executor import DispatchResult, Executor
 from pawdive.core.intents import Step, _tidy_target, parse_intent
 from pawdive.core.log import EventLog
-from pawdive.core.router import Route, blind_rects, focus_rect, match_elements, route, second_look_box
+from pawdive.core.router import Route, blind_rects, elsewhere, focus_rect, match_elements, route, second_look_box
 from pawdive.core.state import ACTIVE, HALTED, S, IllegalTransition, StateMachine
 from pawdive.core.verify import Expect, verify
 from pawdive.core.world import Observer, Perception, WindowPin, WorldState
@@ -369,11 +370,18 @@ class Controller:
             async with asyncio.timeout(cfg.limits.task_wall_time_s):
                 if not h.steps:
                     raise _TaskFail("failed", "nothing to do in that")
+                if res.source == "voice" and any(s.kind == "free" for s in h.steps):
+                    # half of these are a misheard word, and the model will happily go clicking about on the strength of one
+                    # (it did: nine random clicks off a single garbled command). say what was heard and touch nothing (D47)
+                    res.question = f"I heard “{h.steps[0].raw[:80]}” and I'm not sure what to do with it. Try it another way?"
+                    raise _TaskFail("asked", res.question)
                 await self._focus_target()
                 history: list[str] = []
                 seen: dict[tuple, int] = {}
                 for si, step in enumerate(h.steps):
-                    phase, retries = 0, 0
+                    if si:
+                        await self._settle()
+                    phase, retries, reveals = 0, 0, 0
                     while True:
                         if res.dispatches >= cfg.limits.max_steps:
                             raise _TaskFail("failed", "step budget used up")
@@ -385,6 +393,13 @@ class Controller:
                             raise _TaskFail("error", "pinned window is gone")
                         self._to(S.PLANNING, step.kind)
                         r = route(step, world, phase)
+                        if elsewhere(step, world):
+                            # nothing in view has exactly that name. see if something further down the page does
+                            world = await asyncio.wait_for(self._in(self._io_pool, partial(self.observer.observe, also=elsewhere(step, world))),
+                                                           cfg.deadlines_s.observing)
+                            if world.window is None:
+                                raise _TaskFail("error", "pinned window is gone")
+                            r = route(step, world, phase)
                         if r.kind == "visual" and step.kind == "drag":
                             r, world = await self._plan_drag(h, step, world, history, rec)
                         elif r.kind == "visual":
@@ -441,6 +456,9 @@ class Controller:
                         self._to(S.VERIFYING, r.expect.kind)
                         vr = await self._in(self._io_pool, verify, r.expect, world, self.observer, self.perception,
                                             cfg.deadlines_s.verifying, lambda: not h.cancel.is_set())
+                        if step.kind == "jump" and phase and vr.status == "unknown":
+                            rec.verify, rec.evidence = "verified", "it stopped moving, so that's the end"
+                            break
                         rec.verify, rec.evidence = vr.status, vr.evidence
                         self.log.emit("verify", intent_id=res.intent_id, step=si, status=vr.status, waited_ms=vr.waited_ms, kind=r.expect.kind)
                         self._emit("action", intent_id=res.intent_id, action=A.describe(A.parse_action(r.action)), verify=vr.status,
@@ -453,12 +471,17 @@ class Controller:
                             raise _TaskFail("failed", "action went out but the expected change never showed up")
                         # same action, same screen, nothing moved: that's a loop, get out
                         sig = (repr(sorted(r.action.items(), key=str)) if isinstance(r.action, dict) else "", vr.status)
-                        if vr.status == "unknown":
+                        if vr.status == "unknown" or step.kind == "free":     # the model poking one spot over and over is a loop even if it blinks
                             seen[sig] = seen.get(sig, 0) + 1
                             if seen[sig] > 2:
                                 raise _TaskFail("failed", "no progress: same action repeated with no visible effect")
                         if r.done:
                             break
+                        if r.action.get("verb") == "reveal":      # that was getting there, not doing it
+                            reveals += 1
+                            if reveals > 2:
+                                raise _TaskFail("failed", "found it on the page but it won't scroll into view")
+                            continue
                         phase += 1
                 verdicts = [s.verify for s in res.steps if s.dispatched or s.route == "noop"]
                 if h.dry and any(s.verify == "dry" for s in res.steps):
@@ -521,6 +544,20 @@ class Controller:
         if t == "scroll":
             return "scrolled " + ("up" if a.get("notches", 0) > 0 else "down")
         return t
+
+    async def _settle(self, limit_s: float = 3.0) -> None:
+        """in a browser the last step may have been a link, and the next step is about the page it leads to. wait for
+        the page to stop rearranging itself. anywhere else this does nothing."""
+        t0, last = time.monotonic(), None
+        while time.monotonic() - t0 < limit_s:
+            snap = (await self._in(self._io_pool, partial(self.observer.observe, want_frame=False))).uia
+            if snap is None or snap.page is None:
+                return
+            now = [(e.role, e.name) for e in snap.elements if not e.nonclient]
+            if now == last and time.monotonic() - t0 > 0.6:
+                return
+            last = now
+            await asyncio.sleep(0.15)
 
     async def _focus_target(self) -> None:
         """the overlay (or a test harness) is usually foreground when an intent arrives.

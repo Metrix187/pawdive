@@ -22,6 +22,7 @@ class Expect:
     automation_id: str | None = None
     want: object = None
     area: Rect | None = None        # where a visual effect should show up, if we know
+    rid: tuple | None = None        # runtime id, for controls that don't have an automation id
 
 
 @dataclass(frozen=True)
@@ -32,10 +33,12 @@ class VerifyResult:
     after: WorldState | None = None
 
 
-def _find(world: WorldState, automation_id: str | None) -> UiaElement | None:
-    if not automation_id or world.uia is None or world.uia.error:
+def _find(world: WorldState, ex: Expect) -> UiaElement | None:
+    if world.uia is None or world.uia.error:
         return None
-    return next((e for e in world.uia.elements if e.automation_id == automation_id), None)
+    if ex.automation_id:
+        return next((e for e in world.uia.elements if e.automation_id == ex.automation_id), None)
+    return next((e for e in world.uia.elements if ex.rid and e.runtime_id == ex.rid), None)
 
 
 def _rested(ex: Expect, before: WorldState, observer: Observer, perception: Perception, dwell_s: float, alive, t0: float) -> VerifyResult:
@@ -62,7 +65,7 @@ def _rested(ex: Expect, before: WorldState, observer: Observer, perception: Perc
 
 def _check(ex: Expect, before: WorldState, after: WorldState) -> tuple[str, str] | None:
     """returns (status, evidence) once it can tell, None while still undecided."""
-    el = _find(after, ex.automation_id)
+    el = _find(after, ex)
     if ex.kind == "toggle":
         if el is not None and el.toggle is not None:
             return ("verified", "uia toggle state matches") if el.toggle == ex.want else None
@@ -74,9 +77,16 @@ def _check(ex: Expect, before: WorldState, after: WorldState) -> tuple[str, str]
     elif ex.kind == "value":
         if el is not None and el.value is not None and el.value == ex.want:
             return "verified", "uia value matches what was typed"
+        foc = after.uia.focused() if after.uia and not after.uia.error else None
+        if el is None and foc is not None and foc.role == "edit" and not foc.nonclient and foc.value == ex.want:
+            return "verified", "the field with the cursor in it has exactly that text"     # some pages swap the box out once you click it
     elif ex.kind == "focus":
         if el is not None and el.focused:
             return "verified", "uia shows keyboard focus there"
+    elif ex.kind == "scrolled":
+        at = after.uia.scrolled if after.uia and not after.uia.error else None
+        if at is not None and abs(at - ex.want) < 2:
+            return "verified", "the page says it's at the edge"
     elif ex.kind == "popup_open":
         if len(after.popups) > len(before.popups):
             return "verified", "a popup of the pinned window appeared"
@@ -120,7 +130,9 @@ def verify(ex: Expect, before: WorldState, observer: Observer, perception: Perce
     waited = (time.perf_counter() - t0) * 1000
     if after is None:
         return VerifyResult("unknown", "stopped before anything could be observed", waited)
-    el = _find(after, ex.automation_id)
+    el = _find(after, ex)
+    if ex.kind == "scrolled" and after.uia and after.uia.scrolled is not None:
+        return VerifyResult("failed", "the page didn't get there", waited, after)
     if ex.kind in ("toggle", "value") and el is not None and (el.toggle is not None or el.value is not None):
         return VerifyResult("failed", "control is readable and not in the expected state", waited, after)
     return VerifyResult("unknown", "no conclusive evidence before the deadline", waited, after)

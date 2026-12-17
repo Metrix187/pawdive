@@ -13,15 +13,21 @@ from dataclasses import dataclass, replace
 
 _VERBS = ("click", "press", "tap", "hit", "push", "turn", "enable", "disable", "check", "uncheck", "tick", "untick",
           "toggle", "select", "choose", "pick", "set", "type", "enter", "write", "focus", "scroll", "open", "dismiss",
-          "close", "switch", "drag", "hover", "double", "right", "point", "show", "find", "highlight")
+          "close", "switch", "drag", "hover", "double", "right", "point", "show", "find", "highlight",
+          r"go\s+(?:to|back|forward)", r"search\s+for", r"look\s+up", "refresh", "reload")
 _SPLIT = re.compile(r"\s*(?:[;.]\s+|,?\s+(?:and\s+)?then\s+|,?\s+and\s+(?=(?:" + "|".join(_VERBS) + r")\b))", re.I)
 _KIND_WORDS = r"(?:button|icon|check\s?box|option|chip|tile|field|box|input|radio|setting|toggle|switch|control|menu item|item|tab|slider|knob)"
-_NUM = {"one": 1, "once": 1, "two": 2, "twice": 2, "three": 3, "four": 4, "five": 5, "a bit": 1, "a little": 1}
+_NUM = {"one": 1, "once": 1, "two": 2, "twice": 2, "three": 3, "four": 4, "five": 5}
+# how far "a bit" is, in wheel notches. a browser moves about 100 px a notch
+_FAR = {"a bit": 3, "a little": 3, "a little bit": 3, "slightly": 2, "some": 4, "more": 5, "some more": 5, "a bit more": 3, "a little more": 3,
+        "further": 5, "again": 5, "a lot": 10, "a page": 8, "one page": 8, "a screen": 8, "page": 8}
 
 
 @dataclass(frozen=True)
 class Step:
-    kind: str            # click double_click right_click hover drag toggle_on toggle_off toggle select type focus scroll menu key show free
+    # click double_click right_click hover drag toggle_on toggle_off toggle select type focus scroll menu key show free
+    # jump (target top|bottom), nav (target back|forward|refresh), search (text = what for)
+    kind: str
     target: str = ""
     text: str = ""       # what to type. for the pointer gestures: the target as the user said it, kind words and all
     dest: str = ""       # drag only. where it goes: the user's words for the drop target, or "@left" "@right" "@top" "@bottom"
@@ -76,13 +82,59 @@ def _type(m, raw):
     return Step("type", target=_tidy_target(m["target"]), text=_unquote(m["text"]), raw=raw)
 
 
-@_rule(r"^scroll\s+(?P<dir>up|down)(?:\s+(?P<n>\w+(?:\s\w+)?))?(?:\s+(?:in|on|inside)\s+(?:the\s+)?(?P<target>.+))?$")
+_PAGEISH = r"(?:page|list|window|screen|article|document|site|menu)"
+_BACKISH = r"(?:(?:all\s+the\s+way|back|right|straight|up|down)\s+)*"
+
+
+@_rule(r"^(?:scroll|go|jump|take\s+me|get)\s+" + _BACKISH + r"(?:to\s+)?(?:the\s+)?(?:very\s+)?(?P<edge>top|bottom|start|beginning|end)"
+       r"(?:\s+(?:of|in|on)\s+(?:the\s+|this\s+)?" + _PAGEISH + r")?$")
+def _jump(m, raw):
+    return Step("jump", target="top" if m["edge"].lower() in ("top", "start", "beginning") else "bottom", raw=raw)
+
+
+@_rule(r"^scroll\s+(?:back\s+)?(?:all\s+the\s+way\s+(?:back\s+)?(?P<a>up|down)|(?P<b>up|down)\s+all\s+the\s+way)$")
+def _jump2(m, raw):
+    return Step("jump", target="top" if (m["a"] or m["b"]).lower() == "up" else "bottom", raw=raw)
+
+
+@_rule(r"^(?:go|navigate|take\s+me)\s+(?P<way>back|forwards?)(?:\s+(?:a|one)(?:\s+page)?|\s+to\s+the\s+(?:last|previous|next)(?:\s+page)?)?$")
+def _nav(m, raw):
+    return Step("nav", target="back" if m["way"].lower() == "back" else "forward", raw=raw)
+
+
+@_rule(r"^(?:refresh|reload)(?:\s+(?:the\s+|this\s+)?(?:page|site|tab|window))?$")
+def _refresh(m, raw):
+    return Step("nav", target="refresh", raw=raw)
+
+
+_PLACE = r"(?:\s+(?:on|in)\s+(?:wikipedia|google|here|(?:this|the)\s+(?:page|site|website|web|internet)))?"
+
+
+# "search for X", "look up X", "search wikipedia for X". finding the box, typing and enter are the router's job
+@_rule(r"^(?:search|do\s+a\s+search)(?:\s+(?:on\s+|in\s+)?(?:wikipedia|google|here|(?:this|the)\s+(?:page|site|website|web|internet)))?\s+for\s+(?P<q>.+?)" + _PLACE + "$")
+def _search(m, raw):
+    return Step("search", text=_unquote(m["q"]), raw=raw)
+
+
+@_rule(r"^(?:look\s+up|google|search(?:\s+up)?)\s+(?P<q>.+?)" + _PLACE + "$")
+def _search2(m, raw):
+    return Step("search", text=_unquote(m["q"]), raw=raw)
+
+
+@_rule(r"^scroll\s+(?:back\s+)?(?P<dir>up|down)(?:\s+(?P<n>(?!(?:in|on|inside|to|until|till)\b).+?))?(?:\s+(?:in|on|inside)\s+(?:the\s+)?(?P<target>.+))?$")
 def _scroll(m, raw):
     n = 3
     if m["n"]:
-        w = m["n"].lower()
-        n = _NUM.get(w, int(w) if w.isdigit() else 3)
-        n = max(1, min(10, n * 3 if w in _NUM else n))
+        w = re.sub(r"\s+times?$", "", m["n"].lower())
+        if w in _NUM:
+            n = _NUM[w] * 3
+        elif w in _FAR:
+            n = _FAR[w]
+        elif w.isdigit():
+            n = int(w)
+        else:
+            return None         # "scroll down the thing on the left". not ours
+        n = max(1, min(10, n))
     return Step("scroll", target=_tidy_target(m["target"] or ""), amount=n if m["dir"].lower() == "up" else -n, raw=raw)
 
 
@@ -91,7 +143,7 @@ def _on(m, raw):
     return Step("toggle_on", target=_tidy_target(m["target"]), raw=raw)
 
 
-@_rule(r"^turn\s+(?P<target>.+?)\s+on$")
+@_rule(r"^(?:turn|switch)\s+(?P<target>.+?)\s+on$")
 def _on2(m, raw):
     return Step("toggle_on", target=_tidy_target(m["target"]), raw=raw)
 
@@ -101,7 +153,7 @@ def _off(m, raw):
     return Step("toggle_off", target=_tidy_target(m["target"]), raw=raw)
 
 
-@_rule(r"^turn\s+(?P<target>.+?)\s+off$")
+@_rule(r"^(?:turn|switch)\s+(?P<target>.+?)\s+off$")
 def _off2(m, raw):
     return Step("toggle_off", target=_tidy_target(m["target"]), raw=raw)
 
@@ -126,7 +178,7 @@ def _focus(m, raw):
     return Step("focus", target=_tidy_target(m["target"]), raw=raw)
 
 
-@_rule(r"^press\s+(?:the\s+)?(?P<key>enter|return|tab|escape|esc|space|backspace)(?:\s+key)?$")
+@_rule(r"^(?:press|hit|tap)\s+(?:the\s+)?(?P<key>enter|return|tab|escape|esc|space|backspace)(?:\s+key)?$")
 def _key(m, raw):
     return Step("key", target=m["key"].lower(), raw=raw)
 
@@ -178,7 +230,7 @@ def _drag(m, raw):
 
 
 # "show me the export button", "where is the yellow star", "find the Apply button". pointing, never pressing
-@_rule(r"^(?:show\s+me|show|where\s+is|where's|where\s+are|find|locate|highlight|point\s+out)\s+(?:where\s+)?(?P<target>.+?)(?:\s+(?:is|are))?$")
+@_rule(r"^(?:show\s+me|show|where\s+is|where's|where\s+are|find|look\s+for|locate|highlight|point\s+out)\s+(?:where\s+)?(?P<target>.+?)(?:\s+(?:is|are))?$")
 def _show(m, raw):
     return Step("show", target=_tidy_target(m["target"]), text=m["target"].strip(), raw=raw)
 
@@ -188,13 +240,40 @@ def _click(m, raw):
     return Step("click", target=_tidy_target(m["target"]), raw=raw)
 
 
+# "open current events", "go to the contents page". on a screen full of links that just means press it
+@_rule(r"^(?:open(?:\s+up)?|go\s+to|switch\s+to|navigate\s+to|take\s+me\s+to|visit)\s+(?P<target>.+)$")
+def _open(m, raw):
+    t = _tidy_target(m["target"])
+    return Step("click", target=re.sub(r"\s+menu$", "", t, flags=re.I), raw=raw)
+
+
+# no field named, so it goes wherever the cursor already is
+@_rule(r"^(?:type|write)\s+(?P<text>.+)$")
+def _type_here(m, raw):
+    return Step("type", text=_unquote(m["text"]), raw=raw)
+
+
+# how people start a sentence before they get to the point
+_LEAD = re.compile(r"^(?:(?:um+|uh+|uhm+|er+|erm+|hm+|ah+|oh|so|well|now|ok|okay|alright|all\s+right|and|then|hey|hi|please|just|pawdive|paw\s+dive"
+                   r"|(?:can|could|would|will)\s+you|go\s+ahead\s+and|i\s+(?:want|need)\s+(?:you\s+)?to|(?:i'd|i\s+would)\s+like\s+(?:you\s+)?to)"
+                   r"\b[,.]?\s+)+", re.I)
+# "thanks" only counts after a comma, or "search for thank you" loses its point
+_TAIL = re.compile(r"(?:,?\s+please|,\s*(?:thanks|thank\s+you)|,?\s+for\s+me)[.!?]*$", re.I)
+
+
+def _point(t: str) -> str:
+    """strip the manners off."""
+    t = _LEAD.sub("", t)
+    for _ in range(2):
+        t = _TAIL.sub("", t)
+    return t
+
+
 def normalise(text: str) -> str:
     t = text.strip()
     t = t.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
     t = re.sub(r"\s+", " ", t)
-    t = re.sub(r"^(?:please|hey pawdive|pawdive|ok|okay|can you|could you|would you)[, ]+", "", t, flags=re.I)
-    t = re.sub(r"[, ]+please[.!?]*$", "", t, flags=re.I)
-    return t.strip().rstrip(".!?").strip()
+    return _point(t).strip().rstrip(".!?").strip()
 
 
 _VERBS = ("open", "click", "select", "choose", "pick", "press", "type", "enter", "write", "scroll", "turn", "switch", "enable",
@@ -239,13 +318,14 @@ def _parse(text: str, max_steps: int, spoken: bool = False) -> list[Step]:
     seps = [m.group(0) for m in _SPLIT.finditer(t)]
     parts = _SPLIT.split(t)
     pieces = [(p.strip(), (seps[i].strip(" ,;.") or "then") if i < len(seps) else "") for i, p in enumerate(parts) if p and p.strip()]
+    pieces = [(_point(p) or p, sep) for p, sep in pieces]
     if spoken:
         pieces = [(_heard(p), sep) for p, sep in pieces]
     steps: list[Step] = []
     i = 0
     while i < len(pieces):
         one = _parse_one(pieces[i][0])
-        if one.kind == "free" and i + 1 < len(pieces):
+        if i + 1 < len(pieces) and (one.kind == "free" or _JUST_A_MENU.match(pieces[i][0])):
             joined = _parse_one(f"{pieces[i][0]} {pieces[i][1]} {pieces[i + 1][0]}")
             if joined.kind == "menu":
                 steps.append(joined)
@@ -260,9 +340,13 @@ def _parse(text: str, max_steps: int, spoken: bool = False) -> list[Step]:
     return steps
 
 
+_JUST_A_MENU = re.compile(r"^(?:open|click|go\s+to|from|in|under)\b.*\bmenu$", re.I)
+
+
 def _parse_one(part: str) -> Step:
     for rx, fn in _RULES:
         m = rx.match(part)
-        if m:
-            return fn(m, part)
+        step = fn(m, part) if m else None
+        if step is not None:
+            return step
     return Step("free", raw=part)

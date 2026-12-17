@@ -23,7 +23,10 @@ ALLOWED_CHORDS: frozenset[tuple[str, ...]] = frozenset({
     ("enter",), ("tab",), ("shift", "tab"), ("escape",), ("space",), ("backspace",), ("delete",),
     ("up",), ("down",), ("left",), ("right",), ("home",), ("end",), ("pageup",), ("pagedown",),
     ("ctrl", "a"), ("ctrl", "home"), ("ctrl", "end"),
+    ("alt", "left"), ("alt", "right"), ("f5",),       # browser back / forward / reload. the gate is pickier about these
 })
+BROWSERS = frozenset({"chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "vivaldi.exe", "opera.exe"})
+NAV_CHORDS: frozenset[tuple[str, ...]] = frozenset({("alt", "left"), ("alt", "right"), ("f5",)})
 _KEY_ALIASES = {"esc": "escape", "return": "enter", "control": "ctrl", "page_up": "pageup", "page_down": "pagedown",
                 "pgup": "pageup", "pgdn": "pagedown", "del": "delete", "arrowup": "up", "arrowdown": "down",
                 "arrowleft": "left", "arrowright": "right"}
@@ -139,7 +142,7 @@ class FocusElement(_Strict):
 class InvokeElement(_Strict):
     type: Literal["invoke_element"]
     target: ElementRef
-    verb: Literal["invoke", "toggle", "select", "expand"] = "invoke"
+    verb: Literal["invoke", "toggle", "select", "expand", "reveal"] = "invoke"
 
 
 class Wait(_Strict):

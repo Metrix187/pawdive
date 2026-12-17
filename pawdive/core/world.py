@@ -8,7 +8,7 @@ from __future__ import annotations
 import os
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pawdive.perception.capture import CaptureLoop, Frame, grab_region
 from pawdive.perception.change import Change, ChangeDetector
@@ -145,6 +145,7 @@ class Perception:
 class Observer:
     def __init__(self, pin: WindowPin, uia: Uia, perception: Perception):
         self.pin, self.uia, self.perception = pin, uia, perception
+        self._page: tuple[Rect, Rect] | None = None     # (window's client area, page area) from the last look
 
     def window(self) -> WindowInfo | None:
         wi = W.window_info(self.pin.hwnd)
@@ -153,12 +154,18 @@ class Observer:
     def popups(self, wi: WindowInfo) -> tuple:
         return tuple(h for h in W.top_level_windows(self.pin.pid) if W.is_transient_popup(h, wi))
 
-    def observe(self, want_frame: bool = True, want_uia: bool = True) -> WorldState:
+    def observe(self, want_frame: bool = True, want_uia: bool = True, also: tuple[str, ...] = ()) -> WorldState:
         wi = self.window()
         popups = self.popups(wi) if wi else ()
         snap = None
         if wi and want_uia:
-            snap = self.uia.snapshot([wi.hwnd, *popups])
+            snap = self.uia.snapshot([wi.hwnd, *popups], also=also)
+            if snap.page is not None:
+                self._page = (wi.client, snap.page)
+        if wi and self._page and self._page[0] == wi.client:
+            # in a browser "the window" is the page. the tabs, the address bar and the close button are the user's,
+            # so nothing in there is looked at, pointed at or pressed
+            wi = replace(wi, client=self._page[1])
         obs_id = snap.observation_id if snap else self.uia.next_observation_id()
         frame = None
         if wi and want_frame and not wi.minimized:

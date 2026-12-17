@@ -315,18 +315,30 @@ class Gate:
                 if not el.focused:
                     return deny("target_not_focused", **target)
             elif isinstance(a, A.InvokeElement):
+                if a.verb == "reveal":      # scrolls to it. doesn't press it
+                    self._count(p, now)
+                    return Decision("allow", "ok", target)
+                if el.away:
+                    return deny("target_out_of_view", **target)
                 if self._risky_name(el.name):
                     return deny("risky_target", **target)
                 need = {"invoke": "invoke", "toggle": "toggle", "select": "select", "expand": "expand"}[a.verb]
                 if need not in el.patterns:
                     return deny("pattern_not_supported", **target)
         elif isinstance(a, A.KeyChord):
+            nav = a.keys in A.NAV_CHORDS
+            # leaving a page can lose what was typed on it, so it takes the user's own words ("go back") and a browser.
+            # the model doesn't get to decide it's time to go
+            if nav and (p.source != "fast" or pin.exe_name not in A.BROWSERS):
+                return deny("navigation_needs_the_user_and_a_browser")
             foc = world.uia.focused() if (world.uia and not world.uia.error) else None
-            if foc is None:
+            if foc is None and not nav:
                 return deny("no_known_focus_in_pinned_window")
-            target = {"role": foc.role, "id": foc.short_id, "name": foc.name}
-            passive = a.keys in (("tab",), ("shift", "tab"), ("escape",))
-            if (foc.password or self._sensitive_field(foc.name, foc.automation_id)) and not passive:
+            target = {"role": foc.role, "id": foc.short_id, "name": foc.name} if foc else {"role": "window"}
+            passive = nav or a.keys in (("tab",), ("shift", "tab"), ("escape",))
+            if foc is not None and foc.nonclient and not passive:
+                return deny("window_chrome", **target)      # the address bar has the keyboard. that's the user's
+            if not passive and (foc.password or self._sensitive_field(foc.name, foc.automation_id)):
                 return deny("sensitive_field", **target)
             if a.keys in (("enter",), ("space",)) and self._risky_name(foc.name):
                 return deny("risky_target", **target)
@@ -338,6 +350,9 @@ class Gate:
             if not self.approvals.consume(key):
                 return Decision("confirm", "unidentified_target_needs_confirmation" if needs_confirm else "remote_request_needs_confirmation", target, key)
 
+        self._count(p, now)
+        return Decision("allow", "ok", target)
+
+    def _count(self, p: Proposal, now: int) -> None:
         self._recent.append(now)
         self._steps[p.intent_id] = self._steps.get(p.intent_id, 0) + 1
-        return Decision("allow", "ok", target)
