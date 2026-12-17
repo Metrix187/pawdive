@@ -295,10 +295,18 @@ def _base_verb(word: str) -> str | None:
     return None
 
 
+_STUCK = re.compile(r"^(click|press|open|type|select|scroll|search)(?!(?:s|ed|es|er|ing)\b)([a-z]{2,})\b", re.I)
+_ARTICLE = re.compile(r"^(?:a|i|the)\s+(?=(?:click|press|tap|open|type|select|scroll|search|turn|go)\b)", re.I)
+
+
 def _heard(part: str) -> str:
     """speech only. recognisers love turning "open the view menu" into "opened the view menu". if a piece starts
     with a bent form of a command verb, straighten it. the meaning of the command doesn't change, and typed text never comes through here."""
+    part = _ARTICLE.sub("", part)       # "uh, click" comes out as "a click"
     m = _INFLECTED.match(part)
+    if m and not _base_verb(m["w"]) and m["w"].lower() not in ("opening", "typewriter", "selection"):
+        part = _STUCK.sub(r"\1 \2", part)      # "clickman page". the verbs are never the first half of something else here
+        m = _INFLECTED.match(part)
     base = _base_verb(m["w"]) if m else None
     return base + part[m.end():] if base else part
 

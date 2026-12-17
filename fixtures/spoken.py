@@ -105,11 +105,51 @@ TAKES = 4       # voices per phrase
 
 
 def clips(family: str) -> list[dict]:
-    phrases, voices = (DEV, DEV_VOICES) if family == "dev" else (FRESH, FRESH_VOICES)
+    phrases, voices = SETS[family]
     names = list(voices)
     out = []
     for i, (said, want) in enumerate(phrases):
         for k in range(TAKES):
-            v = names[(i + k * 2 + k // 4) % len(names)]
+            v = names[(i + k * 2 + k // 4) % len(names)] if len(names) % 2 == 0 else names[(i + k) % len(names)]
             out.append({"id": f"{family}-{i:02d}-{v.split()[0].lower()}", "said": said, "want": want, "voice": v, "voice_id": voices[v]})
     return out
+
+
+# the third set, written after `fresh` had its run and its misses were fixed. same rule: one run, then it's used up
+LAST = [
+    ("Hit the apply button.", [("click", "Apply")]),
+    ("Would you press save draft please?", [("click", "Save draft")]),
+    ("Enable notifications.", [("toggle_on", "Enable notifications")]),
+    ("Can you turn off auto save?", [("toggle_off", "Auto-save")]),
+    ("Pick low.", [("select", "Low")]),
+    ("Write back in five minutes in the note field.", [("type", "Note", "back in five minutes")]),
+    ("Click the moon icon.", [("click", "moon")]),
+    ("Open the file menu and choose new note.", [("menu", "New note", "File")]),
+    ("Scroll up a little.", [("scroll", "up")]),
+    ("Click cancel and then scroll down.", [("click", "Cancel"), ("scroll", "down")]),
+    ("Find the cancel button.", [("show", "Cancel")]),
+    ("So, click show dialog.", [("click", "Show dialog")]),
+    ("Right click the heart.", [("right_click", "heart")]),
+    ("I need you to press finish.", [("click", "Finish")]),
+    ("Scroll to the bottom.", [("jump", "bottom")]),
+    ("Take me to the top of the page.", [("jump", "top")]),
+    ("Go forward.", [("nav", "forward")]),
+    ("Reload the page please.", [("nav", "refresh")]),
+    ("Search for chocolate cake recipes.", [("search", "", "chocolate cake recipes")]),
+    ("Look up the weather in Seattle.", [("search", "", "the weather in seattle")]),
+    ("Type good morning everyone in the name field then press enter.", [("type", "Name", "good morning everyone"), ("key", "enter")]),
+    ("Click on about Wikipedia.", [("click", "About Wikipedia")]),
+    ("Open the help page.", [("click", "Help")]),
+    ("Go to current events.", [("click", "Current events")]),
+    ("Click contact us.", [("click", "Contact us")]),
+    ("Where is the donate button?", [("show", "Donate")]),
+    ("Press the escape key.", [("key", "escape")]),
+    ("Click on giant panda.", [("click", "Giant panda")]),
+    ("Okay, go to the previous page.", [("click", "Previous page")]),
+    ("Please scroll down a lot.", [("scroll", "down")]),
+    ("Click read.", [("click", "Read")]),
+    ("Hmm, open the main page.", [("click", "Main page")]),
+]
+LAST_VOICES = {"Harry": "SOYHLrjzK2X1ezoPC6cr", "Bella": "hpp4J3VqNfWAUOO0d1Us", "Chris": "iP95p4xoKVk53GoZ742B",
+               "Adam": "pNInz6obpgDQGcFmaJgB", "Daniel (UK)": "onwK4e9ZLuTAKqWW03F9"}
+SETS = {"dev": (DEV, DEV_VOICES), "fresh": (FRESH, FRESH_VOICES), "last": (LAST, LAST_VOICES)}

@@ -65,6 +65,38 @@ _SORTS = {"button": {"button"}, "link": {"link"}, "checkbox": {"checkbox"}, "box
 _WEBBY = re.compile(r"\s+(?:link|page|tab|section|article|bar|screen|menu)$", re.I)
 
 
+_GLUED = re.compile(r"(?<=\w{3})(?:box|field|button|bar|tab|link)$", re.I)
+
+
+def _same(a: str, b: str) -> bool:
+    return _norm(a) == _norm(b)
+
+
+def _plural(a: str, b: str) -> bool:
+    return _norm(a).rstrip("s") == _norm(b).rstrip("s")
+
+
+_LOOKS = re.compile(r"\b(?:icon|logo|picture|image|photo|symbol|arrow|thumbnail|avatar|cover|first|second|third|last|left|right|top|bottom|"
+                    r"red|green|blue|yellow|orange|purple|pink|black|white|gr[ae]y|big|small|large|little)\b", re.I)
+
+
+def other_name(step: Step, world: WorldState, x: int, y: int) -> str | None:
+    """the model was asked for "tutorial" and is pointing at a link called "Introduction". on a web page everything has
+    a name, so we can tell. returns that name, or None if there's nothing to object to. phrases about what a
+    thing looks like ("the heart icon") are exactly what the model is for and get the benefit of the doubt."""
+    if world.uia is None or world.uia.page is None or not step.target or _LOOKS.search(step.raw):
+        return None
+    under = [e for e in world.uia.elements if e.role in _CLICKABLE and e.role != "listitem" and e.name and not e.nonclient and not e.away and e.rect.contains(x, y)]
+    if not under:
+        return None
+    el = min(under, key=lambda e: e.rect.width * e.rect.height)
+    names = _tokens(el.name)
+
+    def said(t: str) -> bool:
+        return any(t == n or (min(len(t), len(n)) >= 3 and (t.startswith(n) or n.startswith(t))) or difflib.SequenceMatcher(None, t, n).ratio() >= 0.8 for n in names)
+    return None if all(said(t) for t in _tokens(_WEBBY.sub("", step.target))) else el.name
+
+
 def _one_each(hits: list[UiaElement]) -> list[UiaElement]:
     """a web page says everything twice: the link, and the bit of text inside the link. same name, same spot, one thing.
     same name and same address is one thing too, wherever it is."""
@@ -97,13 +129,17 @@ def _find(step: Step, target: str, world: WorldState, roles: set[str], in_popups
     last = re.sub(r"\s+(?:is|are)$", "", step.raw.lower().rstrip(" .!?")).rsplit(" ", 1)[-1]
     sort = _SORTS.get(last, set()) & roles
     bare = _WEBBY.sub("", target)
-    tries = [(t, r) for t in dict.fromkeys((target, bare)) for r in ([sort] if sort and sort != roles else []) + [roles]]
-    for spot_on in (True, False):       # the full name anywhere beats part of a name somewhere
-        for t, r in tries:
-            hits = [e for e in match_elements(t, world, r, in_popups) if not spot_on or _norm(e.name) == _norm(t)]
-            if hits:
-                return _on_screen(_one_each(hits), world)
-    return _sounds_like(step, bare, world, roles, in_popups)
+    said = list(dict.fromkeys((target, bare) + ((_GLUED.sub("", target),) if step.spoken else ())))      # "notebox"
+    # the full name anywhere beats part of a name somewhere. and part of a name only counts if it's on screen: nobody
+    # says "click mammal" meaning a footnote they can't see called "Mammal Species of the World"
+    # and if they said what sort of thing it is, anything of that sort beats everything that isn't
+    for r, how, t in ((r, how, t) for r in ([sort] if sort and sort != roles else []) + [roles] for how in (_same, _plural, None) for t in said):
+        hits = [e for e in match_elements(t, world, r, in_popups) if (how(e.name, t) if how else not e.away)]
+        if not hits and how is _plural:
+            hits = [e for s in (t + "s", t[:-1] if t.endswith("s") else "") if s for e in match_elements(s, world, r, in_popups) if _same(e.name, s)]
+        if hits:
+            return _on_screen(_one_each(hits), world)
+    return _sounds_like(step, target, world, roles, in_popups) or _sounds_like(step, bare, world, roles, in_popups)
 
 
 def _sounds_like(step: Step, target: str, world: WorldState, roles: set[str], in_popups: bool | None = None) -> list[UiaElement]:

@@ -23,7 +23,7 @@ import sys
 import time
 import urllib.request
 
-from fixtures.spoken import DEV_VOICES, FRESH_VOICES
+from fixtures.spoken import SETS
 from pawdive.config import ROOT, load_config
 
 OUT = ROOT / "artifacts" / "spoken"
@@ -81,11 +81,34 @@ TASKS = {
         ("https://www.w3.org/TR/", "Uh, go back up to the top please.", "scrollY < 5"),
     ],
 }
+# written after fresh had its run. no site appears in an earlier set
+TASKS["last"] = [
+    ("https://www.rust-lang.org/", "Click on learn.", "/rust-lang\\.org\\/learn/.test(location.href)"),
+    ("https://www.rust-lang.org/", "Scroll down a bit.", "scrollY > 50"),
+    ("https://www.sqlite.org/index.html", "Open the documentation page.", "/docs\\.html/.test(location.href)"),
+    ("https://www.sqlite.org/index.html", "Click on download, then go back.", "/index\\.html/.test(location.href) && navigation.currentEntry.index < navigation.entries().length - 1"),
+    ("https://www.rfc-editor.org/", "Go to the bottom of the page.", "scrollY + innerHeight > document.documentElement.scrollHeight - 300"),
+    ("https://www.kernel.org/", "Click on about.", "/about/i.test(location.href)"),
+    ("https://en.wiktionary.org/wiki/dog", "Search for puppy.", "/puppy/i.test(location.href)"),
+    ("https://en.wiktionary.org/wiki/dog", "Can you click on main page?", "/Main_Page/i.test(location.href)"),
+    ("https://commons.wikimedia.org/wiki/Main_Page", "Look up red pandas.", "/red.pandas?/i.test(decodeURIComponent(location.href))"),
+    ("https://www.scrapethissite.com/pages/", "Open countries of the world.", "/pages\\/simple/.test(location.href)"),
+    ("https://www.scrapethissite.com/pages/forms/", "Type Boston in the search box and press enter.", "/q=Boston/i.test(location.href)"),
+    ("https://toscrape.com/", "Uh, scroll all the way down.", "scrollY + innerHeight > document.documentElement.scrollHeight - 100"),
+    ("https://httpbin.org/forms/post", "Type Biscuit into the customer name field.", "[...document.querySelectorAll('input')].some(i => i.value.toLowerCase() === 'biscuit')"),
+    ("https://httpbin.org/forms/post", "Select large.", "document.querySelector('input[value=large]').checked"),
+    ("https://httpbin.org/forms/post", "Check bacon, then check mushroom.", "document.querySelector('input[value=bacon]').checked && document.querySelector('input[value=mushroom]').checked"),
+    ("https://todomvc.com/", "Click on React.", "/react/i.test(location.href)"),
+    ("https://www.iana.org/", "Click domains.", "/domains/i.test(location.href)"),
+    ("https://www.iana.org/domains/reserved", "Refresh the page please.", "performance.getEntriesByType('navigation')[0].type === 'reload'"),
+    ("https://lite.cnn.com/", "Scroll down, then go back to the top.", "scrollY < 5"),
+    ("https://www.gnu.org/", "Open the philosophy page.", "/philosophy/i.test(location.href)"),
+]
 del TASKS["fresh"][16]      # wrote that one before noticing the page has no home link. 19 it is
 
 
 def tasks(family: str) -> list[dict]:
-    voices = DEV_VOICES if family == "dev" else FRESH_VOICES
+    voices = SETS[family][1]
     names = list(voices)
     return [{"id": f"web-{family}-{i:02d}", "url": u, "said": s, "check": js, "voice": names[i % len(names)], "voice_id": voices[names[i % len(names)]]}
             for i, (u, s, js) in enumerate(TASKS[family])]

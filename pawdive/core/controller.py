@@ -30,7 +30,7 @@ from pawdive.config import Config
 from pawdive.core.executor import DispatchResult, Executor
 from pawdive.core.intents import Step, _tidy_target, parse_intent
 from pawdive.core.log import EventLog
-from pawdive.core.router import Route, blind_rects, elsewhere, focus_rect, match_elements, route, second_look_box
+from pawdive.core.router import Route, blind_rects, elsewhere, focus_rect, match_elements, other_name, route, second_look_box
 from pawdive.core.state import ACTIVE, HALTED, S, IllegalTransition, StateMachine
 from pawdive.core.verify import Expect, verify
 from pawdive.core.world import Observer, Perception, WindowPin, WorldState
@@ -969,6 +969,8 @@ class Controller:
                 self.log.emit("proposal_discarded", intent_id=res.intent_id, why="target area changed during inference")
                 world = fresh
                 continue
+            if step.kind != "free" and r.action and "x" in r.action and (name := other_name(step, fresh, r.action["x"], r.action["y"])):
+                return Route("ask", why=f"I can't find “{step.target}” here. closest I can see is “{name[:60]}”, say that if you meant it"), fresh
             return r, fresh
         return Route("fail", why="screen kept changing under the model"), world
 
