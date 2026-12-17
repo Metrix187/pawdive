@@ -14,8 +14,14 @@ people really have on windows are snapped to half or a third of the screen. so "
 same question at those shapes. no worse than one look and no worse than today: it's used whenever a window is taller
 than it is wide. otherwise only from twice as tall as wide, which is what pick and check covered.
 
+what happened: wide got 235 of 236 on snap and one look got 236, so by that rule wide is out for the half-screen shapes.
+"strip" got all 236 there, and it had tied everything on pick and check too. choosing it for winning on snap would be
+picking on the test, so it gets "snap2": new words, themes and sizes, looked at once. rule, before the run: strip no
+worse than one look and no worse than today on snap2, and it's the crop for every window taller than wide (it already
+met the same bar on check). if not, wide from twice as tall as wide and nothing changes below that.
+
     python scripts/experiments/tall_second_look.py draw             just write the pictures, to eyeball them
-    python scripts/experiments/tall_second_look.py pick|check|snap
+    python scripts/experiments/tall_second_look.py pick|check|snap|snap2
 """
 from __future__ import annotations
 
@@ -65,6 +71,14 @@ SETS = {
                  goods=["Cheddar", "Apples", "Chickpeas", "Honey", "Almonds"],
                  file_icons=["star", "lock"], people_icons=["calendar", "share"], head=["bell", "download"],
                  nav=[("clock", "Recent"), ("search", "Find"), ("camera", "Photos"), ("gear", "Options")]),
+    "snap2": dict(seed=83, sizes=[(950, 1010), (620, 1000), (860, 1060), (560, 780)],
+                  themes=[("#f3f5fb", "#1a2036", "#667091", "#5a3fc0", "#dadff0"), ("#1c1b16", "#f3efe2", "#aca58d", "#e0a53a", "#37342a")],
+                  toggles=["Night shift", "Crash reports", "Tap to wake", "Low power", "Guest access"],
+                  files=["Meal prep", "Passwords hint", "Trip photos", "Rent receipts", "Chess games"],
+                  people=["Olga Weiss", "Paulo Lima", "Quinn Hart", "Rosa Bianchi", "Sam Okafor"],
+                  goods=["Yogurt", "Carrots", "Basil", "Crackers", "Maple syrup"],
+                  file_icons=["heart", "clock"], people_icons=["map pin", "star"], head=["calendar", "pencil"],
+                  nav=[("person", "Profile"), ("phone", "Calls"), ("lock", "Vault"), ("home", "Start")]),
 }
 
 
