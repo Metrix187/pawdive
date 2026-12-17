@@ -1,6 +1,6 @@
 # Progress
 
-Living status for PawDive. v0.3.1 is the last pushed release, v0.4.0 is being finished locally; older rounds are kept below it. Newest state at the top. If you're resuming: read this, then
+Living status for PawDive. v0.4.0 is the latest release (pushed and launched 2026-12-17); older rounds are kept below it. Newest state at the top. If you're resuming: read this, then
 `DECISIONS.md`, then `git status`, then `artifacts/tmp/bakeoff_run.log` if a bake-off was in flight.
 
 ## Round 6: v0.4.0, normal speech and real websites. sky's ask on 2026-12-17
@@ -17,7 +17,7 @@ nonsense gets a question instead of clicks (D47), and web pages work (D48).
 - Not done: over-the-air into the real microphone (speakers were muted), a real person talking to it.
 
 **Release verifier: PASS, 16 of 16 gates** (source digest `f582b715121222f8dfc6`, code frozen at `c504949`, 456 tests).
-Same scores as 0.3.1: dev 62/62, held 29/30, fresh 47/48, blind 50/51 (a repeat). Local only. Not pushed, sky hasn't said yes.
+Same scores as 0.3.1: dev 62/62, held 29/30, fresh 47/48, blind 50/51 (a repeat). Pushed 2026-12-17 on sky's "push it all": GitHub release v0.4.0 (zip, SHA256SUMS, demo video), Bluesky post with the video, dev.to post, PR rafska/awesome-local-llm#519. HN and Reddit are sky's own to post.
 
 ## Round 5: v0.3.1, the second look stops breaking tall windows. sky's ask on 2026-12-16
 
