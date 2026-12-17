@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "kind": "environment",
- "pawdive": "0.3.1",
- "created_utc": "2026-12-17T01:42:55Z",
+ "pawdive": "0.4.0",
+ "created_utc": "2026-12-17T06:27:53Z",
  "git": {
-  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
-  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
-  "dirty": false
+  "commit": "c504949e1fbf6fdc8feb1271b68c46e0039b2288",
+  "tree": "23138a15f7ef1eba5d406a2d1e6f97401fd2d92f",
+  "dirty": true
  },
- "source_digest": "a187e9d416a30c8cda33",
- "config_digest": "8d34e48dbc506dfb",
+ "source_digest": "f582b715121222f8dfc6",
+ "config_digest": "a77071a0111dc3f1",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
@@ -48,13 +48,13 @@
    "threads": 16
   },
   "ram_gib": 63.7,
-  "disk_free_gib": 92.5,
+  "disk_free_gib": 89.0,
   "gpu": {
    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
    "driver": "621.14",
    "total_mib": 8188,
-   "used_mib_at_start": 2823,
-   "temp_c": 59
+   "used_mib_at_start": 2846,
+   "temp_c": 69
   },
   "stop_hotkey": {
    "spec": "ctrl+alt+esc",
@@ -65,8 +65,8 @@
    "input_devices": 18
   },
   "asr": {
-   "name": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder)",
-   "load_ms": 1864
+   "name": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder) for captions, parakeet-tdt-0.6b-v2 (int8) for finals",
+   "load_ms": 4404
   },
   "runtime": {
    "name": "llama.cpp",
@@ -111,7 +111,7 @@
   "inference_probe": {
    "provider": "qwen3vl-2b-q4-lean",
    "is_fake": false,
-   "load_ms": 1785,
+   "load_ms": 2012,
    "gpu_offload": {
     "cuda_device_seen": true,
     "layers": [
@@ -119,11 +119,11 @@
      29
     ]
    },
-   "gpu_mib_before": 2823,
-   "gpu_mib_loaded": 5082,
+   "gpu_mib_before": 2846,
+   "gpu_mib_loaded": 5104,
    "gpu_delta_mib": 2259,
-   "first_request_ms": 486,
-   "second_request_ms": 233,
+   "first_request_ms": 532,
+   "second_request_ms": 239,
    "prompt_tokens": 674,
    "completion_tokens": 35,
    "reply_kind": "click",
@@ -182,19 +182,19 @@
    "check": "memory",
    "ok": true,
    "required": true,
-   "detail": "63.7 GiB RAM, 92.5 GiB free disk"
+   "detail": "63.7 GiB RAM, 89.0 GiB free disk"
   },
   {
    "check": "nvidia gpu",
    "ok": true,
    "required": true,
-   "detail": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, driver 621.14, 2823 MiB in use"
+   "detail": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, driver 621.14, 2846 MiB in use"
   },
   {
    "check": "screen capture api",
    "ok": true,
    "required": true,
-   "detail": "64x64 probe in 11.2 ms"
+   "detail": "64x64 probe in 15.1 ms"
   },
   {
    "check": "global stop hotkey registers",
@@ -218,7 +218,7 @@
    "check": "speech model loads",
    "ok": true,
    "required": true,
-   "detail": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder), 1864 ms"
+   "detail": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder) for captions, parakeet-tdt-0.6b-v2 (int8) for finals, 4404 ms"
   },
   {
    "check": "llama.cpp runtime present",
@@ -242,7 +242,7 @@
    "check": "real CUDA image inference",
    "ok": true,
    "required": true,
-   "detail": "29/29 layers on CUDA, +2259 MiB VRAM, answer [474, 281] inside the target, 486 ms"
+   "detail": "29/29 layers on CUDA, +2259 MiB VRAM, answer [474, 281] inside the target, 532 ms"
   }
  ],
  "ok": true,

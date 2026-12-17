@@ -6,72 +6,72 @@
    "voice": "Roger",
    "heard": "scroll down",
    "status": "success",
-   "ms_to_first_action": 857,
+   "ms_to_first_action": 907,
    "really_happened": true,
-   "played_at_s": 2.39
+   "played_at_s": 2.33
   },
   {
    "said": "Click on Himalayas.",
    "voice": "River",
    "heard": "click on Himalayas",
    "status": "success",
-   "ms_to_first_action": 942,
+   "ms_to_first_action": 991,
    "really_happened": true,
-   "played_at_s": 8.03
+   "played_at_s": 7.69
   },
   {
    "said": "Go back.",
    "voice": "Charlie (AU)",
    "heard": "go back",
    "status": "success",
-   "ms_to_first_action": 390,
+   "ms_to_first_action": 425,
    "really_happened": true,
-   "played_at_s": 15.03
+   "played_at_s": 14.75
   },
   {
    "said": "Search for giant pandas.",
    "voice": "Alice (UK)",
    "heard": "search for giant pandas",
    "status": "success",
-   "ms_to_first_action": 922,
+   "ms_to_first_action": 1195,
    "really_happened": true,
-   "played_at_s": 19.77
+   "played_at_s": 19.62
   },
   {
    "said": "Go to the bottom of the page.",
    "voice": "Sarah",
    "heard": "go to the bottom of the page",
    "status": "success",
-   "ms_to_first_action": 296,
+   "ms_to_first_action": 331,
    "really_happened": true,
-   "played_at_s": 28.25
+   "played_at_s": 28.5
   },
   {
    "said": "Scroll back up to the top.",
    "voice": "Charlie (AU)",
    "heard": "scroll back up to the top",
    "status": "success",
-   "ms_to_first_action": 403,
+   "ms_to_first_action": 436,
    "really_happened": true,
-   "played_at_s": 33.77
+   "played_at_s": 34.09
   },
   {
    "said": "Can you open the mystery section for me?",
    "voice": "Callum",
    "heard": "can you open the mystery section for me",
    "status": "success",
-   "ms_to_first_action": 261,
+   "ms_to_first_action": 262,
    "really_happened": true,
-   "played_at_s": 41.06
+   "played_at_s": 41.44
   },
   {
    "said": "Click next.",
    "voice": "Alice (UK)",
    "heard": "click Next",
    "status": "success",
-   "ms_to_first_action": 610,
+   "ms_to_first_action": 555,
    "really_happened": true,
-   "played_at_s": 47.52
+   "played_at_s": 47.83
   }
  ]
 }

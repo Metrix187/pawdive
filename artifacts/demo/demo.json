@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "kind": "demo",
- "pawdive": "0.3.1",
- "created_utc": "2026-12-17T01:57:05Z",
+ "pawdive": "0.4.0",
+ "created_utc": "2026-12-17T07:22:00Z",
  "git": {
-  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
-  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
+  "commit": "c504949e1fbf6fdc8feb1271b68c46e0039b2288",
+  "tree": "23138a15f7ef1eba5d406a2d1e6f97401fd2d92f",
   "dirty": true
  },
- "source_digest": "a187e9d416a30c8cda33",
- "config_digest": "8d34e48dbc506dfb",
+ "source_digest": "f582b715121222f8dfc6",
+ "config_digest": "a77071a0111dc3f1",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
@@ -36,8 +36,8 @@
     "checks.chk_notify": true
    },
    "ok": true,
-   "ms_to_first_action": 72.9,
-   "ms_total": 135.7
+   "ms_to_first_action": 103.8,
+   "ms_total": 242.2
   },
   {
    "step": "typed, text entry",
@@ -51,8 +51,8 @@
     "text.txt_note": "hello from pawdive"
    },
    "ok": true,
-   "ms_to_first_action": 81.4,
-   "ms_total": 416.3
+   "ms_to_first_action": 81.2,
+   "ms_total": 548.0
   },
   {
    "step": "typed, visual only (no accessibility info)",
@@ -66,8 +66,8 @@
     "canvas.icons.ico_star": true
    },
    "ok": true,
-   "ms_to_first_action": 293.7,
-   "ms_total": 419.7
+   "ms_to_first_action": 297.2,
+   "ms_total": 412.7
   },
   {
    "step": "typed, multi-step mixed",
@@ -85,13 +85,13 @@
     "buttons.btn_apply": 1
    },
    "ok": true,
-   "ms_to_first_action": 82.0,
-   "ms_total": 679.4
+   "ms_to_first_action": 81.7,
+   "ms_total": 1019.5
   },
   {
    "step": "spoken (synthetic wav, streaming recogniser)",
    "command": "open the view menu and choose compact mode",
-   "heard": "opened the view menu and choose compact mode",
+   "heard": "open the View menu and choose Compact Mode",
    "agent_status": "success",
    "expected_change": {
     "compact": true
@@ -100,16 +100,16 @@
     "compact": true
    },
    "ok": true,
-   "ms_to_first_action": 58.0,
-   "ms_total": 655.0
+   "ms_to_first_action": 190.3,
+   "ms_total": 851.7
   },
   {
    "step": "stop mid-typing, then rearm",
    "command": "(stop hotkey path)",
    "agent_status": "stopped",
    "ok": true,
-   "stop_ms": 0.514,
-   "typed_before_stop": 22,
+   "stop_ms": 0.01,
+   "typed_before_stop": 20,
    "typed_after_stop": 0,
    "command_while_paused": "rejected",
    "command_after_rearm": "success"

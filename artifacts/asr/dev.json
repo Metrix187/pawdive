@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "kind": "asr_dev",
- "pawdive": "0.3.1",
- "created_utc": "2026-12-17T01:52:57Z",
+ "pawdive": "0.4.0",
+ "created_utc": "2026-12-17T07:08:31Z",
  "git": {
-  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
-  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
+  "commit": "c504949e1fbf6fdc8feb1271b68c46e0039b2288",
+  "tree": "23138a15f7ef1eba5d406a2d1e6f97401fd2d92f",
   "dirty": true
  },
- "source_digest": "a187e9d416a30c8cda33",
- "config_digest": "8d34e48dbc506dfb",
+ "source_digest": "f582b715121222f8dfc6",
+ "config_digest": "a77071a0111dc3f1",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
  "provider": "qwen3vl-2b-q4-lean",
  "is_fake": false,
- "load_ms": 2024,
+ "load_ms": 2297,
  "gpu_offload": {
   "cuda_device_seen": true,
   "layers": [
@@ -23,51 +23,36 @@
    29
   ]
  },
- "asr": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder)",
- "asr_load_ms": 1853,
+ "asr": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder) for captions, parakeet-tdt-0.6b-v2 (int8) for finals",
+ "asr_load_ms": 4479,
  "endpoint_silence_s": 0.6,
  "audio": "SYNTHETIC speech from the Windows SAPI voices, replayed from wav at real-time pace. not a human, not a live mic.",
  "family": "dev",
  "commands": 10,
- "success": 8,
+ "success": 10,
  "transcript_exact": 6,
  "dispatches_before_final": 0,
  "false_success": 0,
- "unconfirmed_wrong": 2,
+ "unconfirmed_wrong": 0,
  "speech_end_to_final_ms": {
   "n": 10,
-  "min": 1072.4,
-  "p50": 1251.1,
-  "p90": 1427.8,
-  "p95": 1493.5,
-  "max": 1493.5,
-  "mean": 1286.1
+  "min": 1278.4,
+  "p50": 1488.0,
+  "p90": 1788.2,
+  "p95": 1793.8,
+  "max": 1793.8,
+  "mean": 1536.9
  },
  "final_to_first_action_ms": {
   "n": 10,
-  "min": 74.6,
-  "p50": 767.7,
-  "p90": 937.8,
-  "p95": 1009.0,
-  "max": 1009.0,
-  "mean": 558.9
+  "min": 152.8,
+  "p50": 181.4,
+  "p90": 1038.5,
+  "p95": 1074.2,
+  "max": 1074.2,
+  "mean": 495.8
  },
- "failed": [
-  {
-   "task": "speech-dev1-F3",
-   "said": "turn off Auto-save",
-   "heard": "turn off otto save",
-   "agent": "unconfirmed",
-   "detail": "done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing"
-  },
-  {
-   "task": "speech-dev1-F4",
-   "said": "select High",
-   "heard": "select hot",
-   "agent": "unconfirmed",
-   "detail": "done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing"
-  }
- ],
+ "failed": [],
  "raw_file": "dev.jsonl",
  "note": "speech_end_to_final includes the endpointer's required trailing silence; final_to_first_action is everything after that."
 }

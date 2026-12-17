@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "kind": "log_privacy",
- "pawdive": "0.3.1",
- "created_utc": "2026-12-17T01:45:31Z",
+ "pawdive": "0.4.0",
+ "created_utc": "2026-12-17T06:34:55Z",
  "git": {
-  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
-  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
+  "commit": "c504949e1fbf6fdc8feb1271b68c46e0039b2288",
+  "tree": "23138a15f7ef1eba5d406a2d1e6f97401fd2d92f",
   "dirty": true
  },
- "source_digest": "a187e9d416a30c8cda33",
- "config_digest": "8d34e48dbc506dfb",
+ "source_digest": "f582b715121222f8dfc6",
+ "config_digest": "a77071a0111dc3f1",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
@@ -28,7 +28,7 @@
  "scans": [
   {
    "file": "privacy/session_events.jsonl",
-   "bytes": 17264,
+   "bytes": 17266,
    "lines": 130,
    "canaries_found": [],
    "base64_like_blobs": 0,

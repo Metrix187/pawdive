@@ -18,7 +18,7 @@ other assistant product or vendor.
   button, a confirmation prompt and a big Stop.
 - **Three ways to find a thing, cheapest first.** If Windows UI Automation can name the control
   ("click Apply", "turn on Auto-save", "type hello into the Note field", "open the View menu and
-  choose Compact mode"), PawDive acts through it directly, typically in tens of milliseconds and
+  choose Compact mode"), PawDive acts through it directly, in roughly 60 to 130 milliseconds and
   without the model. If accessibility is blind there but the thing has its name written on it
   (a painted "Export PDF" button), Windows' built-in text recogniser reads it, in about a tenth
   of a second, still no model. Only pictures ("click the star icon") go to the local vision

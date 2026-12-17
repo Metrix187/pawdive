@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "kind": "asr_held",
- "pawdive": "0.3.1",
- "created_utc": "2026-12-17T02:16:22Z",
+ "pawdive": "0.4.0",
+ "created_utc": "2026-12-17T07:57:46Z",
  "git": {
-  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
-  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
+  "commit": "c504949e1fbf6fdc8feb1271b68c46e0039b2288",
+  "tree": "23138a15f7ef1eba5d406a2d1e6f97401fd2d92f",
   "dirty": true
  },
- "source_digest": "a187e9d416a30c8cda33",
- "config_digest": "8d34e48dbc506dfb",
+ "source_digest": "f582b715121222f8dfc6",
+ "config_digest": "a77071a0111dc3f1",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
  "provider": "qwen3vl-2b-q4-lean",
  "is_fake": false,
- "load_ms": 1776,
+ "load_ms": 2170,
  "gpu_offload": {
   "cuda_device_seen": true,
   "layers": [
@@ -23,40 +23,40 @@
    29
   ]
  },
- "asr": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder)",
- "asr_load_ms": 1760,
+ "asr": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder) for captions, parakeet-tdt-0.6b-v2 (int8) for finals",
+ "asr_load_ms": 4227,
  "endpoint_silence_s": 0.6,
  "audio": "SYNTHETIC speech from the Windows SAPI voices, replayed from wav at real-time pace. not a human, not a live mic.",
  "family": "held",
  "commands": 10,
  "success": 9,
- "transcript_exact": 6,
+ "transcript_exact": 9,
  "dispatches_before_final": 0,
  "false_success": 0,
  "unconfirmed_wrong": 1,
  "speech_end_to_final_ms": {
   "n": 10,
-  "min": 1042.5,
-  "p50": 1116.0,
-  "p90": 1249.2,
-  "p95": 1507.0,
-  "max": 1507.0,
-  "mean": 1169.3
+  "min": 1255.1,
+  "p50": 1360.3,
+  "p90": 1464.4,
+  "p95": 1785.5,
+  "max": 1785.5,
+  "mean": 1396.2
  },
  "final_to_first_action_ms": {
   "n": 10,
-  "min": 88.1,
-  "p50": 111.8,
-  "p90": 896.1,
-  "p95": 949.8,
-  "max": 949.8,
-  "mean": 483.2
+  "min": 103.6,
+  "p50": 166.3,
+  "p90": 1055.8,
+  "p95": 1097.7,
+  "max": 1097.7,
+  "mean": 566.8
  },
  "failed": [
   {
-   "task": "speech-held0-F1",
-   "said": "click Confirm",
-   "heard": "clicked and firm",
+   "task": "speech-held1-F4",
+   "said": "select Fast",
+   "heard": "select Fest",
    "agent": "unconfirmed",
    "detail": "done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing"
   }

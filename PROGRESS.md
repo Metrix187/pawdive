@@ -11,7 +11,13 @@ nonsense gets a question instead of clicks (D47), and web pages work (D48).
 - Spoken phrases, synthetic voices, first run on unseen phrases and voices: 119/128 and 121/128. 0.3.1 got 56/128 on the dev set.
 - Spoken commands on live public sites, first run on unseen sites: 12/19, then 17/20 after fixes.
 - `scripts/experiments/{spoken,web_spoken,bot,tap,ears,ears_room}.py`, results in `artifacts/spoken/`.
+- The release run's own speech sets (Windows voices): transcripts word for word on held-out went from 6 to 9 of 10. "select Fast" came
+  out as "select Fest". Waiting for the second listen adds about 0.25 s after you stop talking.
+- Fast path timing: D49. Same speed as 0.3.1 side by side, but slower tonight than the old number.
 - Not done: over-the-air into the real microphone (speakers were muted), a real person talking to it.
+
+**Release verifier: PASS, 16 of 16 gates** (source digest `f582b715121222f8dfc6`, code frozen at `c504949`, 456 tests).
+Same scores as 0.3.1: dev 62/62, held 29/30, fresh 47/48, blind 50/51 (a repeat). Local only. Not pushed, sky hasn't said yes.
 
 ## Round 5: v0.3.1, the second look stops breaking tall windows. sky's ask on 2026-12-16
 

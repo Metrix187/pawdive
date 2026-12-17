@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "kind": "bench_capture",
- "pawdive": "0.3.1",
- "created_utc": "2026-12-17T01:56:16Z",
+ "pawdive": "0.4.0",
+ "created_utc": "2026-12-17T07:21:02Z",
  "git": {
-  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
-  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
+  "commit": "c504949e1fbf6fdc8feb1271b68c46e0039b2288",
+  "tree": "23138a15f7ef1eba5d406a2d1e6f97401fd2d92f",
   "dirty": true
  },
- "source_digest": "a187e9d416a30c8cda33",
- "config_digest": "8d34e48dbc506dfb",
+ "source_digest": "f582b715121222f8dfc6",
+ "config_digest": "a77071a0111dc3f1",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
@@ -21,24 +21,24 @@
  "configured": {
   "requested_fps": 15.0,
   "frames": 120,
-  "achieved_fps": 15.0,
+  "achieved_fps": 15.01,
   "frame_gap_ms": {
    "n": 119,
-   "min": 59.21,
-   "p50": 68.48,
-   "p90": 70.03,
-   "p95": 71.39,
+   "min": 60.79,
+   "p50": 68.18,
+   "p90": 70.13,
+   "p95": 70.37,
    "max": 72.88,
-   "mean": 66.66
+   "mean": 66.62
   },
   "change_detect_ms": {
    "n": 120,
-   "min": 0.064,
-   "p50": 0.236,
-   "p90": 0.266,
-   "p95": 0.284,
-   "max": 0.31,
-   "mean": 0.231
+   "min": 0.087,
+   "p50": 0.286,
+   "p90": 0.315,
+   "p95": 0.333,
+   "max": 1.229,
+   "mean": 0.287
   },
   "frames_captured_in_1s_after_stop": 0,
   "latest_frame_dropped_on_stop": true
@@ -49,21 +49,21 @@
   "achieved_fps": 20.0,
   "frame_gap_ms": {
    "n": 159,
-   "min": 45.12,
-   "p50": 48.97,
-   "p90": 55.33,
-   "p95": 55.92,
-   "max": 57.1,
+   "min": 45.08,
+   "p50": 48.8,
+   "p90": 55.73,
+   "p95": 56.36,
+   "max": 58.73,
    "mean": 50.0
   },
   "change_detect_ms": {
    "n": 160,
-   "min": 0.067,
-   "p50": 0.231,
-   "p90": 0.258,
-   "p95": 0.265,
-   "max": 0.358,
-   "mean": 0.224
+   "min": 0.08,
+   "p50": 0.285,
+   "p90": 0.32,
+   "p95": 0.329,
+   "max": 0.373,
+   "mean": 0.274
   },
   "frames_captured_in_1s_after_stop": 0,
   "latest_frame_dropped_on_stop": true

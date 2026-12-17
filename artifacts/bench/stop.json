@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "kind": "bench_stop",
- "pawdive": "0.3.1",
- "created_utc": "2026-12-17T01:55:58Z",
+ "pawdive": "0.4.0",
+ "created_utc": "2026-12-17T07:20:43Z",
  "git": {
-  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
-  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
+  "commit": "c504949e1fbf6fdc8feb1271b68c46e0039b2288",
+  "tree": "23138a15f7ef1eba5d406a2d1e6f97401fd2d92f",
   "dirty": true
  },
- "source_digest": "a187e9d416a30c8cda33",
- "config_digest": "8d34e48dbc506dfb",
+ "source_digest": "f582b715121222f8dfc6",
+ "config_digest": "a77071a0111dc3f1",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
  "provider": "qwen3vl-2b-q4-lean",
  "is_fake": false,
- "load_ms": 1844,
+ "load_ms": 2312,
  "gpu_offload": {
   "cuda_device_seen": true,
   "layers": [
@@ -31,35 +31,35 @@
  "real_chord_fired": 4,
  "receipt_to_done_ms": {
   "n": 36,
-  "min": 0.0097,
-  "p50": 0.0116,
-  "p90": 0.5035,
-  "p95": 0.5741,
-  "max": 0.7687,
-  "mean": 0.0963
+  "min": 0.0104,
+  "p50": 0.0134,
+  "p90": 0.0979,
+  "p95": 0.6507,
+  "max": 1.1272,
+  "mean": 0.08
  },
  "receipt_to_inhibit_ms": {
   "n": 36,
-  "min": 0.0029,
-  "p50": 0.0037,
+  "min": 0.0035,
+  "p50": 0.0043,
   "p90": 0.0058,
-  "p95": 0.0062,
-  "max": 0.0065,
-  "mean": 0.0041
+  "p95": 0.0077,
+  "max": 0.0165,
+  "mean": 0.0049
  },
  "post_to_observed_ms": {
   "n": 36,
-  "min": 0.16,
-  "p50": 1.109,
-  "p90": 1.187,
-  "p95": 1.264,
-  "max": 2.106,
-  "mean": 1.119
+  "min": 0.147,
+  "p50": 1.11,
+  "p90": 1.188,
+  "p95": 1.232,
+  "max": 2.238,
+  "mean": 1.109
  },
  "by_scenario_done_p95_ms": {
-  "inference": 0.0168,
-  "typing": 0.7687,
-  "real_chord": 0.0117
+  "inference": 0.0198,
+  "typing": 1.1272,
+  "real_chord": 0.0139
  },
  "native_events_after_stop": 0,
  "text_grew_after_stop": 0,
