@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "kind": "demo",
- "pawdive": "0.3.0",
- "created_utc": "2026-12-15T19:33:10Z",
+ "pawdive": "0.3.1",
+ "created_utc": "2026-12-17T01:57:05Z",
  "git": {
-  "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-  "tree": "cb85ddb284475635610aa004b2db034944afafa6",
+  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
   "dirty": true
  },
- "source_digest": "d420f51d8ac5d712bf5e",
+ "source_digest": "a187e9d416a30c8cda33",
  "config_digest": "8d34e48dbc506dfb",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
@@ -36,8 +36,8 @@
     "checks.chk_notify": true
    },
    "ok": true,
-   "ms_to_first_action": 174.0,
-   "ms_total": 306.0
+   "ms_to_first_action": 72.9,
+   "ms_total": 135.7
   },
   {
    "step": "typed, text entry",
@@ -51,8 +51,8 @@
     "text.txt_note": "hello from pawdive"
    },
    "ok": true,
-   "ms_to_first_action": 150.5,
-   "ms_total": 686.2
+   "ms_to_first_action": 81.4,
+   "ms_total": 416.3
   },
   {
    "step": "typed, visual only (no accessibility info)",
@@ -66,8 +66,8 @@
     "canvas.icons.ico_star": true
    },
    "ok": true,
-   "ms_to_first_action": 433.2,
-   "ms_total": 543.6
+   "ms_to_first_action": 293.7,
+   "ms_total": 419.7
   },
   {
    "step": "typed, multi-step mixed",
@@ -80,13 +80,13 @@
     "buttons.btn_apply": 1
    },
    "actual_change": {
-    "radio": "rad_high",
     "canvas.mode": "chip_turbo",
+    "radio": "rad_high",
     "buttons.btn_apply": 1
    },
    "ok": true,
-   "ms_to_first_action": 150.2,
-   "ms_total": 1082.3
+   "ms_to_first_action": 82.0,
+   "ms_total": 679.4
   },
   {
    "step": "spoken (synthetic wav, streaming recogniser)",
@@ -100,16 +100,16 @@
     "compact": true
    },
    "ok": true,
-   "ms_to_first_action": 124.6,
-   "ms_total": 858.7
+   "ms_to_first_action": 58.0,
+   "ms_total": 655.0
   },
   {
    "step": "stop mid-typing, then rearm",
    "command": "(stop hotkey path)",
    "agent_status": "stopped",
    "ok": true,
-   "stop_ms": 0.013,
-   "typed_before_stop": 18,
+   "stop_ms": 0.514,
+   "typed_before_stop": 22,
    "typed_after_stop": 0,
    "command_while_paused": "rejected",
    "command_after_rearm": "success"

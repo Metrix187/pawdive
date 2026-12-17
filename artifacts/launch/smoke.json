@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "kind": "launch_smoke",
- "pawdive": "0.3.0",
- "created_utc": "2026-12-15T19:32:52Z",
+ "pawdive": "0.3.1",
+ "created_utc": "2026-12-17T01:56:50Z",
  "git": {
-  "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-  "tree": "cb85ddb284475635610aa004b2db034944afafa6",
+  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
   "dirty": true
  },
- "source_digest": "d420f51d8ac5d712bf5e",
+ "source_digest": "a187e9d416a30c8cda33",
  "config_digest": "8d34e48dbc506dfb",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
@@ -17,14 +17,14 @@
  "is_fake": false,
  "command": "python -m pawdive run --fixture --quit-after 30",
  "exit_code": 0,
- "seconds": 36.3,
+ "seconds": 34.3,
  "saw": {
   "boot": true,
   "hotkey_registered": true,
   "overlay_shown": true,
   "overlay_excluded_from_capture": true,
   "model_loaded": true,
-  "model_load_ms": 2470,
+  "model_load_ms": 1784,
   "shutdown": true
  },
  "stderr_tail": ""

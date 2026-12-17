@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "kind": "eval_fresh_hybrid",
- "pawdive": "0.3.0",
- "created_utc": "2026-12-15T20:00:57Z",
+ "pawdive": "0.3.1",
+ "created_utc": "2026-12-17T02:14:09Z",
  "git": {
-  "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-  "tree": "cb85ddb284475635610aa004b2db034944afafa6",
+  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
   "dirty": true
  },
- "source_digest": "d420f51d8ac5d712bf5e",
+ "source_digest": "a187e9d416a30c8cda33",
  "config_digest": "8d34e48dbc506dfb",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
  "provider": "qwen3vl-2b-q4-lean",
  "is_fake": false,
- "load_ms": 2304,
+ "load_ms": 1638,
  "gpu_offload": {
   "cuda_device_seen": true,
   "layers": [
@@ -60,87 +60,87 @@
  "ms_to_first_action": {
   "fast": {
    "n": 12,
-   "min": 78.0,
-   "p50": 114.6,
-   "p90": 147.2,
-   "p95": 152.7,
-   "max": 152.7,
-   "mean": 118.3
+   "min": 79.7,
+   "p50": 89.0,
+   "p90": 93.3,
+   "p95": 120.1,
+   "max": 120.1,
+   "mean": 89.9
   },
   "visual_only": {
    "n": 15,
-   "min": 144.9,
-   "p50": 833.7,
-   "p90": 1615.8,
-   "p95": 1696.3,
-   "max": 1696.3,
-   "mean": 738.3
+   "min": 128.7,
+   "p50": 579.0,
+   "p90": 1305.4,
+   "p95": 1537.1,
+   "max": 1537.1,
+   "mean": 585.0
   },
   "gesture": {
    "n": 14,
-   "min": 264.1,
-   "p50": 697.0,
-   "p90": 1755.9,
-   "p95": 1761.1,
-   "max": 1761.1,
-   "mean": 964.9
+   "min": 216.0,
+   "p50": 626.8,
+   "p90": 1378.4,
+   "p95": 1561.2,
+   "max": 1561.2,
+   "mean": 788.6
   },
   "multi_step": {
    "n": 7,
-   "min": 95.6,
-   "p50": 127.4,
-   "p90": 1687.0,
-   "p95": 1687.0,
-   "max": 1687.0,
-   "mean": 478.9
+   "min": 80.9,
+   "p50": 130.8,
+   "p90": 1553.5,
+   "p95": 1553.5,
+   "max": 1553.5,
+   "mean": 446.5
   }
  },
  "ms_total": {
   "fast": {
    "n": 12,
-   "min": 231.4,
-   "p50": 290.8,
-   "p90": 797.9,
-   "p95": 857.8,
-   "max": 857.8,
-   "mean": 442.7
+   "min": 148.7,
+   "p50": 224.8,
+   "p90": 688.4,
+   "p95": 750.3,
+   "max": 750.3,
+   "mean": 351.6
   },
   "visual_only": {
    "n": 15,
-   "min": 264.5,
-   "p50": 958.1,
-   "p90": 1724.9,
-   "p95": 1812.6,
-   "max": 1812.6,
-   "mean": 854.6
+   "min": 201.4,
+   "p50": 687.0,
+   "p90": 1415.0,
+   "p95": 1658.5,
+   "max": 1658.5,
+   "mean": 687.4
   },
   "gesture": {
    "n": 14,
-   "min": 528.9,
-   "p50": 999.5,
-   "p90": 2115.1,
-   "p95": 2735.5,
-   "max": 2735.5,
-   "mean": 1331.3
+   "min": 423.1,
+   "p50": 875.8,
+   "p90": 1679.8,
+   "p95": 2557.5,
+   "max": 2557.5,
+   "mean": 1120.6
   },
   "multi_step": {
    "n": 7,
-   "min": 523.7,
-   "p50": 833.3,
-   "p90": 2130.0,
-   "p95": 2130.0,
-   "max": 2130.0,
-   "mean": 1034.6
+   "min": 411.3,
+   "p50": 823.1,
+   "p90": 2007.5,
+   "p95": 2007.5,
+   "max": 2007.5,
+   "mean": 942.3
   }
  },
  "inference_calls": 30,
  "dispatches": 61,
  "harness_rearms": 0,
- "gpu_idle_before_mib": 2174,
- "gpu_peak_total_mib": 4544,
- "gpu_max_temp_c": 88,
- "thermal_pauses": 24,
- "thermal_pause_s": 114.0,
+ "gpu_idle_before_mib": 2656,
+ "gpu_peak_total_mib": 5058,
+ "gpu_max_temp_c": 76,
+ "thermal_pauses": 0,
+ "thermal_pause_s": 0.0,
  "failed_tasks": [
   {
    "task": "fresh2-G4",

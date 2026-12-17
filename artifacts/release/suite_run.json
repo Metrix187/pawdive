@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "kind": "release_suite",
- "pawdive": "0.3.0",
- "created_utc": "2026-12-15T20:19:26Z",
+ "pawdive": "0.3.1",
+ "created_utc": "2026-12-17T02:16:23Z",
  "git": {
-  "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-  "tree": "cb85ddb284475635610aa004b2db034944afafa6",
+  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
   "dirty": true
  },
- "source_digest": "d420f51d8ac5d712bf5e",
+ "source_digest": "a187e9d416a30c8cda33",
  "config_digest": "8d34e48dbc506dfb",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
@@ -17,97 +17,97 @@
   {
    "step": "model file hashes",
    "status": "ok",
-   "seconds": 12.0
+   "seconds": 10.6
   },
   {
    "step": "doctor",
    "status": "ok",
-   "seconds": 7.6
+   "seconds": 6.2
   },
   {
    "step": "tests (unit, integration, adversarial, egress, privacy)",
    "status": "ok",
-   "seconds": 267.0
+   "seconds": 238.7
   },
   {
    "step": "eval dev (hybrid)",
    "status": "ok",
-   "seconds": 249.2
+   "seconds": 86.4
   },
   {
    "step": "eval dev (sequential baseline)",
    "status": "ok",
-   "seconds": 981.1
+   "seconds": 227.2
   },
   {
    "step": "compare",
    "status": "ok",
-   "seconds": 0.6
+   "seconds": 0.4
   },
   {
    "step": "speech dev",
    "status": "ok",
-   "seconds": 52.6
+   "seconds": 49.3
   },
   {
    "step": "fast path timing",
    "status": "ok",
-   "seconds": 23.1
+   "seconds": 18.6
   },
   {
    "step": "visual timing",
    "status": "ok",
-   "seconds": 161.5
+   "seconds": 60.2
   },
   {
    "step": "stop under load",
    "status": "ok",
-   "seconds": 105.8
+   "seconds": 102.2
   },
   {
    "step": "capture",
    "status": "ok",
-   "seconds": 18.6
+   "seconds": 18.3
   },
   {
    "step": "launch smoke",
    "status": "ok",
-   "seconds": 36.3
+   "seconds": 34.3
   },
   {
    "step": "demo",
    "status": "ok",
-   "seconds": 18.9
+   "seconds": 15.1
   },
   {
    "step": "soak (15 min)",
    "status": "ok",
-   "seconds": 906.1
+   "seconds": 907.1
   },
   {
    "step": "eval held-out (hybrid)",
    "status": "ok",
-   "seconds": 79.6
+   "seconds": 43.8
   },
   {
    "step": "eval fresh held-out (hybrid)",
    "status": "ok",
-   "seconds": 200.7
+   "seconds": 72.8
   },
   {
    "step": "eval blind held-out (hybrid)",
    "status": "ok",
-   "seconds": 335.4
+   "seconds": 85.1
   },
   {
    "step": "speech held-out",
    "status": "ok",
-   "seconds": 51.6
+   "seconds": 48.3
   },
   {
    "step": "package",
    "status": "ok",
-   "seconds": 0.9
+   "seconds": 0.5
   }
  ]
 }

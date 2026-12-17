@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "kind": "asr_held",
- "pawdive": "0.3.0",
- "created_utc": "2026-12-15T20:15:24Z",
+ "pawdive": "0.3.1",
+ "created_utc": "2026-12-17T02:16:22Z",
  "git": {
-  "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-  "tree": "cb85ddb284475635610aa004b2db034944afafa6",
+  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
   "dirty": true
  },
- "source_digest": "d420f51d8ac5d712bf5e",
+ "source_digest": "a187e9d416a30c8cda33",
  "config_digest": "8d34e48dbc506dfb",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
  "provider": "qwen3vl-2b-q4-lean",
  "is_fake": false,
- "load_ms": 1976,
+ "load_ms": 1776,
  "gpu_offload": {
   "cuda_device_seen": true,
   "layers": [
@@ -24,7 +24,7 @@
   ]
  },
  "asr": "sherpa-onnx streaming zipformer en 2023-06-26 (int8 encoder)",
- "asr_load_ms": 2031,
+ "asr_load_ms": 1760,
  "endpoint_silence_s": 0.6,
  "audio": "SYNTHETIC speech from the Windows SAPI voices, replayed from wav at real-time pace. not a human, not a live mic.",
  "family": "held",
@@ -36,21 +36,21 @@
  "unconfirmed_wrong": 1,
  "speech_end_to_final_ms": {
   "n": 10,
-  "min": 1047.3,
-  "p50": 1120.5,
-  "p90": 1251.8,
-  "p95": 1507.6,
-  "max": 1507.6,
-  "mean": 1173.4
+  "min": 1042.5,
+  "p50": 1116.0,
+  "p90": 1249.2,
+  "p95": 1507.0,
+  "max": 1507.0,
+  "mean": 1169.3
  },
  "final_to_first_action_ms": {
   "n": 10,
-  "min": 87.4,
-  "p50": 136.8,
-  "p90": 1104.8,
-  "p95": 1140.5,
-  "max": 1140.5,
-  "mean": 557.8
+  "min": 88.1,
+  "p50": 111.8,
+  "p90": 896.1,
+  "p95": 949.8,
+  "max": 949.8,
+  "mean": 483.2
  },
  "failed": [
   {

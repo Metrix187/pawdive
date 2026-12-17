@@ -1266,3 +1266,215 @@
 {"event":"state","t_ns":695245482614600,"old":"READY","new":"DISARMED","reason":"shutdown","seq":210}
 {"event":"disarmed","t_ns":695245482715900,"reason":"shutdown","seq":211}
 {"event":"shutdown","t_ns":695245750447300,"seq":212}
+{"event":"boot","t_ns":805472348371700,"hotkey":"ctrl+alt+esc","hotkey_registered":true,"hotkey_error":null,"provider":"qwen3vl-2b-q4-lean","provider_is_fake":false,"text_reader":true,"text_reader_error":null,"config":"8d34e48dbc506dfb","seq":1}
+{"event":"state","t_ns":805473658204000,"old":"DISARMED","new":"READY","reason":"armed by user","seq":2}
+{"event":"armed","t_ns":805473659106000,"session":"fb055a63c3744559acd225062d57bd63","epoch":1,"mode":"fixture","pid":14608,"exe":"python.exe","trusted_fixture":true,"app_opt_in":false,"seq":3}
+{"event":"warmup","t_ns":805474233621000,"focused":true,"ok":true,"total_ms":476.60769999492913,"seq":4}
+{"event":"state","t_ns":805474535980300,"old":"READY","new":"LISTENING","reason":"user opened the mic","seq":5}
+{"event":"voice_on","t_ns":805474537137600,"source":"WavSource","seq":6}
+{"event":"asr_final","t_ns":805476654570000,"transcript_len":11,"transcript_hash":"5f7b37bed2","audio_s":2.1,"why":"endpoint","t_final_ns":805476654552500,"seq":7}
+{"event":"intent","t_ns":805476654780800,"intent_id":1,"source":"voice","intent_text_len":11,"intent_text_hash":"5f7b37bed2","steps":["click"],"dry_run":false,"seq":8}
+{"event":"state","t_ns":805476655070300,"old":"LISTENING","new":"OBSERVING","reason":"step 0","seq":9}
+{"event":"voice_intent","t_ns":805476655221500,"intent_id":1,"final_to_submit_ms":0.5176,"seq":10}
+{"event":"state","t_ns":805476734274000,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":11}
+{"event":"gate","t_ns":805476734825000,"proposal_id":1,"intent_id":1,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":2,"index":59},"verb":"invoke"},"target_role":"button","seq":12}
+{"event":"state","t_ns":805476734903800,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":13}
+{"event":"dispatch_begin","t_ns":805476735475700,"proposal_id":1,"epoch":1,"intent_id":1,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":2,"index":59},"verb":"invoke"},"target":{"role":"button","id":"btn_apply","name_len":5,"name_hash":"31e392d1c0"},"seq":14}
+{"event":"uia_act","t_ns":805476739156700,"proposal_id":1,"epoch":1,"verb":"invoke","seq":15}
+{"event":"dispatch_end","t_ns":805476739210600,"proposal_id":1,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.7571,"seq":16}
+{"event":"state","t_ns":805476739353700,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":17}
+{"event":"verify","t_ns":805476872814900,"intent_id":1,"step":0,"status":"verified","waited_ms":133.0344999441877,"kind":"changed","seq":18}
+{"event":"state","t_ns":805476873026400,"old":"VERIFYING","new":"READY","reason":"task success","seq":19}
+{"event":"task_done","t_ns":805476873080100,"intent_id":1,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":218.3145,"ms_to_first_action":80.2294,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":20}
+{"event":"state","t_ns":805477465476000,"old":"READY","new":"LISTENING","reason":"user opened the mic","seq":21}
+{"event":"voice_on","t_ns":805477466544700,"source":"WavSource","seq":22}
+{"event":"asr_final","t_ns":805480882046800,"transcript_len":29,"transcript_hash":"4f5b0d7f66","audio_s":3.4,"why":"endpoint","t_final_ns":805480882027200,"seq":23}
+{"event":"intent","t_ns":805480882262100,"intent_id":2,"source":"voice","intent_text_len":29,"intent_text_hash":"4f5b0d7f66","steps":["toggle_on"],"dry_run":false,"seq":24}
+{"event":"state","t_ns":805480882520300,"old":"LISTENING","new":"OBSERVING","reason":"step 0","seq":25}
+{"event":"voice_intent","t_ns":805480882810900,"intent_id":2,"final_to_submit_ms":0.6348,"seq":26}
+{"event":"state","t_ns":805481009963000,"old":"OBSERVING","new":"PLANNING","reason":"toggle_on","seq":27}
+{"event":"gate","t_ns":805481010728300,"proposal_id":2,"intent_id":2,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":4,"index":12},"verb":"toggle"},"target_role":"checkbox","seq":28}
+{"event":"state","t_ns":805481010803100,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":29}
+{"event":"dispatch_begin","t_ns":805481010891600,"proposal_id":2,"epoch":1,"intent_id":2,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":4,"index":12},"verb":"toggle"},"target":{"role":"checkbox","id":"chk_notify","name_len":20,"name_hash":"682be64ae7"},"seq":30}
+{"event":"uia_act","t_ns":805481014145100,"proposal_id":2,"epoch":1,"verb":"toggle","seq":31}
+{"event":"dispatch_end","t_ns":805481014216800,"proposal_id":2,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.3289,"seq":32}
+{"event":"state","t_ns":805481014429200,"old":"EXECUTING","new":"VERIFYING","reason":"toggle","seq":33}
+{"event":"verify","t_ns":805481142141300,"intent_id":2,"step":0,"status":"verified","waited_ms":127.01900000683963,"kind":"toggle","seq":34}
+{"event":"state","t_ns":805481142424700,"old":"VERIFYING","new":"READY","reason":"task success","seq":35}
+{"event":"task_done","t_ns":805481142502100,"intent_id":2,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":260.2372,"ms_to_first_action":128.6526,"steps":[{"kind":"toggle_on","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"toggle"}],"seq":36}
+{"event":"state","t_ns":805481921960600,"old":"READY","new":"LISTENING","reason":"user opened the mic","seq":37}
+{"event":"voice_on","t_ns":805481923199300,"source":"WavSource","seq":38}
+{"event":"asr_final","t_ns":805484337878300,"transcript_len":23,"transcript_hash":"d01942b124","audio_s":2.4,"why":"endpoint","t_final_ns":805484337864500,"seq":39}
+{"event":"intent","t_ns":805484338136500,"intent_id":3,"source":"voice","intent_text_len":23,"intent_text_hash":"d01942b124","steps":["scroll"],"dry_run":false,"seq":40}
+{"event":"state","t_ns":805484338484600,"old":"LISTENING","new":"OBSERVING","reason":"step 0","seq":41}
+{"event":"voice_intent","t_ns":805484338648300,"intent_id":3,"final_to_submit_ms":0.6025,"seq":42}
+{"event":"state","t_ns":805484407297600,"old":"OBSERVING","new":"PLANNING","reason":"scroll","seq":43}
+{"event":"gate","t_ns":805484412359000,"proposal_id":3,"intent_id":3,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"scroll","x":1182,"y":285,"notches":-3},"target_role":"group","seq":44}
+{"event":"state","t_ns":805484412447200,"old":"PLANNING","new":"EXECUTING","reason":"scroll","seq":45}
+{"event":"dispatch_begin","t_ns":805484412531700,"proposal_id":3,"epoch":1,"intent_id":3,"source":"fast","action":{"type":"scroll","x":1182,"y":285,"notches":-3},"target":{"role":"group","id":"scroll_inner","name_len":0,"name_hash":"e3b0c44298"},"seq":46}
+{"event":"native","t_ns":805484412686300,"proposal_id":3,"epoch":1,"kind":"mouse_move","sent":1,"x":1182,"y":285,"seq":47}
+{"event":"native","t_ns":805484413127700,"proposal_id":3,"epoch":1,"kind":"wheel","sent":1,"notches":-1,"seq":48}
+{"event":"native","t_ns":805484425702800,"proposal_id":3,"epoch":1,"kind":"wheel","sent":1,"notches":-1,"seq":49}
+{"event":"native","t_ns":805484438454500,"proposal_id":3,"epoch":1,"kind":"wheel","sent":1,"notches":-1,"seq":50}
+{"event":"dispatch_end","t_ns":805484450908500,"proposal_id":3,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":4,"dur_ms":38.3801,"seq":51}
+{"event":"state","t_ns":805484451214100,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":52}
+{"event":"verify","t_ns":805484541284600,"intent_id":3,"step":0,"status":"verified","waited_ms":89.68460001051426,"kind":"changed","seq":53}
+{"event":"state","t_ns":805484541535700,"old":"VERIFYING","new":"READY","reason":"task success","seq":54}
+{"event":"task_done","t_ns":805484541619100,"intent_id":3,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":203.4804,"ms_to_first_action":74.4301,"steps":[{"kind":"scroll","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":55}
+{"event":"state","t_ns":805485175203400,"old":"READY","new":"LISTENING","reason":"user opened the mic","seq":56}
+{"event":"voice_on","t_ns":805485176351800,"source":"WavSource","seq":57}
+{"event":"asr_final","t_ns":805487591296100,"transcript_len":21,"transcript_hash":"e4fb7a2049","audio_s":2.4,"why":"endpoint","t_final_ns":805487591277900,"seq":58}
+{"event":"intent","t_ns":805487591559000,"intent_id":4,"source":"voice","intent_text_len":21,"intent_text_hash":"e4fb7a2049","steps":["click"],"dry_run":false,"seq":59}
+{"event":"state","t_ns":805487591878000,"old":"LISTENING","new":"OBSERVING","reason":"step 0","seq":60}
+{"event":"voice_intent","t_ns":805487592015700,"intent_id":4,"final_to_submit_ms":0.5709,"seq":61}
+{"event":"state","t_ns":805487678276200,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":62}
+{"event":"inference","t_ns":805488229116000,"intent_id":4,"mode":"ground","focused":true,"ok":true,"kind":"click","error":null,"cancelled":false,"total_ms":531.0933000873774,"first_token_ms":477.58770000655204,"prompt_tokens":1001,"completion_tokens":9,"raw_len":114,"provider":"qwen3vl-2b-q4-lean","fake":false,"seq":63}
+{"event":"label_check","t_ns":805488358939400,"lines":0,"ms":10.6,"seq":64}
+{"event":"gate","t_ns":805488359244900,"proposal_id":4,"intent_id":4,"epoch":1,"source":"vlm","verdict":"allow","reason":"ok","action":{"type":"click","x":256,"y":487},"target_role":"group","seq":65}
+{"event":"state","t_ns":805488359377200,"old":"PLANNING","new":"EXECUTING","reason":"click","seq":66}
+{"event":"dispatch_begin","t_ns":805488359540000,"proposal_id":4,"epoch":1,"intent_id":4,"source":"vlm","action":{"type":"click","x":256,"y":487},"target":{"role":"group","id":"canvas","name_len":0,"name_hash":"e3b0c44298"},"seq":67}
+{"event":"native","t_ns":805488359646400,"proposal_id":4,"epoch":1,"kind":"mouse_move","sent":1,"x":256,"y":487,"seq":68}
+{"event":"native","t_ns":805488360026300,"proposal_id":4,"epoch":1,"kind":"mouse_down","sent":1,"button":"left","seq":69}
+{"event":"native","t_ns":805488367999600,"proposal_id":4,"epoch":1,"kind":"mouse_up","sent":1,"button":"left","seq":70}
+{"event":"dispatch_end","t_ns":805488368513000,"proposal_id":4,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":3,"dur_ms":8.9817,"seq":71}
+{"event":"state","t_ns":805488368707300,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":72}
+{"event":"verify","t_ns":805488471317800,"intent_id":4,"step":0,"status":"verified","waited_ms":102.25490003358573,"kind":"changed","seq":73}
+{"event":"state","t_ns":805488471500300,"old":"VERIFYING","new":"READY","reason":"task unconfirmed","seq":74}
+{"event":"task_done","t_ns":805488471545400,"intent_id":4,"status":"unconfirmed","detail":"done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing","dispatches":1,"inference_calls":1,"ms_total":880.0465,"ms_to_first_action":767.9938,"steps":[{"kind":"click","route":"visual","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":75}
+{"event":"state","t_ns":805489036341900,"old":"READY","new":"LISTENING","reason":"user opened the mic","seq":76}
+{"event":"voice_on","t_ns":805489037483900,"source":"WavSource","seq":77}
+{"event":"asr_final","t_ns":805491452435000,"transcript_len":21,"transcript_hash":"e362e8163d","audio_s":2.4,"why":"endpoint","t_final_ns":805491452419100,"seq":78}
+{"event":"intent","t_ns":805491452660400,"intent_id":5,"source":"voice","intent_text_len":21,"intent_text_hash":"e362e8163d","steps":["click"],"dry_run":false,"seq":79}
+{"event":"state","t_ns":805491452905500,"old":"LISTENING","new":"OBSERVING","reason":"step 0","seq":80}
+{"event":"voice_intent","t_ns":805491453120800,"intent_id":5,"final_to_submit_ms":0.5533,"seq":81}
+{"event":"state","t_ns":805491538545900,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":82}
+{"event":"inference","t_ns":805492157090800,"intent_id":5,"mode":"ground","focused":true,"ok":true,"kind":"click","error":null,"cancelled":false,"total_ms":596.4931000489742,"first_token_ms":536.4264000672847,"prompt_tokens":1001,"completion_tokens":9,"raw_len":114,"provider":"qwen3vl-2b-q4-lean","fake":false,"seq":83}
+{"event":"lookalike","t_ns":805492192444300,"intent_id":5,"outcome":"confirmed","ms":29.9,"twins":3,"seq":84}
+{"event":"label_check","t_ns":805492293351500,"lines":0,"ms":14.8,"seq":85}
+{"event":"gate","t_ns":805492293671800,"proposal_id":5,"intent_id":5,"epoch":1,"source":"vlm","verdict":"allow","reason":"ok","action":{"type":"click","x":256,"y":689},"target_role":"group","seq":86}
+{"event":"state","t_ns":805492293787700,"old":"PLANNING","new":"EXECUTING","reason":"click","seq":87}
+{"event":"dispatch_begin","t_ns":805492293947900,"proposal_id":5,"epoch":1,"intent_id":5,"source":"vlm","action":{"type":"click","x":256,"y":689},"target":{"role":"group","id":"canvas","name_len":0,"name_hash":"e3b0c44298"},"seq":88}
+{"event":"native","t_ns":805492294065200,"proposal_id":5,"epoch":1,"kind":"mouse_move","sent":1,"x":256,"y":689,"seq":89}
+{"event":"native","t_ns":805492294427400,"proposal_id":5,"epoch":1,"kind":"mouse_down","sent":1,"button":"left","seq":90}
+{"event":"native","t_ns":805492295003700,"proposal_id":5,"epoch":1,"kind":"mouse_up","sent":1,"button":"left","seq":91}
+{"event":"dispatch_end","t_ns":805492295595200,"proposal_id":5,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":3,"dur_ms":1.6555,"seq":92}
+{"event":"state","t_ns":805492295772900,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":93}
+{"event":"verify","t_ns":805492404863800,"intent_id":5,"step":0,"status":"verified","waited_ms":108.68880001362413,"kind":"changed","seq":94}
+{"event":"state","t_ns":805492405034800,"old":"VERIFYING","new":"READY","reason":"task unconfirmed","seq":95}
+{"event":"task_done","t_ns":805492405073500,"intent_id":5,"status":"unconfirmed","detail":"done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing","dispatches":1,"inference_calls":1,"ms_total":952.4602,"ms_to_first_action":841.2781,"steps":[{"kind":"click","route":"visual","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":96}
+{"event":"state","t_ns":805492970724500,"old":"READY","new":"LISTENING","reason":"user opened the mic","seq":97}
+{"event":"voice_on","t_ns":805492971832000,"source":"WavSource","seq":98}
+{"event":"asr_final","t_ns":805496986786900,"transcript_len":45,"transcript_hash":"1ac04df1fb","audio_s":4.0,"why":"endpoint","t_final_ns":805496986768600,"seq":99}
+{"event":"intent","t_ns":805496987046100,"intent_id":6,"source":"voice","intent_text_len":45,"intent_text_hash":"1ac04df1fb","steps":["toggle_on","select"],"dry_run":false,"seq":100}
+{"event":"state","t_ns":805496987311100,"old":"LISTENING","new":"OBSERVING","reason":"step 0","seq":101}
+{"event":"voice_intent","t_ns":805496987471100,"intent_id":6,"final_to_submit_ms":0.536,"seq":102}
+{"event":"state","t_ns":805497074999900,"old":"OBSERVING","new":"PLANNING","reason":"toggle_on","seq":103}
+{"event":"gate","t_ns":805497075497700,"proposal_id":6,"intent_id":6,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":14,"index":12},"verb":"toggle"},"target_role":"checkbox","seq":104}
+{"event":"state","t_ns":805497075574400,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":105}
+{"event":"dispatch_begin","t_ns":805497075661800,"proposal_id":6,"epoch":1,"intent_id":6,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":14,"index":12},"verb":"toggle"},"target":{"role":"checkbox","id":"chk_notify","name_len":20,"name_hash":"682be64ae7"},"seq":106}
+{"event":"uia_act","t_ns":805497078251400,"proposal_id":6,"epoch":1,"verb":"toggle","seq":107}
+{"event":"dispatch_end","t_ns":805497078300700,"proposal_id":6,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.6427,"seq":108}
+{"event":"state","t_ns":805497078458400,"old":"EXECUTING","new":"VERIFYING","reason":"toggle","seq":109}
+{"event":"verify","t_ns":805497206773200,"intent_id":6,"step":0,"status":"verified","waited_ms":127.72669992409647,"kind":"toggle","seq":110}
+{"event":"state","t_ns":805497206971000,"old":"VERIFYING","new":"OBSERVING","reason":"step 1","seq":111}
+{"event":"state","t_ns":805497270963400,"old":"OBSERVING","new":"PLANNING","reason":"select","seq":112}
+{"event":"gate","t_ns":805497271369900,"proposal_id":7,"intent_id":6,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":16,"index":17},"verb":"select"},"target_role":"radio","seq":113}
+{"event":"state","t_ns":805497271445200,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":114}
+{"event":"dispatch_begin","t_ns":805497271530500,"proposal_id":7,"epoch":1,"intent_id":6,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":16,"index":17},"verb":"select"},"target":{"role":"radio","id":"rad_high","name_len":4,"name_hash":"c4ebc6d4a5"},"seq":115}
+{"event":"uia_act","t_ns":805497275151400,"proposal_id":7,"epoch":1,"verb":"select","seq":116}
+{"event":"dispatch_end","t_ns":805497275207100,"proposal_id":7,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.6806,"seq":117}
+{"event":"state","t_ns":805497275337400,"old":"EXECUTING","new":"VERIFYING","reason":"selected","seq":118}
+{"event":"verify","t_ns":805497613086200,"intent_id":6,"step":1,"status":"verified","waited_ms":335.9577999217436,"kind":"selected","seq":119}
+{"event":"state","t_ns":805497613255000,"old":"VERIFYING","new":"READY","reason":"task success","seq":120}
+{"event":"task_done","t_ns":805497613296000,"intent_id":6,"status":"success","detail":"all steps verified","dispatches":2,"inference_calls":0,"ms_total":626.3123,"ms_to_first_action":88.6679,"steps":[{"kind":"toggle_on","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"toggle"},{"kind":"select","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"selected"}],"seq":121}
+{"event":"state","t_ns":805497926665500,"old":"READY","new":"DISARMED","reason":"switching fixture","seq":122}
+{"event":"disarmed","t_ns":805497926753600,"reason":"switching fixture","seq":123}
+{"event":"state","t_ns":805499429746800,"old":"DISARMED","new":"READY","reason":"armed by user","seq":124}
+{"event":"armed","t_ns":805499430603100,"session":"8abca60111754dba84dcc52352e5f618","epoch":3,"mode":"fixture","pid":3124,"exe":"python.exe","trusted_fixture":true,"app_opt_in":false,"seq":125}
+{"event":"warmup","t_ns":805500196514000,"focused":true,"ok":true,"total_ms":666.2976000225171,"seq":126}
+{"event":"state","t_ns":805500501254400,"old":"READY","new":"LISTENING","reason":"user opened the mic","seq":127}
+{"event":"voice_on","t_ns":805500503019200,"source":"WavSource","seq":128}
+{"event":"asr_final","t_ns":805503317554100,"transcript_len":18,"transcript_hash":"fcb3f3ffff","audio_s":2.8,"why":"endpoint","t_final_ns":805503317535400,"seq":129}
+{"event":"intent","t_ns":805503317824500,"intent_id":7,"source":"voice","intent_text_len":18,"intent_text_hash":"fcb3f3ffff","steps":["toggle_off"],"dry_run":false,"seq":130}
+{"event":"state","t_ns":805503318189200,"old":"LISTENING","new":"OBSERVING","reason":"step 0","seq":131}
+{"event":"voice_intent","t_ns":805503318382300,"intent_id":7,"final_to_submit_ms":0.6678,"seq":132}
+{"event":"state","t_ns":805503442262800,"old":"OBSERVING","new":"PLANNING","reason":"toggle_off","seq":133}
+{"event":"text_read","t_ns":805503553002800,"intent_id":7,"outcome":"none","ms":109.6,"regions":1,"seq":134}
+{"event":"inference","t_ns":805504175790800,"intent_id":7,"mode":"ground","focused":true,"ok":true,"kind":"click","error":null,"cancelled":false,"total_ms":602.1084999665618,"first_token_ms":543.2563000358641,"prompt_tokens":1002,"completion_tokens":9,"raw_len":114,"provider":"qwen3vl-2b-q4-lean","fake":false,"seq":135}
+{"event":"label_check","t_ns":805504326172000,"lines":2,"ms":11.6,"seq":136}
+{"event":"gate","t_ns":805504326397900,"proposal_id":8,"intent_id":7,"epoch":3,"source":"vlm","verdict":"allow","reason":"ok","action":{"type":"click","x":521,"y":706},"target_role":"group","seq":137}
+{"event":"state","t_ns":805504326480700,"old":"PLANNING","new":"EXECUTING","reason":"click","seq":138}
+{"event":"dispatch_begin","t_ns":805504326565100,"proposal_id":8,"epoch":3,"intent_id":7,"source":"vlm","action":{"type":"click","x":521,"y":706},"target":{"role":"group","id":"canvas","name_len":0,"name_hash":"e3b0c44298"},"seq":139}
+{"event":"native","t_ns":805504326638100,"proposal_id":8,"epoch":3,"kind":"mouse_move","sent":1,"x":521,"y":706,"seq":140}
+{"event":"native","t_ns":805504326964500,"proposal_id":8,"epoch":3,"kind":"mouse_down","sent":1,"button":"left","seq":141}
+{"event":"native","t_ns":805504330404200,"proposal_id":8,"epoch":3,"kind":"mouse_up","sent":1,"button":"left","seq":142}
+{"event":"dispatch_end","t_ns":805504330884900,"proposal_id":8,"epoch":3,"ok":true,"error":null,"halted_by":null,"native_events":3,"dur_ms":4.3214,"seq":143}
+{"event":"state","t_ns":805504331146100,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":144}
+{"event":"verify","t_ns":805504440607800,"intent_id":7,"step":0,"status":"verified","waited_ms":109.0081000002101,"kind":"changed","seq":145}
+{"event":"state","t_ns":805504440789400,"old":"VERIFYING","new":"READY","reason":"task unconfirmed","seq":146}
+{"event":"task_done","t_ns":805504440867000,"intent_id":7,"status":"unconfirmed","detail":"done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing","dispatches":1,"inference_calls":1,"ms_total":1123.0638,"ms_to_first_action":1008.797,"steps":[{"kind":"toggle_off","route":"visual","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":147}
+{"event":"state","t_ns":805505005792900,"old":"READY","new":"LISTENING","reason":"user opened the mic","seq":148}
+{"event":"voice_on","t_ns":805505006872100,"source":"WavSource","seq":149}
+{"event":"asr_final","t_ns":805507122116600,"transcript_len":10,"transcript_hash":"cc7d071f2a","audio_s":2.1,"why":"endpoint","t_final_ns":805507122100600,"seq":150}
+{"event":"intent","t_ns":805507122331400,"intent_id":8,"source":"voice","intent_text_len":10,"intent_text_hash":"cc7d071f2a","steps":["select"],"dry_run":false,"seq":151}
+{"event":"state","t_ns":805507122605400,"old":"LISTENING","new":"OBSERVING","reason":"step 0","seq":152}
+{"event":"voice_intent","t_ns":805507122759600,"intent_id":8,"final_to_submit_ms":0.5103,"seq":153}
+{"event":"state","t_ns":805507244145700,"old":"OBSERVING","new":"PLANNING","reason":"select","seq":154}
+{"event":"text_read","t_ns":805507357822400,"intent_id":8,"outcome":"none","ms":113.0,"regions":1,"seq":155}
+{"event":"inference","t_ns":805507950434800,"intent_id":8,"mode":"ground","focused":true,"ok":true,"kind":"click","error":null,"cancelled":false,"total_ms":572.7626000298187,"first_token_ms":513.5284001007676,"prompt_tokens":999,"completion_tokens":9,"raw_len":114,"provider":"qwen3vl-2b-q4-lean","fake":false,"seq":156}
+{"event":"label_check","t_ns":805508059442900,"lines":2,"ms":10.8,"seq":157}
+{"event":"gate","t_ns":805508059762100,"proposal_id":9,"intent_id":8,"epoch":3,"source":"vlm","verdict":"allow","reason":"ok","action":{"type":"click","x":511,"y":604},"target_role":"group","seq":158}
+{"event":"state","t_ns":805508059846200,"old":"PLANNING","new":"EXECUTING","reason":"click","seq":159}
+{"event":"dispatch_begin","t_ns":805508059943600,"proposal_id":9,"epoch":3,"intent_id":8,"source":"vlm","action":{"type":"click","x":511,"y":604},"target":{"role":"group","id":"canvas","name_len":0,"name_hash":"e3b0c44298"},"seq":160}
+{"event":"native","t_ns":805508060061500,"proposal_id":9,"epoch":3,"kind":"mouse_move","sent":1,"x":511,"y":604,"seq":161}
+{"event":"native","t_ns":805508060413700,"proposal_id":9,"epoch":3,"kind":"mouse_down","sent":1,"button":"left","seq":162}
+{"event":"native","t_ns":805508060853900,"proposal_id":9,"epoch":3,"kind":"mouse_up","sent":1,"button":"left","seq":163}
+{"event":"dispatch_end","t_ns":805508061413600,"proposal_id":9,"epoch":3,"ok":true,"error":null,"halted_by":null,"native_events":3,"dur_ms":1.4771,"seq":164}
+{"event":"state","t_ns":805508061594700,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":165}
+{"event":"verify","t_ns":805508172770900,"intent_id":8,"step":0,"status":"verified","waited_ms":110.79379997681826,"kind":"changed","seq":166}
+{"event":"state","t_ns":805508172939600,"old":"VERIFYING","new":"READY","reason":"task unconfirmed","seq":167}
+{"event":"task_done","t_ns":805508172979600,"intent_id":8,"status":"unconfirmed","detail":"done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing","dispatches":1,"inference_calls":1,"ms_total":1050.6822,"ms_to_first_action":937.6266,"steps":[{"kind":"select","route":"visual","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":168}
+{"event":"state","t_ns":805508738697600,"old":"READY","new":"LISTENING","reason":"user opened the mic","seq":169}
+{"event":"voice_on","t_ns":805508739785900,"source":"WavSource","seq":170}
+{"event":"asr_final","t_ns":805511154599600,"transcript_len":20,"transcript_hash":"82dde3feb8","audio_s":2.4,"why":"endpoint","t_final_ns":805511154582500,"seq":171}
+{"event":"intent","t_ns":805511154852600,"intent_id":9,"source":"voice","intent_text_len":20,"intent_text_hash":"82dde3feb8","steps":["click"],"dry_run":false,"seq":172}
+{"event":"state","t_ns":805511155128800,"old":"LISTENING","new":"OBSERVING","reason":"step 0","seq":173}
+{"event":"voice_intent","t_ns":805511155388200,"intent_id":9,"final_to_submit_ms":0.6366,"seq":174}
+{"event":"state","t_ns":805511239541900,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":175}
+{"event":"inference","t_ns":805511779465900,"intent_id":9,"mode":"ground","focused":true,"ok":true,"kind":"click","error":null,"cancelled":false,"total_ms":514.1012999229133,"first_token_ms":452.18109991401434,"prompt_tokens":1001,"completion_tokens":9,"raw_len":114,"provider":"qwen3vl-2b-q4-lean","fake":false,"seq":176}
+{"event":"label_check","t_ns":805511921917400,"lines":0,"ms":11.4,"seq":177}
+{"event":"gate","t_ns":805511922127400,"proposal_id":10,"intent_id":9,"epoch":3,"source":"vlm","verdict":"allow","reason":"ok","action":{"type":"click","x":647,"y":493},"target_role":"group","seq":178}
+{"event":"state","t_ns":805511922212800,"old":"PLANNING","new":"EXECUTING","reason":"click","seq":179}
+{"event":"dispatch_begin","t_ns":805511922293400,"proposal_id":10,"epoch":3,"intent_id":9,"source":"vlm","action":{"type":"click","x":647,"y":493},"target":{"role":"group","id":"canvas","name_len":0,"name_hash":"e3b0c44298"},"seq":180}
+{"event":"native","t_ns":805511922372300,"proposal_id":10,"epoch":3,"kind":"mouse_move","sent":1,"x":647,"y":493,"seq":181}
+{"event":"native","t_ns":805511922707700,"proposal_id":10,"epoch":3,"kind":"mouse_down","sent":1,"button":"left","seq":182}
+{"event":"native","t_ns":805511926597500,"proposal_id":10,"epoch":3,"kind":"mouse_up","sent":1,"button":"left","seq":183}
+{"event":"dispatch_end","t_ns":805511927136600,"proposal_id":10,"epoch":3,"ok":true,"error":null,"halted_by":null,"native_events":3,"dur_ms":4.846,"seq":184}
+{"event":"state","t_ns":805511927314800,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":185}
+{"event":"verify","t_ns":805512044121200,"intent_id":9,"step":0,"status":"verified","waited_ms":116.12859996967018,"kind":"changed","seq":186}
+{"event":"state","t_ns":805512044332600,"old":"VERIFYING","new":"READY","reason":"task unconfirmed","seq":187}
+{"event":"task_done","t_ns":805512044396500,"intent_id":9,"status":"unconfirmed","detail":"done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing","dispatches":1,"inference_calls":1,"ms_total":889.5731,"ms_to_first_action":767.4902,"steps":[{"kind":"click","route":"visual","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":188}
+{"event":"state","t_ns":805512609938200,"old":"READY","new":"LISTENING","reason":"user opened the mic","seq":189}
+{"event":"voice_on","t_ns":805512611103900,"source":"WavSource","seq":190}
+{"event":"asr_final","t_ns":805515026588000,"transcript_len":20,"transcript_hash":"5d4ef04e3c","audio_s":2.4,"why":"endpoint","t_final_ns":805515026569000,"seq":191}
+{"event":"intent","t_ns":805515026852100,"intent_id":10,"source":"voice","intent_text_len":20,"intent_text_hash":"5d4ef04e3c","steps":["click"],"dry_run":false,"seq":192}
+{"event":"state","t_ns":805515027275500,"old":"LISTENING","new":"OBSERVING","reason":"step 0","seq":193}
+{"event":"voice_intent","t_ns":805515027515800,"intent_id":10,"final_to_submit_ms":0.7743,"seq":194}
+{"event":"state","t_ns":805515111296000,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":195}
+{"event":"inference","t_ns":805515740018700,"intent_id":10,"mode":"ground","focused":true,"ok":true,"kind":"click","error":null,"cancelled":false,"total_ms":607.5919999275357,"first_token_ms":547.8001999435946,"prompt_tokens":1001,"completion_tokens":9,"raw_len":114,"provider":"qwen3vl-2b-q4-lean","fake":false,"seq":196}
+{"event":"lookalike","t_ns":805515781958900,"intent_id":10,"outcome":"confirmed","ms":37.0,"twins":2,"seq":197}
+{"event":"label_check","t_ns":805515918304400,"lines":0,"ms":5.6,"seq":198}
+{"event":"gate","t_ns":805515918514900,"proposal_id":11,"intent_id":10,"epoch":3,"source":"vlm","verdict":"allow","reason":"ok","action":{"type":"click","x":140,"y":699},"target_role":"group","seq":199}
+{"event":"state","t_ns":805515918589700,"old":"PLANNING","new":"EXECUTING","reason":"click","seq":200}
+{"event":"dispatch_begin","t_ns":805515918675200,"proposal_id":11,"epoch":3,"intent_id":10,"source":"vlm","action":{"type":"click","x":140,"y":699},"target":{"role":"group","id":"canvas","name_len":0,"name_hash":"e3b0c44298"},"seq":201}
+{"event":"native","t_ns":805515918780600,"proposal_id":11,"epoch":3,"kind":"mouse_move","sent":1,"x":140,"y":699,"seq":202}
+{"event":"native","t_ns":805515919093800,"proposal_id":11,"epoch":3,"kind":"mouse_down","sent":1,"button":"left","seq":203}
+{"event":"native","t_ns":805515919489000,"proposal_id":11,"epoch":3,"kind":"mouse_up","sent":1,"button":"left","seq":204}
+{"event":"dispatch_end","t_ns":805515920001500,"proposal_id":11,"epoch":3,"ok":true,"error":null,"halted_by":null,"native_events":3,"dur_ms":1.3325,"seq":205}
+{"event":"state","t_ns":805515920155000,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":206}
+{"event":"verify","t_ns":805516039826200,"intent_id":10,"step":0,"status":"verified","waited_ms":119.30050002411008,"kind":"changed","seq":207}
+{"event":"state","t_ns":805516040021100,"old":"VERIFYING","new":"READY","reason":"task unconfirmed","seq":208}
+{"event":"task_done","t_ns":805516040061400,"intent_id":10,"status":"unconfirmed","detail":"done. the screen changed where we aimed, which shows the action did something, not that it hit the right thing","dispatches":1,"inference_calls":1,"ms_total":1013.2707,"ms_to_first_action":891.876,"steps":[{"kind":"click","route":"visual","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":209}
+{"event":"state","t_ns":805516365098200,"old":"READY","new":"DISARMED","reason":"shutdown","seq":210}
+{"event":"disarmed","t_ns":805516365192000,"reason":"shutdown","seq":211}
+{"event":"shutdown","t_ns":805516590953800,"seq":212}

@@ -2842,3 +2842,477 @@
 {"event":"state","t_ns":695508943960200,"old":"READY","new":"DISARMED","reason":"shutdown","seq":472}
 {"event":"disarmed","t_ns":695508944071000,"reason":"shutdown","seq":473}
 {"event":"shutdown","t_ns":695508990959800,"seq":474}
+{"event":"boot","t_ns":805517096879800,"hotkey":"ctrl+alt+esc","hotkey_registered":true,"hotkey_error":null,"provider":null,"provider_is_fake":null,"text_reader":true,"text_reader_error":null,"config":"8d34e48dbc506dfb","seq":1}
+{"event":"state","t_ns":805518330237500,"old":"DISARMED","new":"READY","reason":"armed by user","seq":2}
+{"event":"armed","t_ns":805518331204900,"session":"05ee8d30a57d4ca4ab6aca7bb0d3a297","epoch":1,"mode":"fixture","pid":49364,"exe":"python.exe","trusted_fixture":true,"app_opt_in":false,"seq":3}
+{"event":"intent","t_ns":805518632446700,"intent_id":1,"source":"typed","intent_text_len":11,"intent_text_hash":"06a2f36ebf","steps":["click"],"dry_run":false,"seq":4}
+{"event":"state","t_ns":805518632787100,"old":"READY","new":"OBSERVING","reason":"step 0","seq":5}
+{"event":"state","t_ns":805518746426900,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":6}
+{"event":"gate","t_ns":805518746928500,"proposal_id":1,"intent_id":1,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":1,"index":59},"verb":"invoke"},"target_role":"button","seq":7}
+{"event":"state","t_ns":805518747009600,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":8}
+{"event":"dispatch_begin","t_ns":805518747423900,"proposal_id":1,"epoch":1,"intent_id":1,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":1,"index":59},"verb":"invoke"},"target":{"role":"button","id":"btn_apply","name_len":5,"name_hash":"31e392d1c0"},"seq":9}
+{"event":"uia_act","t_ns":805518750987600,"proposal_id":1,"epoch":1,"verb":"invoke","seq":10}
+{"event":"dispatch_end","t_ns":805518751058600,"proposal_id":1,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.6462,"seq":11}
+{"event":"state","t_ns":805518751306900,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":12}
+{"event":"verify","t_ns":805518880138300,"intent_id":1,"step":0,"status":"verified","waited_ms":128.4150000428781,"kind":"changed","seq":13}
+{"event":"state","t_ns":805518880324800,"old":"VERIFYING","new":"READY","reason":"task success","seq":14}
+{"event":"task_done","t_ns":805518880368600,"intent_id":1,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":247.9293,"ms_to_first_action":114.6495,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":15}
+{"event":"intent","t_ns":805519152081800,"intent_id":2,"source":"typed","intent_text_len":12,"intent_text_hash":"4530e07155","steps":["click"],"dry_run":false,"seq":16}
+{"event":"state","t_ns":805519152400400,"old":"READY","new":"OBSERVING","reason":"step 0","seq":17}
+{"event":"state","t_ns":805519210926200,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":18}
+{"event":"gate","t_ns":805519211344400,"proposal_id":2,"intent_id":2,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":3,"index":60},"verb":"invoke"},"target_role":"button","seq":19}
+{"event":"state","t_ns":805519211438200,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":20}
+{"event":"dispatch_begin","t_ns":805519211576100,"proposal_id":2,"epoch":1,"intent_id":2,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":3,"index":60},"verb":"invoke"},"target":{"role":"button","id":"btn_cancel","name_len":6,"name_hash":"19766ed6cc"},"seq":21}
+{"event":"uia_act","t_ns":805519214723800,"proposal_id":2,"epoch":1,"verb":"invoke","seq":22}
+{"event":"dispatch_end","t_ns":805519214780700,"proposal_id":2,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.2121,"seq":23}
+{"event":"state","t_ns":805519214931500,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":24}
+{"event":"verify","t_ns":805519273117000,"intent_id":2,"step":0,"status":"verified","waited_ms":57.8325999667868,"kind":"changed","seq":25}
+{"event":"state","t_ns":805519273430200,"old":"VERIFYING","new":"READY","reason":"task success","seq":26}
+{"event":"task_done","t_ns":805519273488800,"intent_id":2,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":121.2931,"ms_to_first_action":59.4822,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":27}
+{"event":"intent","t_ns":805519545620100,"intent_id":3,"source":"typed","intent_text_len":13,"intent_text_hash":"3d18fd6c28","steps":["click"],"dry_run":false,"seq":28}
+{"event":"state","t_ns":805519545903200,"old":"READY","new":"OBSERVING","reason":"step 0","seq":29}
+{"event":"state","t_ns":805519614000900,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":30}
+{"event":"gate","t_ns":805519614495200,"proposal_id":3,"intent_id":3,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":5,"index":64},"verb":"invoke"},"target_role":"button","seq":31}
+{"event":"state","t_ns":805519614557800,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":32}
+{"event":"dispatch_begin","t_ns":805519614643800,"proposal_id":3,"epoch":1,"intent_id":3,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":5,"index":64},"verb":"invoke"},"target":{"role":"button","id":"btn_counter","name_len":7,"name_hash":"156e294d5d"},"seq":33}
+{"event":"uia_act","t_ns":805519618138500,"proposal_id":3,"epoch":1,"verb":"invoke","seq":34}
+{"event":"dispatch_end","t_ns":805519618205700,"proposal_id":3,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.5661,"seq":35}
+{"event":"state","t_ns":805519618369900,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":36}
+{"event":"verify","t_ns":805519745889700,"intent_id":3,"step":0,"status":"verified","waited_ms":127.1457999246195,"kind":"changed","seq":37}
+{"event":"state","t_ns":805519746045500,"old":"VERIFYING","new":"READY","reason":"task success","seq":38}
+{"event":"task_done","t_ns":805519746084900,"intent_id":3,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":200.4891,"ms_to_first_action":69.0321,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":39}
+{"event":"intent","t_ns":805520018120400,"intent_id":4,"source":"typed","intent_text_len":16,"intent_text_hash":"070fc14112","steps":["click"],"dry_run":false,"seq":40}
+{"event":"state","t_ns":805520018413700,"old":"READY","new":"OBSERVING","reason":"step 0","seq":41}
+{"event":"state","t_ns":805520078489500,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":42}
+{"event":"gate","t_ns":805520078937700,"proposal_id":4,"intent_id":4,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":7,"index":61},"verb":"invoke"},"target_role":"button","seq":43}
+{"event":"state","t_ns":805520079012200,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":44}
+{"event":"dispatch_begin","t_ns":805520079101300,"proposal_id":4,"epoch":1,"intent_id":4,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":7,"index":61},"verb":"invoke"},"target":{"role":"button","id":"btn_save_draft","name_len":10,"name_hash":"3de100106d"},"seq":45}
+{"event":"uia_act","t_ns":805520082031300,"proposal_id":4,"epoch":1,"verb":"invoke","seq":46}
+{"event":"dispatch_end","t_ns":805520082084500,"proposal_id":4,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.9884,"seq":47}
+{"event":"state","t_ns":805520082220900,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":48}
+{"event":"verify","t_ns":805520141529900,"intent_id":4,"step":0,"status":"verified","waited_ms":58.89909993857145,"kind":"changed","seq":49}
+{"event":"state","t_ns":805520141700000,"old":"VERIFYING","new":"READY","reason":"task success","seq":50}
+{"event":"task_done","t_ns":805520141741100,"intent_id":4,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":123.6491,"ms_to_first_action":60.994,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":51}
+{"event":"intent","t_ns":805520413873800,"intent_id":5,"source":"typed","intent_text_len":15,"intent_text_hash":"753d89a3d6","steps":["click"],"dry_run":false,"seq":52}
+{"event":"state","t_ns":805520414170600,"old":"READY","new":"OBSERVING","reason":"step 0","seq":53}
+{"event":"state","t_ns":805520543560900,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":54}
+{"event":"gate","t_ns":805520543925100,"proposal_id":5,"intent_id":5,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":9,"index":62},"verb":"invoke"},"target_role":"button","seq":55}
+{"event":"state","t_ns":805520543985800,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":56}
+{"event":"dispatch_begin","t_ns":805520544055000,"proposal_id":5,"epoch":1,"intent_id":5,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":9,"index":62},"verb":"invoke"},"target":{"role":"button","id":"btn_save_copy","name_len":9,"name_hash":"6b9aff7e65"},"seq":57}
+{"event":"uia_act","t_ns":805520547572400,"proposal_id":5,"epoch":1,"verb":"invoke","seq":58}
+{"event":"dispatch_end","t_ns":805520547639700,"proposal_id":5,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.5875,"seq":59}
+{"event":"state","t_ns":805520547774700,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":60}
+{"event":"verify","t_ns":805520613213500,"intent_id":5,"step":0,"status":"verified","waited_ms":65.13829994946718,"kind":"changed","seq":61}
+{"event":"state","t_ns":805520613491400,"old":"VERIFYING","new":"READY","reason":"task success","seq":62}
+{"event":"task_done","t_ns":805520613560300,"intent_id":5,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":199.6791,"ms_to_first_action":130.2021,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":63}
+{"event":"intent","t_ns":805520886044100,"intent_id":6,"source":"typed","intent_text_len":27,"intent_text_hash":"1f3a23ff58","steps":["toggle"],"dry_run":false,"seq":64}
+{"event":"state","t_ns":805520886322000,"old":"READY","new":"OBSERVING","reason":"step 0","seq":65}
+{"event":"state","t_ns":805520946006200,"old":"OBSERVING","new":"PLANNING","reason":"toggle","seq":66}
+{"event":"gate","t_ns":805520946434000,"proposal_id":6,"intent_id":6,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":11,"index":12},"verb":"toggle"},"target_role":"checkbox","seq":67}
+{"event":"state","t_ns":805520946500600,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":68}
+{"event":"dispatch_begin","t_ns":805520946576500,"proposal_id":6,"epoch":1,"intent_id":6,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":11,"index":12},"verb":"toggle"},"target":{"role":"checkbox","id":"chk_notify","name_len":20,"name_hash":"682be64ae7"},"seq":69}
+{"event":"uia_act","t_ns":805520949408500,"proposal_id":6,"epoch":1,"verb":"toggle","seq":70}
+{"event":"dispatch_end","t_ns":805520949471400,"proposal_id":6,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.8981,"seq":71}
+{"event":"state","t_ns":805520949766900,"old":"EXECUTING","new":"VERIFYING","reason":"toggle","seq":72}
+{"event":"verify","t_ns":805521078075200,"intent_id":6,"step":0,"status":"verified","waited_ms":127.94390006456524,"kind":"toggle","seq":73}
+{"event":"state","t_ns":805521078242300,"old":"VERIFYING","new":"READY","reason":"task success","seq":74}
+{"event":"task_done","t_ns":805521078278800,"intent_id":6,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":192.2616,"ms_to_first_action":60.5494,"steps":[{"kind":"toggle","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"toggle"}],"seq":75}
+{"event":"intent","t_ns":805521350456400,"intent_id":7,"source":"typed","intent_text_len":16,"intent_text_hash":"a59da1930d","steps":["toggle"],"dry_run":false,"seq":76}
+{"event":"state","t_ns":805521350808600,"old":"READY","new":"OBSERVING","reason":"step 0","seq":77}
+{"event":"state","t_ns":805521412042500,"old":"OBSERVING","new":"PLANNING","reason":"toggle","seq":78}
+{"event":"gate","t_ns":805521412467700,"proposal_id":7,"intent_id":7,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":13,"index":13},"verb":"toggle"},"target_role":"checkbox","seq":79}
+{"event":"state","t_ns":805521412546100,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":80}
+{"event":"dispatch_begin","t_ns":805521412628500,"proposal_id":7,"epoch":1,"intent_id":7,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":13,"index":13},"verb":"toggle"},"target":{"role":"checkbox","id":"chk_autosave","name_len":9,"name_hash":"904d05fdd5"},"seq":81}
+{"event":"uia_act","t_ns":805521415563900,"proposal_id":7,"epoch":1,"verb":"toggle","seq":82}
+{"event":"dispatch_end","t_ns":805521415619800,"proposal_id":7,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.9954,"seq":83}
+{"event":"state","t_ns":805521415778300,"old":"EXECUTING","new":"VERIFYING","reason":"toggle","seq":84}
+{"event":"verify","t_ns":805521481775200,"intent_id":7,"step":0,"status":"verified","waited_ms":65.32569997943938,"kind":"toggle","seq":85}
+{"event":"state","t_ns":805521481923800,"old":"VERIFYING","new":"READY","reason":"task success","seq":86}
+{"event":"task_done","t_ns":805521481958000,"intent_id":7,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":131.5323,"ms_to_first_action":62.1851,"steps":[{"kind":"toggle","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"toggle"}],"seq":87}
+{"event":"intent","t_ns":805521753922600,"intent_id":8,"source":"typed","intent_text_len":11,"intent_text_hash":"06a2f36ebf","steps":["click"],"dry_run":false,"seq":88}
+{"event":"state","t_ns":805521754215000,"old":"READY","new":"OBSERVING","reason":"step 0","seq":89}
+{"event":"state","t_ns":805521814091700,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":90}
+{"event":"gate","t_ns":805521814457500,"proposal_id":8,"intent_id":8,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":15,"index":59},"verb":"invoke"},"target_role":"button","seq":91}
+{"event":"state","t_ns":805521814519700,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":92}
+{"event":"dispatch_begin","t_ns":805521814592800,"proposal_id":8,"epoch":1,"intent_id":8,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":15,"index":59},"verb":"invoke"},"target":{"role":"button","id":"btn_apply","name_len":5,"name_hash":"31e392d1c0"},"seq":93}
+{"event":"uia_act","t_ns":805521817253600,"proposal_id":8,"epoch":1,"verb":"invoke","seq":94}
+{"event":"dispatch_end","t_ns":805521817316500,"proposal_id":8,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.7264,"seq":95}
+{"event":"state","t_ns":805521817485100,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":96}
+{"event":"verify","t_ns":805521877302300,"intent_id":8,"step":0,"status":"verified","waited_ms":59.44320000708103,"kind":"changed","seq":97}
+{"event":"state","t_ns":805521877476300,"old":"VERIFYING","new":"READY","reason":"task success","seq":98}
+{"event":"task_done","t_ns":805521877516500,"intent_id":8,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":123.6187,"ms_to_first_action":60.6908,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":99}
+{"event":"intent","t_ns":805522150108100,"intent_id":9,"source":"typed","intent_text_len":12,"intent_text_hash":"4530e07155","steps":["click"],"dry_run":false,"seq":100}
+{"event":"state","t_ns":805522150393200,"old":"READY","new":"OBSERVING","reason":"step 0","seq":101}
+{"event":"state","t_ns":805522211108100,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":102}
+{"event":"gate","t_ns":805522211578100,"proposal_id":9,"intent_id":9,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":17,"index":60},"verb":"invoke"},"target_role":"button","seq":103}
+{"event":"state","t_ns":805522211672800,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":104}
+{"event":"dispatch_begin","t_ns":805522211773500,"proposal_id":9,"epoch":1,"intent_id":9,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":17,"index":60},"verb":"invoke"},"target":{"role":"button","id":"btn_cancel","name_len":6,"name_hash":"19766ed6cc"},"seq":105}
+{"event":"uia_act","t_ns":805522215459100,"proposal_id":9,"epoch":1,"verb":"invoke","seq":106}
+{"event":"dispatch_end","t_ns":805522215521700,"proposal_id":9,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.7557,"seq":107}
+{"event":"state","t_ns":805522215685500,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":108}
+{"event":"verify","t_ns":805522278577700,"intent_id":9,"step":0,"status":"verified","waited_ms":62.557400087825954,"kind":"changed","seq":109}
+{"event":"state","t_ns":805522278844300,"old":"VERIFYING","new":"READY","reason":"task success","seq":110}
+{"event":"task_done","t_ns":805522278892200,"intent_id":9,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":128.7985,"ms_to_first_action":61.6633,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":111}
+{"event":"intent","t_ns":805522551123300,"intent_id":10,"source":"typed","intent_text_len":13,"intent_text_hash":"3d18fd6c28","steps":["click"],"dry_run":false,"seq":112}
+{"event":"state","t_ns":805522551427500,"old":"READY","new":"OBSERVING","reason":"step 0","seq":113}
+{"event":"state","t_ns":805522612855000,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":114}
+{"event":"gate","t_ns":805522613245100,"proposal_id":10,"intent_id":10,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":19,"index":64},"verb":"invoke"},"target_role":"button","seq":115}
+{"event":"state","t_ns":805522613330500,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":116}
+{"event":"dispatch_begin","t_ns":805522613416100,"proposal_id":10,"epoch":1,"intent_id":10,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":19,"index":64},"verb":"invoke"},"target":{"role":"button","id":"btn_counter","name_len":7,"name_hash":"156e294d5d"},"seq":117}
+{"event":"uia_act","t_ns":805522616472100,"proposal_id":10,"epoch":1,"verb":"invoke","seq":118}
+{"event":"dispatch_end","t_ns":805522616567200,"proposal_id":10,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.1537,"seq":119}
+{"event":"state","t_ns":805522616769000,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":120}
+{"event":"verify","t_ns":805522681258700,"intent_id":10,"step":0,"status":"verified","waited_ms":64.19099995400757,"kind":"changed","seq":121}
+{"event":"state","t_ns":805522681507800,"old":"VERIFYING","new":"READY","reason":"task success","seq":122}
+{"event":"task_done","t_ns":805522681553300,"intent_id":10,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":130.4456,"ms_to_first_action":62.3015,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":123}
+{"event":"intent","t_ns":805522953686500,"intent_id":11,"source":"typed","intent_text_len":16,"intent_text_hash":"070fc14112","steps":["click"],"dry_run":false,"seq":124}
+{"event":"state","t_ns":805522953998500,"old":"READY","new":"OBSERVING","reason":"step 0","seq":125}
+{"event":"state","t_ns":805523076282700,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":126}
+{"event":"gate","t_ns":805523076651700,"proposal_id":11,"intent_id":11,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":21,"index":61},"verb":"invoke"},"target_role":"button","seq":127}
+{"event":"state","t_ns":805523076724800,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":128}
+{"event":"dispatch_begin","t_ns":805523076806900,"proposal_id":11,"epoch":1,"intent_id":11,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":21,"index":61},"verb":"invoke"},"target":{"role":"button","id":"btn_save_draft","name_len":10,"name_hash":"3de100106d"},"seq":129}
+{"event":"uia_act","t_ns":805523079618900,"proposal_id":11,"epoch":1,"verb":"invoke","seq":130}
+{"event":"dispatch_end","t_ns":805523079674000,"proposal_id":11,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.8709,"seq":131}
+{"event":"state","t_ns":805523079876500,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":132}
+{"event":"verify","t_ns":805523146234800,"intent_id":11,"step":0,"status":"verified","waited_ms":66.00410002283752,"kind":"changed","seq":133}
+{"event":"state","t_ns":805523146444900,"old":"VERIFYING","new":"READY","reason":"task success","seq":134}
+{"event":"task_done","t_ns":805523146483500,"intent_id":11,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":192.8268,"ms_to_first_action":123.1385,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":135}
+{"event":"intent","t_ns":805523418090000,"intent_id":12,"source":"typed","intent_text_len":15,"intent_text_hash":"753d89a3d6","steps":["click"],"dry_run":false,"seq":136}
+{"event":"state","t_ns":805523418368900,"old":"READY","new":"OBSERVING","reason":"step 0","seq":137}
+{"event":"state","t_ns":805523479124900,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":138}
+{"event":"gate","t_ns":805523479579600,"proposal_id":12,"intent_id":12,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":23,"index":62},"verb":"invoke"},"target_role":"button","seq":139}
+{"event":"state","t_ns":805523479642500,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":140}
+{"event":"dispatch_begin","t_ns":805523479713500,"proposal_id":12,"epoch":1,"intent_id":12,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":23,"index":62},"verb":"invoke"},"target":{"role":"button","id":"btn_save_copy","name_len":9,"name_hash":"6b9aff7e65"},"seq":141}
+{"event":"uia_act","t_ns":805523482793100,"proposal_id":12,"epoch":1,"verb":"invoke","seq":142}
+{"event":"dispatch_end","t_ns":805523482851000,"proposal_id":12,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.1405,"seq":143}
+{"event":"state","t_ns":805523482998300,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":144}
+{"event":"verify","t_ns":805523548021100,"intent_id":12,"step":0,"status":"verified","waited_ms":64.7421000758186,"kind":"changed","seq":145}
+{"event":"state","t_ns":805523548179900,"old":"VERIFYING","new":"READY","reason":"task success","seq":146}
+{"event":"task_done","t_ns":805523548228700,"intent_id":12,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":130.1535,"ms_to_first_action":61.6451,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":147}
+{"event":"intent","t_ns":805523820674400,"intent_id":13,"source":"typed","intent_text_len":27,"intent_text_hash":"1f3a23ff58","steps":["toggle"],"dry_run":false,"seq":148}
+{"event":"state","t_ns":805523820960100,"old":"READY","new":"OBSERVING","reason":"step 0","seq":149}
+{"event":"state","t_ns":805523881975500,"old":"OBSERVING","new":"PLANNING","reason":"toggle","seq":150}
+{"event":"gate","t_ns":805523882511700,"proposal_id":13,"intent_id":13,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":25,"index":12},"verb":"toggle"},"target_role":"checkbox","seq":151}
+{"event":"state","t_ns":805523882571800,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":152}
+{"event":"dispatch_begin","t_ns":805523882668200,"proposal_id":13,"epoch":1,"intent_id":13,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":25,"index":12},"verb":"toggle"},"target":{"role":"checkbox","id":"chk_notify","name_len":20,"name_hash":"682be64ae7"},"seq":153}
+{"event":"uia_act","t_ns":805523885980800,"proposal_id":13,"epoch":1,"verb":"toggle","seq":154}
+{"event":"dispatch_end","t_ns":805523886073800,"proposal_id":13,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.4091,"seq":155}
+{"event":"state","t_ns":805523886265900,"old":"EXECUTING","new":"VERIFYING","reason":"toggle","seq":156}
+{"event":"verify","t_ns":805523946592200,"intent_id":13,"step":0,"status":"verified","waited_ms":59.99189999420196,"kind":"toggle","seq":157}
+{"event":"state","t_ns":805523946756400,"old":"VERIFYING","new":"READY","reason":"task success","seq":158}
+{"event":"task_done","t_ns":805523946796100,"intent_id":13,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":126.1396,"ms_to_first_action":61.9922,"steps":[{"kind":"toggle","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"toggle"}],"seq":159}
+{"event":"intent","t_ns":805524219063000,"intent_id":14,"source":"typed","intent_text_len":16,"intent_text_hash":"a59da1930d","steps":["toggle"],"dry_run":false,"seq":160}
+{"event":"state","t_ns":805524219350400,"old":"READY","new":"OBSERVING","reason":"step 0","seq":161}
+{"event":"state","t_ns":805524348239200,"old":"OBSERVING","new":"PLANNING","reason":"toggle","seq":162}
+{"event":"gate","t_ns":805524348629200,"proposal_id":14,"intent_id":14,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":27,"index":13},"verb":"toggle"},"target_role":"checkbox","seq":163}
+{"event":"state","t_ns":805524348698300,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":164}
+{"event":"dispatch_begin","t_ns":805524348778400,"proposal_id":14,"epoch":1,"intent_id":14,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":27,"index":13},"verb":"toggle"},"target":{"role":"checkbox","id":"chk_autosave","name_len":9,"name_hash":"904d05fdd5"},"seq":165}
+{"event":"uia_act","t_ns":805524351824100,"proposal_id":14,"epoch":1,"verb":"toggle","seq":166}
+{"event":"dispatch_end","t_ns":805524351876100,"proposal_id":14,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.1039,"seq":167}
+{"event":"state","t_ns":805524351994700,"old":"EXECUTING","new":"VERIFYING","reason":"toggle","seq":168}
+{"event":"verify","t_ns":805524477703600,"intent_id":14,"step":0,"status":"verified","waited_ms":125.23390003480017,"kind":"toggle","seq":169}
+{"event":"state","t_ns":805524477870100,"old":"VERIFYING","new":"READY","reason":"task success","seq":170}
+{"event":"task_done","t_ns":805524477908500,"intent_id":14,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":258.8627,"ms_to_first_action":129.7179,"steps":[{"kind":"toggle","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"toggle"}],"seq":171}
+{"event":"intent","t_ns":805524750301800,"intent_id":15,"source":"typed","intent_text_len":11,"intent_text_hash":"06a2f36ebf","steps":["click"],"dry_run":false,"seq":172}
+{"event":"state","t_ns":805524750595400,"old":"READY","new":"OBSERVING","reason":"step 0","seq":173}
+{"event":"state","t_ns":805524811222600,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":174}
+{"event":"gate","t_ns":805524811908200,"proposal_id":15,"intent_id":15,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":29,"index":59},"verb":"invoke"},"target_role":"button","seq":175}
+{"event":"state","t_ns":805524811979000,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":176}
+{"event":"dispatch_begin","t_ns":805524812060100,"proposal_id":15,"epoch":1,"intent_id":15,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":29,"index":59},"verb":"invoke"},"target":{"role":"button","id":"btn_apply","name_len":5,"name_hash":"31e392d1c0"},"seq":177}
+{"event":"uia_act","t_ns":805524815247300,"proposal_id":15,"epoch":1,"verb":"invoke","seq":178}
+{"event":"dispatch_end","t_ns":805524815313300,"proposal_id":15,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.2566,"seq":179}
+{"event":"state","t_ns":805524815467200,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":180}
+{"event":"verify","t_ns":805524880409600,"intent_id":15,"step":0,"status":"verified","waited_ms":64.61120001040399,"kind":"changed","seq":181}
+{"event":"state","t_ns":805524880575300,"old":"VERIFYING","new":"READY","reason":"task success","seq":182}
+{"event":"task_done","t_ns":805524880611400,"intent_id":15,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":130.3386,"ms_to_first_action":61.7732,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":183}
+{"event":"intent","t_ns":805525152905100,"intent_id":16,"source":"typed","intent_text_len":12,"intent_text_hash":"4530e07155","steps":["click"],"dry_run":false,"seq":184}
+{"event":"state","t_ns":805525153186700,"old":"READY","new":"OBSERVING","reason":"step 0","seq":185}
+{"event":"state","t_ns":805525213266500,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":186}
+{"event":"gate","t_ns":805525213644200,"proposal_id":16,"intent_id":16,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":31,"index":60},"verb":"invoke"},"target_role":"button","seq":187}
+{"event":"state","t_ns":805525213708900,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":188}
+{"event":"dispatch_begin","t_ns":805525213788600,"proposal_id":16,"epoch":1,"intent_id":16,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":31,"index":60},"verb":"invoke"},"target":{"role":"button","id":"btn_cancel","name_len":6,"name_hash":"19766ed6cc"},"seq":189}
+{"event":"uia_act","t_ns":805525216579800,"proposal_id":16,"epoch":1,"verb":"invoke","seq":190}
+{"event":"dispatch_end","t_ns":805525216627400,"proposal_id":16,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.8463,"seq":191}
+{"event":"state","t_ns":805525216766500,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":192}
+{"event":"verify","t_ns":805525275479800,"intent_id":16,"step":0,"status":"verified","waited_ms":58.44479997176677,"kind":"changed","seq":193}
+{"event":"state","t_ns":805525275696200,"old":"VERIFYING","new":"READY","reason":"task success","seq":194}
+{"event":"task_done","t_ns":805525275791000,"intent_id":16,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":122.8557,"ms_to_first_action":60.8985,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":195}
+{"event":"intent","t_ns":805525547946500,"intent_id":17,"source":"typed","intent_text_len":13,"intent_text_hash":"3d18fd6c28","steps":["click"],"dry_run":false,"seq":196}
+{"event":"state","t_ns":805525548208900,"old":"READY","new":"OBSERVING","reason":"step 0","seq":197}
+{"event":"state","t_ns":805525608976900,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":198}
+{"event":"gate","t_ns":805525609355700,"proposal_id":17,"intent_id":17,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":33,"index":64},"verb":"invoke"},"target_role":"button","seq":199}
+{"event":"state","t_ns":805525609416000,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":200}
+{"event":"dispatch_begin","t_ns":805525609494500,"proposal_id":17,"epoch":1,"intent_id":17,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":33,"index":64},"verb":"invoke"},"target":{"role":"button","id":"btn_counter","name_len":7,"name_hash":"156e294d5d"},"seq":201}
+{"event":"uia_act","t_ns":805525612402700,"proposal_id":17,"epoch":1,"verb":"invoke","seq":202}
+{"event":"dispatch_end","t_ns":805525612455200,"proposal_id":17,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.9683,"seq":203}
+{"event":"state","t_ns":805525612613000,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":204}
+{"event":"verify","t_ns":805525677989300,"intent_id":17,"step":0,"status":"verified","waited_ms":65.0065999943763,"kind":"changed","seq":205}
+{"event":"state","t_ns":805525678184400,"old":"VERIFYING","new":"READY","reason":"task success","seq":206}
+{"event":"task_done","t_ns":805525678225900,"intent_id":17,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":130.3007,"ms_to_first_action":61.5614,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":207}
+{"event":"intent","t_ns":805525949922800,"intent_id":18,"source":"typed","intent_text_len":16,"intent_text_hash":"070fc14112","steps":["click"],"dry_run":false,"seq":208}
+{"event":"state","t_ns":805525950196500,"old":"READY","new":"OBSERVING","reason":"step 0","seq":209}
+{"event":"state","t_ns":805526011638400,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":210}
+{"event":"gate","t_ns":805526012018500,"proposal_id":18,"intent_id":18,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":35,"index":61},"verb":"invoke"},"target_role":"button","seq":211}
+{"event":"state","t_ns":805526012101800,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":212}
+{"event":"dispatch_begin","t_ns":805526012197300,"proposal_id":18,"epoch":1,"intent_id":18,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":35,"index":61},"verb":"invoke"},"target":{"role":"button","id":"btn_save_draft","name_len":10,"name_hash":"3de100106d"},"seq":213}
+{"event":"uia_act","t_ns":805526015399800,"proposal_id":18,"epoch":1,"verb":"invoke","seq":214}
+{"event":"dispatch_end","t_ns":805526015450200,"proposal_id":18,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.2597,"seq":215}
+{"event":"state","t_ns":805526015580000,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":216}
+{"event":"verify","t_ns":805526081127000,"intent_id":18,"step":0,"status":"verified","waited_ms":65.30049990396947,"kind":"changed","seq":217}
+{"event":"state","t_ns":805526081280100,"old":"VERIFYING","new":"READY","reason":"task success","seq":218}
+{"event":"task_done","t_ns":805526081315500,"intent_id":18,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":131.4247,"ms_to_first_action":62.2788,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":219}
+{"event":"intent","t_ns":805526353329000,"intent_id":19,"source":"typed","intent_text_len":15,"intent_text_hash":"753d89a3d6","steps":["click"],"dry_run":false,"seq":220}
+{"event":"state","t_ns":805526353604100,"old":"READY","new":"OBSERVING","reason":"step 0","seq":221}
+{"event":"state","t_ns":805526413786500,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":222}
+{"event":"gate","t_ns":805526414227300,"proposal_id":19,"intent_id":19,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":37,"index":62},"verb":"invoke"},"target_role":"button","seq":223}
+{"event":"state","t_ns":805526414304100,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":224}
+{"event":"dispatch_begin","t_ns":805526414390200,"proposal_id":19,"epoch":1,"intent_id":19,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":37,"index":62},"verb":"invoke"},"target":{"role":"button","id":"btn_save_copy","name_len":9,"name_hash":"6b9aff7e65"},"seq":225}
+{"event":"uia_act","t_ns":805526417554300,"proposal_id":19,"epoch":1,"verb":"invoke","seq":226}
+{"event":"dispatch_end","t_ns":805526417606900,"proposal_id":19,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.222,"seq":227}
+{"event":"state","t_ns":805526417796200,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":228}
+{"event":"verify","t_ns":805526476541500,"intent_id":19,"step":0,"status":"verified","waited_ms":58.366799959912896,"kind":"changed","seq":229}
+{"event":"state","t_ns":805526476749500,"old":"VERIFYING","new":"READY","reason":"task success","seq":230}
+{"event":"task_done","t_ns":805526476810200,"intent_id":19,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":123.4848,"ms_to_first_action":61.0736,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":231}
+{"event":"intent","t_ns":805526748871000,"intent_id":20,"source":"typed","intent_text_len":27,"intent_text_hash":"1f3a23ff58","steps":["toggle"],"dry_run":false,"seq":232}
+{"event":"state","t_ns":805526749178000,"old":"READY","new":"OBSERVING","reason":"step 0","seq":233}
+{"event":"state","t_ns":805526809959200,"old":"OBSERVING","new":"PLANNING","reason":"toggle","seq":234}
+{"event":"gate","t_ns":805526810369400,"proposal_id":20,"intent_id":20,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":39,"index":12},"verb":"toggle"},"target_role":"checkbox","seq":235}
+{"event":"state","t_ns":805526810437000,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":236}
+{"event":"dispatch_begin","t_ns":805526810518300,"proposal_id":20,"epoch":1,"intent_id":20,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":39,"index":12},"verb":"toggle"},"target":{"role":"checkbox","id":"chk_notify","name_len":20,"name_hash":"682be64ae7"},"seq":237}
+{"event":"uia_act","t_ns":805526813921500,"proposal_id":20,"epoch":1,"verb":"toggle","seq":238}
+{"event":"dispatch_end","t_ns":805526813984000,"proposal_id":20,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.4688,"seq":239}
+{"event":"state","t_ns":805526814137800,"old":"EXECUTING","new":"VERIFYING","reason":"toggle","seq":240}
+{"event":"verify","t_ns":805526878461200,"intent_id":20,"step":0,"status":"verified","waited_ms":63.99359996430576,"kind":"toggle","seq":241}
+{"event":"state","t_ns":805526878636900,"old":"VERIFYING","new":"READY","reason":"task success","seq":242}
+{"event":"task_done","t_ns":805526878678200,"intent_id":20,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":129.828,"ms_to_first_action":61.6602,"steps":[{"kind":"toggle","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"toggle"}],"seq":243}
+{"event":"intent","t_ns":805527150950700,"intent_id":21,"source":"typed","intent_text_len":16,"intent_text_hash":"a59da1930d","steps":["toggle"],"dry_run":false,"seq":244}
+{"event":"state","t_ns":805527151289800,"old":"READY","new":"OBSERVING","reason":"step 0","seq":245}
+{"event":"state","t_ns":805527280990100,"old":"OBSERVING","new":"PLANNING","reason":"toggle","seq":246}
+{"event":"gate","t_ns":805527281426600,"proposal_id":21,"intent_id":21,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":41,"index":13},"verb":"toggle"},"target_role":"checkbox","seq":247}
+{"event":"state","t_ns":805527281502200,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":248}
+{"event":"dispatch_begin","t_ns":805527281586100,"proposal_id":21,"epoch":1,"intent_id":21,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":41,"index":13},"verb":"toggle"},"target":{"role":"checkbox","id":"chk_autosave","name_len":9,"name_hash":"904d05fdd5"},"seq":249}
+{"event":"uia_act","t_ns":805527284414300,"proposal_id":21,"epoch":1,"verb":"toggle","seq":250}
+{"event":"dispatch_end","t_ns":805527284476100,"proposal_id":21,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.8938,"seq":251}
+{"event":"state","t_ns":805527284617300,"old":"EXECUTING","new":"VERIFYING","reason":"toggle","seq":252}
+{"event":"verify","t_ns":805527344540400,"intent_id":21,"step":0,"status":"verified","waited_ms":59.52680006157607,"kind":"toggle","seq":253}
+{"event":"state","t_ns":805527344699100,"old":"VERIFYING","new":"READY","reason":"task success","seq":254}
+{"event":"task_done","t_ns":805527344736000,"intent_id":21,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":193.8213,"ms_to_first_action":130.6567,"steps":[{"kind":"toggle","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"toggle"}],"seq":255}
+{"event":"intent","t_ns":805527616614300,"intent_id":22,"source":"typed","intent_text_len":11,"intent_text_hash":"06a2f36ebf","steps":["click"],"dry_run":false,"seq":256}
+{"event":"state","t_ns":805527616925600,"old":"READY","new":"OBSERVING","reason":"step 0","seq":257}
+{"event":"state","t_ns":805527746102100,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":258}
+{"event":"gate","t_ns":805527746555600,"proposal_id":22,"intent_id":22,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":43,"index":59},"verb":"invoke"},"target_role":"button","seq":259}
+{"event":"state","t_ns":805527746630400,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":260}
+{"event":"dispatch_begin","t_ns":805527746716900,"proposal_id":22,"epoch":1,"intent_id":22,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":43,"index":59},"verb":"invoke"},"target":{"role":"button","id":"btn_apply","name_len":5,"name_hash":"31e392d1c0"},"seq":261}
+{"event":"uia_act","t_ns":805527749987300,"proposal_id":22,"epoch":1,"verb":"invoke","seq":262}
+{"event":"dispatch_end","t_ns":805527750047000,"proposal_id":22,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.3358,"seq":263}
+{"event":"state","t_ns":805527750200900,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":264}
+{"event":"verify","t_ns":805527815351800,"intent_id":22,"step":0,"status":"verified","waited_ms":64.82390000019222,"kind":"changed","seq":265}
+{"event":"state","t_ns":805527815539400,"old":"VERIFYING","new":"READY","reason":"task success","seq":266}
+{"event":"task_done","t_ns":805527815639200,"intent_id":22,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":198.9862,"ms_to_first_action":130.1107,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":267}
+{"event":"intent","t_ns":805528087413100,"intent_id":23,"source":"typed","intent_text_len":12,"intent_text_hash":"4530e07155","steps":["click"],"dry_run":false,"seq":268}
+{"event":"state","t_ns":805528087689900,"old":"READY","new":"OBSERVING","reason":"step 0","seq":269}
+{"event":"state","t_ns":805528147809600,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":270}
+{"event":"gate","t_ns":805528148269300,"proposal_id":23,"intent_id":23,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":45,"index":60},"verb":"invoke"},"target_role":"button","seq":271}
+{"event":"state","t_ns":805528148344300,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":272}
+{"event":"dispatch_begin","t_ns":805528148433400,"proposal_id":23,"epoch":1,"intent_id":23,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":45,"index":60},"verb":"invoke"},"target":{"role":"button","id":"btn_cancel","name_len":6,"name_hash":"19766ed6cc"},"seq":273}
+{"event":"uia_act","t_ns":805528151482700,"proposal_id":23,"epoch":1,"verb":"invoke","seq":274}
+{"event":"dispatch_end","t_ns":805528151532800,"proposal_id":23,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.1055,"seq":275}
+{"event":"state","t_ns":805528151679300,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":276}
+{"event":"verify","t_ns":805528210926200,"intent_id":23,"step":0,"status":"verified","waited_ms":58.94509993959218,"kind":"changed","seq":277}
+{"event":"state","t_ns":805528211130400,"old":"VERIFYING","new":"READY","reason":"task success","seq":278}
+{"event":"task_done","t_ns":805528211181600,"intent_id":23,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":123.7827,"ms_to_first_action":61.0292,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":279}
+{"event":"intent","t_ns":805528483985100,"intent_id":24,"source":"typed","intent_text_len":13,"intent_text_hash":"3d18fd6c28","steps":["click"],"dry_run":false,"seq":280}
+{"event":"state","t_ns":805528484289900,"old":"READY","new":"OBSERVING","reason":"step 0","seq":281}
+{"event":"state","t_ns":805528544142200,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":282}
+{"event":"gate","t_ns":805528544568500,"proposal_id":24,"intent_id":24,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":47,"index":64},"verb":"invoke"},"target_role":"button","seq":283}
+{"event":"state","t_ns":805528544636900,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":284}
+{"event":"dispatch_begin","t_ns":805528544720800,"proposal_id":24,"epoch":1,"intent_id":24,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":47,"index":64},"verb":"invoke"},"target":{"role":"button","id":"btn_counter","name_len":7,"name_hash":"156e294d5d"},"seq":285}
+{"event":"uia_act","t_ns":805528547947200,"proposal_id":24,"epoch":1,"verb":"invoke","seq":286}
+{"event":"dispatch_end","t_ns":805528548004900,"proposal_id":24,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.2917,"seq":287}
+{"event":"state","t_ns":805528548159200,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":288}
+{"event":"verify","t_ns":805528613387000,"intent_id":24,"step":0,"status":"verified","waited_ms":64.87470003776252,"kind":"changed","seq":289}
+{"event":"state","t_ns":805528613577100,"old":"VERIFYING","new":"READY","reason":"task success","seq":290}
+{"event":"task_done","t_ns":805528613621400,"intent_id":24,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":129.6566,"ms_to_first_action":60.7471,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":291}
+{"event":"intent","t_ns":805528885746800,"intent_id":25,"source":"typed","intent_text_len":16,"intent_text_hash":"070fc14112","steps":["click"],"dry_run":false,"seq":292}
+{"event":"state","t_ns":805528886083800,"old":"READY","new":"OBSERVING","reason":"step 0","seq":293}
+{"event":"state","t_ns":805528946581300,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":294}
+{"event":"gate","t_ns":805528947046600,"proposal_id":25,"intent_id":25,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":49,"index":61},"verb":"invoke"},"target_role":"button","seq":295}
+{"event":"state","t_ns":805528947133400,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":296}
+{"event":"dispatch_begin","t_ns":805528947229400,"proposal_id":25,"epoch":1,"intent_id":25,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":49,"index":61},"verb":"invoke"},"target":{"role":"button","id":"btn_save_draft","name_len":10,"name_hash":"3de100106d"},"seq":297}
+{"event":"uia_act","t_ns":805528950667300,"proposal_id":25,"epoch":1,"verb":"invoke","seq":298}
+{"event":"dispatch_end","t_ns":805528950728800,"proposal_id":25,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.5062,"seq":299}
+{"event":"state","t_ns":805528950902300,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":300}
+{"event":"verify","t_ns":805529015925100,"intent_id":25,"step":0,"status":"verified","waited_ms":64.65419998858124,"kind":"changed","seq":301}
+{"event":"state","t_ns":805529016122100,"old":"VERIFYING","new":"READY","reason":"task success","seq":302}
+{"event":"task_done","t_ns":805529016170100,"intent_id":25,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":130.4446,"ms_to_first_action":61.489,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":303}
+{"event":"intent","t_ns":805529288861300,"intent_id":26,"source":"typed","intent_text_len":15,"intent_text_hash":"753d89a3d6","steps":["click"],"dry_run":false,"seq":304}
+{"event":"state","t_ns":805529289175400,"old":"READY","new":"OBSERVING","reason":"step 0","seq":305}
+{"event":"state","t_ns":805529348145200,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":306}
+{"event":"gate","t_ns":805529348611600,"proposal_id":26,"intent_id":26,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":51,"index":62},"verb":"invoke"},"target_role":"button","seq":307}
+{"event":"state","t_ns":805529348686900,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":308}
+{"event":"dispatch_begin","t_ns":805529348836900,"proposal_id":26,"epoch":1,"intent_id":26,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":51,"index":62},"verb":"invoke"},"target":{"role":"button","id":"btn_save_copy","name_len":9,"name_hash":"6b9aff7e65"},"seq":309}
+{"event":"uia_act","t_ns":805529351846400,"proposal_id":26,"epoch":1,"verb":"invoke","seq":310}
+{"event":"dispatch_end","t_ns":805529351900800,"proposal_id":26,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.0718,"seq":311}
+{"event":"state","t_ns":805529352028100,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":312}
+{"event":"verify","t_ns":805529480091200,"intent_id":26,"step":0,"status":"verified","waited_ms":127.59079993702471,"kind":"changed","seq":313}
+{"event":"state","t_ns":805529480396100,"old":"VERIFYING","new":"READY","reason":"task success","seq":314}
+{"event":"task_done","t_ns":805529480455700,"intent_id":26,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":191.6005,"ms_to_first_action":59.9258,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":315}
+{"event":"intent","t_ns":805529752356300,"intent_id":27,"source":"typed","intent_text_len":27,"intent_text_hash":"1f3a23ff58","steps":["toggle"],"dry_run":false,"seq":316}
+{"event":"state","t_ns":805529752656200,"old":"READY","new":"OBSERVING","reason":"step 0","seq":317}
+{"event":"state","t_ns":805529813295400,"old":"OBSERVING","new":"PLANNING","reason":"toggle","seq":318}
+{"event":"gate","t_ns":805529813785500,"proposal_id":27,"intent_id":27,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":53,"index":12},"verb":"toggle"},"target_role":"checkbox","seq":319}
+{"event":"state","t_ns":805529813863200,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":320}
+{"event":"dispatch_begin","t_ns":805529813954200,"proposal_id":27,"epoch":1,"intent_id":27,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":53,"index":12},"verb":"toggle"},"target":{"role":"checkbox","id":"chk_notify","name_len":20,"name_hash":"682be64ae7"},"seq":321}
+{"event":"uia_act","t_ns":805529816786400,"proposal_id":27,"epoch":1,"verb":"toggle","seq":322}
+{"event":"dispatch_end","t_ns":805529816841300,"proposal_id":27,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.8941,"seq":323}
+{"event":"state","t_ns":805529816978300,"old":"EXECUTING","new":"VERIFYING","reason":"toggle","seq":324}
+{"event":"verify","t_ns":805529878133400,"intent_id":27,"step":0,"status":"verified","waited_ms":60.86269998922944,"kind":"toggle","seq":325}
+{"event":"state","t_ns":805529878302900,"old":"VERIFYING","new":"READY","reason":"task success","seq":326}
+{"event":"task_done","t_ns":805529878391100,"intent_id":27,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":126.0088,"ms_to_first_action":61.6001,"steps":[{"kind":"toggle","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"toggle"}],"seq":327}
+{"event":"intent","t_ns":805530150463300,"intent_id":28,"source":"typed","intent_text_len":16,"intent_text_hash":"a59da1930d","steps":["toggle"],"dry_run":false,"seq":328}
+{"event":"state","t_ns":805530150810100,"old":"READY","new":"OBSERVING","reason":"step 0","seq":329}
+{"event":"state","t_ns":805530209133000,"old":"OBSERVING","new":"PLANNING","reason":"toggle","seq":330}
+{"event":"gate","t_ns":805530209543700,"proposal_id":28,"intent_id":28,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":55,"index":13},"verb":"toggle"},"target_role":"checkbox","seq":331}
+{"event":"state","t_ns":805530209624500,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":332}
+{"event":"dispatch_begin","t_ns":805530209711000,"proposal_id":28,"epoch":1,"intent_id":28,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":55,"index":13},"verb":"toggle"},"target":{"role":"checkbox","id":"chk_autosave","name_len":9,"name_hash":"904d05fdd5"},"seq":333}
+{"event":"uia_act","t_ns":805530213151900,"proposal_id":28,"epoch":1,"verb":"toggle","seq":334}
+{"event":"dispatch_end","t_ns":805530213214400,"proposal_id":28,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.5078,"seq":335}
+{"event":"state","t_ns":805530213361500,"old":"EXECUTING","new":"VERIFYING","reason":"toggle","seq":336}
+{"event":"verify","t_ns":805530277771600,"intent_id":28,"step":0,"status":"verified","waited_ms":64.1243999125436,"kind":"toggle","seq":337}
+{"event":"state","t_ns":805530277964700,"old":"VERIFYING","new":"READY","reason":"task success","seq":338}
+{"event":"task_done","t_ns":805530278044800,"intent_id":28,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":127.5605,"ms_to_first_action":59.2542,"steps":[{"kind":"toggle","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"toggle"}],"seq":339}
+{"event":"intent","t_ns":805530550092900,"intent_id":29,"source":"typed","intent_text_len":11,"intent_text_hash":"06a2f36ebf","steps":["click"],"dry_run":false,"seq":340}
+{"event":"state","t_ns":805530550402600,"old":"READY","new":"OBSERVING","reason":"step 0","seq":341}
+{"event":"state","t_ns":805530611272800,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":342}
+{"event":"gate","t_ns":805530611683100,"proposal_id":29,"intent_id":29,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":57,"index":59},"verb":"invoke"},"target_role":"button","seq":343}
+{"event":"state","t_ns":805530611764500,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":344}
+{"event":"dispatch_begin","t_ns":805530611855800,"proposal_id":29,"epoch":1,"intent_id":29,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":57,"index":59},"verb":"invoke"},"target":{"role":"button","id":"btn_apply","name_len":5,"name_hash":"31e392d1c0"},"seq":345}
+{"event":"uia_act","t_ns":805530614879700,"proposal_id":29,"epoch":1,"verb":"invoke","seq":346}
+{"event":"dispatch_end","t_ns":805530614934300,"proposal_id":29,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.0842,"seq":347}
+{"event":"state","t_ns":805530615090400,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":348}
+{"event":"verify","t_ns":805530680101900,"intent_id":29,"step":0,"status":"verified","waited_ms":64.65580000076443,"kind":"changed","seq":349}
+{"event":"state","t_ns":805530680277300,"old":"VERIFYING","new":"READY","reason":"task success","seq":350}
+{"event":"task_done","t_ns":805530680329100,"intent_id":29,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":130.2466,"ms_to_first_action":61.7671,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":351}
+{"event":"intent","t_ns":805530951978800,"intent_id":30,"source":"typed","intent_text_len":12,"intent_text_hash":"4530e07155","steps":["click"],"dry_run":false,"seq":352}
+{"event":"state","t_ns":805530952278900,"old":"READY","new":"OBSERVING","reason":"step 0","seq":353}
+{"event":"state","t_ns":805531013891400,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":354}
+{"event":"gate","t_ns":805531014278100,"proposal_id":30,"intent_id":30,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":59,"index":60},"verb":"invoke"},"target_role":"button","seq":355}
+{"event":"state","t_ns":805531014346000,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":356}
+{"event":"dispatch_begin","t_ns":805531014426100,"proposal_id":30,"epoch":1,"intent_id":30,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":59,"index":60},"verb":"invoke"},"target":{"role":"button","id":"btn_cancel","name_len":6,"name_hash":"19766ed6cc"},"seq":357}
+{"event":"uia_act","t_ns":805531017611800,"proposal_id":30,"epoch":1,"verb":"invoke","seq":358}
+{"event":"dispatch_end","t_ns":805531017675400,"proposal_id":30,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.2532,"seq":359}
+{"event":"state","t_ns":805531017836800,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":360}
+{"event":"verify","t_ns":805531145403700,"intent_id":30,"step":0,"status":"verified","waited_ms":127.07689998205751,"kind":"changed","seq":361}
+{"event":"state","t_ns":805531145576700,"old":"VERIFYING","new":"READY","reason":"task success","seq":362}
+{"event":"task_done","t_ns":805531145633000,"intent_id":30,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":193.6624,"ms_to_first_action":62.4648,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":363}
+{"event":"intent","t_ns":805531417614500,"intent_id":31,"source":"typed","intent_text_len":13,"intent_text_hash":"3d18fd6c28","steps":["click"],"dry_run":false,"seq":364}
+{"event":"state","t_ns":805531417892200,"old":"READY","new":"OBSERVING","reason":"step 0","seq":365}
+{"event":"state","t_ns":805531478553500,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":366}
+{"event":"gate","t_ns":805531479005000,"proposal_id":31,"intent_id":31,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":61,"index":64},"verb":"invoke"},"target_role":"button","seq":367}
+{"event":"state","t_ns":805531479070400,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":368}
+{"event":"dispatch_begin","t_ns":805531479159300,"proposal_id":31,"epoch":1,"intent_id":31,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":61,"index":64},"verb":"invoke"},"target":{"role":"button","id":"btn_counter","name_len":7,"name_hash":"156e294d5d"},"seq":369}
+{"event":"uia_act","t_ns":805531482430100,"proposal_id":31,"epoch":1,"verb":"invoke","seq":370}
+{"event":"dispatch_end","t_ns":805531482478900,"proposal_id":31,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.3281,"seq":371}
+{"event":"state","t_ns":805531482624800,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":372}
+{"event":"verify","t_ns":805531547078600,"intent_id":31,"step":0,"status":"verified","waited_ms":64.20889997389168,"kind":"changed","seq":373}
+{"event":"state","t_ns":805531547242300,"old":"VERIFYING","new":"READY","reason":"task success","seq":374}
+{"event":"task_done","t_ns":805531547280100,"intent_id":31,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":129.6887,"ms_to_first_action":61.5478,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":375}
+{"event":"intent","t_ns":805531819590300,"intent_id":32,"source":"typed","intent_text_len":16,"intent_text_hash":"070fc14112","steps":["click"],"dry_run":false,"seq":376}
+{"event":"state","t_ns":805531819889000,"old":"READY","new":"OBSERVING","reason":"step 0","seq":377}
+{"event":"state","t_ns":805531880912500,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":378}
+{"event":"gate","t_ns":805531881377000,"proposal_id":32,"intent_id":32,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":63,"index":61},"verb":"invoke"},"target_role":"button","seq":379}
+{"event":"state","t_ns":805531881462600,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":380}
+{"event":"dispatch_begin","t_ns":805531881564200,"proposal_id":32,"epoch":1,"intent_id":32,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":63,"index":61},"verb":"invoke"},"target":{"role":"button","id":"btn_save_draft","name_len":10,"name_hash":"3de100106d"},"seq":381}
+{"event":"uia_act","t_ns":805531884948400,"proposal_id":32,"epoch":1,"verb":"invoke","seq":382}
+{"event":"dispatch_end","t_ns":805531885034000,"proposal_id":32,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.4761,"seq":383}
+{"event":"state","t_ns":805531885207100,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":384}
+{"event":"verify","t_ns":805531942822900,"intent_id":32,"step":0,"status":"verified","waited_ms":57.32650007121265,"kind":"changed","seq":385}
+{"event":"state","t_ns":805531943000000,"old":"VERIFYING","new":"READY","reason":"task success","seq":386}
+{"event":"task_done","t_ns":805531943082600,"intent_id":32,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":123.4752,"ms_to_first_action":61.9769,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":387}
+{"event":"intent","t_ns":805532215137100,"intent_id":33,"source":"typed","intent_text_len":15,"intent_text_hash":"753d89a3d6","steps":["click"],"dry_run":false,"seq":388}
+{"event":"state","t_ns":805532215431400,"old":"READY","new":"OBSERVING","reason":"step 0","seq":389}
+{"event":"state","t_ns":805532275587200,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":390}
+{"event":"gate","t_ns":805532275991500,"proposal_id":33,"intent_id":33,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":65,"index":62},"verb":"invoke"},"target_role":"button","seq":391}
+{"event":"state","t_ns":805532276070600,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":392}
+{"event":"dispatch_begin","t_ns":805532276155500,"proposal_id":33,"epoch":1,"intent_id":33,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":65,"index":62},"verb":"invoke"},"target":{"role":"button","id":"btn_save_copy","name_len":9,"name_hash":"6b9aff7e65"},"seq":393}
+{"event":"uia_act","t_ns":805532279096300,"proposal_id":33,"epoch":1,"verb":"invoke","seq":394}
+{"event":"dispatch_end","t_ns":805532279150400,"proposal_id":33,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.9992,"seq":395}
+{"event":"state","t_ns":805532279290500,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":396}
+{"event":"verify","t_ns":805532345312000,"intent_id":33,"step":0,"status":"verified","waited_ms":65.7068999717012,"kind":"changed","seq":397}
+{"event":"state","t_ns":805532345474900,"old":"VERIFYING","new":"READY","reason":"task success","seq":398}
+{"event":"task_done","t_ns":805532345510700,"intent_id":33,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":130.4056,"ms_to_first_action":61.0339,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":399}
+{"event":"intent","t_ns":805532617287300,"intent_id":34,"source":"typed","intent_text_len":27,"intent_text_hash":"1f3a23ff58","steps":["toggle"],"dry_run":false,"seq":400}
+{"event":"state","t_ns":805532617651900,"old":"READY","new":"OBSERVING","reason":"step 0","seq":401}
+{"event":"state","t_ns":805532677615900,"old":"OBSERVING","new":"PLANNING","reason":"toggle","seq":402}
+{"event":"gate","t_ns":805532678055000,"proposal_id":34,"intent_id":34,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":67,"index":12},"verb":"toggle"},"target_role":"checkbox","seq":403}
+{"event":"state","t_ns":805532678128800,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":404}
+{"event":"dispatch_begin","t_ns":805532678212800,"proposal_id":34,"epoch":1,"intent_id":34,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":67,"index":12},"verb":"toggle"},"target":{"role":"checkbox","id":"chk_notify","name_len":20,"name_hash":"682be64ae7"},"seq":405}
+{"event":"uia_act","t_ns":805532680903700,"proposal_id":34,"epoch":1,"verb":"toggle","seq":406}
+{"event":"dispatch_end","t_ns":805532680955900,"proposal_id":34,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.7488,"seq":407}
+{"event":"state","t_ns":805532681107400,"old":"EXECUTING","new":"VERIFYING","reason":"toggle","seq":408}
+{"event":"verify","t_ns":805532747057500,"intent_id":34,"step":0,"status":"verified","waited_ms":65.66700001712888,"kind":"toggle","seq":409}
+{"event":"state","t_ns":805532747254100,"old":"VERIFYING","new":"READY","reason":"task success","seq":410}
+{"event":"task_done","t_ns":805532747298700,"intent_id":34,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":130.0316,"ms_to_first_action":60.9381,"steps":[{"kind":"toggle","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"toggle"}],"seq":411}
+{"event":"intent","t_ns":805533018910000,"intent_id":35,"source":"typed","intent_text_len":16,"intent_text_hash":"a59da1930d","steps":["toggle"],"dry_run":false,"seq":412}
+{"event":"state","t_ns":805533019189300,"old":"READY","new":"OBSERVING","reason":"step 0","seq":413}
+{"event":"state","t_ns":805533080651800,"old":"OBSERVING","new":"PLANNING","reason":"toggle","seq":414}
+{"event":"gate","t_ns":805533081080300,"proposal_id":35,"intent_id":35,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":69,"index":13},"verb":"toggle"},"target_role":"checkbox","seq":415}
+{"event":"state","t_ns":805533081151100,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":416}
+{"event":"dispatch_begin","t_ns":805533081232900,"proposal_id":35,"epoch":1,"intent_id":35,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":69,"index":13},"verb":"toggle"},"target":{"role":"checkbox","id":"chk_autosave","name_len":9,"name_hash":"904d05fdd5"},"seq":417}
+{"event":"uia_act","t_ns":805533084019200,"proposal_id":35,"epoch":1,"verb":"toggle","seq":418}
+{"event":"dispatch_end","t_ns":805533084075100,"proposal_id":35,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":2.846,"seq":419}
+{"event":"state","t_ns":805533084226800,"old":"EXECUTING","new":"VERIFYING","reason":"toggle","seq":420}
+{"event":"verify","t_ns":805533143444200,"intent_id":35,"step":0,"status":"verified","waited_ms":58.916900074109435,"kind":"toggle","seq":421}
+{"event":"state","t_ns":805533143638800,"old":"VERIFYING","new":"READY","reason":"task success","seq":422}
+{"event":"task_done","t_ns":805533143685700,"intent_id":35,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":124.7897,"ms_to_first_action":62.3343,"steps":[{"kind":"toggle","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"toggle"}],"seq":423}
+{"event":"intent","t_ns":805533415607600,"intent_id":36,"source":"typed","intent_text_len":11,"intent_text_hash":"06a2f36ebf","steps":["click"],"dry_run":false,"seq":424}
+{"event":"state","t_ns":805533415897800,"old":"READY","new":"OBSERVING","reason":"step 0","seq":425}
+{"event":"state","t_ns":805533476481800,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":426}
+{"event":"gate","t_ns":805533476877500,"proposal_id":36,"intent_id":36,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":71,"index":59},"verb":"invoke"},"target_role":"button","seq":427}
+{"event":"state","t_ns":805533476936000,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":428}
+{"event":"dispatch_begin","t_ns":805533477018100,"proposal_id":36,"epoch":1,"intent_id":36,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":71,"index":59},"verb":"invoke"},"target":{"role":"button","id":"btn_apply","name_len":5,"name_hash":"31e392d1c0"},"seq":429}
+{"event":"uia_act","t_ns":805533480081200,"proposal_id":36,"epoch":1,"verb":"invoke","seq":430}
+{"event":"dispatch_end","t_ns":805533480133600,"proposal_id":36,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.1232,"seq":431}
+{"event":"state","t_ns":805533480269100,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":432}
+{"event":"verify","t_ns":805533545512700,"intent_id":36,"step":0,"status":"verified","waited_ms":64.97030006721616,"kind":"changed","seq":433}
+{"event":"state","t_ns":805533545668100,"old":"VERIFYING","new":"READY","reason":"task success","seq":434}
+{"event":"task_done","t_ns":805533545721900,"intent_id":36,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":130.1223,"ms_to_first_action":61.42,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":435}
+{"event":"intent","t_ns":805533817206000,"intent_id":37,"source":"typed","intent_text_len":12,"intent_text_hash":"4530e07155","steps":["click"],"dry_run":false,"seq":436}
+{"event":"state","t_ns":805533817494000,"old":"READY","new":"OBSERVING","reason":"step 0","seq":437}
+{"event":"state","t_ns":805533878534600,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":438}
+{"event":"gate","t_ns":805533878994200,"proposal_id":37,"intent_id":37,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":73,"index":60},"verb":"invoke"},"target_role":"button","seq":439}
+{"event":"state","t_ns":805533879069900,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":440}
+{"event":"dispatch_begin","t_ns":805533879165000,"proposal_id":37,"epoch":1,"intent_id":37,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":73,"index":60},"verb":"invoke"},"target":{"role":"button","id":"btn_cancel","name_len":6,"name_hash":"19766ed6cc"},"seq":441}
+{"event":"uia_act","t_ns":805533882293300,"proposal_id":37,"epoch":1,"verb":"invoke","seq":442}
+{"event":"dispatch_end","t_ns":805533882345800,"proposal_id":37,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.185,"seq":443}
+{"event":"state","t_ns":805533882506900,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":444}
+{"event":"verify","t_ns":805533947895700,"intent_id":37,"step":0,"status":"verified","waited_ms":65.0490999687463,"kind":"changed","seq":445}
+{"event":"state","t_ns":805533948057700,"old":"VERIFYING","new":"READY","reason":"task success","seq":446}
+{"event":"task_done","t_ns":805533948094800,"intent_id":37,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":130.9171,"ms_to_first_action":61.9626,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":447}
+{"event":"intent","t_ns":805534219864000,"intent_id":38,"source":"typed","intent_text_len":13,"intent_text_hash":"3d18fd6c28","steps":["click"],"dry_run":false,"seq":448}
+{"event":"state","t_ns":805534220158000,"old":"READY","new":"OBSERVING","reason":"step 0","seq":449}
+{"event":"state","t_ns":805534280255200,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":450}
+{"event":"gate","t_ns":805534280667600,"proposal_id":38,"intent_id":38,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":75,"index":64},"verb":"invoke"},"target_role":"button","seq":451}
+{"event":"state","t_ns":805534280749400,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":452}
+{"event":"dispatch_begin","t_ns":805534280837400,"proposal_id":38,"epoch":1,"intent_id":38,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":75,"index":64},"verb":"invoke"},"target":{"role":"button","id":"btn_counter","name_len":7,"name_hash":"156e294d5d"},"seq":453}
+{"event":"uia_act","t_ns":805534283791700,"proposal_id":38,"epoch":1,"verb":"invoke","seq":454}
+{"event":"dispatch_end","t_ns":805534283853500,"proposal_id":38,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.0203,"seq":455}
+{"event":"state","t_ns":805534284016500,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":456}
+{"event":"verify","t_ns":805534342752800,"intent_id":38,"step":0,"status":"verified","waited_ms":58.44069994054735,"kind":"changed","seq":457}
+{"event":"state","t_ns":805534342932300,"old":"VERIFYING","new":"READY","reason":"task success","seq":458}
+{"event":"task_done","t_ns":805534343024300,"intent_id":38,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":123.1351,"ms_to_first_action":60.9864,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":459}
+{"event":"intent","t_ns":805534614659300,"intent_id":39,"source":"typed","intent_text_len":16,"intent_text_hash":"070fc14112","steps":["click"],"dry_run":false,"seq":460}
+{"event":"state","t_ns":805534614951700,"old":"READY","new":"OBSERVING","reason":"step 0","seq":461}
+{"event":"state","t_ns":805534678269300,"old":"OBSERVING","new":"PLANNING","reason":"click","seq":462}
+{"event":"gate","t_ns":805534678739800,"proposal_id":39,"intent_id":39,"epoch":1,"source":"fast","verdict":"allow","reason":"ok","action":{"type":"invoke_element","target":{"observation_id":77,"index":61},"verb":"invoke"},"target_role":"button","seq":463}
+{"event":"state","t_ns":805534678805200,"old":"PLANNING","new":"EXECUTING","reason":"invoke_element","seq":464}
+{"event":"dispatch_begin","t_ns":805534678882600,"proposal_id":39,"epoch":1,"intent_id":39,"source":"fast","action":{"type":"invoke_element","target":{"observation_id":77,"index":61},"verb":"invoke"},"target":{"role":"button","id":"btn_save_draft","name_len":10,"name_hash":"3de100106d"},"seq":465}
+{"event":"uia_act","t_ns":805534682157800,"proposal_id":39,"epoch":1,"verb":"invoke","seq":466}
+{"event":"dispatch_end","t_ns":805534682221700,"proposal_id":39,"epoch":1,"ok":true,"error":null,"halted_by":null,"native_events":0,"dur_ms":3.3421,"seq":467}
+{"event":"state","t_ns":805534682380600,"old":"EXECUTING","new":"VERIFYING","reason":"changed","seq":468}
+{"event":"verify","t_ns":805534745689600,"intent_id":39,"step":0,"status":"verified","waited_ms":62.89139995351434,"kind":"changed","seq":469}
+{"event":"state","t_ns":805534745936600,"old":"VERIFYING","new":"READY","reason":"task success","seq":470}
+{"event":"task_done","t_ns":805534746004500,"intent_id":39,"status":"success","detail":"all steps verified","dispatches":1,"inference_calls":0,"ms_total":131.3452,"ms_to_first_action":64.2444,"steps":[{"kind":"click","route":"fast","gate":"allow","reason":"ok","verify":"verified","expect":"changed"}],"seq":471}
+{"event":"state","t_ns":805535065621900,"old":"READY","new":"DISARMED","reason":"shutdown","seq":472}
+{"event":"disarmed","t_ns":805535065721600,"reason":"shutdown","seq":473}
+{"event":"shutdown","t_ns":805535107113000,"seq":474}

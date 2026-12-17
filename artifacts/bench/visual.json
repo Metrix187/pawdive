@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "kind": "bench_visual",
- "pawdive": "0.3.0",
- "created_utc": "2026-12-15T19:22:11Z",
+ "pawdive": "0.3.1",
+ "created_utc": "2026-12-17T01:54:16Z",
  "git": {
-  "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-  "tree": "cb85ddb284475635610aa004b2db034944afafa6",
+  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
   "dirty": true
  },
- "source_digest": "d420f51d8ac5d712bf5e",
+ "source_digest": "a187e9d416a30c8cda33",
  "config_digest": "8d34e48dbc506dfb",
  "evidence_class": "hardware-measured",
  "python": "3.12.11",
  "os": "Windows 11 build 10.0.26320",
  "provider": "qwen3vl-2b-q4-lean",
  "is_fake": false,
- "load_ms": 2232,
+ "load_ms": 1751,
  "gpu_offload": {
   "cuda_device_seen": true,
   "layers": [
@@ -26,49 +26,49 @@
  "trials": 36,
  "ok": 36,
  "warmup_first_action_ms": [
-  662.7,
-  134.4
+  551.1,
+  132.6
  ],
  "intent_to_first_action_ms": {
   "n": 36,
-  "min": 143.6,
-  "p50": 778.3,
-  "p90": 1049.4,
-  "p95": 1969.7,
-  "max": 2039.2,
-  "mean": 728.7
+  "min": 145.0,
+  "p50": 584.4,
+  "p90": 858.4,
+  "p95": 1527.3,
+  "max": 1579.8,
+  "mean": 594.4
  },
  "intent_to_verified_ms": {
   "n": 36,
-  "min": 272.9,
-  "p50": 881.4,
-  "p90": 1160.9,
-  "p95": 2082.6,
-  "max": 2146.8,
-  "mean": 842.8
+  "min": 233.0,
+  "p50": 700.6,
+  "p90": 967.3,
+  "p95": 1636.6,
+  "max": 1697.8,
+  "mean": 703.6
  },
  "inference_ms": {
   "n": 24,
-  "min": 354.3,
-  "p50": 542.6,
-  "p90": 1196.9,
-  "p95": 1469.3,
-  "max": 1504.3,
-  "mean": 645.0
+  "min": 325.1,
+  "p50": 483.3,
+  "p90": 1093.3,
+  "p95": 1098.1,
+  "max": 1100.9,
+  "mean": 511.6
  },
  "first_token_ms": {
   "n": 24,
-  "min": 297.0,
-  "p50": 487.7,
-  "p90": 651.8,
-  "p95": 882.7,
-  "max": 889.2,
-  "mean": 520.3
+  "min": 271.0,
+  "p50": 424.7,
+  "p90": 541.5,
+  "p95": 543.7,
+  "max": 550.0,
+  "mean": 392.7
  },
- "gpu_peak_total_mib": 4495,
- "gpu_max_temp_c": 89,
- "thermal_pauses": 25,
- "thermal_pause_s": 92.0,
+ "gpu_peak_total_mib": 5196,
+ "gpu_max_temp_c": 76,
+ "thermal_pauses": 0,
+ "thermal_pause_s": 0.0,
  "raw_file": "visual.jsonl",
  "note": "timings include every trial that produced an action, hit or miss; 'ok' counts ground-truth hits"
 }

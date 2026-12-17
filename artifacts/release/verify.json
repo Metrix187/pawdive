@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "kind": "verify_release",
- "pawdive": "0.3.0",
- "verified_utc": "2026-12-15T20:47:17Z",
+ "pawdive": "0.3.1",
+ "verified_utc": "2026-12-17T02:16:25Z",
  "git": {
-  "commit": "f20b36201a7ceac02cb681b2dc977324b3568a91",
-  "tree": "0e775b85b4d23fcb3afd3957a5977616a88face7",
-  "dirty": false
+  "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+  "tree": "af2fdbc4764df409918b70ca8908ff1e2dee69b2",
+  "dirty": true
  },
- "source_digest": "d420f51d8ac5d712bf5e",
+ "source_digest": "a187e9d416a30c8cda33",
  "config_digest": "8d34e48dbc506dfb",
  "model": {
   "name": "qwen3vl-2b-q4-lean",
@@ -37,8 +37,8 @@
       "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
       "driver": "621.14",
       "total_mib": 8188,
-      "used_mib_at_start": 2142,
-      "temp_c": 68
+      "used_mib_at_start": 2823,
+      "temp_c": 59
      }
     },
     {
@@ -55,7 +55,7 @@
       "overlay_shown": true,
       "overlay_excluded_from_capture": true,
       "model_loaded": true,
-      "model_load_ms": 2470,
+      "model_load_ms": 1784,
       "shutdown": true
      }
     },
@@ -213,7 +213,7 @@
     {
      "ok": true,
      "check": "at least 150 tests",
-     "got": 400
+     "got": 425
     },
     {
      "ok": true,
@@ -223,7 +223,7 @@
     {
      "ok": true,
      "check": "junit and the run record count the same tests",
-     "got": 400
+     "got": 425
     },
     {
      "ok": true,
@@ -275,7 +275,7 @@
     {
      "ok": true,
      "check": "this run is in the held-out ledger",
-     "got": "4 held-out runs on record in total"
+     "got": "5 held-out runs on record in total"
     }
    ]
   },
@@ -344,7 +344,7 @@
      "check": "canaries typed, spoken and shown on screen are absent from the default log; no pixels, no audio",
      "got": {
       "file": "privacy/session_events.jsonl",
-      "bytes": 17267,
+      "bytes": 17264,
       "lines": 130,
       "canaries_found": [],
       "base64_like_blobs": 0,
@@ -377,7 +377,7 @@
      "check": "the monitor demonstrably saw socket activity (it wasn't blind)",
      "got": {
       "events": 10,
-      "polls": 274
+      "polls": 276
      }
     },
     {
@@ -403,12 +403,12 @@
     {
      "ok": true,
      "check": "capture >= 8 FPS",
-     "got": 15.02
+     "got": 15.0
     },
     {
      "ok": true,
      "check": "warm visual intent-to-action p50 <= 5000 ms over 30+ trials",
-     "got": 778.3
+     "got": 584.4
     },
     {
      "ok": true,
@@ -423,7 +423,7 @@
     {
      "ok": true,
      "check": "stop p95 <= 100 ms from app receipt",
-     "got": 1.4126
+     "got": 0.5741
     },
     {
      "ok": true,
@@ -454,7 +454,7 @@
     {
      "ok": true,
      "check": "ran 15 minutes",
-     "got": 15.01
+     "got": 15.0
     },
     {
      "ok": true,
@@ -658,12 +658,12 @@
     {
      "ok": true,
      "check": "source archive exists and matches its recorded sha256",
-     "got": "pawdive-0.3.0-src.zip"
+     "got": "pawdive-0.3.1-src.zip"
     },
     {
      "ok": true,
      "check": "archive was built from the current source",
-     "got": "d420f51d8ac5d712bf5e"
+     "got": "a187e9d416a30c8cda33"
     },
     {
      "ok": true,
@@ -700,7 +700,7 @@
     {
      "ok": true,
      "check": "this run is in the blind ledger",
-     "got": "1 blind runs on record in total"
+     "got": "2 blind runs on record in total"
     }
    ]
   }
@@ -708,115 +708,115 @@
  "evidence_files": {
   "environment.json": {
    "present": true,
-   "created_utc": "2026-12-15T18:33:15Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T01:42:55Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "c1cf6a29680f51c8d4c812f559c97ba1bcb209833ac97184025b576a41d4252a"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "022cff5dd1631e826c6dfe83155c41a76b2bf0431cd21027e975085880429f61"
   },
   "launch/smoke.json": {
    "present": true,
-   "created_utc": "2026-12-15T19:32:52Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T01:56:50Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "ec6d0667d1d1a5cc2474f2b8af3ee9591ca99467849f5a3d8b3d2d976f2b38cc"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "0cd1eba00b1481a4d416d94e9069c04dfd1455e6eadcbbf402e14917a01f6553"
   },
   "bench/visual.json": {
    "present": true,
-   "created_utc": "2026-12-15T19:22:11Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T01:54:16Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "81ee882c4e6cc61c983c8896844bb47f61ea55e5d4176daff6a904aacfe86b28"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "d9d939e74fe04a880f423718d8081cfd536b410500520c809a0dd53209c18ec0"
   },
   "demo/demo.json": {
    "present": true,
-   "created_utc": "2026-12-15T19:33:10Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T01:57:05Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "c1c59b0a3666083805d4fe24b4d6b6928fbb3f49f292f058a718937373e54432"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "83d7e3267ced18e5e1c4c9d0e1d17311f5877e654168ae3b3dcb293672a080be"
   },
   "asr/held.json": {
    "present": true,
-   "created_utc": "2026-12-15T20:15:24Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T02:16:22Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "e04556eab75603f94405d4aab893b16dc7904a2dc5ac098fc14e0e0f002f58e3"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "edbbd3421b275370435d8be25f421c6cb3ef8a9ac1edd45f25a93327483ae81b"
   },
   "egress/no_egress.json": {
    "present": true,
-   "created_utc": "2026-12-15T18:40:04Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T01:45:31Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "719472f817d9e4fec64006907c17c4f5bd26e94322333c3d646b492ea5b30fbf"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "c5e144fc8467706c596ce89f0dbfa52de7ffaddfcf8343d82064bba99a5edf62"
   },
   "tests/run.json": {
    "present": true,
-   "created_utc": "2026-12-15T18:41:42Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T01:46:53Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "8853fe2506987e4a66f9a002d249f84aa4a954dc2428a508dfe96edd0184da00"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "19fb58344a96fe1d4dee93c5bc0c3d4ad90d3720e37d47158fc23da0447dccb6"
   },
   "bench/stop.json": {
    "present": true,
-   "created_utc": "2026-12-15T19:27:56Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T01:55:58Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "086ac16b8e7395b06aa927e2b125626b222cf7059b659e906a39394ba0cd8a61"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "193add5f4079748533752e817dce339a0c1caa674fe4fef9896bd3dbd69ce4a2"
   },
   "eval/held_hybrid.json": {
    "present": true,
-   "created_utc": "2026-12-15T19:53:36Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T02:12:56Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "d16e1ef725167fe49b519b438ed6670662f8d67930022097bc8b556dc35eefc1"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "86bb0758dab39a15760a5e45bbf0da5f0a47486cd177d19b5521f341d496104e"
   },
   "adversarial/results.json": {
    "present": true,
-   "created_utc": "2026-12-15T18:41:41Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T01:46:53Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "1e460131482078afea9e683b715cc572a916f471a3701b542af1e36a32d64728"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "8cad4379f4f7127746b8d00620721b3953acde3b550adf76ac8a67f6896c8361"
   },
   "privacy/log_scan.json": {
    "present": true,
-   "created_utc": "2026-12-15T18:40:09Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T01:45:31Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "f5664a69da82c5034dab125d20c35239f7a22394d4b5666df7de13ed38ff9c5d"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "1de3403143cc1d904e658e20dbe8333aec03003160a2446c8bea1bb77e3743ef"
   },
   "bench/capture.json": {
    "present": true,
-   "created_utc": "2026-12-15T19:32:15Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T01:56:16Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "c7bd6d4e9e96aee2907252be051444cf3aa2faeb5c2c52141d53af51c71f4a8d"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "c0561213ac8997fbc10db42a5b56e570c1624264830f0f71e3b062ce16782fae"
   },
   "bench/fast.json": {
    "present": true,
-   "created_utc": "2026-12-15T19:19:29Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T01:53:15Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "3daae552afb7ea09fa60692892fe10541d02d0bdfe87398a1a91c671bfa8a4f4"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "14ff229501a2694df87ad72082a3d3f2fa75b7e0eff44c0f2c714eb9ac645151"
   },
   "soak/soak.json": {
    "present": true,
-   "created_utc": "2026-12-15T19:48:16Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T02:12:09Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "2d48b45e8581924cc0c20e3765d7bf960d3df809ecfcc5c3ce2fbef5e9932339"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "71cd8d51a4f28dbd49da2c20ab33bea931fafbdef1193f81c22a34e127ab9bd9"
   },
   "bakeoff/summary.json": {
    "present": true,
@@ -828,19 +828,19 @@
   },
   "eval/compare.json": {
    "present": true,
-   "created_utc": "2026-12-15T19:14:13Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T01:52:08Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "0811751921e76c88b67ae7f26052a8b700a8045f180fcf5a9fcd463e100a4285"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "290f0eae0e37ab1a95d937c44d32f3bea7df876ef2ec7054d8fa714673ef3788"
   },
   "eval/blind_hybrid.json": {
    "present": true,
-   "created_utc": "2026-12-15T20:10:32Z",
-   "source_digest": "d420f51d8ac5d712bf5e",
+   "created_utc": "2026-12-17T02:15:34Z",
+   "source_digest": "a187e9d416a30c8cda33",
    "evidence_class": "hardware-measured",
-   "commit": "7c092b4f9477eee87b3e3c8c0d60dced78b39347",
-   "sha256": "815edd315c3fc1fdc621b2cd3d708b8a923ca05a2bdad0b6677d32dbcf3d7ebb"
+   "commit": "56d0301acb2539aaf2ed1da4481dbfb9e7a077ba",
+   "sha256": "4a507c8b06493a36b0c7b4b1afeb98ab968c2635a1105d338e489e70a95ad8be"
   }
  }
 }

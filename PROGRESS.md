@@ -1,6 +1,6 @@
 # Progress
 
-Living status for PawDive. v0.3.1 is the current code; older rounds are kept below it. Newest state at the top. If you're resuming: read this, then
+Living status for PawDive. v0.3.1 is the current release; older rounds are kept below it. Newest state at the top. If you're resuming: read this, then
 `DECISIONS.md`, then `git status`, then `artifacts/tmp/bakeoff_run.log` if a bake-off was in flight.
 
 ## Round 5: v0.3.1, the second look stops breaking tall windows. sky's ask on 2026-12-16
@@ -19,7 +19,12 @@ Files: `artifacts/tall/`, `scripts/experiments/tall_second_look.py`.
 Launched 2026-12-16 with sky's say-so: GitHub release v0.3.0, Bluesky, dev.to, quantara.cv. Hacker News and Reddit are
 sky's to post. Setup now downloads only the two model files it uses (was all four, about 5 GB).
 
-Release run: started 2026-12-16 evening, see `artifacts/release/verify.json` for how it went.
+**Release verifier: PASS, 16 of 16 gates** (source digest `a187e9d416a30c8cda33`, code frozen at `56d0301`, 425 tests).
+Same scores as 0.3.0 on every set: dev 62/62, held 29/30, fresh 47/48, blind 50/51 (a repeat now, not a blind run).
+
+The report's Dexter-1 section warns that different source digests mean the fixture changed. They do differ this time, but
+only because `pawdive/` changed. `fixtures/` is byte for byte what it was in 0.3.0, so the comparison still stands.
+Dexter-1 was not re-run.
 
 ## Round 4 (benchmark done, no code changed): somebody else's test. sky's ask on 2026-12-15: "keep integrating"
 

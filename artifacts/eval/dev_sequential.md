@@ -1,14 +1,14 @@
 # Task eval: dev set, sequential mode
 
-2026-12-15T19:10:13Z · qwen3vl-2b-q4-lean · evidence: hardware-measured · source `d420f51d8ac5d712bf5e`
+2026-12-17T01:52:07Z · qwen3vl-2b-q4-lean · evidence: hardware-measured · source `a187e9d416a30c8cda33`
 
 | slice | passed | first action p50 ms | total p50 ms | total p95 ms |
 |---|---|---|---|---|
 | all | 52/62 |  |  |  |
-| accessible fast path | 12/15 | 1098.2 | 1763.8 | 3157.2 |
-| visual only | 20/24 | 1130.2 | 1638.3 | 1759.7 |
-| gestures (drag, right-click, double-click, hover) | 12/12 | 1219.0 | 1770.7 | 2435.1 |
-| multi-step | 8/11 | 1220.6 | 3233.6 | 4606.0 |
+| accessible fast path | 12/15 | 913.5 | 1584.8 | 2944.8 |
+| visual only | 20/24 | 1156.1 | 1661.3 | 1797.8 |
+| gestures (drag, right-click, double-click, hover) | 12/12 | 1098.4 | 1799.5 | 2225.2 |
+| multi-step | 8/11 | 928.7 | 2885.7 | 4351.0 |
 
 Success is judged by the fixture's own state: the change must be exactly the expected one. Agent said "verified" and was wrong: **0**. Agent said "clicked where the model pointed, can't confirm" and the click was on the wrong thing: **0**. Agent verdicts: {'failed': 3, 'unknown': 59}. How each step found its target: {'fast': 0, 'text': 0, 'visual': 0, 'noop': 0} (fast = accessibility, text = label read off the screen, visual = the model).
 
